@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>第 12 课 · 主板热插拔拆装台（真微内核解耦实战）</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --card: #ffffff; --soft: #f1f5f9; --border: #dde5f0;
+      --fg: #0f172a; --muted: #64748b; --primary: #2563eb; --ok: #10b981;
+      --err: #ef4444; --warn: #f59e0b; --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg: #0b1120; --card: #111827; --soft: #1e293b; --border: #334155;
+      --fg: #f8fafc; --muted: #94a3b8; --primary: #3b82f6; --ok: #10b981;
+      --err: #f87171; --warn: #fbbf24; --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.55; padding: 16px 12px 40px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700;
+      color: var(--primary); text-decoration: none; padding: 5px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--soft);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); font-family: ui-monospace, Consolas, monospace; }
+    .icon-btn { padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--soft); color: var(--fg); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    h1 { font-size: 20px; font-weight: 800; margin-top: 8px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 11px; background: var(--soft); border: 1px solid var(--border); width: fit-content; }
+    .tab { padding: 7px 14px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .tab.active { background: var(--primary); color: #fff; }
+    .stage-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--card); margin-top: 12px; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 800 / 252; touch-action: manipulation; }
+    .overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px);
+    }
+    .case-box {
+      width: 100%; max-width: 580px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); padding: 16px 18px; text-align: left;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .btn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .btn {
+      padding: 10px 10px; border-radius: 11px; border: 1px solid var(--border); background: var(--soft);
+      color: var(--fg); font-size: 13px; font-weight: 800; cursor: pointer; transition: transform 0.08s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.primary { grid-column: span 2; background: var(--primary); color: #fff; border-color: var(--primary); }
+    .flash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
+    .flash-card {
+      min-height: 118px; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--soft); cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flash-card.flipped { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) { .btn-grid { grid-template-columns: 1fr 1fr; } h1 { font-size: 17.5px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <a class="back-link" href="./index.html">← 返回 AI Skill 实战课</a>
+        <div class="pill-row">
+          <div class="tabs" style="padding:2px;">
+            <button id="btnOld" class="tab" type="button" style="padding:4px 10px;font-size:12px;">🔴 旧版(假微内核)</button>
+            <button id="btnNew" class="tab" type="button" style="padding:4px 10px;font-size:12px;">🟢 真微内核</button>
+          </div>
+          <button id="btnSound" class="icon-btn" type="button">🔊 音效</button>
+          <button id="btnTheme" class="icon-btn" type="button">🌙 暗色</button>
+        </div>
+      </div>
+      <h1>🔌 第 12 课：主板热插拔拆装台（真微内核 vs 改名换壳）</h1>
+      <p class="sub">亲手拔掉上方业务插件卡再通电，秒懂什么是「改名换壳假解耦（Rename Laundering）」和「真微内核热插拔（Microkernel）」。</p>
+    </div>
+
+    <div class="card">
+      <div class="topbar">
+        <div class="tabs">
+          <button id="tabGame" class="tab active" type="button">🔌 主板拆装实战</button>
+          <button id="tabFlash" class="tab" type="button">📖 4 张专业词翻转闪卡</button>
+        </div>
+        <span id="goalTag" class="pill" style="color:var(--primary)">任务：0/2 已验证</span>
+      </div>
+
+      <div id="gameView">
+        <div class="stage-wrap">
+          <canvas id="board" width="800" height="252"></canvas>
+          <div id="caseModal" class="overlay hidden">
+            <div class="case-box">
+              <div class="topbar" style="margin-bottom:8px;">
+                <span id="cmBadge" class="pill"></span>
+                <span id="cmTerm" class="pill" style="color:var(--primary)"></span>
+              </div>
+              <div id="cmTitle" style="font-size:15.5px;font-weight:800;margin-bottom:6px;"></div>
+              <div id="cmBody" style="font-size:13px;line-height:1.6;margin-bottom:12px;"></div>
+              <div style="text-align:right;">
+                <button id="cmClose" class="btn" style="background:var(--primary);color:#fff;border:0;padding:7px 16px;" type="button">知道了，继续拆装 ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-grid">
+          <button id="plugSwarm" class="btn" type="button">🐝 拔掉蜂群插件</button>
+          <button id="plugCustom" class="btn" type="button">🧪 插上新业务卡</button>
+          <button id="btnPower" class="btn primary" type="button">⚡ 通电测试纯底座（物理剥离冷测）</button>
+        </div>
+      </div>
+
+      <div id="flashView" class="hidden">
+        <div class="sub" style="margin-top:10px;">点击任意卡片翻转看大白话：</div>
+        <div id="flashGrid" class="flash-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("board"), ctx = canvas.getContext("2d");
+      const tabGame = document.getElementById("tabGame"), tabFlash = document.getElementById("tabFlash");
+      const gameView = document.getElementById("gameView"), flashView = document.getElementById("flashView");
+      const flashGrid = document.getElementById("flashGrid"), btnOld = document.getElementById("btnOld"), btnNew = document.getElementById("btnNew");
+      const btnSound = document.getElementById("btnSound"), btnTheme = document.getElementById("btnTheme");
+      const plugSwarmBtn = document.getElementById("plugSwarm"), plugCustomBtn = document.getElementById("plugCustom");
+      const btnPower = document.getElementById("btnPower"), goalTag = document.getElementById("goalTag");
+      const caseModal = document.getElementById("caseModal"), cmBadge = document.getElementById("cmBadge"), cmTerm = document.getElementById("cmTerm");
+      const cmTitle = document.getElementById("cmTitle"), cmBody = document.getElementById("cmBody"), cmClose = document.getElementById("cmClose");
+
+      let soundOn = true, audioCtx = null, activeTab = "game", isNewArch = false, swarmPlugged = true, customPlugged = false;
+      const doneGoals = new Set(), flipped = new Set();
+
+      const TERMS = [
+        { en: "Microkernel Architecture", cn: "真微内核（裸主板+插槽）", desc: "第12课｜底座只管存数据、记日志、并发锁，绝不写死某一种业务；蜂群、圆桌、工单全做成插拔卡片。" },
+        { en: "Rename Laundering", cn: "改名换壳假解耦（换汤不换药）", desc: "第12课｜只把表名 task 改成 item、嘴上喊纯内核，底座里却仍焊死三拍/红叶/头像字段，一拔插件就穿帮。" },
+        { en: "Dependency Inversion (Hooks)", cn: "依赖倒置与钩子（标准插槽）", desc: "第12课｜底座定义 DomainHooks 标准插槽，让上层插件把自己的规则挂进来，底层永远不反向导入上层。" },
+        { en: "Physical Strip Test", cn: "物理剥离冷测（真拔卡再通电）", desc: "第12课｜不看口头宣称，直接把 plugins/ 物理删光放进空目录通电跑一遍，0 报错 0 字段泄露才算真解耦。" }
+      ];
+
+      let T = {};
+      function readTheme() {
+        const s = getComputedStyle(document.documentElement), g = (v, fb) => (s.getPropertyValue(v) || "").trim() || fb;
+        const dark = document.documentElement.classList.contains("dark");
+        T = { bg: g("--card", "#fff"), soft: g("--soft", "#f1f5f9"), border: g("--border", "#dde5f0"), fg: g("--fg", "#0f172a"), muted: g("--muted", "#64748b"), primary: g("--primary", "#2563eb"), ok: g("--ok", "#10b981"), warn: g("--warn", "#f59e0b"), err: g("--err", "#ef4444"), grid: dark ? "rgba(255,255,255,0.045)" : "rgba(15,23,42,0.045)" };
+      }
+      readTheme();
+
+      function tone(kind) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const t = audioCtx.currentTime, o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+          o.connect(gn); gn.connect(audioCtx.destination);
+          if (kind === "click") { o.type = "triangle"; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(580, t + 0.06); gn.gain.setValueAtTime(0.06, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.07); o.start(t); o.stop(t + 0.07); }
+          else if (kind === "short") { o.type = "sawtooth"; o.frequency.setValueAtTime(190, t); o.frequency.setValueAtTime(125, t + 0.11); gn.gain.setValueAtTime(0.08, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.28); o.start(t); o.stop(t + 0.28); }
+          else { o.type = "sine"; o.frequency.setValueAtTime(523, t); o.frequency.setValueAtTime(659, t + 0.07); o.frequency.setValueAtTime(784, t + 0.14); gn.gain.setValueAtTime(0.08, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.30); o.start(t); o.stop(t + 0.30); }
+        } catch (_) {}
+      }
+
+      const sim = { t: 0, swarmY: 36, customY: -34, powerState: "idle", powerPulse: 0, shake: 0, sparks: [] };
+      function burst(x, y, col, n = 22) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 1.6 + Math.random() * 4.2; sim.sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, life: 1, sz: 2.5 + Math.random() * 3, col }); } }
+
+      function renderFlash() {
+        flashGrid.innerHTML = "";
+        TERMS.forEach((item, i) => {
+          const b = document.createElement("button"); b.type = "button"; const f = flipped.has(i);
+          b.className = "flash-card" + (f ? " flipped" : "");
+          b.innerHTML = !f
+            ? `<div><div style="font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;color:var(--primary)">${item.en}</div><div style="font-size:14.5px;font-weight:800;margin-top:4px;color:var(--fg)">${item.cn}</div></div><div style="font-size:11.5px;color:var(--muted);margin-top:10px;">点我翻转 →</div>`
+            : `<div><div style="font-size:13.5px;font-weight:800;color:var(--ok);margin-bottom:4px;">${item.cn}</div><div style="font-size:12.5px;line-height:1.5;color:var(--fg)">${item.desc}</div></div><div style="font-size:11.5px;color:var(--muted);margin-top:8px;">再点翻回</div>`;
+          b.onclick = () => { if (flipped.has(i)) flipped.delete(i); else flipped.add(i); tone("click"); renderFlash(); };
+          flashGrid.appendChild(b);
+        });
+      }
+
+      function syncUI() {
+        const isG = activeTab === "game";
+        tabGame.classList.toggle("active", isG); tabFlash.classList.toggle("active", !isG);
+        gameView.classList.toggle("hidden", !isG); flashView.classList.toggle("hidden", isG);
+        btnOld.style.background = !isNewArch ? "var(--err)" : "transparent"; btnOld.style.color = !isNewArch ? "#fff" : "var(--muted)";
+        btnNew.style.background = isNewArch ? "var(--ok)" : "transparent"; btnNew.style.color = isNewArch ? "#fff" : "var(--muted)";
+        plugSwarmBtn.textContent = swarmPlugged ? "🐝 拔掉蜂群插件" : "🐝 插回蜂群插件";
+        plugCustomBtn.textContent = customPlugged ? "🧪 拔掉新业务卡" : "🧪 插上「工单/医疗」新卡";
+        goalTag.textContent = `任务：${doneGoals.size}/2 已验证`;
+        if (!isG) renderFlash();
+      }
+
+      function openModal(badge, col, term, title, body) {
+        cmBadge.textContent = badge; cmBadge.style.color = col; cmBadge.style.borderColor = col;
+        cmTerm.textContent = term; cmTitle.textContent = title; cmBody.textContent = body;
+        caseModal.classList.remove("hidden");
+      }
+
+      function runPowerTest() {
+        sim.powerPulse = 1;
+        if (!isNewArch) {
+          sim.powerState = "short"; sim.shake = 11; burst(270, 175, T.err, 26); burst(530, 175, T.warn, 20); tone("short");
+          doneGoals.add("old_fail"); syncUI();
+          setTimeout(() => openModal("💥 假微内核穿帮！", "var(--err)", "Rename Laundering", "拔掉蜂群插件后，旧底座依然焊死 4 根暗线！", "虽然旧版把 task 改名成了 item，但一做「物理剥离冷测（把 plugins/ 删光通电）」，core/ 里居然还自动吐出 default_mode='three_beat'、red_leaf_count、avatar_variant！想换个新业务根本换不动。"), 420);
+        } else {
+          sim.powerState = customPlugged ? "custom_ok" : "clean"; burst(400, 178, T.ok, 26); tone("ok");
+          if (!swarmPlugged) doneGoals.add("new_pass"); syncUI();
+          setTimeout(() => {
+            if (!swarmPlugged && !customPlugged) openModal("🏆 物理剥离冷测 0 泄露！", "var(--ok)", "Microkernel + Strip Test", "真微内核：拔光所有插件，纯底座丝滑运行！", "彻底删除 plugins/ 后，core/ 以 default_mode='default' 干净启动，业务字段泄露数为 0！未来你想拿这套底座做任何新软件，直接换张新插件卡就行。");
+            else if (customPlugged) openModal("🚀 跨业务热插拔成功！", "var(--ok)", "Dependency Inversion · Hooks", "零改底层代码，换张卡片瞬间变身新系统！", "所有业务状态和渲染规则都收进了标准化 DomainHooks 插槽，拔掉蜂群卡、插上「工单/医疗」新卡，底层微内核一行不用改就能跑通！");
+            else openModal("✅ 正常运行（试试拔掉蜂群卡再测！）", "var(--ok)", "Microkernel · 提示", "先点「🐝 拔掉蜂群插件」，再来一次「物理剥离冷测」看真功夫！", "插着蜂群卡时正常提供三拍与红叶；点一下拔掉它再通电，就能亲眼验证纯底座是不是真的 0 依赖、0 泄露！");
+          }, 420);
+        }
+      }
+
+      function tick() {
+        sim.t++;
+        sim.swarmY += ((swarmPlugged ? 36 : -34) - sim.swarmY) * 0.2;
+        sim.customY += ((customPlugged ? 36 : -34) - sim.customY) * 0.2;
+        if (sim.powerPulse > 0) sim.powerPulse *= 0.94;
+        if (sim.shake > 0) sim.shake *= 0.85;
+        for (let i = sim.sparks.length - 1; i >= 0; i--) { const p = sim.sparks[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.12; p.life -= 0.03; if (p.life <= 0) sim.sparks.splice(i, 1); }
+      }
+
+      function drawCard(x, y, w, h, title, sub, col, plugged) {
+        ctx.save(); ctx.globalAlpha = plugged ? 1 : 0.42;
+        ctx.fillStyle = T.soft; ctx.strokeStyle = col; ctx.lineWidth = plugged ? 2.2 : 1.4;
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.warn; for (let px = x + 22; px < x + w - 20; px += 16) ctx.fillRect(px, y + h, 8, 8);
+        ctx.fillStyle = T.fg; ctx.font = "700 12.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center"; ctx.fillText(title, x + w / 2, y + 24);
+        ctx.fillStyle = T.muted; ctx.font = "600 11px ui-monospace, Consolas, monospace"; ctx.fillText(sub, x + w / 2, y + 43);
+        ctx.restore();
+      }
+
+      function draw() {
+        ctx.save(); ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = T.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (sim.shake > 0.3) ctx.translate((Math.random() - 0.5) * sim.shake, (Math.random() - 0.5) * sim.shake);
+        ctx.strokeStyle = T.grid; ctx.lineWidth = 1;
+        for (let gx = 0; gx < canvas.width; gx += 28) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke(); }
+        for (let gy = 0; gy < canvas.height; gy += 28) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke(); }
+
+        drawCard(90, sim.swarmY, 240, 56, "🐝 plugins/swarm/ 蜂群卡", "三拍 · 红叶 · 拟人姿态", T.warn, swarmPlugged);
+        drawCard(470, sim.customY, 240, 56, "🧪 新业务插件卡（工单/医疗）", "挂载 DomainHooks 即插即用", T.ok, customPlugged);
+        [110, 490].forEach((sx) => {
+          ctx.fillStyle = T.soft; ctx.strokeStyle = T.border; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(sx, 104, 200, 14, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = T.muted; ctx.font = "700 10.5px ui-monospace, Consolas, monospace"; ctx.textAlign = "center"; ctx.fillText("PluginRegistry / DomainHooks 插槽", sx + 100, 114.5);
+        });
+
+        const mbCol = sim.powerState === "short" ? T.err : (sim.powerState !== "idle" ? T.ok : T.primary);
+        ctx.fillStyle = T.soft; ctx.strokeStyle = sim.powerPulse > 0.06 || sim.powerState !== "idle" ? mbCol : T.border; ctx.lineWidth = sim.powerPulse > 0.06 ? 3.2 : 1.8;
+        ctx.beginPath(); ctx.roundRect(44, 122, 712, 114, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.fg; ctx.font = "800 13.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "left"; ctx.fillText("Layer 1 · 纯底层微内核主板 (core/)", 64, 148);
+        ctx.fillStyle = T.muted; ctx.font = "600 11.5px ui-monospace, Consolas, monospace"; ctx.fillText("只管：SQLite 事务存储 · 乐观锁 CAS · 通用事件回放 · 白名单安全网关", 64, 168);
+
+        if (!isNewArch) {
+          ctx.save(); ctx.globalAlpha = 0.65 + 0.35 * Math.sin(sim.t * 0.18);
+          ["焊死 three_beat", "焊死 red_leaf", "焊死 avatar_variant", "焊死 五态SQL"].forEach((b, i) => {
+            const bx = 64 + i * 168;
+            ctx.fillStyle = "rgba(239,68,68,0.16)"; ctx.strokeStyle = T.err; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.roundRect(bx, 186, 156, 32, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = T.err; ctx.font = "700 11.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center"; ctx.fillText("⚠️ " + b, bx + 78, 206);
+          });
+          ctx.restore();
+        } else {
+          ["default_mode = 'default'", "0 处 red_leaf 残留", "0 处 avatar_variant", customPlugged ? "已热插拔：新业务卡 ✅" : "物理删 plugins/ 零报错 ✅"].forEach((txt, i) => {
+            const bx = 64 + i * 168;
+            ctx.fillStyle = "rgba(16,185,129,0.13)"; ctx.strokeStyle = T.ok; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.roundRect(bx, 186, 156, 32, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = T.ok; ctx.font = "700 11px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center"; ctx.fillText(txt, bx + 78, 206);
+          });
+        }
+        if (sim.powerState === "clean" || sim.powerState === "custom_ok") {
+          ctx.fillStyle = T.ok; ctx.beginPath(); ctx.arc(60 + ((sim.t * 6) % 680), 122, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        for (const p of sim.sparks) { ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+        ctx.restore();
+      }
+
+      function loop() { tick(); draw(); requestAnimationFrame(loop); }
+      tabGame.onclick = () => { activeTab = "game"; syncUI(); };
+      tabFlash.onclick = () => { activeTab = "flash"; syncUI(); };
+      btnOld.onclick = () => { isNewArch = false; sim.powerState = "idle"; tone("click"); syncUI(); };
+      btnNew.onclick = () => { isNewArch = true; sim.powerState = "idle"; tone("click"); syncUI(); };
+      plugSwarmBtn.onclick = () => { swarmPlugged = !swarmPlugged; sim.powerState = "idle"; tone("click"); syncUI(); };
+      plugCustomBtn.onclick = () => { customPlugged = !customPlugged; sim.powerState = "idle"; tone("click"); syncUI(); };
+      btnPower.onclick = runPowerTest;
+      cmClose.onclick = () => caseModal.classList.add("hidden");
+      btnSound.onclick = () => { soundOn = !soundOn; btnSound.textContent = soundOn ? "🔊 音效" : "🔇 静音"; };
+      btnTheme.onclick = () => { const dark = document.documentElement.classList.toggle("dark"); btnTheme.textContent = dark ? "☀️ 亮色" : "🌙 暗色"; readTheme(); };
+
+      syncUI(); loop();
+    })();
+  </script>
+</body>
+</html>
