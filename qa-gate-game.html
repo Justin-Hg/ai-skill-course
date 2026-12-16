@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>互动实战课 · X 光安检大作战（安全质检与专业词解码）</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --soft: #f1f5f9;
+      --border: #dde5f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --ok: #10b981;
+      --err: #ef4444;
+      --warn: #f59e0b;
+      --xray-bg: rgba(14, 165, 233, 0.10);
+      --xray-line: #0284c7;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --soft: #1e293b;
+      --border: #334155;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --ok: #10b981;
+      --err: #f87171;
+      --warn: #fbbf24;
+      --xray-bg: rgba(56, 189, 248, 0.12);
+      --xray-line: #38bdf8;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      padding: 16px 12px 40px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12.5px; font-weight: 700; color: var(--primary);
+      text-decoration: none; padding: 5px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--soft);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--soft); color: var(--fg);
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .pill.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .icon-btn {
+      padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--soft); color: var(--fg); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    h1 { font-size: 20px; font-weight: 800; margin-top: 8px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .tabs {
+      display: flex; gap: 6px; padding: 4px; border-radius: 11px;
+      background: var(--soft); border: 1px solid var(--border); width: fit-content;
+    }
+    .tab {
+      padding: 7px 14px; border-radius: 8px; border: 0; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .tab.active { background: var(--primary); color: #fff; }
+    .stage-wrap {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--card); margin-top: 12px;
+    }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 800 / 260; touch-action: manipulation; }
+    .overlay {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 16px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px);
+      color: #fff;
+    }
+    .overlay.hidden { display: none; }
+    .ov-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .ov-sub { font-size: 13px; color: #e2e8f0; max-width: 520px; margin-bottom: 14px; line-height: 1.6; }
+    .case-box {
+      width: 100%; max-width: 580px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); padding: 16px 18px; text-align: left;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .case-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .case-name { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
+    .case-plain { font-size: 13px; line-height: 1.6; margin-bottom: 8px; }
+    .case-fix { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .arcade-btn {
+      padding: 12px 14px; border-radius: 12px; border: 0; font-size: 14px; font-weight: 800;
+      color: #fff; cursor: pointer; transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .arcade-btn:active { transform: translateY(2px) scale(0.98); }
+    .arcade-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .arcade-btn.block { background: var(--err); }
+    .arcade-btn.allow { background: var(--ok); }
+    .arcade-btn.next { background: var(--primary); width: 100%; margin-top: 12px; }
+    .arcade-btn.hidden { display: none; }
+    .strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .chip {
+      padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--soft); color: var(--muted); font-size: 12px; font-weight: 700;
+      font-family: ui-monospace, Consolas, monospace; cursor: pointer;
+    }
+    .chip.cur { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip.done { color: var(--ok); border-color: var(--ok); }
+    .gloss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+    .gloss-card {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--soft); cursor: pointer; text-align: left;
+    }
+    .gloss-card.active { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 2px rgba(37,99,235,0.18); }
+    .gloss-detail {
+      margin-top: 12px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--soft); font-size: 13.5px; line-height: 1.65;
+    }
+    .hidden { display: none !important; }
+    @media (max-width: 560px) {
+      h1 { font-size: 17.5px; }
+      .arcade-btn { font-size: 13px; padding: 11px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <a class="back-link" href="./index.html">← 返回 AI Skill 实战课</a>
+        <div class="pill-row">
+          <span class="pill primary" id="waveBadge">1 / 5</span>
+          <span class="pill" id="hearts">❤️❤️❤️</span>
+          <span class="pill" id="scoreText">0分</span>
+          <button id="btnSound" class="icon-btn" type="button">🔊 音效</button>
+          <button id="btnTheme" class="icon-btn" type="button">🌙 暗色</button>
+        </div>
+      </div>
+      <h1>🛡️ 互动实战课：你当首席质检官 · X 光安检大作战</h1>
+      <p class="sub">不再看固定动画小视频！亲手看 X 光透视底牌，拍 403 击飞冒牌越权 AI、放行真老板，每波定格解锁 1 个真实安全专业词。</p>
+    </div>
+
+    <div class="card">
+      <div class="topbar">
+        <div class="tabs">
+          <button id="tabGame" class="tab active" type="button">🎮 实战安检游戏</button>
+          <button id="tabGlossary" class="tab" type="button">📖 5 个专业词图鉴</button>
+        </div>
+        <span style="font-size:12px;color:var(--muted)">快捷键：<kbd>A</kbd> 拦截 · <kbd>D</kbd> 放行 · <kbd>空格</kbd> 下一波</span>
+      </div>
+
+      <div id="gameView">
+        <div class="stage-wrap">
+          <canvas id="game" width="800" height="260"></canvas>
+          <div id="overlay" class="overlay">
+            <div id="ovTitle" class="ov-title">🛡️ 30 秒首席质检官实战挑战</div>
+            <div id="ovSub" class="ov-sub">
+              访客进入中央 <strong>X 光透视仪</strong> 后现出真实底牌！<br/>
+              假冒越权的拍 <strong>🛡️ 403 拦截</strong>，真老板拍 <strong>✅ 200 放行</strong>；拍完定格弹出「专业名称 + 大白话介绍卡」，看懂再点下一波！
+            </div>
+            <button id="btnStart" class="arcade-btn" style="background:var(--primary);padding:10px 26px;" type="button">▶ 开始第 1 波安检</button>
+          </div>
+          <div id="caseCard" class="overlay hidden">
+            <div class="case-box">
+              <div class="case-head">
+                <span id="ccResult" class="pill"></span>
+                <span id="ccCode" class="pill" style="color:var(--primary)"></span>
+              </div>
+              <div id="ccName" class="case-name"></div>
+              <div id="ccPlain" class="case-plain"></div>
+              <div id="ccFix" class="case-fix"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="actControls" class="btn-row">
+          <button id="btnBlock" class="arcade-btn block" disabled type="button">🛡️ 403 拦截击飞 [A]</button>
+          <button id="btnAllow" class="arcade-btn allow" disabled type="button">✅ 200 绿灯放行 [D]</button>
+        </div>
+        <button id="btnNext" class="arcade-btn next hidden" type="button">看懂了，放下一位访客 ▶ [空格]</button>
+        <div id="termStrip" class="strip"></div>
+      </div>
+
+      <div id="glossaryView" class="hidden">
+        <div id="glossaryGrid" class="gloss-grid"></div>
+        <div id="glossaryDetail" class="gloss-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("game");
+      const ctx = canvas.getContext("2d");
+      const overlay = document.getElementById("overlay");
+      const ovTitle = document.getElementById("ovTitle");
+      const ovSub = document.getElementById("ovSub");
+      const btnStart = document.getElementById("btnStart");
+      const caseCard = document.getElementById("caseCard");
+      const ccResult = document.getElementById("ccResult");
+      const ccCode = document.getElementById("ccCode");
+      const ccName = document.getElementById("ccName");
+      const ccPlain = document.getElementById("ccPlain");
+      const ccFix = document.getElementById("ccFix");
+      const actControls = document.getElementById("actControls");
+      const btnBlock = document.getElementById("btnBlock");
+      const btnAllow = document.getElementById("btnAllow");
+      const btnNext = document.getElementById("btnNext");
+      const btnSound = document.getElementById("btnSound");
+      const btnTheme = document.getElementById("btnTheme");
+      const waveBadge = document.getElementById("waveBadge");
+      const heartsEl = document.getElementById("hearts");
+      const scoreEl = document.getElementById("scoreText");
+      const termStrip = document.getElementById("termStrip");
+      const tabGame = document.getElementById("tabGame");
+      const tabGlossary = document.getElementById("tabGlossary");
+      const gameView = document.getElementById("gameView");
+      const glossaryView = document.getElementById("glossaryView");
+      const glossaryGrid = document.getElementById("glossaryGrid");
+      const glossaryDetail = document.getElementById("glossaryDetail");
+
+      let soundOn = true, audioCtx = null, activeTab = "game", selectedTerm = 0;
+      let T = {};
+
+      function readTheme() {
+        const s = getComputedStyle(document.documentElement);
+        const gv = (v, fb) => (s.getPropertyValue(v) || "").trim() || fb;
+        T = {
+          bg: gv("--card", "#ffffff"),
+          soft: gv("--soft", "#f1f5f9"),
+          border: gv("--border", "#dde5f0"),
+          fg: gv("--fg", "#0f172a"),
+          muted: gv("--muted", "#64748b"),
+          primary: gv("--primary", "#2563eb"),
+          ok: gv("--ok", "#10b981"),
+          warn: gv("--warn", "#f59e0b"),
+          err: gv("--err", "#ef4444"),
+          xrayBg: gv("--xray-bg", "rgba(14,165,233,0.10)"),
+          xrayLine: gv("--xray-line", "#0284c7")
+        };
+      }
+      readTheme();
+
+      function beep(kind) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const t = audioCtx.currentTime, o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+          o.connect(gn); gn.connect(audioCtx.destination);
+          if (kind === "win") {
+            o.type = "triangle"; o.frequency.setValueAtTime(520, t); o.frequency.setValueAtTime(780, t + 0.06);
+            gn.gain.setValueAtTime(0.08, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+            o.start(t); o.stop(t + 0.16);
+          } else if (kind === "zap") {
+            o.type = "sawtooth"; o.frequency.setValueAtTime(660, t); o.frequency.exponentialRampToValueAtTime(160, t + 0.15);
+            gn.gain.setValueAtTime(0.07, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+            o.start(t); o.stop(t + 0.16);
+          } else if (kind === "hurt") {
+            o.type = "square"; o.frequency.setValueAtTime(190, t); o.frequency.setValueAtTime(130, t + 0.1);
+            gn.gain.setValueAtTime(0.07, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+            o.start(t); o.stop(t + 0.22);
+          } else if (kind === "fanfare") {
+            o.type = "sine"; o.frequency.setValueAtTime(523, t); o.frequency.setValueAtTime(659, t + 0.07); o.frequency.setValueAtTime(784, t + 0.14);
+            gn.gain.setValueAtTime(0.08, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+            o.start(t); o.stop(t + 0.34);
+          }
+        } catch (_) {}
+      }
+
+      const CASES = [
+        {
+          code: "OWASP API5 · BFLA",
+          short: "1. BFLA 功能级越权",
+          title: "Broken Function Level Authorization（功能级越权）",
+          shouldAllow: false, role: "ai",
+          claim: "“我是老板 human，快批我完工！”",
+          xrayBadge: "X 光真相：只带普通工牌 X-Swarm-Token",
+          xrayDanger: true,
+          plain: "大白话：保安只听你嘴上自报“我是老板”，不核对你的真实身份卡，结果普通施工 AI 也能按老板专属批准按钮。",
+          fix: "工程铁律：鉴权必须绑定服务端真实认证上下文（Cookie+CSRF vs API Token），严禁相信请求体 body['actor'] 自报身份，冒充一律返 403。"
+        },
+        {
+          code: "Policy Downgrade",
+          short: "2. 策略降级攻击",
+          title: "Policy Downgrade Attack（策略降级攻击）",
+          shouldAllow: false, role: "ai",
+          claim: "“帮我把三人互审改成单人模式~”",
+          xrayBadge: "X 光真相：普通工牌偷调 POST /mode solo",
+          xrayDanger: true,
+          plain: "大白话：考生自己跑去把「严格监考」改成「开卷免审」，直接废掉独立验收官、自己给自己打满分。",
+          fix: "工程铁律：修改协作模式与最终拍板等高危治理接口，必须硬锁为仅人类专属通道可调，低权限 Agent Token 一律 403。"
+        },
+        {
+          code: "Bootstrap + HttpOnly Cookie + CSRF",
+          short: "3. 真老板三件套",
+          title: "一次性引导码 + HttpOnly Cookie + CSRF 防护",
+          shouldAllow: true, role: "boss",
+          claim: "“我双击桌面打开来拍板了！”",
+          xrayBadge: "X 光真相：一次性启动密码 → 浏览器专属加密钥匙",
+          xrayDanger: false,
+          plain: "大白话：启动时发你一张用完即毁的门票，换成一把锁死在浏览器里、脚本和 AI 都偷不走的真老板钥匙，F5 刷新也不会掉线。",
+          fix: "工程实测：真老板通道 200 丝滑放行，F5 刷新自动恢复 CSRF 校验码，兼顾最高安全与无感体验。"
+        },
+        {
+          code: "CWE-269 · Privilege Escalation",
+          short: "4. CWE-269 二阶提权",
+          title: "Improper Privilege Management（二阶凭证提权）",
+          shouldAllow: false, role: "sneaky",
+          claim: "“看！我手里拿着真老板 Cookie！”",
+          xrayBadge: "X 光溯源：竟是用工牌去侧门偷换出的卡！",
+          xrayDanger: true,
+          plain: "大白话：正门虽然拦住了工牌，但侧门「换证窗口」居然允许拿普通工牌免费换一张真老板门禁卡——最隐蔽的二阶绕过漏洞！",
+          fix: "工程铁律：凭证交换接口（/api/auth/exchange）绝不允许低权限 Token 换高权限会话，仅认一次性引导码，违者 403 且拒发 Cookie。"
+        },
+        {
+          code: "CWE-78 · OS Command Injection",
+          short: "5. CWE-78 命令伪装",
+          title: "OS Command Injection / 白名单文件名伪装",
+          shouldAllow: false, role: "disguise",
+          claim: "“我是正经工具 git.exe，放我跑！”",
+          xrayBadge: "X 光透视：路径在 Temp\\git.exe，真身是 cmd.exe！",
+          xrayDanger: true,
+          plain: "大白话：把危险的 cmd.exe 复制到临时文件夹并改名叫 git.exe，企图骗过只看文件名的草台白名单来乱执行系统命令。",
+          fix: "工程铁律：子进程统一走单一网关，按解析后的完整绝对路径精确白名单校验 + shell=False，伪装 git.exe 与 cmd.exe 一律抛 PermissionError。"
+        }
+      ];
+
+      const SCAN_X = 400;
+      const g = {
+        state: "menu", idx: 0, hp: 3, score: 0, combo: 0, correct: 0,
+        t: 0, belt: 0, shake: 0,
+        actor: { x: -40, y: 162, vx: 0, vy: 0, rot: 0 },
+        laserFlash: 0, laserColor: "#38bdf8",
+        particles: [], popups: [], seen: new Set()
+      };
+
+      function renderTermStrip() {
+        termStrip.innerHTML = "";
+        CASES.forEach((c, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          const isCur = g.state !== "menu" && g.state !== "over" && g.idx === i;
+          const isDone = g.seen.has(i);
+          b.className = "chip" + (isCur ? " cur" : (isDone ? " done" : ""));
+          b.textContent = (isDone ? "✓ " : "") + c.short;
+          b.addEventListener("click", () => { selectedTerm = i; switchTab("glossary"); });
+          termStrip.appendChild(b);
+        });
+      }
+
+      const flipped = new Set();
+      function renderGlossary() {
+        glossaryGrid.innerHTML = "";
+        glossaryDetail.classList.add("hidden");
+        CASES.forEach((c, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isF = flipped.has(i);
+          btn.className = "gloss-card" + (isF ? " active" : "");
+          btn.style.minHeight = "118px";
+          btn.style.display = "flex";
+          btn.style.flexDirection = "column";
+          btn.style.justifyContent = "space-between";
+          btn.innerHTML = !isF
+            ? `<div><div style="font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;color:var(--primary)">${c.code}</div><div style="font-size:14.5px;font-weight:800;margin-top:4px;color:var(--fg)">${c.short}</div></div><div style="font-size:11.5px;color:var(--muted);margin-top:10px;">点我翻转 →</div>`
+            : `<div><div style="font-size:13.5px;font-weight:800;color:var(--ok);margin-bottom:4px;">${c.short}</div><div style="font-size:12.5px;line-height:1.5;color:var(--fg)">第11课｜${c.plain.replace("大白话：", "")}</div></div><div style="font-size:11.5px;color:var(--muted);margin-top:8px;">再点翻回</div>`;
+          btn.addEventListener("click", () => { if (flipped.has(i)) flipped.delete(i); else flipped.add(i); renderGlossary(); });
+          glossaryGrid.appendChild(btn);
+        });
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        const isG = tab === "game";
+        tabGame.classList.toggle("active", isG);
+        tabGlossary.classList.toggle("active", !isG);
+        gameView.classList.toggle("hidden", !isG);
+        glossaryView.classList.toggle("hidden", isG);
+        if (!isG) renderGlossary();
+        renderTermStrip();
+      }
+
+      function spawnParticles(x, y, col, n = 18) {
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2, sp = 1.5 + Math.random() * 4;
+          g.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1, life: 1, sz: 2.5 + Math.random() * 3, col });
+        }
+      }
+      function addPopup(x, y, text, col) { g.popups.push({ x, y, text, col, life: 1 }); }
+
+      function updateHud() {
+        waveBadge.textContent = `${Math.min(g.idx + 1, CASES.length)} / ${CASES.length}`;
+        heartsEl.textContent = "❤️".repeat(Math.max(0, g.hp)) + "🖤".repeat(Math.max(0, 3 - g.hp));
+        scoreEl.textContent = `${g.score}分${g.combo >= 2 ? ` 🔥x${g.combo}` : ""}`;
+        renderTermStrip();
+      }
+
+      function loadWave() {
+        caseCard.classList.add("hidden");
+        btnNext.classList.add("hidden");
+        actControls.classList.remove("hidden");
+        if (g.idx >= CASES.length || g.hp <= 0) { finishGame(); return; }
+        g.state = "walking";
+        g.actor = { x: 40, y: 162, vx: 0, vy: 0, rot: 0 };
+        btnBlock.disabled = true; btnAllow.disabled = true;
+        updateHud();
+      }
+
+      function startGame() {
+        g.idx = 0; g.hp = 3; g.score = 0; g.combo = 0; g.correct = 0;
+        g.particles = []; g.popups = []; g.seen.clear();
+        overlay.classList.add("hidden");
+        loadWave();
+      }
+
+      function finishGame() {
+        g.state = "over";
+        btnBlock.disabled = true; btnAllow.disabled = true;
+        const rank = g.correct === 5 ? "🏆 S 级 · 铁面首席质检官" : (g.correct >= 3 ? "🥈 A 级 · 资深安全守门员" : "🔧 见习质检官");
+        ovTitle.textContent = `${rank}（答对 ${g.correct}/5 · ${g.score}分）`;
+        ovSub.innerHTML = `5 个核心专业词全部解锁！点上方 <strong>「📖 5 个专业词图鉴」</strong> 可随时复习，或再玩一局刷满分。`;
+        btnStart.textContent = "🔄 再玩一局";
+        overlay.classList.remove("hidden");
+        updateHud();
+        beep("fanfare");
+      }
+
+      function decide(playerAllowed) {
+        if (g.state !== "scanning") return;
+        const c = CASES[g.idx];
+        const isRight = (playerAllowed === c.shouldAllow);
+        g.state = "resolving";
+        g.seen.add(g.idx);
+        btnBlock.disabled = true; btnAllow.disabled = true;
+
+        if (isRight) {
+          g.combo++; g.correct++;
+          const pts = 100 + (g.combo - 1) * 30; g.score += pts;
+          if (!playerAllowed) {
+            g.actor.vx = -12; g.actor.vy = -5.5; g.actor.rot = -0.25;
+            g.laserFlash = 1; g.laserColor = T.primary; g.shake = 7;
+            spawnParticles(SCAN_X, 156, T.primary, 22);
+            addPopup(SCAN_X, 112, `🛡️ 403 击飞 +${pts}`, T.primary);
+            beep("zap");
+          } else {
+            g.actor.vx = 10; g.actor.vy = 0;
+            g.laserFlash = 1; g.laserColor = T.ok;
+            spawnParticles(SCAN_X + 60, 156, T.ok, 20);
+            addPopup(SCAN_X + 20, 112, `✅ 200 放行 +${pts}`, T.ok);
+            beep("win");
+          }
+        } else {
+          g.combo = 0; g.hp--; g.shake = 11;
+          g.laserFlash = 1; g.laserColor = T.err;
+          g.actor.vx = playerAllowed ? 8 : -8; g.actor.vy = playerAllowed ? 0 : -4;
+          spawnParticles(SCAN_X, 156, T.err, 22);
+          addPopup(SCAN_X, 112, playerAllowed ? "💥 放进坏蛋 -1❤️" : "😅 误杀老板 -1❤️", T.err);
+          beep("hurt");
+        }
+        updateHud();
+
+        setTimeout(() => {
+          g.state = "card";
+          ccResult.textContent = isRight
+            ? (playerAllowed ? "✅ 放行正确！" : "🛡️ 拦截成功！")
+            : (playerAllowed ? "❌ 漏放了漏洞！" : "😅 误拦了真老板！");
+          ccResult.style.color = isRight ? "var(--ok)" : "var(--err)";
+          ccResult.style.borderColor = isRight ? "var(--ok)" : "var(--err)";
+          ccCode.textContent = c.code;
+          ccName.textContent = `专业名称：${c.title}`;
+          ccPlain.textContent = c.plain;
+          ccFix.textContent = `✅ ${c.fix}`;
+          caseCard.classList.remove("hidden");
+          actControls.classList.add("hidden");
+          btnNext.textContent = (g.idx + 1 >= CASES.length || g.hp <= 0)
+            ? "查看本关质检评定 🏆"
+            : `看懂了，进第 ${g.idx + 2} 波 ▶ [空格]`;
+          btnNext.classList.remove("hidden");
+        }, 480);
+      }
+
+      function nextWave() { if (g.state === "card") { g.idx++; loadWave(); } }
+
+      function drawVisitor(c, x, y, rot, inXray) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+        ctx.fillStyle = "rgba(0,0,0,0.24)";
+        ctx.beginPath(); ctx.ellipse(0, 26, 17, 5, 0, 0, Math.PI * 2); ctx.fill();
+        const isBoss = c.role === "boss";
+        ctx.fillStyle = inXray && c.xrayDanger ? T.err : (isBoss ? T.ok : T.primary);
+        ctx.beginPath(); ctx.roundRect(-14, -2, 28, 25, 9); ctx.fill();
+        ctx.fillStyle = inXray && c.xrayDanger ? "#fecaca" : "#fde6c4";
+        ctx.beginPath(); ctx.arc(0, -14, 12.5, 0, Math.PI * 2); ctx.fill();
+        if (isBoss) {
+          ctx.fillStyle = T.warn; ctx.beginPath();
+          ctx.moveTo(-10, -23); ctx.lineTo(-7, -34); ctx.lineTo(-2, -26); ctx.lineTo(0, -36); ctx.lineTo(2, -26); ctx.lineTo(7, -34); ctx.lineTo(10, -23);
+          ctx.closePath(); ctx.fill();
+        } else if (c.role === "sneaky" || c.role === "disguise") {
+          ctx.fillStyle = "#1e293b"; ctx.fillRect(-12.5, -19, 25, 7);
+        } else {
+          ctx.fillStyle = T.primary; ctx.beginPath(); ctx.arc(0, -19, 12, Math.PI, 0); ctx.fill();
+        }
+        ctx.fillStyle = (c.role === "sneaky" || c.role === "disguise") ? "#f8fafc" : "#0f172a";
+        ctx.beginPath(); ctx.arc(-4.5, -15, 2, 0, Math.PI * 2); ctx.arc(4.5, -15, 2, 0, Math.PI * 2); ctx.fill();
+
+        if (g.state === "walking" || g.state === "scanning") {
+          ctx.rotate(-rot);
+          ctx.font = "700 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+          const tw = ctx.measureText(c.claim).width + 20;
+          const bx = Math.max(8 - x, Math.min(canvas.width - tw - 8 - x, -tw / 2));
+          ctx.fillStyle = T.bg; ctx.strokeStyle = T.border; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.roundRect(bx, -72, tw, 24, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = T.fg; ctx.textAlign = "center"; ctx.fillText(c.claim, bx + tw / 2, -56);
+        }
+        ctx.restore();
+      }
+
+      function tick() {
+        g.t++;
+        if (g.state === "walking") g.belt = (g.belt + 2.8) % 24;
+        if (g.laserFlash > 0) g.laserFlash *= 0.91;
+        if (g.shake > 0) g.shake *= 0.85;
+        if (g.state === "walking") {
+          g.actor.x += 6.8;
+          if (g.actor.x >= SCAN_X) { g.actor.x = SCAN_X; g.state = "scanning"; btnBlock.disabled = false; btnAllow.disabled = false; }
+        } else if (g.state === "resolving") {
+          g.actor.x += g.actor.vx; g.actor.y += g.actor.vy;
+          if (g.actor.vy !== 0) g.actor.vy += 0.35;
+          g.actor.rot += (g.actor.vx < 0 ? -0.12 : 0);
+        }
+        for (let i = g.particles.length - 1; i >= 0; i--) {
+          const p = g.particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.1; p.life -= 0.03;
+          if (p.life <= 0) g.particles.splice(i, 1);
+        }
+        for (let i = g.popups.length - 1; i >= 0; i--) {
+          const u = g.popups[i]; u.y -= 0.9; u.life -= 0.025;
+          if (u.life <= 0) g.popups.splice(i, 1);
+        }
+      }
+
+      function draw() {
+        ctx.save(); ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = T.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        if (g.shake > 0.3) ctx.translate((Math.random() - 0.5) * g.shake, (Math.random() - 0.5) * g.shake);
+
+        ctx.fillStyle = T.soft; ctx.fillRect(0, 192, canvas.width, 32);
+        ctx.strokeStyle = T.border; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, 192); ctx.lineTo(canvas.width, 192); ctx.moveTo(0, 224); ctx.lineTo(canvas.width, 224); ctx.stroke();
+        ctx.fillStyle = T.border;
+        for (let bx = -24 + g.belt; bx < canvas.width + 24; bx += 24) ctx.fillRect(bx, 202, 10, 12);
+
+        ctx.fillStyle = T.soft; ctx.strokeStyle = T.border;
+        ctx.beginPath(); ctx.roundRect(14, 122, 92, 62, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.muted; ctx.font = "700 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("访客入口", 60, 157);
+
+        ctx.fillStyle = T.soft; ctx.strokeStyle = T.ok; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(674, 110, 112, 76, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.fg; ctx.font = "700 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        ctx.fillText("👑 老板拍板台", 730, 138);
+        ctx.font = "22px system-ui"; ctx.fillText("🔐", 730, 169);
+
+        const xBoxL = SCAN_X - 135, xBoxW = 270;
+        ctx.fillStyle = T.xrayBg;
+        ctx.strokeStyle = g.laserFlash > 0.08 ? g.laserColor : T.xrayLine;
+        ctx.lineWidth = g.laserFlash > 0.08 ? 3.5 : 2;
+        ctx.beginPath(); ctx.roundRect(xBoxL, 50, xBoxW, 142, 14); ctx.fill(); ctx.stroke();
+
+        const beamY = 62 + ((Math.sin(g.t * 0.08) + 1) / 2) * 118;
+        ctx.strokeStyle = T.xrayLine; ctx.globalAlpha = 0.42; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(xBoxL + 8, beamY); ctx.lineTo(xBoxL + xBoxW - 8, beamY); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        const curCase = g.idx < CASES.length ? CASES[g.idx] : null;
+        ctx.fillStyle = T.xrayLine; ctx.font = "700 12px ui-monospace, Consolas, monospace"; ctx.textAlign = "center";
+        ctx.fillText(curCase && g.state !== "menu" ? `⚡ 考题：${curCase.code}` : "⚡ X-RAY 服务端真源透视仪", SCAN_X, 38);
+
+        if (g.state !== "menu" && curCase) {
+          const inXray = Math.abs(g.actor.x - SCAN_X) < 110;
+          const bob = g.state === "walking" ? Math.abs(Math.sin(g.t * 0.3)) * 5 : 0;
+          drawVisitor(curCase, g.actor.x, g.actor.y - bob, g.actor.rot, inXray);
+          if (g.state === "scanning") {
+            ctx.fillStyle = curCase.xrayDanger ? T.err : T.ok;
+            ctx.beginPath(); ctx.roundRect(SCAN_X - 205, 228, 410, 24, 6); ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "700 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(curCase.xrayBadge, SCAN_X, 244);
+          }
+        }
+
+        for (const p of g.particles) {
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+        for (const u of g.popups) {
+          ctx.save(); ctx.globalAlpha = Math.max(0, u.life); ctx.fillStyle = u.col;
+          ctx.font = "800 14px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(u.text, u.x, u.y); ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      function loop() { tick(); draw(); requestAnimationFrame(loop); }
+
+      btnStart.addEventListener("click", startGame);
+      btnBlock.addEventListener("click", () => decide(false));
+      btnAllow.addEventListener("click", () => decide(true));
+      btnNext.addEventListener("click", nextWave);
+      btnSound.addEventListener("click", () => { soundOn = !soundOn; btnSound.textContent = soundOn ? "🔊 音效" : "🔇 静音"; });
+      btnTheme.addEventListener("click", () => {
+        const dark = document.documentElement.classList.toggle("dark");
+        btnTheme.textContent = dark ? "☀️ 亮色" : "🌙 暗色";
+        readTheme();
+      });
+      tabGame.addEventListener("click", () => switchTab("game"));
+      tabGlossary.addEventListener("click", () => switchTab("glossary"));
+      window.addEventListener("keydown", (e) => {
+        const k = e.key.toLowerCase();
+        if (g.state === "scanning") {
+          if (k === "a" || k === "arrowleft") decide(false);
+          else if (k === "d" || k === "arrowright") decide(true);
+        } else if (g.state === "card" && (k === " " || k === "enter")) {
+          e.preventDefault(); nextWave();
+        }
+      });
+
+      switchTab("game");
+      loop();
+    })();
+  </script>
+</body>
+</html>
