@@ -75,6 +75,8 @@
     }
     .tab-btn.highlight { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-ext-link { flex-shrink: 0; padding: 7px 12px; border-radius: 10px; border: 1px solid #f59e0b; background: #fffbeb; color: #b45309; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; transition: all 0.15s; }
+    .tab-ext-link:hover { background: #fef3c7; }
     .swipe-hint { display: none; font-size: 11px; color: var(--muted); margin-top: 6px; }
 
     .panel { display: none; min-width: 0; }
@@ -351,7 +353,7 @@
       <div class="sub">随时点开速查词汇、一键复制口令、看 10 个小动画彻底吃透底层原理。</div>
 
       <div class="tabs" id="tab-strip">
-        <button class="tab-btn highlight active" data-tab="l5">⚡ 24张专业词闪卡</button>
+        <button class="tab-btn highlight active" data-tab="l5">⚡ 29张专业词闪卡</button>
         <button class="tab-btn highlight" data-tab="std">🌐 2026标准与工具</button>
         <button class="tab-btn" data-tab="l1">第1课 案板vs书架</button>
         <button class="tab-btn" data-tab="l2">第2课 4步接力</button>
@@ -363,14 +365,15 @@
         <button class="tab-btn" data-tab="l8new">第8课 防敷衍试跑</button>
         <button class="tab-btn" data-tab="l9new">第9课 错题本+闸机</button>
         <button class="tab-btn" data-tab="l10new">第10课 零囤积</button>
+        <a class="tab-ext-link" href="./qa-gate-game.html">🛡️ 第11课 X光安检实战游戏 (NEW)</a>
       </div>
       <div class="swipe-hint">👈 左右滑动上方标签切换课程</div>
     </div>
 
     <!-- TAB 1: 24 FLASHCARDS -->
     <div id="panel-l5" class="card panel active">
-      <h2>⚡ 24 张高频专业词汇速查卡</h2>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–10 课全部术语）。</div>
+      <h2>⚡ 29 张高频专业词汇速查卡</h2>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–11 课全部术语）。</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
@@ -797,7 +800,12 @@
       { en: 'Memory Pruning', cn: '记忆瘦身（末位淘汰）', desc: '第10课｜错题本不当日记，上限20行，过时条目定期清理。' },
       { en: 'Zero-Token Hook', cn: '零占用底层门禁', desc: '第10课｜Hook 跑在底层不进聊天词，占案板 0% 照样硬拦。' },
       { en: 'Scoped Context', cn: '作用域隔离（不串台）', desc: '第10课｜通用放全局，单项目放该项目文件夹，换项目不加载。' },
-      { en: 'Project-First', cn: '默认放项目', desc: '第10课｜拿不准的规矩一律默认放当前项目，绝不污染别的聊天。' }
+      { en: 'Project-First', cn: '默认放项目', desc: '第10课｜拿不准的规矩一律默认放当前项目，绝不污染别的聊天。' },
+      { en: 'OWASP API5 (BFLA)', cn: '功能级越权（嘴上冒充）', desc: '第11课｜保安只信嘴上喊“我是老板”而不查真实门禁卡，普通工牌也能按老板批准按钮。' },
+      { en: 'Policy Downgrade', cn: '策略降级（偷改考规）', desc: '第11课｜施工 AI 偷偷把“三人互审”改成“单人模式”，一键废掉验收官自己给自己打满分。' },
+      { en: 'CWE-269 (Escalation)', cn: '二阶凭证提权（侧门换卡）', desc: '第11课｜正门虽拦普通工牌，但侧门换证口竟拿工牌就发真老板卡，换完卡长驱直入。' },
+      { en: 'Bootstrap + HttpOnly', cn: '真老板三件套（门票换钥匙）', desc: '第11课｜用完即毁的启动门票只换给浏览器一把 AI 偷不走的加密钥匙，防贼不误伤老板。' },
+      { en: 'CWE-78 (Allowlist)', cn: '路径白名单防伪装（识破假git）', desc: '第11课｜把 cmd.exe 复制改名叫 git.exe 放临时目录骗不过完整绝对路径白名单校验。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
