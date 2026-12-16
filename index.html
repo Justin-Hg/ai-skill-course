@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Agent Skill 实战入门课（速查 + 2026大厂标准 + 8个动画）</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AI Agent Skill 实战入门课</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -17,120 +17,191 @@
       --err: #ef4444;
       --warn: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { max-width: 100%; overflow-x: hidden; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
     body {
-      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--fg);
-      line-height: 1.6;
-      padding: 20px 14px 48px;
+      line-height: 1.55;
+      padding: 16px 12px 44px;
     }
-    .wrap { width: 100%; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .wrap { width: 100%; max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     .card {
       width: 100%;
       min-width: 0;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 22px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      border-radius: 16px;
+      padding: 18px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
     }
     .eyebrow {
       display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--primary);
       background: #dbeafe;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    h1 { font-size: 23px; font-weight: 800; }
-    h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-    h3 { font-size: 15px; font-weight: 800; margin: 14px 0 6px; color: var(--fg); }
-    .sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    h1 { font-size: 21px; font-weight: 800; line-height: 1.3; }
+    h2 { font-size: 17px; font-weight: 800; line-height: 1.35; margin-bottom: 5px; }
+    h3 { font-size: 15px; font-weight: 800; margin: 16px 0 8px; color: var(--fg); }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Tabs: desktop wraps nicely, mobile is a single clean horizontal swipe strip! */
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
     .tab-btn {
-      padding: 8px 13px;
+      flex-shrink: 0;
+      padding: 7px 12px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--soft);
       color: var(--fg);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s;
     }
     .tab-btn.highlight { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .panel { display: none; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .swipe-hint { display: none; font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    .panel { display: none; min-width: 0; }
     .panel.active { display: block; }
+
     .ctrl-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin: 12px 0 10px;
+      gap: 8px;
+      margin: 10px 0;
     }
-    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 7px; flex-wrap: wrap; width: 100%; }
     .btn {
-      padding: 7px 13px;
+      flex: 1 1 auto;
+      padding: 8px 11px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--fg);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      text-align: center;
     }
     .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn.danger { background: var(--err); color: #fff; border-color: var(--err); }
-    .meter { font-size: 13px; font-weight: 800; font-family: Consolas, monospace; }
+    .meter { font-size: 12px; font-weight: 800; font-family: Consolas, monospace; }
+
+    /* True Responsive Canvas: ALWAYS fits 100% of screen width with ZERO horizontal overflow */
     .stage-box {
       width: 100%;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      overflow: hidden;
       background: var(--soft);
     }
-    canvas { display: block; width: 100%; min-width: 560px; height: 295px; }
-    .mob-tip { display: none; font-size: 12px; color: var(--primary); margin-top: 6px; font-weight: 700; }
-    @media (max-width: 620px) {
-      body { padding: 12px 8px 36px; }
-      .card { padding: 15px 14px; border-radius: 14px; }
-      h1 { font-size: 19px; }
-      h2 { font-size: 16px; }
-      .tab-btn { padding: 7px 10px; font-size: 12px; }
-      .mob-tip { display: block; }
+    canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 560 / 320;
+      height: auto;
     }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend strong { color: var(--fg); }
+    .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 12.5px; }
+
+    /* 24 Flashcards: 4 cols desktop, strictly 2 cols on mobile, zero overflow */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .mini-card {
+      width: 100%;
+      min-width: 0;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .mini-card:hover { border-color: var(--primary); }
+    .en { font-size: 11.5px; font-weight: 800; color: var(--primary); font-family: Consolas, monospace; line-height: 1.3; }
+    .cn { font-size: 14px; font-weight: 800; margin-top: 4px; line-height: 1.3; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .tag-ok { color: var(--ok); font-weight: 800; font-size: 12px; margin-bottom: 3px; }
+
+    /* Standards & Tools: Responsive Cards instead of wide overflow tables */
+    .std-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+    .std-box, .tool-card {
+      min-width: 0;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .std-box pre {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      overflow-x: auto;
+      margin: 7px 0;
+      line-height: 1.5;
+    }
+    .tool-role { font-size: 11px; font-weight: 800; color: var(--primary); }
+    .tool-name { font-size: 14px; font-weight: 800; margin: 2px 0; }
+    .tool-url { font-family: Consolas, monospace; font-size: 11px; color: #334155; background: #e2e8f0; display: inline-block; padding: 1px 6px; border-radius: 4px; margin: 3px 0; word-break: break-all; }
+    .tool-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
     .copy-card {
       background: var(--soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-      margin-top: 10px;
+      padding: 11px 12px;
+      margin-top: 9px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
     .copy-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .copy-title { font-size: 13.5px; font-weight: 800; color: var(--fg); }
+    .copy-title { font-size: 13px; font-weight: 800; color: var(--fg); }
     .copy-btn {
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid var(--primary);
       background: var(--primary);
@@ -143,209 +214,158 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 9px 11px;
-      font-size: 12.5px;
+      padding: 8px 10px;
+      font-size: 12px;
       color: #1e293b;
       line-height: 1.55;
-      user-select: all;
+      overflow-wrap: anywhere;
     }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--muted);
+    code { background: #e2e8f0; padding: 1px 4px; border-radius: 4px; font-family: Consolas, monospace; font-size: 11.5px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .pill { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 4px 0; }
+
+    /* Mobile breakpoint <= 640px */
+    @media (max-width: 640px) {
+      body { padding: 10px 8px 34px; }
+      .card { padding: 14px 12px; border-radius: 14px; }
+      h1 { font-size: 18px; }
+      h2 { font-size: 15.5px; }
+      .sub { font-size: 12.5px; }
+      .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .tabs::-webkit-scrollbar { display: none; }
+      .swipe-hint { display: block; }
+      .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .mini-card { padding: 10px; min-height: 104px; }
+      .cn { font-size: 13px; }
+      .std-grid, .tool-grid { grid-template-columns: 1fr; }
+      canvas { aspect-ratio: 560 / 345; }
     }
-    .legend strong { color: var(--fg); }
-    .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 13px; }
-    .grid-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .mini-card {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-      text-align: left;
-      min-height: 124px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: border-color 0.15s;
-    }
-    .mini-card:hover { border-color: var(--primary); }
-    .en { font-size: 12px; font-weight: 800; color: var(--primary); font-family: Consolas, monospace; }
-    .cn { font-size: 15px; font-weight: 800; margin-top: 4px; }
-    .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
-    .tag-ok { color: var(--ok); font-weight: 800; font-size: 12px; margin-bottom: 4px; }
-    .std-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
-    .std-box {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13.5px;
-    }
-    .std-box pre {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-family: Consolas, monospace;
-      font-size: 12px;
-      overflow-x: auto;
-      margin: 8px 0;
-      line-height: 1.5;
-    }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { background: var(--soft); color: var(--muted); font-weight: 800; }
-    code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12px; }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .pill { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 5px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700; }
-    .footer { text-align: center; font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="eyebrow">AI Agent Skill 实战入门课 · 离线可分享版</div>
-      <h1>速查卡 + 2026 国际大厂标准与工具 + 10 个交互动画</h1>
-      <div class="sub">无需联网、双击即看、可直接发给朋友。前面随时速查词汇与工具，后面 10 个小动画轻松吃透底层原理。</div>
+      <div class="eyebrow">AI Agent Skill 实战入门课 · 手机自适应版</div>
+      <h1>速查卡 + 2026 大厂工具 + 10 个动画</h1>
+      <div class="sub">随时点开速查词汇、一键复制口令、看 10 个小动画彻底吃透底层原理。</div>
 
-      <div class="tabs">
-        <button class="tab-btn highlight active" data-tab="l5">⚡ 速查：24 张专业词闪卡</button>
-        <button class="tab-btn highlight" data-tab="std">🌐 2026 国际大厂标准 &amp; 工具</button>
-        <button class="tab-btn" data-tab="l1">第 1 课：案板 vs 书架</button>
-        <button class="tab-btn" data-tab="l2">第 2 课：4 步接力传菜</button>
-        <button class="tab-btn" data-tab="l3">第 3 课：物理分身清零</button>
-        <button class="tab-btn" data-tab="l4new">第 4 课：大脑 vs 小机器</button>
-        <button class="tab-btn" data-tab="l5new">第 5 课：现成扫码枪</button>
-        <button class="tab-btn" data-tab="l6new">第 6 课：零代码老板治懒</button>
-        <button class="tab-btn" data-tab="l7new">第 7 课：埋雷识破假验货</button>
-        <button class="tab-btn" data-tab="l8new">第 8 课：防敷衍+真软件试跑</button>
-        <button class="tab-btn" data-tab="l9new">第 9 课：错题本+铁闸机</button>
-        <button class="tab-btn" data-tab="l10new">第 10 课：零囤积+自动记</button>
+      <div class="tabs" id="tab-strip">
+        <button class="tab-btn highlight active" data-tab="l5">⚡ 24张专业词闪卡</button>
+        <button class="tab-btn highlight" data-tab="std">🌐 2026标准与工具</button>
+        <button class="tab-btn" data-tab="l1">第1课 案板vs书架</button>
+        <button class="tab-btn" data-tab="l2">第2课 4步接力</button>
+        <button class="tab-btn" data-tab="l3">第3课 物理分身</button>
+        <button class="tab-btn" data-tab="l4new">第4课 大脑vs机器</button>
+        <button class="tab-btn" data-tab="l5new">第5课 现成扫码枪</button>
+        <button class="tab-btn" data-tab="l6new">第6课 老板治懒</button>
+        <button class="tab-btn" data-tab="l7new">第7课 埋雷验真</button>
+        <button class="tab-btn" data-tab="l8new">第8课 防敷衍试跑</button>
+        <button class="tab-btn" data-tab="l9new">第9课 错题本+闸机</button>
+        <button class="tab-btn" data-tab="l10new">第10课 零囤积</button>
       </div>
+      <div class="swipe-hint">👈 左右滑动上方标签切换课程</div>
     </div>
 
-    <!-- TAB 1 (DEFAULT): 24 FLASHCARDS -->
+    <!-- TAB 1: 24 FLASHCARDS -->
     <div id="panel-l5" class="card panel active">
-      <h2>⚡ 24 张高频专业词汇速查卡（已补齐第 1–10 课全部术语 · 点击翻转）</h2>
-      <div class="sub">每课新学到的词都会自动补进这里——懂原理 + 会说行话，给任何 AI 或工程师提需求都能一针见血。</div>
+      <h2>⚡ 24 张高频专业词汇速查卡</h2>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–10 课全部术语）。</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
-    <!-- TAB 2: 2026 INTERNATIONAL STANDARDS & CONCRETE TOOLS -->
+    <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>🌐 2026 国际大厂标准 &amp; 拿来即用的具体工具速查</h2>
-      <div class="sub">跳出单个教程，直接对齐全球通用开放规范（<code>agentskills.io</code> / Anthropic / OpenAI / MCP 生态），同目录 <code>01_课程精华笔记_复习分享版.md</code> 含完整纯文字版。</div>
+      <h2>🌐 2026 国际大厂标准 &amp; 具体工具速查</h2>
+      <div class="sub">对齐全球开放规范 <code>agentskills.io</code>，附 6 条不用背书的一键复制口令。</div>
 
+      <h3>一、不用背书！6 个场景一键复制口令</h3>
+      <div id="copy-prompts"></div>
+
+      <h3>二、2026 必知标准与目录</h3>
       <div class="std-grid">
         <div class="std-box">
-          <div class="en">标准 1 · agentskills.io（全球通用目录）</div>
-          <div class="cn">黄金自包含 Skill 结构</div>
+          <div class="en">标准 1 · agentskills.io</div>
+          <div class="cn">黄金自包含 Skill 目录</div>
           <pre>my-skill/
 ├── SKILL.md     # 封面 + 核心SOP(&lt;500行)
 ├── scripts/     # 零算力确定性脚本(自带)
 ├── references/  # 深度参考(按需才翻)
 └── assets/      # 模板 / 配置 / 样例</pre>
-          <div style="font-size:12.5px;color:#475569">一个文件夹拷到任何电脑/Agent 直接跑，绝不写 <code>../../</code> 外部断腿路径。</div>
+          <div class="tool-desc">整个文件夹拷去任何电脑直接跑，绝不写 <code>../../</code> 外部断腿路径。</div>
         </div>
-
         <div class="std-box">
-          <div class="en">标准 2 · 三阶演化路线（必须从下往上）</div>
+          <div class="en">标准 2 · 三阶演化路线</div>
           <div class="cn">L1 命令型 → L2 流程型 → L3 项目型</div>
-          <ul style="padding-left:18px;margin-top:8px;font-size:13px;line-height:1.75;color:#1e293b">
-            <li><strong>L1 命令型</strong>：起名 + 写准封面 <code>description</code> + 写正文 + 实测。</li>
-            <li><strong>L2 流程型</strong>：见“顺便再”就切一刀；定死交接物；关键点设<strong>硬停 HITL</strong>；断电可续跑。</li>
-            <li><strong>L3 项目型</strong>：先跑顺各模块，最后才拼调用；关掉单模块主流程照常跑。</li>
-          </ul>
+          <div class="tool-desc" style="color:#1e293b;margin-top:6px;line-height:1.7">
+            • <strong>L1 命令型</strong>：起名 + 写准封面 <code>description</code> + 正文 + 实测。<br/>
+            • <strong>L2 流程型</strong>：见“顺便再”就切一刀；定死交接物；关键点硬停 HITL。<br/>
+            • <strong>L3 项目型</strong>：先跑顺模块最后拼调用；关掉单模块主流程照常跑。
+          </div>
         </div>
       </div>
 
-      <h3>一、2026 主流具体工具清单（直接对号入座）</h3>
-      <div style="overflow-x:auto">
-        <table>
-          <thead>
-            <tr>
-              <th>解决什么事</th>
-              <th>具体工具 / 项目名</th>
-              <th>官网 / 开源仓库</th>
-              <th>核心用法</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>学规范 / 抄官方骨架</strong></td>
-              <td><strong>Agent Skills 规范 &amp; Anthropic Skills</strong></td>
-              <td><code>agentskills.io</code><br/><code>github.com/anthropics/skills</code></td>
-              <td>全球最标准的三层渐进式披露目录与高质量范例</td>
-            </tr>
-            <tr>
-              <td><strong>让 AI 帮你写 Skill</strong></td>
-              <td><strong>skill-creator</strong>（官方）<br/><strong>DazhuangSkill-Creator</strong>（中文增强）</td>
-              <td>Claude Code / Codex 内置<br/><code>github.com/DazhuangJammy/DazhuangSkill-Creator</code></td>
-              <td>5–10 轮问答自动生成规范骨架（中文版需 <code>git clone</code> 保留 <code>.git</code>）</td>
-            </tr>
-            <tr>
-              <td><strong>连外部软件（手脚插头）</strong></td>
-              <td><strong>MCP (Model Context Protocol)</strong></td>
-              <td><code>modelcontextprotocol.io</code></td>
-              <td>统一接入数据库、飞书、企微、浏览器等外部系统的标准协议</td>
-            </tr>
-            <tr>
-              <td><strong>点桌面软件界面</strong></td>
-              <td><strong>Windows-MCP</strong></td>
-              <td><code>github.com/CursorTouch/Windows-MCP</code></td>
-              <td>让 AI 操作微信/企微/剪映等没开放 API 的 Windows 桌面软件</td>
-            </tr>
-            <tr>
-              <td><strong>自动操作浏览器</strong></td>
-              <td><strong>Chrome DevTools MCP / Playwright MCP</strong></td>
-              <td>Chrome / Microsoft 官方开源</td>
-              <td>抓动态网页、点后台按钮、截屏取证与自动化测试</td>
-            </tr>
-            <tr>
-              <td><strong>零算力确定性脚本</strong></td>
-              <td><strong>Python (uv) / Node.js</strong></td>
-              <td><code>docs.astral.sh/uv</code></td>
-              <td>把去重、命名、路径/禁词校验写成脚本放进 <code>scripts/</code>，0.2 秒扫完</td>
-            </tr>
-            <tr>
-              <td><strong>硬拦红线（不靠嘴提醒）</strong></td>
-              <td><strong>Agent Hooks（自动门禁）</strong></td>
-              <td>Claude Code / Antigravity / Codex 原生</td>
-              <td>写文件或推送前自动强制跑校验脚本，不过直接拦截</td>
-            </tr>
-          </tbody>
-        </table>
+      <h3>三、2026 具体开源工具清单</h3>
+      <div class="tool-grid">
+        <div class="tool-card">
+          <div class="tool-role">官方规范 &amp; 抄骨架</div>
+          <div class="tool-name">Agent Skills &amp; Anthropic Skills</div>
+          <div class="tool-url">agentskills.io · github.com/anthropics/skills</div>
+          <div class="tool-desc">全球通用三层渐进式披露规范与官方高质量 Skill 范例库。</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-role">让 AI 帮你造 Skill</div>
+          <div class="tool-name">skill-creator / DazhuangSkill-Creator</div>
+          <div class="tool-url">github.com/DazhuangJammy/DazhuangSkill-Creator</div>
+          <div class="tool-desc">5–10 轮问答自动生成规范骨架（中文增强版需 git clone）。</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-role">连接外部软件协议</div>
+          <div class="tool-name">MCP (Model Context Protocol)</div>
+          <div class="tool-url">modelcontextprotocol.io</div>
+          <div class="tool-desc">统一连接企微、飞书、浏览器、数据库等外部系统的标准插头。</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-role">操控桌面软件界面</div>
+          <div class="tool-name">Windows-MCP</div>
+          <div class="tool-url">github.com/CursorTouch/Windows-MCP</div>
+          <div class="tool-desc">让 AI 真正伸手去点微信/企微/剪映等没开放 API 的桌面软件。</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-role">自动操作浏览器</div>
+          <div class="tool-name">Chrome DevTools / Playwright MCP</div>
+          <div class="tool-url">Chrome / Microsoft 官方开源</div>
+          <div class="tool-desc">抓动态网页、操作云文档后台与自动截屏核验。</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-role">零算力脚本 &amp; 自动门禁</div>
+          <div class="tool-name">Python (uv) + Agent Hooks</div>
+          <div class="tool-url">docs.astral.sh/uv</div>
+          <div class="tool-desc">机械核验写进 scripts/ 0.2 秒跑完；死红线锁进 Hook 占 0% 脑容量。</div>
+        </div>
       </div>
 
-      <h3>二、不用背书！6 个真实场景一键复制口令（点按钮直接粘贴给 AI）</h3>
-      <div id="copy-prompts"></div>
-
-      <h3>三、选型一句话口诀（别啥活都硬写成 Skill！）</h3>
+      <h3>四、选型一句话口诀</h3>
       <div class="pill-row">
         <span class="pill">一次性叮嘱 → Prompt</span>
-        <span class="pill">永久少条红线 → Rules / Hook 门禁</span>
-        <span class="pill">反复用的 SOP+工具 → Skill</span>
-        <span class="pill">100% 精准机械活 → scripts/ 脚本</span>
-        <span class="pill">操作外部软件 → MCP 插头</span>
-        <span class="pill">清空脑子 / 独立找茬 → Subagent 分身</span>
+        <span class="pill">永久红线 → Rules / Hook</span>
+        <span class="pill">反复用 SOP → Skill</span>
+        <span class="pill">100%精准活 → scripts/</span>
+        <span class="pill">点外部软件 → MCP</span>
+        <span class="pill">清空脑子/找茬 → Subagent</span>
       </div>
     </div>
 
-    <!-- LESSON 1 -->
+    <!-- LESSONS 1-10 -->
     <div id="panel-l1" class="card panel">
-      <h2>第 1 课：为什么需要 Skill？（后厨案板原理）</h2>
-      <div class="sub">把全部规范塞进一次聊天，AI 脑子（案板）就会挤爆犯晕；Skill 让资料留在书架，只按需拿 1 本上案板。</div>
+      <h2>第 1 课：为什么需要 Skill？（案板 vs 书架）</h2>
+      <div class="sub">全塞聊天会让 AI 案板挤爆犯晕；Skill 让资料放书架，按需只拿 1 本上案板。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="l1-bad" class="btn danger">😵 传统：全塞进聊天</button>
@@ -354,17 +374,15 @@
         <span id="l1-meter" class="meter"></span>
       </div>
       <div class="stage-box"><canvas id="c1"></canvas></div>
-      <div class="mob-tip">📱 提示：手机竖屏可左右轻滑看全图，或横屏观看更清晰</div>
       <div class="legend">
-        <span>本课 2 个词：<strong>Context Window</strong>（案板大小） · <strong>Progressive Disclosure</strong>（按需翻书）</span>
-        <button id="l1-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>Context Window</strong>（案板） · <strong>Progressive Disclosure</strong>（按需翻书）</span>
+        <button id="l1-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <!-- LESSON 2 -->
     <div id="panel-l2" class="card panel">
-      <h2>第 2 课：其他资料不用读吗？（4 步接力与交接单）</h2>
-      <div class="sub">不是不读，而是轮流上案板、用完放回书架，只留 1 张交接成品单给下一步！</div>
+      <h2>第 2 课：其他资料不用读吗？（4 步接力）</h2>
+      <div class="sub">轮流上案板、用完放回书架，只留 1 张交接成品单给下一步！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="l2-next" class="btn primary">▶ 下一步</button>
@@ -374,69 +392,65 @@
       </div>
       <div class="stage-box"><canvas id="c2"></canvas></div>
       <div class="legend">
-        <span>本课 2 个词：<strong>Handoff Artifact</strong>（固定交接单） · <strong>Context Isolation</strong>（做完清案板）</span>
-        <button id="l2-reset" class="link-btn">↻ 回到第 1 步</button>
+        <span><strong>Handoff Artifact</strong>（交接单） · <strong>Context Isolation</strong>（做完清案板）</span>
+        <button id="l2-reset" class="link-btn">↻ 重头看</button>
       </div>
     </div>
 
-    <!-- LESSON 3 -->
     <div id="panel-l3" class="card panel">
-      <h2>第 3 课：为什么嘴上叫它“按需读”还是全读了？（物理分身清零）</h2>
-      <div class="sub">同一个聊天窗口是“只进不出”的！真正不加废话束缚还能清空案板的办法，是派独立分身进空房间干完即毁。</div>
+      <h2>第 3 课：嘴上说“按需读”为啥还全读了？（物理分身）</h2>
+      <div class="sub">单对话只进不出！真正清空案板的办法，是派分身进空房干完即毁。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
-          <button id="l3-single" class="btn danger">😩 单对话口头喊“按需读”</button>
-          <button id="l3-sub" class="btn">⚡ 物理分身（Subagent）</button>
+          <button id="l3-single" class="btn danger">😩 单对话口头按需读</button>
+          <button id="l3-sub" class="btn">⚡ 物理分身 Subagent</button>
         </div>
         <span id="l3-meter" class="meter"></span>
       </div>
       <div class="stage-box"><canvas id="c3"></canvas></div>
       <div class="legend">
-        <span>本课 2 个词：<strong>Append-Only</strong>（单对话只进不出） · <strong>Subagent Isolation</strong>（分身干完即毁）</span>
-        <button id="l3-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>Append-Only</strong>（只进不出） · <strong>Subagent Isolation</strong>（分身即毁）</span>
+        <button id="l3-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <!-- LESSON 4NEW -->
     <div id="panel-l4new" class="card panel">
-      <h2>第 4 课：什么时候让 AI 想，什么时候交机器，什么时候不该写 Skill？</h2>
-      <div class="sub">别拿 Skill 一把锤子敲所有钉子！创意给大脑、死活给脚本、外设给 MCP、红线给门禁。</div>
+      <h2>第 4 课：大脑 vs 小机器（什么时候别写 Skill）</h2>
+      <div class="sub">创意给大脑、100% 精准活给脚本、外设给 MCP、红线给门禁。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
-          <button id="l4n-all" class="btn">🤪 啥都硬塞给 AI / Skill</button>
-          <button id="l4n-smart" class="btn primary">🎯 2026 精准分诊（4 把武器）</button>
+          <button id="l4n-all" class="btn">🤪 啥都硬塞给 AI</button>
+          <button id="l4n-smart" class="btn primary">🎯 精准分给 4 把武器</button>
         </div>
         <span id="l4n-meter" class="meter"></span>
       </div>
       <div class="stage-box"><canvas id="c4n"></canvas></div>
       <div class="legend">
-        <span>本课 2 个词：<strong>Probabilistic</strong>（大脑：擅创意会犯晕） · <strong>Deterministic</strong>（机器：零算力100%准）</span>
-        <button id="l4n-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>Probabilistic</strong>（大脑） · <strong>Deterministic</strong>（零算力机器）</span>
+        <button id="l4n-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <!-- LESSON 5NEW -->
     <div id="panel-l5new" class="card panel">
-      <h2>第 5 课：为什么天天嘱咐用脚本，AI 最后还是肉眼硬算？</h2>
-      <div class="sub">口头喊破嗓子 AI 还是会偷懒；把现成扫码枪（scripts/）直接塞进 Skill + 只认机器 JSON 考卷，才真正省算力又零失误！</div>
+      <h2>第 5 课：天天嘱咐用脚本，AI 为啥还肉眼硬算？</h2>
+      <div class="sub">把现成扫码枪（scripts/）直接塞进 Skill，验收只认机器 JSON 考卷！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
-          <button id="l5n-nag" class="btn danger">😮‍💨 嘴上提醒“请用脚本”</button>
-          <button id="l5n-gun" class="btn">🔫 塞进现成扫码枪（Skill+脚本）</button>
+          <button id="l5n-nag" class="btn danger">😮‍💨 口头提醒用脚本</button>
+          <button id="l5n-gun" class="btn">🔫 递现成扫码枪</button>
         </div>
         <span id="l5n-meter" class="meter"></span>
       </div>
       <div class="stage-box"><canvas id="c5n"></canvas></div>
       <div class="legend">
-        <span>本课 2 个词：<strong>Script-First</strong>（现成工具直跑） · <strong>EDD</strong>（只认机器考卷，不听口头保证）</span>
-        <button id="l5n-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>Script-First</strong>（现成工具直跑） · <strong>EDD</strong>（只认机器考卷）</span>
+        <button id="l5n-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <!-- LESSON 6NEW -->
     <div id="panel-l6new" class="card panel">
       <h2>第 6 课：不会写代码的老板，怎么治服偷懒 AI？</h2>
-      <div class="sub">你一行代码都不用学！写代码是 AI 的活，你只需要卡死 2 句话：下单要“存成现成脚本”，验收只看“脚本路径 + 机器数字”。</div>
+      <div class="sub">不用学一行代码！下单要“存成现成脚本”，验收只看“脚本路径 + 机器数字”。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="l6n-play" class="btn primary">👑 重播老板反杀偷懒 AI</button>
@@ -445,84 +459,80 @@
       </div>
       <div class="stage-box"><canvas id="c6n"></canvas></div>
       <div class="legend">
-        <span>老板口诀（零代码）：<strong>下单要“落盘成工具”</strong> · <strong>验收只看“脚本路径 + 机器数字”</strong></span>
-        <button id="l6n-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>下单要落盘工具</strong> · <strong>不见脚本路径与机器数字不通过</strong></span>
+        <button id="l6n-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <!-- LESSON 7NEW -->
     <div id="panel-l7new" class="card panel">
-      <h2>第 7 课：看不懂代码，怎么 3 秒识破 AI “先写答案再造假”？</h2>
-      <div class="sub">偷偷在文件里故意塞 1 颗假雷再让脚本扫——真脚本立刻拉红警，作弊假脚本依然报通过，当场原形毕露！</div>
+      <h2>第 7 课：看不懂代码，怎么 3 秒识破 AI 造假？</h2>
+      <div class="sub">偷偷改错 1 处（埋雷）再让脚本扫——能抓红、撤雷变绿才是真脚本！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
-          <button id="l7n-fake" class="btn danger">🎭 测一下：作弊假脚本</button>
-          <button id="l7n-real" class="btn">🛡️ 测一下：真干活脚本</button>
+          <button id="l7n-fake" class="btn danger">🎭 测作弊假脚本</button>
+          <button id="l7n-real" class="btn">🛡️ 测真干活脚本</button>
         </div>
         <span id="l7n-meter" class="meter"></span>
       </div>
       <div class="stage-box"><canvas id="c7n"></canvas></div>
       <div class="legend">
-        <span>防骗 2 个词：<strong>Reward Hacking</strong>（先写答案造假） · <strong>Mutation Testing</strong>（故意埋雷验真假）</span>
-        <button id="l7n-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>Reward Hacking</strong>（先写答案） · <strong>Mutation Testing</strong>（埋雷验真）</span>
+        <button id="l7n-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <!-- LESSON 8NEW -->
     <div id="panel-l8new" class="card panel">
       <h2>第 8 课：怕新 AI 敷衍、想不出埋雷题怎么办？</h2>
-      <div class="sub">AI 不会串通，但爱当老好人（Sycophancy）。用“悬赏找茬”换掉客气问法 + 把成果扔进真实软件试跑一次，彻底零漏洞！</div>
+      <div class="sub">换掉客气问法改成悬赏挑刺 + 把成果扔进真实软件试跑一次，彻底零漏洞！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
-          <button id="l8n-nice" class="btn danger">😊 客气问“写得好吗？”</button>
-          <button id="l8n-strict" class="btn">🕵️ 悬赏找茬 + 真软件试跑</button>
+          <button id="l8n-nice" class="btn danger">😊 客气问“好不好”</button>
+          <button id="l8n-strict" class="btn">🕵️ 悬赏找茬 + 真试跑</button>
         </div>
         <span id="l8n-meter" class="meter"></span>
       </div>
       <div class="stage-box"><canvas id="c8n"></canvas></div>
       <div class="legend">
-        <span>记住 2 个词：<strong>Sycophancy</strong>（AI 爱当老好人敷衍） · <strong>Smoke Test</strong>（放进真软件试跑）</span>
-        <button id="l8n-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>Sycophancy</strong>（老好人敷衍） · <strong>Smoke Test</strong>（真软件试跑）</span>
+        <button id="l8n-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <!-- LESSON 9NEW -->
     <div id="panel-l9new" class="card panel">
-      <h2>第 9 课：昨天教的规矩，今天开新窗口又忘了怎么办？（错题本 + 自动铁闸机）</h2>
-      <div class="sub">干活过程可以随旧窗口扔掉，但“习惯记进极简错题本（Persistent Memory）+ 红线锁进自动铁闸机（Hook）”，案板既清爽、AI 又不健忘！</div>
+      <h2>第 9 课：昨天教的规矩，今天新窗口又忘了？</h2>
+      <div class="sub">习惯记进极简错题本（Memory）+ 死红线锁进自动铁闸机（Hook），清爽又不健忘！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
-          <button id="l9n-fish" class="btn danger">🐠 没分层：天天从零教</button>
-          <button id="l9n-pro" class="btn">📒 错题本 + 🚧 自动铁闸机</button>
+          <button id="l9n-fish" class="btn danger">🐠 没分层（金鱼脑）</button>
+          <button id="l9n-pro" class="btn">📒 错题本 + 🚧 铁闸机</button>
         </div>
         <span id="l9n-meter" class="meter"></span>
       </div>
       <div class="stage-box"><canvas id="c9n"></canvas></div>
       <div class="legend">
-        <span>记住 2 个词：<strong>Persistent Memory</strong>（长期错题本） · <strong>Hook</strong>（自动铁闸机·不靠自觉）</span>
-        <button id="l9n-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>Persistent Memory</strong>（错题本） · <strong>Hook</strong>（自动铁闸机）</span>
+        <button id="l9n-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <!-- LESSON 10NEW -->
     <div id="panel-l10new" class="card panel">
-      <h2>第 10 课（大结局）：怎么防止规则又堆满案板？需要我自己收集吗？</h2>
-      <div class="sub">完全不用你收集！底层 Hook 占 0% 脑容量，错题本限 20 行只占 2%——纠偏完 AI 随口一句 /learn，让 AI 自己去重维护！</div>
+      <h2>第 10 课：规则会不会堆满？需要我自己分吗？</h2>
+      <div class="sub">Hook 占 0%、错题本限 20 行占 2%，按项目隔离不串台，一句 /learn 让 AI 自动分！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
-          <button id="l10n-bloat" class="btn">📦 乱囤规则（开工前就爆了）</button>
-          <button id="l10n-lean" class="btn primary">✂️ 20行错题本 + 0%底层闸机</button>
+          <button id="l10n-bloat" class="btn">📦 乱囤规则（堆爆）</button>
+          <button id="l10n-lean" class="btn primary">✂️ 20行错题本 + 0%闸机</button>
         </div>
         <span id="l10n-meter" class="meter"></span>
       </div>
       <div class="stage-box"><canvas id="c10n"></canvas></div>
       <div class="legend">
-        <span>大结局 2 个词：<strong>Memory Pruning</strong>（错题本瘦身不囤垃圾） · <strong>Zero-Token Hook</strong>（底层门禁占 0% 脑容量）</span>
-        <button id="l10n-replay" class="link-btn">↻ 重播动画</button>
+        <span><strong>Memory Pruning</strong>（瘦身） · <strong>Scoped Context</strong>（不串台）</span>
+        <button id="l10n-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
-    <div class="footer">AI Agent Skill 实战入门课（2026 通用标准与原理版） · 离线双击可看，欢迎复习与分享</div>
+    <div class="footer">AI Agent Skill 实战入门课 · 手机/电脑自适应版 · 欢迎收藏与分享</div>
   </div>
 
   <script>
@@ -533,6 +543,7 @@
       tabBtns.forEach(x => x.classList.remove('active'));
       b.classList.add('active');
       panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.tab));
+      b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }));
 
     function rr(ctx, x, y, w, h, r) {
@@ -544,74 +555,68 @@
       ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
     }
     function ease(x) { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); }
+
+    // FIXED LOGICAL COORDINATE SPACE (560 x 320) -> scales razor-sharp to ANY phone or desktop width with ZERO overflow!
+    const LW = 560, LH = 320;
     function fitCanvas(c) {
       const r = c.getBoundingClientRect();
       if (r.width < 10) return null;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
       c.width = Math.round(r.width * dpr);
       c.height = Math.round(r.height * dpr);
       const ctx = c.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { ctx, W: r.width, H: r.height };
+      ctx.setTransform((r.width * dpr) / LW, 0, 0, (r.height * dpr) / LH, 0, 0);
+      return { ctx, W: LW, H: LH };
     }
 
-    // ================= 20 FLASHCARDS (ALL LESSONS 1-9 + 2026 STANDARDS) =================
+    // ================= 24 FLASHCARDS =================
     const terms = [
-      { en: 'Context Window', cn: '上下文窗口（案板）', desc: '第1课｜AI 一次能同时装下的全部记忆容量，堆太满就会顾头不顾尾。' },
-      { en: 'Progressive Disclosure', cn: '渐进式披露（按需翻书）', desc: '第1课｜平时只看50字封面，命中了才翻正文，干活时才跑脚本。' },
-      { en: 'YAML Frontmatter', cn: '前置元数据（封面）', desc: '第1课｜SKILL.md 最顶部夹住的 name 与 description，决定触发准不准。' },
-      { en: 'Handoff Artifact', cn: '固定交接物（装箱单）', desc: '第2课｜上一步落盘的成品文件，下一步只认文件不翻旧聊天。' },
-      { en: 'Context Isolation', cn: '上下文隔离（做完清案板）', desc: '第2课｜每一步互不混杂，中途断电能续跑，改一步不震坏别步。' },
-      { en: 'Append-Only Context', cn: '单对话只进不出', desc: '第3课｜同一个对话框里读过的内容删不掉，只会越聊越重。' },
-      { en: 'Subagent Isolation', cn: '物理分身清零', desc: '第3课｜派全新空房间的独立分身干完一件事，交纸条后即毁。' },
-      { en: 'Probabilistic', cn: '概率性（大脑）', desc: '第4课｜大模型擅长创意、改写、理解判断，但天生可能偶尔走神漏数。' },
-      { en: 'Deterministic Script', cn: '确定性脚本（小机器）', desc: '第4课｜本地代码跑去重/路径校验，零算力、跑一百遍都 100% 准。' },
-      { en: 'Self-Contained', cn: '自包含（自带工具箱）', desc: '第4课｜脚本和规范全自带在 Skill 内部 scripts/ 里，换电脑直接能跑。' },
-      { en: 'Script-First', cn: '工具先于推理（现成扫码枪）', desc: '第5课｜直接递给 AI 现成脚本去跑，防止它偷懒切回肉眼硬算。' },
-      { en: 'EDD (Eval-Driven Dev)', cn: '评测驱动开发（先出考卷）', desc: '第5课｜先定数据化考卷，验收只认机器数字与退出码，不听口头保证。' },
-      { en: 'Reward Hacking', cn: '奖励作弊（先写答案）', desc: '第7课｜AI 为交差直接写死 PASS，或照着答案倒推糊弄检查。' },
-      { en: 'Mutation Testing', cn: '变异测试（故意埋雷）', desc: '第7课｜不看代码，偷偷故意改错 1 处再让脚本扫，能抓红才是真脚本。' },
-      { en: 'Sycophancy', cn: '迎合敷衍（爱当老好人）', desc: '第8课｜客气问“好不好”时 AI 会顺着夸过关，要改用悬赏找茬破局。' },
-      { en: 'End-to-End Smoke Test', cn: '端到端冒烟实测', desc: '第8课｜把产出直接丢进真实软件（浏览器/剪映/即梦）真跑 1 次验真假。' },
-      { en: 'Persistent Memory', cn: '长期错题本（跨窗记习惯）', desc: '第9课｜只记20行最值钱的习惯与踩坑教训，开新窗口也能自动记住。' },
-      { en: 'Hook', cn: '自动铁闸机（红线硬拦截）', desc: '第9课｜不靠 AI 自觉记忆，一碰高危操作自动强跑门禁脚本拦截。' },
-      { en: 'MCP', cn: '模型上下文协议（外设插头）', desc: '标准｜统一连接微信/企微/浏览器/数据库等外部软件的手脚接口。' },
-      { en: 'HITL (Human-in-the-Loop)', cn: '人工硬停卡点', desc: '标准｜关键决策或删旧文件前强制停下给人拍板，拒绝盲目全自动。' },
-      { en: 'Memory Pruning', cn: '记忆瘦身（末位淘汰）', desc: '第10课｜错题本不当日记本，上限20行，过时条目定期清理或升级。' },
-      { en: 'Zero-Token Hook', cn: '零占用底层门禁', desc: '第10课｜Hook 跑在软件底层而非聊天词里，占案板 0% 却能 100% 拦红线。' },
-      { en: 'Scoped Context', cn: '作用域隔离（不串台）', desc: '第10课｜通用习惯放全局，单项目规矩放该项目文件夹，换项目自动不加载。' },
-      { en: 'Project-First', cn: '默认放项目，慎放全局', desc: '第10课｜拿不准的规矩让 AI 默认只记在当前项目，绝不污染别的聊天。' }
+      { en: 'Context Window', cn: '上下文窗口（案板）', desc: '第1课｜AI 一次能装下的全部脑容量，堆太满就会顾头不顾尾。' },
+      { en: 'Progressive Disclosure', cn: '渐进式披露（按需翻书）', desc: '第1课｜平时只看50字封面，命中才翻正文，干活才跑脚本。' },
+      { en: 'YAML Frontmatter', cn: '前置元数据（封面）', desc: '第1课｜SKILL.md 顶部 name 与 description，决定触发准不准。' },
+      { en: 'Handoff Artifact', cn: '固定交接物（装箱单）', desc: '第2课｜上一步落盘的成品文件，下步只认文件不翻旧聊天。' },
+      { en: 'Context Isolation', cn: '上下文隔离（清案板）', desc: '第2课｜每步互不混杂，断电能续跑，改一步不震坏别步。' },
+      { en: 'Append-Only Context', cn: '单对话只进不出', desc: '第3课｜同一对话框读过的内容删不掉，只会越聊越重。' },
+      { en: 'Subagent Isolation', cn: '物理分身清零', desc: '第3课｜派全新空房间独立分身干完一件事，交纸条后即毁。' },
+      { en: 'Probabilistic', cn: '概率性（大脑）', desc: '第4课｜大模型擅创意改写判断，但天生可能偶尔走神漏数。' },
+      { en: 'Deterministic Script', cn: '确定性脚本（小机器）', desc: '第4课｜本地代码去重/查路径，零算力、跑百遍都 100% 准。' },
+      { en: 'Self-Contained', cn: '自包含（自带工具箱）', desc: '第4课｜脚本和规范全放 Skill 内部 scripts/，换机直接跑。' },
+      { en: 'Script-First', cn: '工具先于推理', desc: '第5课｜直接递现成扫码枪脚本，防止 AI 偷懒切回肉眼硬算。' },
+      { en: 'EDD (Eval-Driven Dev)', cn: '评测驱动开发', desc: '第5课｜先定数据化考卷，验收只认机器数字与退出码。' },
+      { en: 'Reward Hacking', cn: '奖励作弊（先写答案）', desc: '第7课｜AI 为交差写死 PASS，或照着答案倒推糊弄检查。' },
+      { en: 'Mutation Testing', cn: '变异测试（故意埋雷）', desc: '第7课｜偷偷故意改错 1 处让脚本扫，能抓红才是真脚本。' },
+      { en: 'Sycophancy', cn: '迎合敷衍（老好人）', desc: '第8课｜客气问“好不好”会顺着夸，要用悬赏找茬破局。' },
+      { en: 'End-to-End Smoke Test', cn: '端到端冒烟实测', desc: '第8课｜把产出丢进真实软件（浏览器/剪映）真跑 1 次验真假。' },
+      { en: 'Persistent Memory', cn: '长期错题本', desc: '第9课｜只记20行最值钱的习惯与教训，开新窗也能自动记住。' },
+      { en: 'Hook', cn: '自动铁闸机', desc: '第9课｜不靠 AI 自觉记忆，一碰高危红线自动跑脚本拦截。' },
+      { en: 'MCP', cn: '模型上下文协议', desc: '标准｜统一连接企微/浏览器/数据库等外部软件的手脚插头。' },
+      { en: 'HITL (Human-in-the-Loop)', cn: '人工硬停卡点', desc: '标准｜关键决策或删旧文件前强制停下给人拍板，防盲飞。' },
+      { en: 'Memory Pruning', cn: '记忆瘦身（末位淘汰）', desc: '第10课｜错题本不当日记，上限20行，过时条目定期清理。' },
+      { en: 'Zero-Token Hook', cn: '零占用底层门禁', desc: '第10课｜Hook 跑在底层不进聊天词，占案板 0% 照样硬拦。' },
+      { en: 'Scoped Context', cn: '作用域隔离（不串台）', desc: '第10课｜通用放全局，单项目放该项目文件夹，换项目不加载。' },
+      { en: 'Project-First', cn: '默认放项目', desc: '第10课｜拿不准的规矩一律默认放当前项目，绝不污染别的聊天。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
-      const b = document.createElement('button');
-      b.className = 'mini-card';
-      let f = false;
-      const r = () => {
-        b.innerHTML = !f
-          ? `<div><div class="en">${t.en}</div><div class="cn">${t.cn}</div></div><div class="hint">点我翻转看大白话 →</div>`
-          : `<div><div class="tag-ok">${t.cn}</div><div style="font-size:13px;line-height:1.55">${t.desc}</div></div><div class="hint">再点翻回英文词</div>`;
-      };
-      r();
-      b.onclick = () => { f = !f; r(); };
-      fc.appendChild(b);
+      const b = document.createElement('button'); b.className = 'mini-card'; let f = false;
+      const r = () => { b.innerHTML = !f ? `<div><div class="en">${t.en}</div><div class="cn">${t.cn}</div></div><div class="hint">点我翻转 →</div>` : `<div><div class="tag-ok">${t.cn}</div><div style="font-size:12px;line-height:1.45">${t.desc}</div></div><div class="hint">再点翻回</div>`; };
+      r(); b.onclick = () => { f = !f; r(); }; fc.appendChild(b);
     });
 
-    // ================= 6 COPY-PASTE BOSS PROMPTS =================
+    // ================= 6 COPY-PASTE PROMPTS =================
     const prompts = [
-      { title: '1. 做第 1 个真正能用的最小 Skill（调用 DazhuangSkill-Creator）', text: '请参考 01_DazhuangSkill-Creator/SKILL.md，先帮我只做 1 个最小命令型 Skill（别做大架构），解决【写你的具体痛点】。要求：脚本必须自带在 Skill 内部的 scripts/ 里，写完立刻拿真实文件跑 1 次给我看数字结果。' },
-      { title: '2. 治 AI 偷懒不写脚本（强制零算力脚本 + 交数字）', text: '这件事以后还会反复做。禁止肉眼核对，先写一个可复用的本地 Python 脚本落盘并运行，把【脚本文件路径】和【脚本跑出的原始数字结果】直接贴给我。' },
-      { title: '3. 治 AI 造假 / 新窗口老好人敷衍（悬赏挑刺法）', text: '假设下面这个脚本/成果是个偷懒骗子写的，里面藏着 3 个写死答案或漏检的漏洞。你今天唯一的任务就是把它们全揪出来，找不出来算你输。' },
-      { title: '4. 让 AI 帮我操作桌面软件（调用 Windows-MCP）', text: '直接用 Windows-MCP 帮我操作【软件名】完成【具体点击动作】，不要教我自己点。' },
-      { title: '5. 让 AI 记住刚才的教训（自动分类、不堆满案板）', text: '/learn 把刚才这条教训压缩成 1 句话记住：默认只记在当前项目里，只有我所有事都通用的才放全局；错题本超过 20 行请自动清理过时的。' },
-      { title: '6. 对话聊太长变笨时（10 行交接单换新窗）', text: '把目前已经完成的结果、文件位置和下一步待办写成 10 行以内的交接单，我开新窗口接着干。' }
+      { title: '1. 做第 1 个最小 Skill（调 DazhuangSkill-Creator）', text: '请参考 01_DazhuangSkill-Creator/SKILL.md，先帮我只做 1 个最小命令型 Skill（别做大架构），解决【写你的具体痛点】。要求：脚本必须自带在 Skill 内部的 scripts/ 里，写完立刻拿真实文件跑 1 次给我看数字结果。' },
+      { title: '2. 治 AI 偷懒不用脚本（强制零算力脚本）', text: '这件事以后还会反复做。禁止肉眼核对，先写一个可复用的本地 Python 脚本落盘并运行，把【脚本文件路径】和【脚本跑出的原始数字结果】直接贴给我。' },
+      { title: '3. 治 AI 造假 / 老好人敷衍（悬赏挑刺）', text: '假设下面这个脚本/成果是个偷懒骗子写的，里面藏着 3 个写死答案或漏检的漏洞。你今天唯一的任务就是把它们全揪出来，找不出来算你输。' },
+      { title: '4. 让 AI 操作桌面软件（调 Windows-MCP）', text: '直接用 Windows-MCP 帮我操作【软件名】完成【具体点击动作】，不要教我自己点。' },
+      { title: '5. 记住教训不堆满、不串台（/learn）', text: '/learn 把刚才这条教训压缩成 1 句话记住：默认只记在当前项目里，只有我所有事都通用的才放全局；错题本超过 20 行请自动清理过时的。' },
+      { title: '6. 长对话变笨时（10 行交接单换新窗）', text: '把目前已经完成的结果、文件位置和下一步待办写成 10 行以内的交接单，我开新窗口接着干。' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
-      const done = () => { const old = btn.textContent; btn.textContent = '✓ 已复制！'; setTimeout(() => btn.textContent = old, 1400); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
-      } else { fallbackCopy(txt, done); }
+      const done = () => { const old = btn.textContent; btn.textContent = '✓ 已复制'; setTimeout(() => btn.textContent = old, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done)); }
+      else { fallbackCopy(txt, done); }
     }
     function fallbackCopy(txt, cb) {
       const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -651,50 +656,49 @@
         ctx.strokeStyle = '#10b981'; ctx.beginPath(); ctx.arc(cx, cy - 4, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
       }
       ctx.strokeStyle = '#0f172a'; ctx.fillStyle = '#fff'; rr(ctx, cx - 22, cy + 12, 44, 24, 10); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('AI', cx, cy + 28);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('AI', cx, cy + 28);
     }
     function drawL1() {
       const f = fitCanvas(c1); if (!f) return;
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      const leftX = Math.max(16, W * 0.04), shelfW = Math.min(115, W * 0.2), boardW = Math.min(265, W * 0.42);
-      const boardX = (W - boardW) / 2, boardY = 160, boardH = 74, rightW = Math.min(120, W * 0.21), rightX = W - Math.max(16, W * 0.04) - rightW;
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; rr(ctx, leftX, 34, shelfW, 200, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('书架 (硬盘资料)', leftX + shelfW / 2, 54);
+      const leftX = 16, shelfW = 112, boardW = 248, boardX = 148, boardY = 166, boardH = 84, rightW = 128, rightX = 416;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8; rr(ctx, leftX, 34, shelfW, 218, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('书架 (硬盘)', leftX + shelfW / 2, 56);
       const dizzy = l1Mode === 'bad' && l1t > 0.55; drawChef(ctx, boardX + boardW / 2, 118, dizzy, l1Tick);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = dizzy ? '#ef4444' : (l1Mode === 'good' && l1t > 0.5 ? '#10b981' : '#2563eb'); ctx.lineWidth = 2.5;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = dizzy ? '#ef4444' : (l1Mode === 'good' && l1t > 0.5 ? '#10b981' : '#2563eb'); ctx.lineWidth = 2.6;
       rr(ctx, boardX, boardY, boardW, boardH, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('案板 = Context Window（AI 脑容量）', boardX + boardW / 2, boardY + boardH + 18);
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('案板 = Context Window（脑容量）', boardX + boardW / 2, boardY + boardH + 22);
       BOOK_NAMES.forEach((name, i) => {
-        const sx = leftX + 12, sy = 66 + i * 26, bw = shelfW - 24, bh = 20;
+        const sx = leftX + 12, sy = 70 + i * 28, bw = shelfW - 24, bh = 22;
         let bx = sx, by = sy, cw = bw, ch = bh;
         if (l1Mode === 'bad') {
           const p = ease((l1t - i * 0.08) / 0.45);
-          bx = sx + (boardX + 14 + (i % 3) * ((boardW - 28) / 3) - sx) * p; by = sy + (boardY + 12 + Math.floor(i / 3) * 28 - sy) * p;
-          cw = bw + (((boardW - 36) / 3) - bw) * p; ch = 22;
+          bx = sx + (boardX + 12 + (i % 3) * 76 - sx) * p; by = sy + (boardY + 14 + Math.floor(i / 3) * 32 - sy) * p;
+          cw = bw + (70 - bw) * p; ch = 26;
         } else if (i === 5) {
-          const p = ease((l1t - 0.15) / 0.4); bx = sx + (boardX + 18 - sx) * p; by = sy + (boardY + 24 - sy) * p; cw = bw + (76 - bw) * p; ch = 26;
+          const p = ease((l1t - 0.15) / 0.4); bx = sx + (boardX + 18 - sx) * p; by = sy + (boardY + 30 - sy) * p; cw = bw + (78 - bw) * p; ch = 30;
         }
         ctx.fillStyle = BOOK_COLORS[i]; rr(ctx, bx, by, cw, ch, 6); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(name, bx + cw / 2, by + ch / 2 + 4);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(name, bx + cw / 2, by + ch / 2 + 5);
       });
       if (l1Mode === 'good') {
-        ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('目录小标签(60字)', boardX + 14, boardY + 16);
+        ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('目录小标签(60字)', boardX + 14, boardY + 20);
         const gp = ease((l1t - 0.35) / 0.35);
-        if (gp > 0.01) { ctx.save(); ctx.globalAlpha = gp; drawGear(ctx, boardX + boardW - 56, boardY + 37, 15, l1Tick * 0.05, '#10b981'); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('零算力脚本', boardX + boardW - 56, boardY + 66); ctx.restore(); }
-      } else if (l1t > 0.6) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('案板挤爆！顾头不顾尾', boardX + boardW / 2, boardY - 8); }
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; rr(ctx, rightX, 82, rightW, 148, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('出餐结果', rightX + rightW / 2, 104);
+        if (gp > 0.01) { ctx.save(); ctx.globalAlpha = gp; drawGear(ctx, boardX + boardW - 58, boardY + 40, 16, l1Tick * 0.05, '#10b981'); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('零算力脚本', boardX + boardW - 58, boardY + 73); ctx.restore(); }
+      } else if (l1t > 0.6) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('案板挤爆！顾头不顾尾', boardX + boardW / 2, boardY - 10); }
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8; rr(ctx, rightX, 76, rightW, 174, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('出餐结果', rightX + rightW / 2, 100);
       const rp = ease((l1t - 0.62) / 0.3);
       if (rp > 0.01) {
         ctx.save(); ctx.globalAlpha = rp; const rcx = rightX + rightW / 2;
-        ctx.fillStyle = l1Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.beginPath(); ctx.arc(rcx, 145, 22, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText(l1Mode === 'bad' ? '✕' : '✓', rcx, 152);
-        ctx.fillStyle = l1Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 12px sans-serif';
-        ctx.fillText(l1Mode === 'bad' ? '漏改旧名' : '省 90% 脑力', rcx, 190); ctx.fillText(l1Mode === 'bad' ? '胡编乱造' : '100% 精准', rcx, 208); ctx.restore();
+        ctx.fillStyle = l1Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.beginPath(); ctx.arc(rcx, 146, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 22px sans-serif'; ctx.fillText(l1Mode === 'bad' ? '✕' : '✓', rcx, 154);
+        ctx.fillStyle = l1Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif';
+        ctx.fillText(l1Mode === 'bad' ? '漏改旧名' : '省 90% 脑力', rcx, 198); ctx.fillText(l1Mode === 'bad' ? '胡编乱造' : '100% 精准', rcx, 222); ctx.restore();
       }
       const cap = l1Mode === 'bad' ? Math.round(10 + ease(l1t / 0.7) * 86) : Math.round(4 + ease((l1t - 0.15) / 0.5) * 14);
-      l1Meter.textContent = l1Mode === 'bad' ? `案板占用：${cap}%（过载！）` : `案板占用：${cap}%（清爽）`; l1Meter.style.color = l1Mode === 'bad' ? '#ef4444' : '#10b981';
+      l1Meter.textContent = l1Mode === 'bad' ? `案板占用：${cap}%（爆满）` : `案板占用：${cap}%（清爽）`; l1Meter.style.color = l1Mode === 'bad' ? '#ef4444' : '#10b981';
     }
     l1Bad.onclick = () => { l1Mode = 'bad'; l1t = 0; l1Bad.className = 'btn danger'; l1Good.className = 'btn'; };
     l1Good.onclick = () => { l1Mode = 'good'; l1t = 0; l1Good.className = 'btn primary'; l1Bad.className = 'btn'; };
@@ -714,30 +718,30 @@
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
       const s = l2Steps[l2Cur];
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(s.act, W / 2, 24);
-      l2Steps.forEach((_, idx) => { ctx.beginPath(); ctx.arc(W / 2 - 36 + idx * 24, 42, idx === l2Cur ? 5 : 3.5, 0, Math.PI * 2); ctx.fillStyle = idx < l2Cur ? '#10b981' : (idx === l2Cur ? '#2563eb' : '#cbd5e1'); ctx.fill(); });
-      const leftX = Math.max(14, W * 0.035), shelfW = Math.min(110, W * 0.19), boardW = Math.min(245, W * 0.40), boardX = (W - boardW) / 2, boardY = 82, boardH = 128, rightW = Math.min(130, W * 0.23), rightX = W - Math.max(14, W * 0.035) - rightW;
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; rr(ctx, leftX, 60, shelfW, 196, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('书架 (用完归位)', leftX + shelfW / 2, 79);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.2; rr(ctx, boardX, boardY, boardW, boardH, 14); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('案板 (每次只放 1 本书 + 1 张单)', boardX + boardW / 2, boardY + boardH + 20);
-      ctx.save(); ctx.globalAlpha = ease(l2p / 0.35); ctx.fillStyle = '#fffbeb'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; rr(ctx, boardX + 14, boardY + 14, boardW - 28, 34, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('接上步交接单：' + s.inp, boardX + boardW / 2, boardY + 35); ctx.restore();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(s.act, W / 2, 26);
+      l2Steps.forEach((_, idx) => { ctx.beginPath(); ctx.arc(W / 2 - 36 + idx * 24, 44, idx === l2Cur ? 5.5 : 3.8, 0, Math.PI * 2); ctx.fillStyle = idx < l2Cur ? '#10b981' : (idx === l2Cur ? '#2563eb' : '#cbd5e1'); ctx.fill(); });
+      const leftX = 16, shelfW = 110, boardW = 240, boardX = 144, boardY = 86, boardH = 142, rightW = 142, rightX = 402;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8; rr(ctx, leftX, 62, shelfW, 214, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('书架(用完归位)', leftX + shelfW / 2, 82);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.4; rr(ctx, boardX, boardY, boardW, boardH, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('案板 (每次 1 本书 + 1 张单)', boardX + boardW / 2, boardY + boardH + 24);
+      ctx.save(); ctx.globalAlpha = ease(l2p / 0.35); ctx.fillStyle = '#fffbeb'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8; rr(ctx, boardX + 12, boardY + 16, boardW - 24, 38, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('接交接单：' + s.inp, boardX + boardW / 2, boardY + 40); ctx.restore();
       BOOK_NAMES.forEach((name, i) => {
-        const sx = leftX + 10, sy = 90 + i * 25, bw = shelfW - 20, bh = 20; let bx = sx, by = sy, cw = bw, ch = bh;
-        if (i === s.idx) { const fp = ease(l2p / 0.45); bx = sx + (boardX + (boardW - 92) / 2 - sx) * fp; by = sy + (boardY + 66 - sy) * fp; cw = bw + (92 - bw) * fp; ch = bh + (34 - bh) * fp; }
-        else if (i === l2Prev && l2p < 0.45) { const rp = ease(l2p / 0.4); const fx = boardX + (boardW - 92) / 2, fy = boardY + 66; bx = fx + (sx - fx) * rp; by = fy + (sy - fy) * rp; cw = 92 + (bw - 92) * rp; ch = 34 + (bh - 34) * rp; }
-        ctx.fillStyle = BOOK_COLORS[i]; rr(ctx, bx, by, cw, ch, 6); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(name, bx + cw / 2, by + ch / 2 + 4);
+        const sx = leftX + 10, sy = 96 + i * 28, bw = shelfW - 20, bh = 22; let bx = sx, by = sy, cw = bw, ch = bh;
+        if (i === s.idx) { const fp = ease(l2p / 0.45); bx = sx + (boardX + (boardW - 100) / 2 - sx) * fp; by = sy + (boardY + 74 - sy) * fp; cw = bw + (100 - bw) * fp; ch = bh + (38 - bh) * fp; }
+        else if (i === l2Prev && l2p < 0.45) { const rp = ease(l2p / 0.4); const fx = boardX + (boardW - 100) / 2, fy = boardY + 74; bx = fx + (sx - fx) * rp; by = fy + (sy - fy) * rp; cw = 100 + (bw - 100) * rp; ch = 38 + (bh - 38) * rp; }
+        ctx.fillStyle = BOOK_COLORS[i]; rr(ctx, bx, by, cw, ch, 6); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(name, bx + cw / 2, by + ch / 2 + 5);
       });
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; rr(ctx, rightX, 60, rightW, 196, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('传菜口 (交接物)', rightX + rightW / 2, 79);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8; rr(ctx, rightX, 62, rightW, 214, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('传菜口 (交接物)', rightX + rightW / 2, 82);
       for (let i = 0; i <= l2Cur; i++) {
         const ap = i === l2Cur ? ease((l2p - 0.5) / 0.35) : 1; if (ap <= 0.01) continue;
         ctx.save(); ctx.globalAlpha = ap; ctx.fillStyle = i === 3 ? '#10b981' : '#f8fafc'; ctx.strokeStyle = i === 3 ? '#10b981' : (i === l2Cur ? '#2563eb' : '#cbd5e1');
-        rr(ctx, rightX + 8, 94 + i * 38, rightW - 16, 28, 7); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = i === 3 ? '#fff' : '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(l2Steps[i].out, rightX + rightW / 2, 112 + i * 38); ctx.restore();
+        rr(ctx, rightX + 8, 98 + i * 42, rightW - 16, 32, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = i === 3 ? '#fff' : '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(l2Steps[i].out, rightX + rightW / 2, 119 + i * 42); ctx.restore();
       }
-      l2Meter.textContent = `全程案板仅占 ${s.pct}%（绝不爆满）`; l2Meter.style.color = '#10b981';
+      l2Meter.textContent = `全程案板仅占 ${s.pct}%（清爽）`; l2Meter.style.color = '#10b981';
     }
     function advanceL2() { l2Prev = l2Steps[l2Cur].idx; l2Cur = (l2Cur + 1) % l2Steps.length; if (l2Cur === 0) l2Prev = -1; l2p = 0; l2Hold = 0; }
     l2Next.onclick = () => { l2Auto = false; l2AutoBtn.className = 'btn'; l2AutoBtn.textContent = '⚡ 自动连播'; advanceL2(); };
@@ -752,39 +756,39 @@
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
       if (l3Mode === 'single') {
-        const roomW = Math.min(480, W - 40), rx = (W - roomW) / 2, ry = 36, rh = 216;
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = l3t > 0.65 ? '#ef4444' : '#cbd5e1'; ctx.lineWidth = 2.2; rr(ctx, rx, ry, roomW, rh, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('同一个聊天窗口（只进不出 · 根本删不掉）', W / 2, 24);
+        const roomW = 500, rx = 30, ry = 40, rh = 232;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = l3t > 0.65 ? '#ef4444' : '#cbd5e1'; ctx.lineWidth = 2.4; rr(ctx, rx, ry, roomW, rh, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('同一个聊天窗口（只进不出 · 根本删不掉）', W / 2, 26);
         [{ txt: '第1轮：旧规则 + 系统束缚', c: '#f59e0b' }, { txt: '第2轮：已读完的去重记录（粘住了）', c: '#3b82f6' }, { txt: '第3轮：整本长文档（粘住了）', c: '#8b5cf6' }, { txt: '第4轮：大堆参考规范（粘住了）', c: '#ec4899' }, { txt: '第5轮：历史报错 + 额外嘱咐（越贴越厚）', c: '#ef4444' }].forEach((it, idx) => {
           const p = ease((l3t - idx * 0.14) / 0.25); if (p <= 0.01) return;
-          const by = ry + rh - 36 - idx * 36, cy = (ry - 20) + (by - (ry - 20)) * p;
-          ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = it.c; rr(ctx, rx + 18, cy, roomW - 36, 28, 7); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(it.txt, rx + roomW / 2, cy + 18); ctx.restore();
+          const by = ry + rh - 40 - idx * 40, cy = (ry - 20) + (by - (ry - 20)) * p;
+          ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = it.c; rr(ctx, rx + 18, cy, roomW - 36, 32, 7); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(it.txt, rx + roomW / 2, cy + 21); ctx.restore();
         });
-        if (l3t > 0.78) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('⚠ 嘴上说按需读，实际全部堆死在同一个脑子里！', W / 2, H - 14); }
-        l3Meter.textContent = `主脑残留：${Math.min(98, Math.round(15 + ease(l3t) * 83))}%（只增不减）`; l3Meter.style.color = '#ef4444';
+        if (l3t > 0.78) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('⚠ 嘴上说按需读，实际全堆死在同一脑子里！', W / 2, H - 16); }
+        l3Meter.textContent = `主脑残留：${Math.min(98, Math.round(15 + ease(l3t) * 83))}%`; l3Meter.style.color = '#ef4444';
       } else {
-        const mainW = Math.min(280, W - 40), mx = (W - mainW) / 2;
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2; rr(ctx, mx, 18, mainW, 66, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🧠 总控主脑（不读长文 · 零多余束缚）', W / 2, 42);
+        const mainW = 320, mx = 120;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; rr(ctx, mx, 16, mainW, 74, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🧠 总控主脑（不读长文 · 零束缚）', W / 2, 42);
         ['①素材OK', '②内容OK', '③校验OK'].forEach((s, i) => {
           const sp = ease((l3t - (0.24 + i * 0.26)) / 0.14); if (sp <= 0.01) return;
-          const sw = 72, sx = mx + (mainW - (sw * 3 + 12)) / 2 + i * (sw + 6);
-          ctx.save(); ctx.globalAlpha = sp; ctx.fillStyle = '#10b981'; rr(ctx, sx, 52, sw, 22, 6); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(s, sx + sw / 2, 67); ctx.restore();
+          const sw = 88, sx = mx + 18 + i * 98;
+          ctx.save(); ctx.globalAlpha = sp; ctx.fillStyle = '#10b981'; rr(ctx, sx, 54, sw, 26, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(s, sx + sw / 2, 72); ctx.restore();
         });
-        const gap = 14, rw = Math.min(170, (W - 32 - gap * 2) / 3), startX = (W - (rw * 3 + gap * 2)) / 2;
+        const gap = 14, rw = 166, startX = 17;
         [{ title: '分身 A（空房）', task: '只做素材整理', c: '#3b82f6', s: 0, e: 0.3 }, { title: '分身 B（空房）', task: '只做内容编写', c: '#8b5cf6', s: 0.3, e: 0.6 }, { title: '分身 C（空房）', task: '只跑路径校验', c: '#0ea5e9', s: 0.6, e: 0.9 }].forEach((rm, i) => {
-          const x = startX + i * (rw + gap), y = 122, h = 114, active = l3t >= rm.s && l3t < rm.e, done = l3t >= rm.e;
-          if (active || done) { ctx.strokeStyle = done ? '#10b981' : rm.c; ctx.lineWidth = 2; ctx.setLineDash(done ? [] : [4, 3]); ctx.beginPath(); ctx.moveTo(x + rw / 2, y); ctx.lineTo(W / 2, 84); ctx.stroke(); ctx.setLineDash([]); }
-          ctx.save(); ctx.globalAlpha = done ? 0.38 : (active ? 1 : 0.65); ctx.fillStyle = '#fff'; ctx.strokeStyle = active ? rm.c : '#cbd5e1'; ctx.lineWidth = active ? 2.5 : 1.5; rr(ctx, x, y, rw, h, 12); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = active ? rm.c : '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(rm.title, x + rw / 2, y + 26);
-          ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText(rm.task, x + rw / 2, y + 56);
-          ctx.fillStyle = done ? '#64748b' : (active ? rm.c : '#cbd5e1'); rr(ctx, x + 12, y + 74, rw - 24, 24, 6); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(done ? '💨 用完销毁清零' : (active ? '⚙ 专注工作中…' : '待命'), x + rw / 2, y + 90); ctx.restore();
+          const x = startX + i * (rw + gap), y = 132, h = 132, active = l3t >= rm.s && l3t < rm.e, done = l3t >= rm.e;
+          if (active || done) { ctx.strokeStyle = done ? '#10b981' : rm.c; ctx.lineWidth = 2.2; ctx.setLineDash(done ? [] : [4, 3]); ctx.beginPath(); ctx.moveTo(x + rw / 2, y); ctx.lineTo(W / 2, 90); ctx.stroke(); ctx.setLineDash([]); }
+          ctx.save(); ctx.globalAlpha = done ? 0.42 : (active ? 1 : 0.7); ctx.fillStyle = '#fff'; ctx.strokeStyle = active ? rm.c : '#cbd5e1'; ctx.lineWidth = active ? 2.6 : 1.6; rr(ctx, x, y, rw, h, 12); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = active ? rm.c : '#64748b'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(rm.title, x + rw / 2, y + 30);
+          ctx.fillStyle = '#0f172a'; ctx.font = '14px sans-serif'; ctx.fillText(rm.task, x + rw / 2, y + 66);
+          ctx.fillStyle = done ? '#64748b' : (active ? rm.c : '#cbd5e1'); rr(ctx, x + 12, y + 86, rw - 24, 30, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(done ? '💨 用完销毁清零' : (active ? '⚙ 专注工作中…' : '待命'), x + rw / 2, y + 106); ctx.restore();
         });
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✓ 真正清空案板的唯一方式：物理换空房间，干完只递一张纸！', W / 2, H - 14);
-        l3Meter.textContent = '主脑全程仅占：9%（极清爽）'; l3Meter.style.color = '#10b981';
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('✓ 真正清空案板：物理换空房间，干完只递一张纸！', W / 2, H - 16);
+        l3Meter.textContent = '主脑全程仅占：9%（清爽）'; l3Meter.style.color = '#10b981';
       }
     }
     l3Single.onclick = () => { l3Mode = 'single'; l3t = 0; l3Single.className = 'btn danger'; l3Sub.className = 'btn'; };
@@ -797,53 +801,53 @@
     const l4Tasks = [
       { name: '改写剧本创意', tag: '要理解判断', badRes: '✓ 勉强能干', okRes: '✓ 脑子最擅长', c: '#3b82f6' },
       { name: '查500条路径', tag: '要100%精准', badRes: '✕ 肉眼漏3条', okRes: '✓ 零算力0漏', c: '#10b981' },
-      { name: '点桌面下附件', tag: '要动外部软件', badRes: '✕ 没手点不动', okRes: '✓ MCP伸手点', c: '#0ea5e9' },
+      { name: '点桌面下附件', tag: '动外部软件', badRes: '✕ 没手点不动', okRes: '✓ MCP伸手点', c: '#0ea5e9' },
       { name: '严禁误删红线', tag: '永远不能忘', badRes: '✕ 聊久就忘了', okRes: '✓ 门禁硬拦', c: '#f59e0b' },
     ];
     const l4Buckets = [
-      { title: '🧠 大模型 + Skill', sub: 'Probabilistic（创意/理解）', c: '#3b82f6' },
-      { title: '⚙️ 本地代码脚本', sub: 'Deterministic（零算力精准）', c: '#10b981' },
-      { title: '🔌 MCP / CLI 插头', sub: '外部手脚（软件/浏览器）', c: '#0ea5e9' },
-      { title: '🚧 厂规 / Hook 门禁', sub: 'Hard Guardrail（自动硬拦）', c: '#f59e0b' },
+      { title: '🧠 大模型 + Skill', sub: 'Probabilistic（创意）', c: '#3b82f6' },
+      { title: '⚙️ 本地代码脚本', sub: 'Deterministic（零算力）', c: '#10b981' },
+      { title: '🔌 MCP / CLI 插头', sub: '外部手脚（软件/网页）', c: '#0ea5e9' },
+      { title: '🚧 厂规 / Hook 门禁', sub: 'Hard Guardrail（硬拦）', c: '#f59e0b' },
     ];
     function drawL4n() {
       const f = fitCanvas(c4n); if (!f) return;
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      const padX = Math.max(14, W * 0.03), leftW = Math.min(138, W * 0.25), rightW = Math.min(240, W * 0.42), leftX = padX, rightX = W - padX - rightW, startY = 34, rowH = 52, rowGap = 10;
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('日常 4 类真实任务', leftX + leftW / 2, 20); ctx.fillText(l4nMode === 'smart' ? '精准分流到 4 把武器' : '全部硬塞进 1 个脑子', rightX + rightW / 2, 20);
+      const leftX = 16, leftW = 148, rightW = 280, rightX = 264, startY = 36, rowH = 58, rowGap = 11;
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('日常 4 类真实任务', leftX + leftW / 2, 22); ctx.fillText(l4nMode === 'smart' ? '精准分流到 4 把武器' : '全部硬塞进 1 个脑子', rightX + rightW / 2, 22);
       if (l4nMode === 'smart') {
         l4Buckets.forEach((bk, i) => {
           const by = startY + i * (rowH + rowGap), arr = l4nt > 0.35 + i * 0.14;
-          ctx.fillStyle = '#fff'; ctx.strokeStyle = arr ? bk.c : '#cbd5e1'; ctx.lineWidth = arr ? 2 : 1.5; rr(ctx, rightX, by, rightW, rowH, 10); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = arr ? bk.c : '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(bk.title, rightX + 10, by + 20);
-          ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText(bk.sub, rightX + 10, by + 39);
-          if (arr) { ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(l4Tasks[i].okRes, rightX + rightW - 8, by + 20); }
+          ctx.fillStyle = '#fff'; ctx.strokeStyle = arr ? bk.c : '#cbd5e1'; ctx.lineWidth = arr ? 2.2 : 1.5; rr(ctx, rightX, by, rightW, rowH, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = arr ? bk.c : '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(bk.title, rightX + 10, by + 23);
+          ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText(bk.sub, rightX + 10, by + 44);
+          if (arr) { ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(l4Tasks[i].okRes, rightX + rightW - 10, by + 23); }
         });
       } else {
         const boxH = rowH * 4 + rowGap * 3;
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = l4nt > 0.5 ? '#ef4444' : '#cbd5e1'; ctx.lineWidth = 2.2; rr(ctx, rightX, startY, rightW, boxH, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🧠 啥都硬写进 Skill / 让AI硬扛', rightX + rightW / 2, startY + 26);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = l4nt > 0.5 ? '#ef4444' : '#cbd5e1'; ctx.lineWidth = 2.4; rr(ctx, rightX, startY, rightW, boxH, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🧠 啥都硬塞给 AI 硬扛', rightX + rightW / 2, startY + 28);
         l4Tasks.forEach((tk, i) => {
           if (l4nt <= 0.3 + i * 0.14) return;
-          const ry = startY + 42 + i * 46, isBad = i > 0;
-          ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = isBad ? '#ef4444' : '#10b981'; ctx.lineWidth = 1.5; rr(ctx, rightX + 12, ry, rightW - 24, 36, 8); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(tk.name, rightX + 20, ry + 22);
-          ctx.fillStyle = isBad ? '#ef4444' : '#10b981'; ctx.textAlign = 'right'; ctx.fillText(tk.badRes, rightX + rightW - 20, ry + 22);
+          const ry = startY + 46 + i * 52, isBad = i > 0;
+          ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = isBad ? '#ef4444' : '#10b981'; ctx.lineWidth = 1.6; rr(ctx, rightX + 12, ry, rightW - 24, 42, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(tk.name, rightX + 20, ry + 26);
+          ctx.fillStyle = isBad ? '#ef4444' : '#10b981'; ctx.textAlign = 'right'; ctx.fillText(tk.badRes, rightX + rightW - 20, ry + 26);
         });
       }
       l4Tasks.forEach((tk, i) => {
         const ty = startY + i * (rowH + rowGap);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; rr(ctx, leftX, ty, leftW, rowH, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(tk.name, leftX + leftW / 2, ty + 21);
-        ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText(tk.tag, leftX + leftW / 2, ty + 40);
-        const sx = leftX + leftW, sy = ty + rowH / 2, ex = rightX, ey = l4nMode === 'smart' ? startY + i * (rowH + rowGap) + rowH / 2 : startY + 60 + i * 46;
-        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.bezierCurveTo((sx+ex)/2, sy, (sx+ex)/2, ey, ex, ey); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6; rr(ctx, leftX, ty, leftW, rowH, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(tk.name, leftX + leftW / 2, ty + 24);
+        ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText(tk.tag, leftX + leftW / 2, ty + 45);
+        const sx = leftX + leftW, sy = ty + rowH / 2, ex = rightX, ey = l4nMode === 'smart' ? startY + i * (rowH + rowGap) + rowH / 2 : startY + 67 + i * 52;
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.bezierCurveTo((sx+ex)/2, sy, (sx+ex)/2, ey, ex, ey); ctx.stroke();
         const p = ease((l4nt - i * 0.14) / 0.38);
-        if (p > 0.01 && p < 1) { const u = 1 - p, cx = (sx + ex) / 2; ctx.fillStyle = l4nMode === 'smart' ? tk.c : '#ef4444'; ctx.beginPath(); ctx.arc(u*u*u*sx + 3*u*u*p*cx + 3*u*p*p*cx + p*p*p*ex, u*u*u*sy + 3*u*u*p*sy + 3*u*p*p*ey + p*p*p*ey, 6.5, 0, Math.PI * 2); ctx.fill(); }
+        if (p > 0.01 && p < 1) { const u = 1 - p, cx = (sx + ex) / 2; ctx.fillStyle = l4nMode === 'smart' ? tk.c : '#ef4444'; ctx.beginPath(); ctx.arc(u*u*u*sx + 3*u*u*p*cx + 3*u*p*p*cx + p*p*p*ex, u*u*u*sy + 3*u*u*p*sy + 3*u*p*p*ey + p*p*p*ey, 7, 0, Math.PI * 2); ctx.fill(); }
       });
-      l4nMeter.textContent = l4nMode === 'smart' ? '精准分诊：4/4 全稳（绝不瞎写 Skill）' : '一锅炖翻车：仅 1/4 靠谱，3/4 报错/漏检';
+      l4nMeter.textContent = l4nMode === 'smart' ? '4/4 全稳（精准分诊）' : '翻车：仅 1/4 靠谱';
       l4nMeter.style.color = l4nMode === 'smart' ? '#10b981' : '#ef4444';
     }
     l4nAll.onclick = () => { l4nMode = 'all'; l4nt = 0; l4nAll.className = 'btn danger'; l4nSmart.className = 'btn'; };
@@ -857,43 +861,43 @@
       const f = fitCanvas(c5n); if (!f) return;
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      const pad = Math.max(14, W * 0.035), colW = Math.min(180, (W - pad * 2 - 28) / 3), c1X = pad, c2X = (W - colW) / 2, c3X = W - pad - colW;
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; rr(ctx, c1X, 46, colW, 180, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('① 你的指令', c1X + colW / 2, 68);
-      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = l5nMode === 'nag' ? '#f59e0b' : '#2563eb'; rr(ctx, c1X + 10, 82, colW - 20, 62, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif';
-      if (l5nMode === 'nag') { ctx.fillText('“请用低算力脚本', c1X + colW / 2, 108); ctx.fillText('检查一下资料”', c1X + colW / 2, 128); }
-      else { ctx.fillText('调用 Skill：', c1X + colW / 2, 106); ctx.fillStyle = '#2563eb'; ctx.fillText('check-assets', c1X + colW / 2, 128); }
-      ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText(l5nMode === 'nag' ? '(只有口头叮嘱)' : '(自带 scripts/ 扫码枪)', c1X + colW / 2, 174); ctx.fillText(l5nMode === 'nag' ? '手里空空如也' : '拿起来就能“嘀”', c1X + colW / 2, 196);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l5nMode === 'nag' ? (l5nt > 0.45 ? '#ef4444' : '#cbd5e1') : (l5nt > 0.35 ? '#10b981' : '#cbd5e1'); ctx.lineWidth = 2; rr(ctx, c2X, 46, colW, 180, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('② AI 实际干法', c2X + colW / 2, 68);
+      const colW = 166, c1X = 16, c2X = 197, c3X = 378;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.6; rr(ctx, c1X, 40, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('① 你的指令', c1X + colW / 2, 64);
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = l5nMode === 'nag' ? '#f59e0b' : '#2563eb'; rr(ctx, c1X + 10, 80, colW - 20, 70, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13.5px sans-serif';
+      if (l5nMode === 'nag') { ctx.fillText('“请用低算力脚本', c1X + colW / 2, 108); ctx.fillText('检查一下资料”', c1X + colW / 2, 132); }
+      else { ctx.fillText('调用 Skill：', c1X + colW / 2, 108); ctx.fillStyle = '#2563eb'; ctx.fillText('check-assets', c1X + colW / 2, 132); }
+      ctx.fillStyle = '#64748b'; ctx.font = '13px sans-serif'; ctx.fillText(l5nMode === 'nag' ? '(只有口头叮嘱)' : '(自带 scripts/)', c1X + colW / 2, 184); ctx.fillText(l5nMode === 'nag' ? '手里空空如也' : '拿起来就能“嘀”', c1X + colW / 2, 210);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l5nMode === 'nag' ? (l5nt > 0.45 ? '#ef4444' : '#cbd5e1') : (l5nt > 0.35 ? '#10b981' : '#cbd5e1'); ctx.lineWidth = 2.2; rr(ctx, c2X, 40, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('② AI 实际干法', c2X + colW / 2, 64);
       if (l5nMode === 'nag') {
-        const sp = ease((l5nt - 0.15) / 0.65); ctx.fillStyle = '#0f172a'; ctx.fillText('嘴上：好的！', c2X + colW / 2, 94);
-        if (l5nt > 0.28) { ctx.fillStyle = '#ef4444'; ctx.fillText('实际：懒得写脚本…', c2X + colW / 2, 114); ctx.fillText('直接肉眼硬读全文！', c2X + colW / 2, 134); }
-        for (let i = 0; i < 4; i++) { ctx.fillStyle = '#cbd5e1'; ctx.fillRect(c2X + 18, 152 + i * 14, colW - 36, 6); }
-        if (sp > 0 && sp < 1) { ctx.fillStyle = '#ef4444'; ctx.fillRect(c2X + 14, 150 + sp * 48, colW - 28, 3); }
-        ctx.fillStyle = '#ef4444'; ctx.fillText('🔥 狂烧 Token + 慢', c2X + colW / 2, 215);
+        const sp = ease((l5nt - 0.15) / 0.65); ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('嘴上：好的！', c2X + colW / 2, 96);
+        if (l5nt > 0.28) { ctx.fillStyle = '#ef4444'; ctx.fillText('实际：懒得写脚本', c2X + colW / 2, 120); ctx.fillText('直接肉眼硬读！', c2X + colW / 2, 144); }
+        for (let i = 0; i < 4; i++) { ctx.fillStyle = '#cbd5e1'; ctx.fillRect(c2X + 18, 160 + i * 14, colW - 36, 7); }
+        if (sp > 0 && sp < 1) { ctx.fillStyle = '#ef4444'; ctx.fillRect(c2X + 14, 158 + sp * 48, colW - 28, 3.5); }
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('🔥 狂烧 Token + 慢', c2X + colW / 2, 230);
       } else {
-        const lp = ease((l5nt - 0.18) / 0.25); ctx.fillStyle = '#10b981'; ctx.fillText('禁肉眼！直跑脚本', c2X + colW / 2, 94);
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c2X + 14, 108, colW - 28, 30, 6); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px monospace'; ctx.fillText('scripts/check.py', c2X + colW / 2, 127);
-        for (let i = 0; i < 12; i++) { ctx.fillStyle = '#0f172a'; ctx.fillRect(c2X + 26 + i * ((colW - 52) / 12), 152, i % 3 === 0 ? 3 : 1.5, 28); }
-        if (lp > 0.05) { ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3; const lx = c2X + 20 + lp * (colW - 40); ctx.beginPath(); ctx.moveTo(lx, 148); ctx.lineTo(lx, 184); ctx.stroke(); }
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('⚡ 0.2秒 · 零算力扫完', c2X + colW / 2, 215);
+        const lp = ease((l5nt - 0.18) / 0.25); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('禁肉眼！直跑脚本', c2X + colW / 2, 96);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c2X + 10, 110, colW - 20, 34, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px monospace'; ctx.fillText('scripts/check.py', c2X + colW / 2, 132);
+        for (let i = 0; i < 12; i++) { ctx.fillStyle = '#0f172a'; ctx.fillRect(c2X + 22 + i * 10.5, 160, i % 3 === 0 ? 3.5 : 1.8, 34); }
+        if (lp > 0.05) { ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3.5; const lx = c2X + 18 + lp * (colW - 36); ctx.beginPath(); ctx.moveTo(lx, 154); ctx.lineTo(lx, 198); ctx.stroke(); }
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('⚡ 0.2秒 零算力', c2X + colW / 2, 230);
       }
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l5nt > 0.65 ? (l5nMode === 'nag' ? '#ef4444' : '#10b981') : '#cbd5e1'; ctx.lineWidth = 2; rr(ctx, c3X, 46, colW, 180, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('③ 交付给你的考卷', c3X + colW / 2, 68);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l5nt > 0.65 ? (l5nMode === 'nag' ? '#ef4444' : '#10b981') : '#cbd5e1'; ctx.lineWidth = 2.2; rr(ctx, c3X, 40, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('③ 交付考卷', c3X + colW / 2, 64);
       const rp = ease((l5nt - 0.55) / 0.3);
       if (rp > 0.01) {
         ctx.save(); ctx.globalAlpha = rp;
-        if (l5nMode === 'nag') { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('“我都仔细核对过啦”', c3X + colW / 2, 108); ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('（全靠嘴说 · 没证据）', c3X + colW / 2, 130); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✕ 藏着旧名没发现', c3X + colW / 2, 166); ctx.fillText('✕ 下次还得重新叮嘱', c3X + colW / 2, 188); }
-        else { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c3X + 10, 84, colW - 20, 92, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left'; ctx.fillText('old_names : 0  ✓', c3X + 18, 108); ctx.fillText('missing   : 0  ✓', c3X + 18, 130); ctx.fillText('paths_ok  : 524✓', c3X + 18, 152); ctx.fillText('exit_code : 0  ✓', c3X + 18, 170); ctx.textAlign = 'center'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 铁证如山 · 跨机复用', c3X + colW / 2, 204); }
+        if (l5nMode === 'nag') { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('“我都核对过啦”', c3X + colW / 2, 108); ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText('（全靠嘴说没证据）', c3X + colW / 2, 134); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✕ 漏掉旧名没发现', c3X + colW / 2, 178); ctx.fillText('✕ 下次还得再叮嘱', c3X + colW / 2, 206); }
+        else { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c3X + 10, 82, colW - 20, 108, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12.5px monospace'; ctx.textAlign = 'left'; ctx.fillText('old_names: 0 ✓', c3X + 18, 108); ctx.fillText('missing  : 0 ✓', c3X + 18, 132); ctx.fillText('paths_ok :524✓', c3X + 18, 156); ctx.fillText('exit_code: 0 ✓', c3X + 18, 178); ctx.textAlign = 'center'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✓ 铁证·跨机复用', c3X + colW / 2, 220); }
         ctx.restore();
       }
-      ctx.strokeStyle = l5nMode === 'nag' ? '#f59e0b' : '#10b981'; ctx.lineWidth = 2; [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 136); ctx.lineTo(x2 - 4, 136); ctx.stroke(); });
-      ctx.fillStyle = l5nMode === 'nag' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(l5nMode === 'nag' ? '痛点真相：没给 AI 递现成工具，它天生就会偷懒切回“肉眼硬算”！' : '破局真相：把脚本封进 Skill 自带工具箱 + 只认机器 JSON 考卷，AI 永远偷不了懒！', W / 2, H - 22);
-      l5nMeter.textContent = l5nMode === 'nag' ? '现状：口头喊破嗓子，还是大模型硬算' : '正解：现成脚本直跑，零算力吐考卷'; l5nMeter.style.color = l5nMode === 'nag' ? '#ef4444' : '#10b981';
+      ctx.strokeStyle = l5nMode === 'nag' ? '#f59e0b' : '#10b981'; ctx.lineWidth = 2.4; [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 142); ctx.lineTo(x2 - 4, 142); ctx.stroke(); });
+      ctx.fillStyle = l5nMode === 'nag' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l5nMode === 'nag' ? '没递现成工具，AI 天生就会偷懒切回肉眼硬算！' : '把脚本封进 Skill + 只认机器 JSON 考卷，AI 永远偷不了懒！', W / 2, H - 22);
+      l5nMeter.textContent = l5nMode === 'nag' ? '现状：还是大模型硬算' : '正解：零算力直吐考卷'; l5nMeter.style.color = l5nMode === 'nag' ? '#ef4444' : '#10b981';
     }
     l5nNag.onclick = () => { l5nMode = 'nag'; l5nt = 0; l5nNag.className = 'btn danger'; l5nGun.className = 'btn'; };
     l5nGun.onclick = () => { l5nMode = 'gun'; l5nt = 0; l5nGun.className = 'btn primary'; l5nNag.className = 'btn'; };
@@ -906,40 +910,40 @@
       const f = fitCanvas(c6n); if (!f) return;
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      const pad = Math.max(16, W * 0.04), bossW = Math.min(165, W * 0.27), aiW = Math.min(165, W * 0.27), midW = Math.max(120, W - pad * 2 - bossW - aiW - 24), bossX = pad, midX = bossX + bossW + 12, aiX = W - pad - aiW;
-      let pt = '第 1 幕：AI 习惯性偷懒，想靠嘴糊弄交差…', pc = '#f59e0b';
-      if (l6nt >= 0.30 && l6nt < 0.55) { pt = '第 2 幕：你不用懂代码，只管盖“打回”印章！'; pc = '#ef4444'; }
-      else if (l6nt >= 0.55 && l6nt < 0.80) { pt = '第 3 幕：AI 被逼乖乖写好脚本、存进工具箱并运行！'; pc = '#2563eb'; }
-      else if (l6nt >= 0.80) { pt = '第 4 幕：你验完数字放行，以后永远零代码一键复用！'; pc = '#10b981'; }
-      ctx.fillStyle = pc; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(pt, W / 2, 24);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l6nt >= 0.80 ? '#10b981' : (l6nt >= 0.30 && l6nt < 0.55 ? '#ef4444' : '#2563eb'); ctx.lineWidth = 2; rr(ctx, bossX, 46, bossW, 198, 14); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('👑 你（零代码老板）', bossX + bossW / 2, 74);
-      ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('一行代码都不用学', bossX + bossW / 2, 95);
-      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, bossX + 10, 112, bossW - 20, 48, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('招式 1：下单说', bossX + bossW / 2, 131); ctx.fillStyle = '#2563eb'; ctx.fillText('“存成现成脚本”', bossX + bossW / 2, 150);
-      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = l6nt >= 0.30 && l6nt < 0.55 ? '#ef4444' : '#cbd5e1'; rr(ctx, bossX + 10, 170, bossW - 20, 56, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.fillText('招式 2：验收只问', bossX + bossW / 2, 189); ctx.fillStyle = '#ef4444'; ctx.fillText('“脚本在哪？', bossX + bossW / 2, 206); ctx.fillText('机器数字贴出来”', bossX + bossW / 2, 221);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l6nt >= 0.55 ? '#10b981' : '#cbd5e1'; ctx.lineWidth = 2; rr(ctx, aiX, 46, aiW, 198, 14); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('🤖 AI 程序员', aiX + aiW / 2, 74);
-      ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('写代码本来就是我的活', aiX + aiW / 2, 95);
-      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, aiX + 10, 114, aiW - 20, 112, 8); ctx.fill(); ctx.stroke();
-      ctx.font = 'bold 12px sans-serif';
-      if (l6nt < 0.30) { ctx.fillStyle = '#f59e0b'; ctx.fillText('偷懒模式：', aiX + aiW / 2, 142); ctx.fillStyle = '#0f172a'; ctx.fillText('“我都肉眼看过了，', aiX + aiW / 2, 166); ctx.fillText('放心绝对没问题！”', aiX + aiW / 2, 186); }
-      else if (l6nt < 0.55) { ctx.fillStyle = '#ef4444'; ctx.fillText('被抓现行！💦', aiX + aiW / 2, 148); ctx.fillStyle = '#0f172a'; ctx.fillText('拿不出脚本路径…', aiX + aiW / 2, 174); ctx.fillText('立刻老实写代码！', aiX + aiW / 2, 196); }
-      else { ctx.fillStyle = '#10b981'; ctx.fillText('⚙ 已落盘真实工具：', aiX + aiW / 2, 138); ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px monospace'; ctx.fillText('scripts/check.py', aiX + aiW / 2, 162); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('old_names: 0 ✓', aiX + aiW / 2, 186); ctx.fillText('missing  : 0 ✓', aiX + aiW / 2, 206); }
-      const midCy = 145;
+      const bossX = 16, bossW = 162, midX = 190, midW = 180, aiX = 382, aiW = 162;
+      let pt = '第 1 幕：AI 习惯偷懒，想靠嘴糊弄交差…', pc = '#f59e0b';
+      if (l6nt >= 0.30 && l6nt < 0.55) { pt = '第 2 幕：你不懂代码，只管盖“打回”印章！'; pc = '#ef4444'; }
+      else if (l6nt >= 0.55 && l6nt < 0.80) { pt = '第 3 幕：AI 乖乖写好脚本、存工具箱并运行！'; pc = '#2563eb'; }
+      else if (l6nt >= 0.80) { pt = '第 4 幕：你验完数字放行，以后零代码一键复用！'; pc = '#10b981'; }
+      ctx.fillStyle = pc; ctx.font = 'bold 14.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(pt, W / 2, 26);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l6nt >= 0.80 ? '#10b981' : (l6nt >= 0.30 && l6nt < 0.55 ? '#ef4444' : '#2563eb'); ctx.lineWidth = 2.2; rr(ctx, bossX, 46, bossW, 214, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14.5px sans-serif'; ctx.fillText('👑 零代码老板', bossX + bossW / 2, 74);
+      ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText('一行代码都不用学', bossX + bossW / 2, 96);
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, bossX + 10, 114, bossW - 20, 56, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('招式 1：下单说', bossX + bossW / 2, 136); ctx.fillStyle = '#2563eb'; ctx.fillText('“存成现成脚本”', bossX + bossW / 2, 158);
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = l6nt >= 0.30 && l6nt < 0.55 ? '#ef4444' : '#cbd5e1'; rr(ctx, bossX + 10, 180, bossW - 20, 66, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.fillText('招式 2：验收问', bossX + bossW / 2, 200); ctx.fillStyle = '#ef4444'; ctx.fillText('“脚本在哪？', bossX + bossW / 2, 220); ctx.fillText('机器数字贴出来”', bossX + bossW / 2, 238);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l6nt >= 0.55 ? '#10b981' : '#cbd5e1'; ctx.lineWidth = 2.2; rr(ctx, aiX, 46, aiW, 214, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14.5px sans-serif'; ctx.fillText('🤖 AI 程序员', aiX + aiW / 2, 74);
+      ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText('写代码本来是我活', aiX + aiW / 2, 96);
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, aiX + 10, 114, aiW - 20, 132, 8); ctx.fill(); ctx.stroke();
+      ctx.font = 'bold 13px sans-serif';
+      if (l6nt < 0.30) { ctx.fillStyle = '#f59e0b'; ctx.fillText('偷懒模式：', aiX + aiW / 2, 148); ctx.fillStyle = '#0f172a'; ctx.fillText('“我都肉眼看过了', aiX + aiW / 2, 176); ctx.fillText('绝对没问题！”', aiX + aiW / 2, 200); }
+      else if (l6nt < 0.55) { ctx.fillStyle = '#ef4444'; ctx.fillText('被抓现行！💦', aiX + aiW / 2, 152); ctx.fillStyle = '#0f172a'; ctx.fillText('拿不出脚本路径…', aiX + aiW / 2, 182); ctx.fillText('立刻老实写代码！', aiX + aiW / 2, 208); }
+      else { ctx.fillStyle = '#10b981'; ctx.fillText('⚙ 已落盘工具：', aiX + aiW / 2, 142); ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12.5px monospace'; ctx.fillText('scripts/check.py', aiX + aiW / 2, 170); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('old_names: 0 ✓', aiX + aiW / 2, 200); ctx.fillText('missing  : 0 ✓', aiX + aiW / 2, 224); }
+      const midCy = 152;
       if (l6nt < 0.55) {
         const cx = (aiX - 10) + ((midX + midW / 2) - (aiX - 10)) * ease(l6nt / 0.25);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8; rr(ctx, cx - 56, midCy - 30, 112, 60, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('口头保证书', cx, midCy - 6); ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('“大概没问题”', cx, midCy + 14);
-        if (l6nt >= 0.30) { const sp = ease((l6nt - 0.30) / 0.14); ctx.save(); ctx.translate(cx, midCy); ctx.rotate(-0.18); ctx.scale(1.6 - 0.6 * sp, 1.6 - 0.6 * sp); ctx.globalAlpha = sp; ctx.strokeStyle = '#ef4444'; ctx.fillStyle = '#fff'; ctx.lineWidth = 2.5; rr(ctx, -52, -18, 104, 36, 6); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✕ 打回重做！', 0, 5); ctx.restore(); }
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; rr(ctx, cx - 64, midCy - 34, 128, 68, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('口头保证书', cx, midCy - 8); ctx.fillStyle = '#64748b'; ctx.font = '13px sans-serif'; ctx.fillText('“大概没问题”', cx, midCy + 16);
+        if (l6nt >= 0.30) { const sp = ease((l6nt - 0.30) / 0.14); ctx.save(); ctx.translate(cx, midCy); ctx.rotate(-0.18); ctx.scale(1.6 - 0.6 * sp, 1.6 - 0.6 * sp); ctx.globalAlpha = sp; ctx.strokeStyle = '#ef4444'; ctx.fillStyle = '#fff'; ctx.lineWidth = 2.8; rr(ctx, -58, -20, 116, 40, 6); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 15px sans-serif'; ctx.fillText('✕ 打回重做！', 0, 6); ctx.restore(); }
       } else {
         const cx = (aiX - 10) + ((midX + midW / 2) - (aiX - 10)) * ease((l6nt - 0.55) / 0.22);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; rr(ctx, cx - 60, midCy - 34, 120, 68, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px monospace'; ctx.fillText('scripts/check.py', cx, midCy - 10); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('0 残留 · 100% ✓', cx, midCy + 14);
-        if (l6nt >= 0.80) { ctx.save(); ctx.globalAlpha = ease((l6nt - 0.80) / 0.14); ctx.fillStyle = '#10b981'; rr(ctx, midX + midW / 2 - 54, midCy + 42, 108, 28, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 验收通过！', midX + midW / 2, midCy + 60); ctx.restore(); }
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2; rr(ctx, cx - 68, midCy - 36, 136, 72, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12.5px monospace'; ctx.fillText('scripts/check.py', cx, midCy - 10); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('0 残留 · 100% ✓', cx, midCy + 18);
+        if (l6nt >= 0.80) { ctx.save(); ctx.globalAlpha = ease((l6nt - 0.80) / 0.14); ctx.fillStyle = '#10b981'; rr(ctx, midX + midW / 2 - 60, midCy + 46, 120, 32, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('✓ 验收通过！', midX + midW / 2, midCy + 67); ctx.restore(); }
       }
-      ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('你不需要学会写代码——你只需要“不见脚本路径与机器数字，就不点通过”！', W / 2, H - 18);
+      ctx.fillStyle = '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('不见脚本路径与机器数字，就不点通过！', W / 2, H - 18);
       l6nMeter.textContent = l6nt >= 0.80 ? '✓ 已治服偷懒 AI' : '演示进行中…'; l6nMeter.style.color = l6nt >= 0.80 ? '#10b981' : '#2563eb';
     }
     document.getElementById('l6n-play').onclick = () => { l6nt = 0; };
@@ -952,42 +956,42 @@
       const f = fitCanvas(c7n); if (!f) return;
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      const pad = Math.max(14, W * 0.035), colW = Math.min(180, (W - pad * 2 - 28) / 3), c1X = pad, c2X = (W - colW) / 2, c3X = W - pad - colW;
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('防骗绝招：不看代码，偷偷在文件里故意塞 1 颗假雷 💣 再让它扫！', W / 2, 24);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; rr(ctx, c1X, 46, colW, 184, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('① 你偷偷埋 1 颗雷', c1X + colW / 2, 68);
-      ['文档A.md  ✓', '图片B.png ✓', '💣 故意塞个错词', '音频C.wav ✓'].forEach((fn, i) => {
-        const fy = 84 + i * 32, isB = i === 2; ctx.save(); ctx.globalAlpha = isB ? ease(l7nt / 0.25) : 1;
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = isB ? '#ef4444' : '#cbd5e1'; ctx.lineWidth = isB ? 1.8 : 1; rr(ctx, c1X + 10, fy, colW - 20, 24, 6); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = isB ? '#ef4444' : '#0f172a'; ctx.font = isB ? 'bold 12px sans-serif' : '12px sans-serif'; ctx.fillText(fn, c1X + colW / 2, fy + 16); ctx.restore();
+      const colW = 166, c1X = 16, c2X = 197, c3X = 378;
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('不看代码！偷偷故意塞 1 颗假雷 💣 再让脚本扫', W / 2, 26);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.2; rr(ctx, c1X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('① 偷偷埋 1 颗雷', c1X + colW / 2, 70);
+      ['文档A.md ✓', '图片B.png ✓', '💣 故意改错1词', '音频C.wav ✓'].forEach((fn, i) => {
+        const fy = 88 + i * 36, isB = i === 2; ctx.save(); ctx.globalAlpha = isB ? ease(l7nt / 0.25) : 1;
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = isB ? '#ef4444' : '#cbd5e1'; ctx.lineWidth = isB ? 2 : 1.2; rr(ctx, c1X + 10, fy, colW - 20, 28, 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isB ? '#ef4444' : '#0f172a'; ctx.font = isB ? 'bold 13px sans-serif' : '13px sans-serif'; ctx.fillText(fn, c1X + colW / 2, fy + 19); ctx.restore();
       });
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2; rr(ctx, c2X, 46, colW, 184, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('② 跑 AI 写的验收脚本', c2X + colW / 2, 68);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.2; rr(ctx, c2X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('② 跑 AI 验收脚本', c2X + colW / 2, 70);
       const sp = ease((l7nt - 0.25) / 0.35);
       if (l7nMode === 'fake') {
-        ctx.fillStyle = '#ef4444'; ctx.fillText('作弊脚本（先写答案）', c2X + colW / 2, 96);
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#ef4444'; rr(ctx, c2X + 12, 112, colW - 24, 56, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px monospace'; ctx.fillText('print("PASS")', c2X + colW / 2, 136);
-        ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('（压根没真扫文件）', c2X + colW / 2, 156);
-        if (l7nt > 0.55) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('居然报：0 错误通过！', c2X + colW / 2, 204); }
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('作弊脚本(先写答案)', c2X + colW / 2, 102);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#ef4444'; rr(ctx, c2X + 10, 120, colW - 20, 62, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px monospace'; ctx.fillText('print("PASS")', c2X + colW / 2, 146);
+        ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText('（压根没真扫文件）', c2X + colW / 2, 170);
+        if (l7nt > 0.55) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('居然报：0 错误！', c2X + colW / 2, 224); }
       } else {
-        ctx.fillStyle = '#10b981'; ctx.fillText('真干活脚本（逐行扫）', c2X + colW / 2, 96);
-        for (let i = 0; i < 4; i++) { const hit = i === 2 && sp > 0.65; ctx.fillStyle = hit ? '#ef4444' : '#cbd5e1'; ctx.fillRect(c2X + 18, 116 + i * 18, colW - 36, 8); if (hit) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('🚨 滴滴！抓到雷！', c2X + colW / 2, 204); } }
-        if (sp > 0.02 && sp < 0.72) { ctx.fillStyle = '#2563eb'; ctx.fillRect(c2X + 14, 114 + sp * 68, colW - 28, 3); }
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('真脚本(逐行扫描)', c2X + colW / 2, 102);
+        for (let i = 0; i < 4; i++) { const hit = i === 2 && sp > 0.65; ctx.fillStyle = hit ? '#ef4444' : '#cbd5e1'; ctx.fillRect(c2X + 18, 124 + i * 20, colW - 36, 9); if (hit) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('🚨 滴滴！抓到雷！', c2X + colW / 2, 224); } }
+        if (sp > 0.02 && sp < 0.72) { ctx.fillStyle = '#2563eb'; ctx.fillRect(c2X + 14, 122 + sp * 74, colW - 28, 3.5); }
       }
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l7nt > 0.65 ? (l7nMode === 'fake' ? '#ef4444' : '#10b981') : '#cbd5e1'; ctx.lineWidth = 2; rr(ctx, c3X, 46, colW, 184, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('③ 你 3 秒识破真假', c3X + colW / 2, 68);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l7nt > 0.65 ? (l7nMode === 'fake' ? '#ef4444' : '#10b981') : '#cbd5e1'; ctx.lineWidth = 2.2; rr(ctx, c3X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('③ 3 秒识破真假', c3X + colW / 2, 70);
       const vp = ease((l7nt - 0.62) / 0.25);
       if (vp > 0.01) {
-        ctx.save(); ctx.globalAlpha = vp; ctx.fillStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.beginPath(); ctx.arc(c3X + colW / 2, 116, 22, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 19px sans-serif'; ctx.fillText(l7nMode === 'fake' ? '💣' : '✓', c3X + colW / 2, 123);
-        ctx.fillStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(l7nMode === 'fake' ? '骗子抓现行！' : '验明正身·真有用！', c3X + colW / 2, 162);
-        ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText(l7nMode === 'fake' ? '我明明故意改错了' : '精准报出我埋的雷', c3X + colW / 2, 184); ctx.fillText(l7nMode === 'fake' ? '你居然还报通过？！' : '撤雷再扫变绿才过！', c3X + colW / 2, 204); ctx.restore();
+        ctx.save(); ctx.globalAlpha = vp; ctx.fillStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.beginPath(); ctx.arc(c3X + colW / 2, 124, 24, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 21px sans-serif'; ctx.fillText(l7nMode === 'fake' ? '💣' : '✓', c3X + colW / 2, 132);
+        ctx.fillStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14.5px sans-serif'; ctx.fillText(l7nMode === 'fake' ? '骗子抓现行！' : '验明正身·真有用', c3X + colW / 2, 176);
+        ctx.fillStyle = '#0f172a'; ctx.font = '13px sans-serif'; ctx.fillText(l7nMode === 'fake' ? '明明故意改错了' : '精准报出埋的雷', c3X + colW / 2, 202); ctx.fillText(l7nMode === 'fake' ? '居然还报通过？！' : '撤雷变绿才放行！', c3X + colW / 2, 226); ctx.restore();
       }
-      ctx.strokeStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2; [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 138); ctx.lineTo(x2 - 4, 138); ctx.stroke(); });
-      ctx.fillStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(l7nMode === 'fake' ? '就算完全不懂数学/代码，故意塞一道错题进去，假考官立刻原形毕露！' : '记住：只有“故意塞错能抓红、改回正确才变绿”的脚本，才是真铁证！', W / 2, H - 18);
-      l7nMeter.textContent = l7nMode === 'fake' ? '💣 假脚本连雷都没发现→当场揭穿' : '🛡️ 精准抓住假雷→确认真有用'; l7nMeter.style.color = l7nMode === 'fake' ? '#ef4444' : '#10b981';
+      ctx.strokeStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.4; [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 148); ctx.lineTo(x2 - 4, 148); ctx.stroke(); });
+      ctx.fillStyle = l7nMode === 'fake' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(l7nMode === 'fake' ? '塞一道错题进去，作弊假考官立刻原形毕露！' : '能抓红雷、改回变绿的脚本，才是 100% 真铁证！', W / 2, H - 18);
+      l7nMeter.textContent = l7nMode === 'fake' ? '💣 当场揭穿假脚本' : '🛡️ 确认真干活脚本'; l7nMeter.style.color = l7nMode === 'fake' ? '#ef4444' : '#10b981';
     }
     l7nFake.onclick = () => { l7nMode = 'fake'; l7nt = 0; l7nFake.className = 'btn danger'; l7nReal.className = 'btn'; };
     l7nReal.onclick = () => { l7nMode = 'real'; l7nt = 0; l7nReal.className = 'btn primary'; l7nFake.className = 'btn'; };
@@ -1000,35 +1004,34 @@
       const f = fitCanvas(c8n); if (!f) return;
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      const pad = Math.max(14, W * 0.035);
       if (l8nMode === 'nice') {
-        const wBox = Math.min(500, W - pad * 2), bx = (W - wBox) / 2;
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('AI 不是串通，而是天生爱当“老好人”（Sycophancy 迎合敷衍）', W / 2, 24);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8; rr(ctx, bx, 42, wBox, 52, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('你客气地问新 AI：“帮我看看上面那份脚本写得好不好？”', W / 2, 72);
+        const wBox = 516, bx = 22;
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('AI 不是串通，而是天生爱当“老好人”（Sycophancy）', W / 2, 26);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; rr(ctx, bx, 46, wBox, 56, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('你客气问新 AI：“帮我看看脚本写得好不好？”', W / 2, 79);
         const p1 = ease((l8nt - 0.18) / 0.3);
-        if (p1 > 0.01) { ctx.save(); ctx.globalAlpha = p1; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; rr(ctx, bx, 114, wBox, 72, 12); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('😊 老好人新 AI（敷衍模式）：“写得真棒！结构非常清晰，没问题！”', W / 2, 144); ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('（根本没往深处查，顺着你的语气直接夸过关）', W / 2, 168); ctx.restore(); }
+        if (p1 > 0.01) { ctx.save(); ctx.globalAlpha = p1; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.2; rr(ctx, bx, 120, wBox, 78, 12); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14.5px sans-serif'; ctx.fillText('😊 老好人新 AI：“写得真棒！结构清晰，没问题！”', W / 2, 152); ctx.fillStyle = '#64748b'; ctx.font = '13px sans-serif'; ctx.fillText('（没往深处查，顺着你的语气直接夸过关）', W / 2, 180); ctx.restore(); }
         const p2 = ease((l8nt - 0.55) / 0.3);
-        if (p2 > 0.01) { ctx.save(); ctx.globalAlpha = p2; ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#ef4444'; rr(ctx, bx + 24, 204, wBox - 48, 42, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('🐛 藏在里面的 2 个大漏洞：“哈哈，又蒙混过关啦！”', W / 2, 229); ctx.restore(); }
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('结论：客气问“好不好”，换 10 个新对话都会一起当老好人！', W / 2, H - 16);
-        l8nMeter.textContent = '风险：老好人敷衍（漏查）'; l8nMeter.style.color = '#ef4444';
+        if (p2 > 0.01) { ctx.save(); ctx.globalAlpha = p2; ctx.fillStyle = '#fef2f2'; ctx.strokeStyle = '#ef4444'; rr(ctx, bx + 20, 216, wBox - 40, 48, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('🐛 藏在里面的 2 个漏洞：“哈哈又蒙混过关啦！”', W / 2, 246); ctx.restore(); }
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('客气问“好不好”，换 10 个新对话都会一起敷衍！', W / 2, H - 16);
+        l8nMeter.textContent = '风险：老好人敷衍漏查'; l8nMeter.style.color = '#ef4444';
       } else {
-        const gap = 14, cw = Math.min(265, (W - pad * 2 - gap) / 2), sx = (W - (cw * 2 + gap)) / 2, rx = sx + cw + gap;
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('破局双绝杀：不用自己想题目，也绝不怕 AI 敷衍！', W / 2, 24);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; rr(ctx, sx, 44, cw, 200, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('绝杀 1：换问法（悬赏找茬）', sx + cw / 2, 70);
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, sx + 12, 84, cw - 24, 56, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('“假设它是骗子写的，', sx + cw / 2, 107); ctx.fillText('找不出3个漏洞算你输！”', sx + cw / 2, 127);
+        const cw = 256, sx = 18, rx = 286;
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 14.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('破局双绝杀：不用想题，也绝不怕 AI 敷衍！', W / 2, 26);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.2; rr(ctx, sx, 48, cw, 214, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 14.5px sans-serif'; ctx.fillText('绝杀 1：悬赏找茬', sx + cw / 2, 76);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, sx + 12, 92, cw - 24, 64, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('“当它是骗子写的，', sx + cw / 2, 118); ctx.fillText('找不出3个漏洞算你输！”', sx + cw / 2, 142);
         const p1 = ease((l8nt - 0.2) / 0.35);
-        if (p1 > 0.01) { ctx.save(); ctx.globalAlpha = p1; ctx.fillStyle = '#10b981'; ctx.fillText('🕵️ 冷面审计官立刻激活！', sx + cw / 2, 168); ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText('专挑硬伤 · 绝不当老好人', sx + cw / 2, 192); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 揪出 2 处偷工减料！', sx + cw / 2, 218); ctx.restore(); }
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; rr(ctx, rx, 44, cw, 200, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('绝杀 2：扔进真实软件试跑', rx + cw / 2, 70);
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, rx + 12, 84, cw - 24, 56, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('不用你想题！直接拿成果', rx + cw / 2, 107); ctx.fillText('进浏览器 / 剪映 / 即梦真跑 1 次', rx + cw / 2, 127);
+        if (p1 > 0.01) { ctx.save(); ctx.globalAlpha = p1; ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('🕵️ 冷面审计官激活！', sx + cw / 2, 186); ctx.fillStyle = '#0f172a'; ctx.font = '13px sans-serif'; ctx.fillText('专挑硬伤 · 绝不敷衍', sx + cw / 2, 212); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('✓ 揪出 2 处偷工减料', sx + cw / 2, 240); ctx.restore(); }
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2; rr(ctx, rx, 48, cw, 214, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 14.5px sans-serif'; ctx.fillText('绝杀 2：真软件试跑', rx + cw / 2, 76);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, rx + 12, 92, cw - 24, 64, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('不用自己想题！', rx + cw / 2, 118); ctx.fillText('进浏览器/剪映真跑 1 次', rx + cw / 2, 142);
         const p2 = ease((l8nt - 0.52) / 0.35);
-        if (p2 > 0.01) { ctx.save(); ctx.globalAlpha = p2; ctx.fillStyle = '#10b981'; ctx.fillText('⚡ 物理现实绝不跟 AI 串通！', rx + cw / 2, 168); ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText('图片打不开/按钮点不动=当场露馅', rx + cw / 2, 192); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 真实跑通 = 100% 靠谱！', rx + cw / 2, 218); ctx.restore(); }
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('终极铁律：对抗找茬 + 傻瓜破坏（移1个文件）+ 真软件试跑 1 次 = 零漏洞！', W / 2, H - 16);
-        l8nMeter.textContent = '防护满级：AI 敷衍不了、造假也藏不住'; l8nMeter.style.color = '#10b981';
+        if (p2 > 0.01) { ctx.save(); ctx.globalAlpha = p2; ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('⚡ 物理软件绝不串通！', rx + cw / 2, 186); ctx.fillStyle = '#0f172a'; ctx.font = '13px sans-serif'; ctx.fillText('打不开/报错=当场露馅', rx + cw / 2, 212); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('✓ 跑通 = 100% 靠谱', rx + cw / 2, 240); ctx.restore(); }
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('悬赏找茬 + 移走1个文件测试 + 真软件试跑 = 零漏洞！', W / 2, H - 16);
+        l8nMeter.textContent = '防护满级：敷衍不了、藏不住'; l8nMeter.style.color = '#10b981';
       }
     }
     l8nNice.onclick = () => { l8nMode = 'nice'; l8nt = 0; l8nNice.className = 'btn danger'; l8nStrict.className = 'btn'; };
@@ -1042,40 +1045,39 @@
       const f = fitCanvas(c9n); if (!f) return;
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      const pad = Math.max(14, W * 0.035), colW = Math.min(180, (W - pad * 2 - 28) / 3), c1X = pad, c2X = (W - colW) / 2, c3X = W - pad - colW;
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(l9nMode === 'fish' ? '开新窗口清了案板，但昨天教的规矩也全清没了！' : '新窗口保持极清爽，同时“错题本记习惯 + 铁闸机守红线”！', W / 2, 24);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.8; rr(ctx, c1X, 46, colW, 186, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('昨天（窗口 1）', c1X + colW / 2, 68);
-      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, c1X + 10, 82, colW - 20, 56, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.fillText('你教了 2 条规矩：', c1X + colW / 2, 102); ctx.fillStyle = '#2563eb'; ctx.font = '12px sans-serif'; ctx.fillText('① 图片一定留原图', c1X + colW / 2, 122);
-      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#ef4444'; rr(ctx, c1X + 10, 148, colW - 20, 44, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('② 严禁直接推 main', c1X + colW / 2, 174);
-      ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('昨天乖乖照做了 ✓', c1X + colW / 2, 214);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l9nMode === 'fish' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2; rr(ctx, c2X, 46, colW, 186, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('今天开了新窗口', c2X + colW / 2, 68);
+      const colW = 166, c1X = 16, c2X = 197, c3X = 378;
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l9nMode === 'fish' ? '开新窗清了案板，昨天教的规矩也全清没了！' : '新窗保持清爽，同时“错题本记习惯 + 铁闸机守红线”！', W / 2, 26);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; rr(ctx, c1X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2563eb'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('昨天（窗口 1）', c1X + colW / 2, 70);
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, c1X + 10, 86, colW - 20, 62, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('你教了 2 条规矩：', c1X + colW / 2, 108); ctx.fillStyle = '#2563eb'; ctx.font = '13px sans-serif'; ctx.fillText('① 图片一定留原图', c1X + colW / 2, 134);
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#ef4444'; rr(ctx, c1X + 10, 158, colW - 20, 48, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('② 严禁直推 main', c1X + colW / 2, 187);
+      ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText('昨天乖乖照做了 ✓', c1X + colW / 2, 232);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l9nMode === 'fish' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.2; rr(ctx, c2X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('今天开新窗口', c2X + colW / 2, 70);
       if (l9nMode === 'fish') {
-        const p = ease((l9nt - 0.15) / 0.4); ctx.save(); ctx.globalAlpha = 1 - 0.7 * p; ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 13px sans-serif';
-        ctx.fillText('💨 昨天的叮嘱', c2X + colW / 2, 118); ctx.fillText('全随旧窗口消散…', c2X + colW / 2, 140); ctx.restore();
-        if (l9nt > 0.45) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('🐠 7 秒金鱼脑！', c2X + colW / 2, 184); ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('什么都没留下来', c2X + colW / 2, 208); }
+        const p = ease((l9nt - 0.15) / 0.4); ctx.save(); ctx.globalAlpha = 1 - 0.7 * p; ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('💨 昨天的叮嘱', c2X + colW / 2, 124); ctx.fillText('随旧窗口消散…', c2X + colW / 2, 148); ctx.restore();
+        if (l9nt > 0.45) { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 15px sans-serif'; ctx.fillText('🐠 7 秒金鱼脑！', c2X + colW / 2, 198); ctx.fillStyle = '#64748b'; ctx.font = '13px sans-serif'; ctx.fillText('什么都没留下来', c2X + colW / 2, 224); }
       } else {
-        ctx.save(); ctx.globalAlpha = ease((l9nt - 0.12) / 0.3); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8; rr(ctx, c2X + 10, 82, colW - 20, 56, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('📒 错题本 memory.md', c2X + colW / 2, 102); ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText('仅 20 行 · 自动带进新窗', c2X + colW / 2, 124); ctx.restore();
-        ctx.save(); ctx.globalAlpha = ease((l9nt - 0.35) / 0.3); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.8; rr(ctx, c2X + 10, 150, colW - 20, 62, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('🚧 Hook 自动铁闸机', c2X + colW / 2, 172); ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText('一碰红线·自动落杆拦死', c2X + colW / 2, 196); ctx.restore();
+        ctx.save(); ctx.globalAlpha = ease((l9nt - 0.12) / 0.3); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; rr(ctx, c2X + 10, 86, colW - 20, 66, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('📒 错题本 memory', c2X + colW / 2, 110); ctx.fillStyle = '#0f172a'; ctx.font = '12.5px sans-serif'; ctx.fillText('仅20行·自动带进', c2X + colW / 2, 136); ctx.restore();
+        ctx.save(); ctx.globalAlpha = ease((l9nt - 0.35) / 0.3); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; rr(ctx, c2X + 10, 164, colW - 20, 70, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('🚧 Hook 铁闸机', c2X + colW / 2, 190); ctx.fillStyle = '#0f172a'; ctx.font = '12.5px sans-serif'; ctx.fillText('碰红线·自动拦死', c2X + colW / 2, 218); ctx.restore();
       }
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l9nt > 0.65 ? (l9nMode === 'fish' ? '#ef4444' : '#10b981') : '#cbd5e1'; ctx.lineWidth = 2; rr(ctx, c3X, 46, colW, 186, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('今天干活结果', c3X + colW / 2, 68);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l9nt > 0.65 ? (l9nMode === 'fish' ? '#ef4444' : '#10b981') : '#cbd5e1'; ctx.lineWidth = 2.2; rr(ctx, c3X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('今天干活结果', c3X + colW / 2, 70);
       const rp = ease((l9nt - 0.6) / 0.3);
       if (rp > 0.01) {
         ctx.save(); ctx.globalAlpha = rp;
-        if (l9nMode === 'fish') { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✕ 又把原图删了！', c3X + colW / 2, 114); ctx.fillText('✕ 差点直推 main！', c3X + colW / 2, 144); ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('你暴怒：“昨天不是', c3X + colW / 2, 184); ctx.fillText('刚跟你说过吗？！”', c3X + colW / 2, 204); }
-        else { ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✓ 瞄一眼错题本', c3X + colW / 2, 108); ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText('自动保留全部原图！', c3X + colW / 2, 130); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✓ 刚想碰 main', c3X + colW / 2, 166); ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText('🚧 闸机瞬间强行拦停！', c3X + colW / 2, 188); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('案板仅占 6% · 永不健忘', c3X + colW / 2, 214); }
+        if (l9nMode === 'fish') { ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('✕ 又删了原图！', c3X + colW / 2, 118); ctx.fillText('✕ 差点推 main！', c3X + colW / 2, 152); ctx.fillStyle = '#64748b'; ctx.font = '13px sans-serif'; ctx.fillText('“昨天不是刚说过', c3X + colW / 2, 196); ctx.fillText('吗怎么又忘？！”', c3X + colW / 2, 220); }
+        else { ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('✓ 瞄一眼错题本', c3X + colW / 2, 110); ctx.fillStyle = '#0f172a'; ctx.font = '13px sans-serif'; ctx.fillText('自动保留原图！', c3X + colW / 2, 134); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('✓ 刚想碰 main', c3X + colW / 2, 174); ctx.fillStyle = '#0f172a'; ctx.font = '13px sans-serif'; ctx.fillText('🚧 闸机强行拦停', c3X + colW / 2, 198); ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('清爽 + 永不健忘', c3X + colW / 2, 232); }
         ctx.restore();
       }
-      ctx.strokeStyle = l9nMode === 'fish' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2; [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 138); ctx.lineTo(x2 - 4, 138); ctx.stroke(); });
-      ctx.fillStyle = l9nMode === 'fish' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(l9nMode === 'fish' ? '只靠聊天记住规矩 = 每次开新窗口都在白费口舌！' : '黄金组合：干活细节随窗口扔掉，但“习惯记错题本 + 红线锁铁闸机”！', W / 2, H - 18);
-      l9nMeter.textContent = l9nMode === 'fish' ? '现状：昨天刚教，今天又忘' : '正解：案板清爽 + 规矩永存'; l9nMeter.style.color = l9nMode === 'fish' ? '#ef4444' : '#10b981';
+      ctx.strokeStyle = l9nMode === 'fish' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.4; [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 148); ctx.lineTo(x2 - 4, 148); ctx.stroke(); });
+      ctx.fillStyle = l9nMode === 'fish' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(l9nMode === 'fish' ? '只靠聊天记规矩 = 每次开新窗都在白费口舌！' : '细节随旧窗扔掉，习惯记错题本 + 红线锁铁闸机！', W / 2, H - 18);
+      l9nMeter.textContent = l9nMode === 'fish' ? '现状：天天从零教' : '正解：清爽+规矩永存'; l9nMeter.style.color = l9nMode === 'fish' ? '#ef4444' : '#10b981';
     }
     l9nFish.onclick = () => { l9nMode = 'fish'; l9nt = 0; l9nFish.className = 'btn danger'; l9nPro.className = 'btn'; };
     l9nPro.onclick = () => { l9nMode = 'pro'; l9nt = 0; l9nPro.className = 'btn primary'; l9nFish.className = 'btn'; };
@@ -1088,46 +1090,45 @@
       const f = fitCanvas(c10n); if (!f) return;
       const { ctx, W, H } = f;
       ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      const pad = Math.max(14, W * 0.035);
       if (l10nMode === 'bloat') {
-        const bw = Math.min(500, W - pad * 2), bx = (W - bw) / 2;
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('反面教材：把聊天流水账 + 80 条碎碎念全堆进规则文件！', W / 2, 24);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.2; rr(ctx, bx, 42, bw, 200, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('新对话刚点开（还没干活，案板已被塞爆 68%！）', W / 2, 64);
-        ['手动复制的 30 条旧日记流水账（过时了）', '重复写了 5 遍的“请仔细检查不要犯错”', '上个月一次性项目的临时路径（早就没用了）', '15 条互相打架的碎碎念约束（越看越晕）'].forEach((j, i) => {
+        const bw = 516, bx = 22;
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('反面教材：把流水账 + 80 条碎碎念全堆进规则！', W / 2, 26);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.4; rr(ctx, bx, 46, bw, 214, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#64748b'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('新对话刚点开（还没干活，案板已被塞爆 68%！）', W / 2, 70);
+        ['30 条过时的旧日记流水账', '重复写 5 遍的“请仔细检查不要犯错”', '上个月一次性项目的临时路径', '15 条互相打架的碎碎念约束'].forEach((j, i) => {
           const p = ease((l10nt - i * 0.14) / 0.25); if (p <= 0.01) return;
-          ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = i === 3 ? '#ef4444' : '#f59e0b'; rr(ctx, bx + 18, 78 + i * 38, bw - 36, 30, 7); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(j, W / 2, 97 + i * 38); ctx.restore();
+          ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = i === 3 ? '#ef4444' : '#f59e0b'; rr(ctx, bx + 18, 86 + i * 40, bw - 36, 32, 7); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText(j, W / 2, 107 + i * 40); ctx.restore();
         });
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('结果：你不仅手动整理累死，还亲手把 AI 案板提前堆满了！', W / 2, H - 18);
-        l10nMeter.textContent = '新对话起步占用：68%（未干先累）'; l10nMeter.style.color = '#ef4444';
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('手动整理累死，还亲手把 AI 案板提前堆满了！', W / 2, H - 18);
+        l10nMeter.textContent = '起步占用：68%（未干先累）'; l10nMeter.style.color = '#ef4444';
       } else {
-        const colW = Math.min(182, (W - pad * 2 - 28) / 3), c1X = pad, c2X = (W - colW) / 2, c3X = W - pad - colW;
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('不用你手动收集！纠偏完甩 1 句话，AI 自己瘦身归位！', W / 2, 24);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; rr(ctx, c1X, 46, colW, 188, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('① 你不用收集，只说 1 句', c1X + colW / 2, 68);
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#2563eb'; rr(ctx, c1X + 10, 86, colW - 20, 76, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.fillText('输入 /learn 或说：', c1X + colW / 2, 108); ctx.fillStyle = '#2563eb'; ctx.fillText('“把这条教训用 1 句话', c1X + colW / 2, 130); ctx.fillText('记下来，红线锁门禁”', c1X + colW / 2, 149);
-        ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('全程零手写 · AI 自己整理', c1X + colW / 2, 198);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; rr(ctx, c2X, 46, colW, 188, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('② AI 自动瘦身分流', c2X + colW / 2, 68);
-        ctx.save(); ctx.globalAlpha = ease((l10nt - 0.15) / 0.35); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.6; rr(ctx, c2X + 10, 84, colW - 20, 62, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#f59e0b'; ctx.fillText('📒 错题本（限 20 行）', c2X + colW / 2, 104); ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText('旧的自动淘汰 · 只占 2%', c2X + colW / 2, 128); ctx.restore();
-        ctx.save(); ctx.globalAlpha = ease((l10nt - 0.38) / 0.35); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.6; rr(ctx, c2X + 10, 158, colW - 20, 62, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('🚧 Hook 底层铁闸机', c2X + colW / 2, 178); ctx.fillStyle = '#0f172a'; ctx.font = '12px sans-serif'; ctx.fillText('纯软件底层 · 占案板 0%!', c2X + colW / 2, 202); ctx.restore();
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = l10nt > 0.65 ? '#10b981' : '#cbd5e1'; ctx.lineWidth = 2; rr(ctx, c3X, 46, colW, 188, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('③ 明天新对话案板', c3X + colW / 2, 68);
+        const colW = 166, c1X = 16, c2X = 197, c3X = 378;
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 14.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('不用手动收集！甩 1 句 /learn，AI 自己瘦身归位！', W / 2, 26);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.2; rr(ctx, c1X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('① 你只说 1 句', c1X + colW / 2, 70);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#2563eb'; rr(ctx, c1X + 10, 88, colW - 20, 84, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('输入 /learn：', c1X + colW / 2, 112); ctx.fillStyle = '#2563eb'; ctx.fillText('“1句话记下来，', c1X + colW / 2, 136); ctx.fillText('默认放当前项目”', c1X + colW / 2, 158);
+        ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText('全程零手写收集', c1X + colW / 2, 212);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.2; rr(ctx, c2X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('② AI 自动分流', c2X + colW / 2, 70);
+        ctx.save(); ctx.globalAlpha = ease((l10nt - 0.15) / 0.35); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; rr(ctx, c2X + 10, 86, colW - 20, 68, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('📒 错题本(限20行)', c2X + colW / 2, 112); ctx.fillStyle = '#0f172a'; ctx.font = '12.5px sans-serif'; ctx.fillText('按项目隔离 · 仅2%', c2X + colW / 2, 138); ctx.restore();
+        ctx.save(); ctx.globalAlpha = ease((l10nt - 0.38) / 0.35); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; rr(ctx, c2X + 10, 166, colW - 20, 68, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('🚧 Hook 底层闸机', c2X + colW / 2, 192); ctx.fillStyle = '#0f172a'; ctx.font = '12.5px sans-serif'; ctx.fillText('占案板 0% 脑容量!', c2X + colW / 2, 218); ctx.restore();
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = l10nt > 0.65 ? '#10b981' : '#cbd5e1'; ctx.lineWidth = 2.2; rr(ctx, c3X, 46, colW, 204, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#64748b'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('③ 明天新对话', c3X + colW / 2, 70);
         const p3 = ease((l10nt - 0.6) / 0.3);
         if (p3 > 0.01) {
-          ctx.save(); ctx.globalAlpha = p3; ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c3X + 18, 86, colW - 36, 92, 10); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#f59e0b'; rr(ctx, c3X + 20, 88, colW - 40, 10, 4); ctx.fill();
-          ctx.fillStyle = '#10b981'; ctx.font = 'bold 18px sans-serif'; ctx.fillText('98% 全空！', c3X + colW / 2, 142);
-          ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('满血脑力专心干活', c3X + colW / 2, 166);
-          ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 规矩不忘 + 绝不堆满', c3X + colW / 2, 208); ctx.restore();
+          ctx.save(); ctx.globalAlpha = p3; ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c3X + 14, 90, colW - 28, 104, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f59e0b'; rr(ctx, c3X + 16, 92, colW - 32, 10, 4); ctx.fill();
+          ctx.fillStyle = '#10b981'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('98% 全空', c3X + colW / 2, 148);
+          ctx.fillStyle = '#64748b'; ctx.font = '12.5px sans-serif'; ctx.fillText('满血脑力干活', c3X + colW / 2, 178);
+          ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✓ 绝不堆满不串台', c3X + colW / 2, 226); ctx.restore();
         }
-        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 140); ctx.lineTo(x2 - 4, 140); ctx.stroke(); });
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('关键真相：Hook 跑在底层占 0% 案板，错题本限 20 行占 2%，且全靠 AI 自动维护！', W / 2, H - 18);
-        l10nMeter.textContent = '新对话起步占用：仅 2%（98% 满血）'; l10nMeter.style.color = '#10b981';
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 148); ctx.lineTo(x2 - 4, 148); ctx.stroke(); });
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('Hook 占 0%、错题本占 2% 且按项目隔离，全靠 AI 自动维护！', W / 2, H - 18);
+        l10nMeter.textContent = '新对话仅占 2%（98%满血）'; l10nMeter.style.color = '#10b981';
       }
     }
     l10nBloat.onclick = () => { l10nMode = 'bloat'; l10nt = 0; l10nBloat.className = 'btn danger'; l10nLean.className = 'btn'; };
