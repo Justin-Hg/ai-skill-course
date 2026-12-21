@@ -396,14 +396,14 @@
   <div class="wrap">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
-      <h1>5 大成长阶段 + 77 闪卡 + 21 行话口令</h1>
+      <h1>5 大成长阶段 + 79 闪卡 + 22 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
 
       <!-- Level 1: Panorama Opening + Tools + 5 Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
         <button class="stage-btn highlight active" data-stage="pano">🗺️ 全景总图</button>
-        <button class="stage-btn highlight" data-stage="flash">⚡ 77张闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 21大行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 79张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 22大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
@@ -423,7 +423,7 @@
     <!-- TAB 0 (OPENING DEFAULT): DYNAMIC PANORAMA PLAN MAP -->
     <div id="panel-pano" class="card panel active">
       <h2>🗺️ AI 实战学院 · 动态全景总图（当前学习计划）</h2>
-      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 25 课 · 虚线=待开预告 3 课），后续随学随亮。</div>
+      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 26 课 · 虚线=待开预告 2 课），后续随学随亮。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button type="button" class="btn primary pano-pick" data-idx="0">①沟通</button>
@@ -436,7 +436,7 @@
       </div>
       <div class="stage-box"><canvas id="c-pano" style="cursor:pointer;"></canvas></div>
       <div class="legend">
-        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>25 课</strong> · 待开预告 <strong>3 课</strong></span>
+        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>26 课</strong> · 待开预告 <strong>2 课</strong></span>
         <button id="pano-reset" class="link-btn">↻ 回到阶段1</button>
       </div>
     </div>
@@ -444,19 +444,19 @@
     <!-- TAB 1: 71 FLASHCARDS -->
     <div id="panel-l5" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <h2 style="margin:0">⚡ 77 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 21 条「大白话+行话双杀」口令 →</button>
+        <h2 style="margin:0">⚡ 79 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 22 条「大白话+行话双杀」口令 →</button>
       </div>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 25 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 26 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 21 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 22 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！21 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！22 个高频场景一键复制口令（已嵌专业词）</h3>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -943,6 +943,28 @@
       </div>
     </div>
 
+    <div id="panel-l26" class="card panel">
+      <h2>🟣 阶段 4 · 防补丁「屎山」（改文档不许贴便签，必须原地合并重写）</h2>
+      <div class="sub">AI 怕背锅总爱往末尾粘补丁，改几次就互相打架！用黑板擦思维逼它原地合并重写，改 10 次也像刚写完一样干净！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group" style="align-items:center;">
+          <button id="l26-bad" class="btn danger">🧻 贴便利贴打补丁（变屎山）</button>
+          <button id="l26-good" class="btn">🧹 黑板擦原地合并重写</button>
+          <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--soft);font-size:12px;font-weight:700;">
+            <span>改了</span>
+            <input id="l26-slider" type="range" min="2" max="12" value="8" style="width:72px;accent-color:var(--primary);cursor:pointer;" />
+            <span id="l26-cnt" style="font-family:Consolas,monospace;min-width:28px;text-align:right;">8次</span>
+          </label>
+        </div>
+        <span id="l26-meter" class="meter"></span>
+      </div>
+      <div class="stage-box" style="background:#060a14;"><canvas id="c26"></canvas></div>
+      <div class="legend">
+        <span><strong>Patch Bloat</strong>（补丁屎山） · <strong>Rule Compaction</strong>（原地合并重写）</span>
+        <button id="l26-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <!-- Per-Lesson Companion Card: Pro-Term Copy-Paste Prompt right below the active lesson animation -->
     <div id="lesson-companion" class="card" style="display:none;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
@@ -1136,6 +1158,12 @@
         items: [
           { title: '🌐 跨设备 / 跨 AI 秒同步规矩口令（SSOT + Portable Context + Secret Hygiene）', text: '请遵循 Single Source of Truth（唯一真理源）和 Portable Context（纯文本可携带记忆）原则：把我刚定好的新习惯/新规矩直接合并更新进我唯一的共享 .md 协议文件里，不要散落建多个重复文档；同步前严格执行 Secret Hygiene（严禁把 API Key、密码、公司内部路径或隐私信息写入公开同步文件），完成后给我 1 句同步确认！' }
         ]
+      },
+      l26: {
+        tip: '以后让任何 AI 帮你改规矩、改笔记、改方案时，只要带上这 1 句，就能彻底治住它爱贴末尾补丁变“屎山”的毛病：',
+        items: [
+          { title: '🧹 防补丁屎山口令（防 Patch Bloat + Rule Compaction 原地合并重写）', text: '请把我的新想法更新进这份文档，但严防 Patch Bloat（补丁屎山）：禁止在末尾直接追加“补充/例外/备注”！请做一次 Rule Compaction（原地合并重写）——只要不丢原本核心意思，直接把重复和过时的旧话删掉，把新旧意思揉成更短更干净的句子写回原位，改完用 1 句话告诉我删合并了什么！' }
+        ]
       }
     };
 
@@ -1219,7 +1247,8 @@
         lessons: [
           { tab: 'l9new', label: '错题本+铁闸机' },
           { tab: 'l10new', label: '零囤积与项目隔离' },
-          { tab: 'l25', label: '🌐 跨端记忆同步' }
+          { tab: 'l25', label: '🌐 跨端记忆同步' },
+          { tab: 'l26', label: '🧹 防补丁屎山' }
         ]
       },
       s5: {
@@ -1478,7 +1507,9 @@
       { en: 'Checkpoint Rollback', cn: '干净存档回滚（撤回烂补丁）', desc: '阶段3｜熔断拉闸后一键把改乱的文件退回动手前的干净快照，换干净脑子或新方案重来。' },
       { en: 'Single Source of Truth (SSOT)', cn: '唯一真理源（1份底座管全端）', desc: '阶段4｜所有设备和AI只认同一份核心纯文本协议，改1处全员秒同步，彻底消灭多端各自过时。' },
       { en: 'Portable Context', cn: '可携带纯文本记忆（不绑死软件）', desc: '阶段4｜把规矩和偏好存成普通.md文本而非某个APP里的封闭设置，换任何AI都能1秒读懂接着干。' },
-      { en: 'Secret Hygiene', cn: '密钥卫生（密码绝不上云）', desc: '阶段4｜同步协议里只放方法、习惯和公开目录，严禁写入API Key、密码、公司内网路径或隐私数据。' }
+      { en: 'Secret Hygiene', cn: '密钥卫生（密码绝不上云）', desc: '阶段4｜同步协议里只放方法、习惯和公开目录，严禁写入API Key、密码、公司内网路径或隐私数据。' },
+      { en: 'Patch Bloat', cn: '补丁屎山（只加不删越改越乱）', desc: '阶段4｜AI怕背锅不敢删旧话，每次只在末尾粘补充/例外补丁，改几次后新旧条款互相打架。' },
+      { en: 'Rule Compaction', cn: '原地合并重写（黑板擦思维）', desc: '阶段4｜更新规矩或文档时先擦掉重复与过时旧话，把新旧意思揉成更短一句写回原位，改10次也清爽。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
@@ -1509,7 +1540,8 @@
       { title: '✂️ 18. 防 MCP 装太多变笨（CLI-First + 防 Tool Bloat + Lazy Loading）', text: '这件事请遵循 CLI-First 原则并严防 Tool Bloat（工具臃肿）：不要让我额外装一堆重型 MCP！能直接用本机现成 CLI 或本地 Python 脚本解决的直接跑脚本（0 案板占用）；确实必须连外部软件时，只按需调用已启用的 Lazy Tool Loading MCP。' },
       { title: '💎 19. 超长文档/海量文件防漏细节（Lost in the Middle + Chunking + RAG）', text: '这份资料太长，严防 Lost in the Middle（中间失忆漏看细节）！不要一次性整本硬塞进上下文：请先做 Chunking（按章节/文件切片建简短目录索引），再用脚本检索或 RAG 思路精准捞出与【我的具体问题】最相关的原始片段及页码/行号，最后只基于捞出的原文给我结论！' },
       { title: '⚡ 20. 防 AI 死循环越改越错（Doom Loop + Circuit Breaker + Rollback）', text: '请为本次修复/改稿加上 Circuit Breaker（三振熔断规则），严防 Doom Loop（死循环硬怼烧额度）：① 动手大改前先保留干净基线；② 同一个报错或卡点最多只许连续尝试 3 次，只要第 3 次仍未通过，立刻强制停机并执行 Checkpoint Rollback（退回干净状态，严禁继续糊补丁）；③ 停机后只给我 3 行摘要：卡在哪 + 为什么前 3 次无效 + 2 个完全不同的新方案让我拍板，或新开干净分身重来！' },
-      { title: '🌐 21. 跨设备 / 跨 AI 秒同步规矩不泄密（SSOT + Portable Context + Secret Hygiene）', text: '请遵循 Single Source of Truth（唯一真理源）和 Portable Context（纯文本可携带记忆）原则：把我刚定好的新习惯/新规矩直接合并更新进我唯一的共享 .md 协议文件里，不要散落建多个重复文档；同步前严格执行 Secret Hygiene（严禁把 API Key、密码、公司内部路径或隐私信息写入公开同步文件），完成后给我 1 句同步确认！' }
+      { title: '🌐 21. 跨设备 / 跨 AI 秒同步规矩不泄密（SSOT + Portable Context + Secret Hygiene）', text: '请遵循 Single Source of Truth（唯一真理源）和 Portable Context（纯文本可携带记忆）原则：把我刚定好的新习惯/新规矩直接合并更新进我唯一的共享 .md 协议文件里，不要散落建多个重复文档；同步前严格执行 Secret Hygiene（严禁把 API Key、密码、公司内部路径或隐私信息写入公开同步文件），完成后给我 1 句同步确认！' },
+      { title: '🧹 22. 改文档/改规矩防变补丁屎山（防 Patch Bloat + Rule Compaction）', text: '请把我的新想法更新进这份文档，但严防 Patch Bloat（补丁屎山）：禁止在末尾直接追加“补充/例外/备注”！请做一次 Rule Compaction（原地合并重写）——只要不丢原本核心意思，直接把重复和过时的旧话删掉，把新旧意思揉成更短更干净的句子写回原位，改完用 1 句话告诉我删合并了什么！' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -2568,7 +2600,7 @@
       { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会提问、日常说话不绕弯、长文档不爆案板也不漏中间细节', done: ['🚀 新领域2招', '💬 3句话沟通', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
       { key: 's2', x: 174, y: 92, col: '#38bdf8', short: '② 工具', title: '🔵 阶段 2 · 治偷懒与造工具', mission: '精准活交给小脚本、大小模型分层省钱、MCP 按需插拔瘦身不塞爆', done: ['🧠 大脑vs机器', '🔍 现成扫码枪', '👔 老板治懒', '🎯 Skill封面', '💰 模型分级', '🔌 MCP插头', '✂️ 治MCP臃肿'], todo: ['⏳ 格式模具(按需)'] },
       { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['💣 埋雷验真', '🧪 防敷衍试跑', '⚓ 防AI瞎编', '🛡️ X光安检', '⚡ 防死循环熔断'], todo: [] },
-      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗口不健忘、跨端秒同步，且学会防补丁屎山与分抽屉不撑爆案板', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '🌐 跨端记忆同步'], todo: ['⏳ 防补丁屎山', '⏳ 规矩分抽屉防爆'] },
+      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗口不健忘、跨端秒同步，且学会原地合并重写防屎山（下节拆抽屉）', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '🌐 跨端记忆同步', '♻️ 防补丁屎山'], todo: ['⏳ 规矩分抽屉防爆'] },
       { key: 's5', x: 492, y: 92, col: '#f43f5e', short: '⑤ 团队', title: '🔴 阶段 5 · 多 AI 协作与架构', mission: '从单兵进阶多 AI 团队——微内核热插拔、主动敲门唤醒、优雅退场', done: ['🔌 主板微内核', '📡 主动敲门', '🚦 防积压高速', '🏢 动态入驻封存'], todo: [] }
     ];
     const panoPulses = Array.from({ length: 6 }, (_, i) => ({ seg: i % 4, t: (i * 0.17) % 1 }));
@@ -2849,6 +2881,89 @@
     l25Good.onclick = () => { l25On = true; l25Good.className = 'btn primary'; l25Bad.className = 'btn'; l25Packets.length = 0; spawnL25(280, 166, '#34d399', 18); };
     document.getElementById('l25-replay').onclick = () => { l25Packets.length = 0; l25Wave = 0; };
 
+    // ================= LESSON 26 (v2.3 SINGLE-FOCUS 60FPS): PATCH BLOAT vs RULE COMPACTION =================
+    let l26Clean = false, l26Tick = 0, l26Wipe = -1;
+    const c26 = document.getElementById('c26'), l26Meter = document.getElementById('l26-meter'), l26Bad = document.getElementById('l26-bad'), l26Good = document.getElementById('l26-good'), l26Slider = document.getElementById('l26-slider'), l26Cnt = document.getElementById('l26-cnt');
+    const l26Sparks = [], l26Fly = [];
+    const l26Words = ['补丁#1', '但是#2', '例外#3', '备注#4', '覆盖#5', '注意#6', '新改#7', '冲突#8', '又补#9', '特例#10', '旧版#11', '重写#12'];
+    function spawnL26(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 0.8 + Math.random() * 2.2; l26Sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col, sz: 1.6 + Math.random() * 2 }); } }
+    function drawL26() {
+      const f = fitCanvas(c26); if (!f) return;
+      const { ctx, W, H } = f;
+      l26Tick++;
+      const revs = Number(l26Slider ? l26Slider.value : 8);
+      if (l26Cnt) l26Cnt.textContent = revs + '次';
+
+      const bg = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 340);
+      bg.addColorStop(0, l26Clean ? '#082c36' : '#2a0f22'); bg.addColorStop(1, '#060a14');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      const gOff = (l26Tick * 0.3) % 28;
+      ctx.strokeStyle = 'rgba(148,163,184,0.055)'; ctx.lineWidth = 1;
+      for (let x = -28 + gOff; x < W + 28; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      ctx.fillStyle = l26Clean ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l26Clean ? '🧹 黑板擦合并重写：每次来新想法先擦旧重复，揉成更短一句写回原位！' : '🧻 贴便利贴打补丁：AI 怕背锅不敢删旧话，往末尾叠满补丁变「屎山」！', W / 2, 22);
+
+      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.8; rr(ctx, 14, 118, 82, 82, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText('💡 你的新想法', 55, 148);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '9px sans-serif'; ctx.fillText('隔几天改1次', 55, 166);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 9.5px monospace'; ctx.fillText(`第 ${revs} 次迭代`, 55, 184);
+
+      if (l26Tick % 34 === 0) l26Fly.push({ t: 0, label: `新想法#${(Math.floor(l26Tick / 34) % revs) + 1}` });
+
+      const bx = 156, by = 52, bw = 252, bh = 216, shakeX = !l26Clean && revs >= 6 ? Math.sin(l26Tick * 0.45) * 1.4 : 0;
+      ctx.save(); ctx.translate(shakeX, 0);
+      ctx.fillStyle = 'rgba(15,23,42,0.90)'; ctx.strokeStyle = l26Clean ? '#34d399' : '#f43f5e'; ctx.lineWidth = 2.2; ctx.shadowColor = l26Clean ? '#10b981' : '#f43f5e'; ctx.shadowBlur = 14;
+      rr(ctx, bx, by, bw, bh, 14); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+
+      if (!l26Clean) {
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`📄 同一份文档（已贴满 ${revs} 层补丁!）`, bx + bw / 2, by + 22);
+        for (let i = 0; i < revs; i++) {
+          const col = i % 3, row = Math.floor(i / 3), nx = bx + 16 + col * 75 + Math.sin(i * 2.1) * 4, ny = by + 42 + row * 38 + Math.cos(i * 1.7) * 3;
+          ctx.save(); ctx.translate(nx + 33, ny + 14); ctx.rotate(((i % 2 === 0 ? 1 : -1) * 0.07) + Math.sin(l26Tick * 0.06 + i) * 0.015);
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(244,63,94,0.34)' : 'rgba(245,158,11,0.30)'; ctx.strokeStyle = i % 2 === 0 ? '#fb7185' : '#fbbf24'; ctx.lineWidth = 1.2;
+          rr(ctx, -33, -13, 66, 26, 5); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff1f2'; ctx.font = 'bold 9px sans-serif'; ctx.fillText(l26Words[i], 0, 3); ctx.restore();
+        }
+        if (revs >= 4 && Math.floor(l26Tick / 18) % 2 === 0) {
+          ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(bx + 54, by + 62); ctx.lineTo(bx + 196, by + 186); ctx.stroke();
+          ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 1.5; rr(ctx, bx + 74, by + 114, 104, 26, 13); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fda4af'; ctx.font = 'bold 9.5px sans-serif'; ctx.fillText('⚔️ 新旧条款打架!', bx + 126, by + 131);
+        }
+      } else {
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(`📄 改了 ${revs} 次，依然清爽 3 条！`, bx + bw / 2, by + 22);
+        ['① 核心原则（新旧已融合 · 1 句）', '② 明确边界（重复旧话已擦除）', '③ 最新做法（字数恒定 · 0 冲突）'].forEach((ln, idx) => {
+          const ly = by + 54 + idx * 48;
+          ctx.fillStyle = 'rgba(16,185,129,0.16)'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5; rr(ctx, bx + 16, ly, bw - 32, 34, 9); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ecfdf5'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(ln, bx + 26, ly + 21); ctx.textAlign = 'center';
+        });
+        if (l26Wipe >= bx && l26Wipe <= bx + bw) {
+          const wg = ctx.createLinearGradient(l26Wipe - 18, by, l26Wipe + 18, by); wg.addColorStop(0, 'rgba(52,211,153,0)'); wg.addColorStop(0.5, 'rgba(52,211,153,0.45)'); wg.addColorStop(1, 'rgba(52,211,153,0)');
+          ctx.fillStyle = wg; ctx.fillRect(l26Wipe - 18, by + 36, 36, bh - 46); l26Wipe += 6.5;
+        }
+      }
+      ctx.restore();
+
+      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.strokeStyle = l26Clean ? '#34d399' : '#f43f5e'; ctx.lineWidth = 1.8; rr(ctx, 424, 90, 122, 138, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = l26Clean ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(l26Clean ? '✨ 永远像刚写完' : '😵 越改越像屎山', 485, 118);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '9.5px sans-serif';
+      (l26Clean ? ['✅ 先擦旧重复再写', '✅ 改10次也精炼', '✅ 换AI 1秒读懂'] : ['❌ 末尾叠满便利贴', '❌ 多AI各自撞车', '❌ 越长AI越糊涂']).forEach((t, i) => ctx.fillText(t, 485, 148 + i * 24));
+
+      for (let i = l26Fly.length - 1; i >= 0; i--) {
+        const fl = l26Fly[i]; fl.t += 0.032; const px = 96 + (bx + 10 - 96) * fl.t, py = 159 + Math.sin(fl.t * Math.PI) * -14;
+        if (fl.t >= 1) { spawnL26(bx + 10, 159, l26Clean ? '#34d399' : '#f43f5e', 9); if (l26Clean) l26Wipe = bx; l26Fly.splice(i, 1); continue; }
+        ctx.save(); ctx.shadowColor = '#38bdf8'; ctx.shadowBlur = 10; ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5; rr(ctx, px - 24, py - 10, 48, 20, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e0f2fe'; ctx.font = 'bold 8px sans-serif'; ctx.fillText(fl.label, px, py + 3); ctx.restore();
+      }
+      for (let i = l26Sparks.length - 1; i >= 0; i--) { const s = l26Sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.04; if (s.life <= 0) { l26Sparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+      ctx.fillStyle = l26Clean ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(l26Clean ? '⚡ 记住这一招：让 AI 改规矩/改笔记严禁贴末尾补丁，必须先擦旧再原地合并重写！' : '💥 拖滑块到 12 次看看：AI 只敢在末尾贴补丁，改着改着自己就打架！', W / 2, H - 12);
+      l26Meter.textContent = l26Clean ? `改${revs}次 · 恒定3行` : `贴了${revs}层 · 屎山打架`; l26Meter.style.color = l26Clean ? '#10b981' : '#ef4444';
+    }
+    l26Bad.onclick = () => { l26Clean = false; l26Bad.className = 'btn danger'; l26Good.className = 'btn'; l26Fly.length = 0; spawnL26(280, 160, '#fb7185', 18); };
+    l26Good.onclick = () => { l26Clean = true; l26Good.className = 'btn primary'; l26Bad.className = 'btn'; l26Fly.length = 0; l26Wipe = 156; spawnL26(280, 160, '#34d399', 18); };
+    document.getElementById('l26-replay').onclick = () => { l26Fly.length = 0; if (l26Clean) l26Wipe = 156; };
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -2868,7 +2983,7 @@
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
       if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
-      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24(); drawL25();
+      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24(); drawL25(); drawL26();
       requestAnimationFrame(loop);
     }
     loop();
