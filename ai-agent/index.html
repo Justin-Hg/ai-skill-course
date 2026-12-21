@@ -396,13 +396,13 @@
   <div class="wrap">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
-      <h1>5 大成长阶段 + 62 闪卡 + 16 行话口令</h1>
+      <h1>5 大成长阶段 + 65 闪卡 + 17 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
 
       <!-- Level 1: Tools + 5 Purpose Stages + Special Track -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight active" data-stage="flash">⚡ 62张闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 16大行话口令</button>
+        <button class="stage-btn highlight active" data-stage="flash">⚡ 65张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 17大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
@@ -419,22 +419,22 @@
       </div>
     </div>
 
-    <!-- TAB 1: 62 FLASHCARDS -->
+    <!-- TAB 1: 65 FLASHCARDS -->
     <div id="panel-l5" class="card panel active">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <h2 style="margin:0">⚡ 62 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 16 条「大白话+行话双杀」口令 →</button>
+        <h2 style="margin:0">⚡ 65 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 17 条「大白话+行话双杀」口令 →</button>
       </div>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 20 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 21 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 16 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 17 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！16 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！17 个高频场景一键复制口令（已嵌专业词）</h3>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -816,6 +816,23 @@
       </div>
     </div>
 
+    <div id="panel-l21" class="card panel">
+      <h2>🔵 阶段 2 · MCP 万能插头（给 AI 装上手脚，告别复制粘贴）</h2>
+      <div class="sub">MCP 就是 AI 界的 Type-C 万能插头！一插即通浏览器/企微/表格，记住最小权限：只读放手干，高危人工拍板。</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="l21-bad" class="btn">😩 没接 MCP（当人肉复制粘贴员）</button>
+          <button id="l21-good" class="btn primary">🔌 接上 MCP（万能 Type-C 插头）</button>
+        </div>
+        <span id="l21-meter" class="meter"></span>
+      </div>
+      <div class="stage-box"><canvas id="c21"></canvas></div>
+      <div class="legend">
+        <span><strong>MCP Server / Client</strong>（插座与插头） · <strong>Tool Discovery</strong>（自动认按钮） · <strong>Least Privilege</strong>（最小权限）</span>
+        <button id="l21-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <!-- Per-Lesson Companion Card: Pro-Term Copy-Paste Prompt right below the active lesson animation -->
     <div id="lesson-companion" class="card" style="display:none;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
@@ -973,6 +990,12 @@
         items: [
           { title: '⚓ 幻觉清零口令（Grounding + Citation-First + Permission to Abstain）', text: '回答这个问题必须严防 Hallucination（AI 幻觉）：① 严格执行 Grounding（事实锚定），先读取真实文件或实时检索一手来源，严禁凭记忆背诵；② 采用 Citation-First，每条关键结论必须附原始文件路径/行号或真实网址出处；③ 明确给予 Permission to Abstain：查不到的地方直接写“未查到”，绝不脑补瞎编！' }
         ]
+      },
+      l21: {
+        tip: '让 AI 通过 MCP（万能插头）直接操作外部软件，用 Tool Discovery 自动认按钮，并按 Least Privilege 锁死最小权限！',
+        items: [
+          { title: '🔌 让 AI 用 MCP 自动干活 + 守最小权限（MCP + Tool Discovery + Least Privilege）', text: '这件事不要让我手动复制粘贴！请先做 Tool Discovery 检查当前已连接的 MCP Server（如浏览器/桌面/飞书），直接通过 MCP 帮我读取并整理；同时严格遵守 Least Privilege（最小权限）：只读查询自动完成，涉及删除、覆盖或对外发送前必须触发 HITL 等我拍板！' }
+        ]
       }
     };
 
@@ -1034,7 +1057,8 @@
           { tab: 'l5new', label: '现成扫码枪' },
           { tab: 'l6new', label: '零代码老板治懒' },
           { tab: 'l16', label: '🎯 Skill精准封面' },
-          { tab: 'l19', label: '💰 模型分级与算力路由' }
+          { tab: 'l19', label: '💰 模型分级与算力路由' },
+          { tab: 'l21', label: '🔌 MCP万能插头' }
         ]
       },
       s3: {
@@ -1293,7 +1317,10 @@
       { en: 'Hallucination', cn: 'AI 幻觉（一本正经瞎编）', desc: '阶段3｜脱离真源时AI语气100%自信地编造假路径、假数字、假条款或不存在的链接。' },
       { en: 'Grounding', cn: '事实锚定（先查真源）', desc: '阶段3｜严禁凭记忆背诵，先读真实文件或实时联网查证拿到一手原文再回答。' },
       { en: 'Citation-First', cn: '先贴出处再给结论', desc: '阶段3｜每条关键结论必须附文件路径/行号或真实网址出处，拿不出出处一律当胡编。' },
-      { en: 'Permission to Abstain', cn: '允许诚实说“不知道”', desc: '阶段3｜口令明确写“查不到直接写未查到，严禁脑补”，把AI瞎编率直接砍掉80%。' }
+      { en: 'Permission to Abstain', cn: '允许诚实说“不知道”', desc: '阶段3｜口令明确写“查不到直接写未查到，严禁脑补”，把AI瞎编率直接砍掉80%。' },
+      { en: 'MCP Server / Client', cn: '外设插座与万能插头', desc: '阶段2｜软件暴露标准插座(Server)、AI自带插头(Client)，一插即通所有软件告别手动复制粘贴。' },
+      { en: 'Tool Discovery', cn: '工具自动发现（自动认按钮）', desc: '阶段2｜连上MCP后AI自动看懂外部软件有哪些按钮能按，不用人手把手教接口。' },
+      { en: 'Least Privilege', cn: '最小权限原则（只读+高危硬停）', desc: '阶段2｜默认只给AI查看和读取权限，删文件/对外发送/付款等高危动作必须配HITL人工拍板。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
@@ -1319,7 +1346,8 @@
       { title: '13. 关键工具上线前体检（OWASP API5 + CWE-78 + Physical Strip Test）', text: '请按安全与微内核标准复核这套系统，重点查 3 项：① 是否存在 OWASP API5 (BFLA) 越权或 Policy Downgrade 策略降级口子；② 外部命令与路径是否锁死 CWE-78 绝对路径白名单；③ 请实际跑一次 Physical Strip Test（物理剥离冷测），把 plugins/ 拔空通电验证是否为真 Microkernel 而非 Rename Laundering 假解耦。' },
       { title: '14. 下线旧工具/旧 AI 防烂尾（Graceful Drain + Tombstone Archival）', text: '准备停用【旧成员/旧模块】，禁止直接硬删！请严格按生命周期规范执行：① Graceful Drain（优雅排空）交接在手未完任务；② Zero-Zombie Lease Cleanup 立即释放全部文件锁与 worktree；③ Tombstone Archival（墓碑冷库封存）标为 archived，确保不再被误唤醒且历史证据 100% 可查。' },
       { title: '💰 15. 省 80% 算力防乱烧额度（Model Routing + Plan-Execute Split）', text: '这个任务请按 Model Routing（算力路由）和 Plan-Execute Split（顶配画图+主力施工）来省算力：先只花 1 轮给我出清晰蓝图与验收标准，机械检查全部交给 0 档 Deterministic Script，重复搬砖拆给轻量分身执行，绝不拿顶配大脑硬算杂活！' },
-      { title: '⚓ 16. 防 AI 一本正经瞎编（Grounding + Citation-First + Permission to Abstain）', text: '回答这个问题必须严防 Hallucination（AI 幻觉）：① 严格执行 Grounding（事实锚定），先读取真实文件或实时检索一手来源，严禁凭记忆背诵；② 采用 Citation-First，每条关键结论必须附原始文件路径/行号或真实网址出处；③ 明确给予 Permission to Abstain：查不到的地方直接写“未查到”，绝不脑补瞎编！' }
+      { title: '⚓ 16. 防 AI 一本正经瞎编（Grounding + Citation-First + Permission to Abstain）', text: '回答这个问题必须严防 Hallucination（AI 幻觉）：① 严格执行 Grounding（事实锚定），先读取真实文件或实时检索一手来源，严禁凭记忆背诵；② 采用 Citation-First，每条关键结论必须附原始文件路径/行号或真实网址出处；③ 明确给予 Permission to Abstain：查不到的地方直接写“未查到”，绝不脑补瞎编！' },
+      { title: '🔌 17. 让 AI 用 MCP 自动干活不越权（Tool Discovery + Least Privilege + HITL）', text: '这件事不要让我手动复制粘贴！请先做 Tool Discovery 检查当前已连接的 MCP Server（如浏览器/桌面/飞书），直接通过 MCP 帮我读取并整理；同时严格遵守 Least Privilege（最小权限）：只读查询自动完成，涉及删除、覆盖或对外发送前必须触发 HITL 等我拍板！' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -2111,6 +2139,52 @@
     l20Good.onclick = () => { l20Mode = 'good'; l20t = 0; l20Good.className = 'btn primary'; l20Bad.className = 'btn'; };
     document.getElementById('l20-replay').onclick = () => { l20t = 0; };
 
+    // ================= LESSON 21: MCP UNIVERSAL USB-C PLUG =================
+    let l21Mode = 'good', l21t = 0;
+    const c21 = document.getElementById('c21'), l21Meter = document.getElementById('l21-meter'), l21Bad = document.getElementById('l21-bad'), l21Good = document.getElementById('l21-good');
+    function drawL21() {
+      const f = fitCanvas(c21); if (!f) return;
+      const { ctx, W, H } = f;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = l21Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l21Mode === 'bad' ? '没接 MCP：AI 只是“缸中之脑”，逼着人类来回 Ctrl+C / Ctrl+V 累到手软！' : '接上 MCP（AI 界 Type-C）：一插即通所有软件，只读直跑 + 高危人工硬停！', W / 2, 24);
+      const lx = 14, ly = 56, lw = 148, lh = 206, mx = 190, my = 88, mw = 148, mh = 140, rx = 368, rw = 178;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l21Mode === 'bad' ? '#94a3b8' : '#2563eb'; ctx.lineWidth = 2.2; rr(ctx, lx, ly, lw, lh, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2563eb'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('🧠 任意 AI 大脑', lx + lw / 2, ly + 28);
+      ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText(l21Mode === 'bad' ? '（没手没眼·缸中之脑）' : '（自带 MCP Client 插头）', lx + lw / 2, ly + 48);
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = l21Mode === 'bad' ? '#ef4444' : '#2563eb'; ctx.lineWidth = 1.4; rr(ctx, lx + 12, ly + 70, lw - 24, 114, 10); ctx.fill(); ctx.stroke();
+      if (l21Mode === 'bad') { ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('“我点不了网页…”', lx + lw / 2, ly + 106); ctx.fillText('“麻烦你自己复制', lx + lw / 2, ly + 132); ctx.fillText('粘贴发给我吧~”', lx + lw / 2, ly + 156); }
+      else { ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('⚡ Tool Discovery', lx + lw / 2, ly + 98); ctx.fillStyle = '#0f172a'; ctx.font = '11.5px sans-serif'; ctx.fillText('插上自动认出按钮：', lx + lw / 2, ly + 124); ctx.fillStyle = '#10b981'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('截图 / 读表 / 点击', lx + lw / 2, ly + 148); ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText('换个 AI 照样通用!', lx + lw / 2, ly + 170); }
+      if (l21Mode === 'bad') {
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); rr(ctx, mx, my, mw, mh, 12); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('🥵 人类当搬运工', mx + mw / 2, my + 36);
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Ctrl+C ⇄ Ctrl+V', mx + mw / 2 + Math.sin(l21t * Math.PI * 6) * 6, my + 76);
+        ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif'; ctx.fillText('来回切窗口 30 次', mx + mw / 2, my + 112);
+      } else {
+        const plugP = ease(l21t / 0.35);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; rr(ctx, mx, my, mw, mh, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('🔌 MCP 标准总线', mx + mw / 2, my + 32);
+        ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('万能 Type-C 插头', mx + mw / 2, my + 58);
+        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.4; rr(ctx, mx + 10, my + 76, mw - 20, 48, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('🛡️ Least Privilege', mx + mw / 2, my + 96);
+        ctx.fillStyle = '#64748b'; ctx.font = '10.5px sans-serif'; ctx.fillText('只读直跑 · 高危等拍板', mx + mw / 2, my + 114);
+        ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(lx + lw, 158); ctx.lineTo(lx + lw + (mx - (lx + lw)) * plugP, 158); ctx.stroke();
+      }
+      [{ n: '🌐 浏览器网页', pm: '只读查价 ✓', c: '#0ea5e9', rk: false }, { n: '💬 企微 / 飞书', pm: '发消息需 HITL ✋', c: '#f59e0b', rk: true }, { n: '📊 表格 / 文件夹', pm: '读取整理 ✓', c: '#10b981', rk: false }].forEach((a, i) => {
+        const y = 56 + i * 72, p = ease((l21t - 0.32 - i * 0.14) / 0.3), conn = l21Mode === 'good' && p > 0.7;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = conn ? a.c : '#cbd5e1'; ctx.lineWidth = conn ? 2 : 1.4; rr(ctx, rx, y, rw, 60, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText(a.n, rx + rw / 2, y + 24);
+        if (l21Mode === 'bad') { ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText('各自孤岛（AI 碰不到）', rx + rw / 2, y + 46); }
+        else { ctx.fillStyle = a.rk ? '#f59e0b' : '#10b981'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText(conn ? a.pm : 'MCP Server 插座', rx + rw / 2, y + 46); if (p > 0.02) { ctx.strokeStyle = a.c; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(mx + mw, 158); ctx.lineTo(mx + mw + (rx - (mx + mw)) * p, 158 + (y + 30 - 158) * p); ctx.stroke(); } }
+      });
+      ctx.fillStyle = l21Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillText(l21Mode === 'bad' ? '不接 MCP，AI 再聪明也只能动嘴指挥你，脏活累活还是你手动贴！' : 'MCP = 给 AI 装上手脚！记住最小权限：只读放手干，删/发前人工拍板！', W / 2, H - 14);
+      l21Meter.textContent = l21Mode === 'bad' ? '效率：人肉搬运 30 次' : '效率：一插即通 + 权限可控'; l21Meter.style.color = l21Mode === 'bad' ? '#ef4444' : '#10b981';
+    }
+    l21Bad.onclick = () => { l21Mode = 'bad'; l21t = 0; l21Bad.className = 'btn danger'; l21Good.className = 'btn'; };
+    l21Good.onclick = () => { l21Mode = 'good'; l21t = 0; l21Good.className = 'btn primary'; l21Bad.className = 'btn'; };
+    document.getElementById('l21-replay').onclick = () => { l21t = 0; };
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -2129,7 +2203,8 @@
       if (l18t < 1) l18t = Math.min(1, l18t + 0.012);
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
-      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20();
+      if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
+      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21();
       requestAnimationFrame(loop);
     }
     loop();
