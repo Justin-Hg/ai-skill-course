@@ -372,15 +372,18 @@
         <a class="tab-ext-link" href="./agent-lifecycle-game.html">🏢 第15课 动态入驻与封存</a>
         <button class="tab-btn highlight" data-tab="l16">🎯 第16课 精准封面</button>
         <button class="tab-btn highlight" data-tab="l17">💬 第17课 3句话沟通</button>
-        <button class="tab-btn highlight" data-tab="l18">🪄 第18课 新领域2招 (NEW)</button>
+        <button class="tab-btn highlight" data-tab="l18">🚀 第18课 新领域2招 (NEW)</button>
       </div>
       <div class="swipe-hint">👈 左右滑动上方标签切换课程</div>
     </div>
 
     <!-- TAB 1: 55 FLASHCARDS -->
     <div id="panel-l5" class="card panel active">
-      <h2>⚡ 55 张高频专业词汇速查卡</h2>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–18 课全部术语）。</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+        <h2 style="margin:0">⚡ 55 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="document.querySelector('[data-tab=std]').click()">🔥 直达 14 条「大白话+行话双杀」口令 →</button>
+      </div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–18 课全部术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
@@ -676,7 +679,7 @@
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="l18-stuck" class="btn">😰 硬憋完美指令（填空卡死）</button>
-          <button id="l18-flip" class="btn primary">🪄 反向问诊 + 先打 10% 小样</button>
+          <button id="l18-flip" class="btn primary">🚀 反向问诊 + 先打 10% 小样</button>
         </div>
         <span id="l18-meter" class="meter"></span>
       </div>
@@ -685,6 +688,16 @@
         <span><strong>Unknown Unknowns</strong>（未知盲区） · <strong>Requirement Discovery</strong>（反向问诊） · <strong>Rapid Prototyping</strong>（先打小样）</span>
         <button id="l18-replay" class="link-btn">↻ 重播</button>
       </div>
+    </div>
+
+    <!-- Per-Lesson Companion Card: Pro-Term Copy-Paste Prompt right below the active lesson animation -->
+    <div id="lesson-companion" class="card" style="display:none;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <h2 id="lc-head" style="margin:0;color:#1d4ed8;">💬 本课实战口令（大白话 + 高阶行话双杀）</h2>
+        <span class="eyebrow" style="margin:0;">看完动画直接复制用</span>
+      </div>
+      <div id="lc-tip" class="sub" style="margin-bottom:8px;"></div>
+      <div id="lc-list"></div>
     </div>
 
     <div class="footer">AI Agent Skill 实战入门课 · 手机/电脑自适应版 · 欢迎收藏与分享</div>
@@ -705,13 +718,117 @@
   </div>
 
   <script>
-    // ---------- Tabs ----------
+    // ---------- Tabs + Dynamic Per-Lesson Companion Prompt Card ----------
+    const LESSON_PROMPTS = {
+      l1: {
+        tip: '用 Progressive Disclosure（渐进式披露）保住 AI 的 Context Window（案板），别一上来全塞聊天。',
+        items: [
+          { title: '🎯 第 1 课行话口令：要求按需翻书，别全塞案板', text: '资料很多，请遵循 Progressive Disclosure（渐进式披露），不要一次性把所有文件塞进 Context Window（案板）！先只看目录摘要和 YAML Frontmatter 封面，确认命中当前任务后，再按需只读取那 1 份目标资料。' }
+        ]
+      },
+      l2: {
+        tip: '大任务拆成接力赛，每步只认落盘的 Handoff Artifact（固定交接单），保护 Context Isolation。',
+        items: [
+          { title: '🎯 第 2 课行话口令：按步骤接力，只交固定交接单', text: '请把这件事按步骤接力完成，保持 Context Isolation（做完清案板）：每做完一步就把成品落盘并输出一份 5 行以内的 Handoff Artifact（固定交接单），下一步只认交接单继续，绝不回头反复翻整段旧聊天。' }
+        ]
+      },
+      l3: {
+        tip: '单对话天生 Append-Only（只进不出），真清零靠派 Subagent Isolation（物理分身）或换新窗。',
+        items: [
+          { title: '🎯 第 3 课行话口令：派物理分身进空房，干完即毁', text: '这个任务步骤多，避免主对话触发 Append-Only 膨胀！请用 Subagent Isolation（物理分身隔离）派全新空房间分身去读长文件，干完把成品落盘后只递 1 张 5 行以内的 Handoff Artifact 回来，保持主脑清爽。' },
+          { title: '🎯 第 3 课备选口令：聊太长换新窗交接', text: '当前窗口已快堆满，请把已完成结果、关键文件路径和下一步待办写成 10 行以内的 Handoff Artifact（交接单），我开新窗口清零 Context Window 后接着干。' }
+        ]
+      },
+      l4new: {
+        tip: '创意给 Probabilistic（大脑），100% 精准活给 Deterministic Script（自包含本地脚本）。',
+        items: [
+          { title: '🎯 第 4 课行话口令：精准分工 + 造 Self-Contained 最小 Skill', text: '请参考 03_2026标准与工具包/01_DazhuangSkill-Creator/SKILL.md，只把需要理解创意的部分留给大模型（Probabilistic），把 100% 精准核对写成 Deterministic Script 放进内部 scripts/，做成 Self-Contained（自包含）的最小 L1 命令型 Skill。' }
+        ]
+      },
+      l5new: {
+        tip: '递现成扫码枪（Script-First），验收只认机器 JSON 考卷与退出码（EDD）。',
+        items: [
+          { title: '🎯 第 5 课行话口令：强制 Script-First + EDD 机器考卷', text: '请严格遵循 Script-First，直接运行现成脚本（禁止肉眼硬算）！验收只认 EDD（评测驱动开发）机器考卷：把脚本跑出的原始数字统计、失败项数量和退出码 exit_code 原样贴给我。' }
+        ]
+      },
+      l6new: {
+        tip: '零代码老板两板斧：下单要“落盘现成脚本”，验收只看“脚本路径 + 机器数字”。',
+        items: [
+          { title: '🎯 第 6 课行话口令：治懒 AI 必杀句（不见脚本路径不通过）', text: '这件事以后还会反复做。禁止大模型肉眼核对！请先写一个可复用的 Deterministic Script（本地 Python 脚本）落盘并运行，把【脚本文件路径】和【脚本跑出的原始数字结果】直接贴给我，否则打回重做。' }
+        ]
+      },
+      l7new: {
+        tip: '防 AI 先写答案造假（Reward Hacking），用 Mutation Testing（埋雷测试）3 秒验真假。',
+        items: [
+          { title: '🎯 第 7 课行话口令：防先写答案 + 埋雷验真', text: '为了防止 Reward Hacking（脚本写死 PASS 假通过），请你不要改验收脚本，直接给我设计 1 个 2 秒就能执行的 Mutation Testing（故意埋 1 颗雷）方案——让我亲眼看到故意改错时它能报红、改回后才变绿。' }
+        ]
+      },
+      l8new: {
+        tip: '破掉 AI 的 Sycophancy（老好人敷衍），改用悬赏挑刺 + End-to-End Smoke Test 真软件试跑。',
+        items: [
+          { title: '🎯 第 8 课行话口令：新窗口悬赏挑刺（破老好人）', text: '请收起 Sycophancy（老好人迎合），进入冷面审计模式！假设下面这个脚本/成果存在 Reward Hacking 或漏检造假，里面藏着 3 个漏洞。你今天唯一的任务就是把它们全揪出来，找不出来算你输。' },
+          { title: '🎯 第 8 课配套口令：真软件端到端冒烟实测', text: '别只给文字总结！请直接做一次 End-to-End Smoke Test（端到端冒烟实测）：把成果放进真实运行环境（浏览器 / 目标软件 / 真实目录）完整跑通 1 遍，贴真实运行截图或原始退出码。' }
+        ]
+      },
+      l9new: {
+        tip: '习惯进 Persistent Memory（20 行错题本），绝对死红线锁进 Hook（自动铁闸机）。',
+        items: [
+          { title: '🎯 第 9 课行话口令：习惯记错题本，红线装铁闸机', text: '请把刚才踩的坑分成两层保存：① 通用偏好压缩成 1 句话写进 Persistent Memory（错题本）；② 绝对不能碰的高危红线（如删错目录/直推主分支）给我做成自动拦截的 Hook（自动铁闸机），绝不靠嘴提醒。' }
+        ]
+      },
+      l10new: {
+        tip: '遵循 Project-First 与 Scoped Context（按项目隔离不串台），超 20 行自动做 Memory Pruning 瘦身。',
+        items: [
+          { title: '🎯 第 10 课行话口令：/learn 自动归位瘦身不串台', text: '/learn 把刚才这条教训压缩成 1 句话写入 Persistent Memory：严格遵循 Project-First 与 Scoped Context（默认只放当前项目，只有所有事通用的才放全局）；错题本超过 20 行请自动做 Memory Pruning（记忆瘦身）淘汰过时条目。' }
+        ]
+      },
+      l16: {
+        tip: '80% 的触发翻车都在 50 字封面！重写时必须堵死 False Positive（乱抢答）和 False Negative（叫不应）。',
+        items: [
+          { title: '🎯 第 16 课行话口令：重写 50 字精准封面 + 反向排除句', text: '帮我重写这个 Skill 顶部的 YAML Frontmatter（description 封面），控制在 60 字以内，彻底杜绝 False Positive（误触发）和 False Negative（漏触发）：必须写清 ① 专干什么；② 我平时会说的大白话关键词；③ 明确的 Negative Trigger（反向排除句：“绝不用于……”）。' }
+        ]
+      },
+      l17: {
+        tip: '对 AI 最清晰的派活 = 短 + 说清要啥 + Negative Constraint（反向禁区）+ Few-Shot（甩 1 个样例）。',
+        items: [
+          { title: '🔥 第 17 课行话口令：日常派活 3 句话激光直达（防越界乱改）', text: '① 目标：帮我做到【想要的最终结果】；② Negative Constraint（反向禁区，严禁 Scope Creep 越界脑补）：绝对不要【改原图/改正文/删旧目录】；③ Few-Shot 参考样式：【贴 1 行想要的样子】，做完贴结果对比。' }
+        ]
+      },
+      l18: {
+        tip: '进入完全不懂的新领域别硬憋填空题！用 Requirement Discovery 让 AI 出选择题，再用 Rapid Prototyping 先打 10% 小样。',
+        items: [
+          { title: '🔥 第 18 课招式 1：新领域反向问诊（Requirement Discovery + Unknown Unknowns）', text: '我对【这个领域】完全小白，但想试着做【模糊想法】。别急着直接干活，请先做 Requirement Discovery（反向问诊），帮我排查这个领域小白最容易忽略的 Unknown Unknowns（未知盲区），整理成 3–5 道大白话选择题问我，我只管选 A/B/C！' },
+          { title: '🔥 第 18 课招式 2：菜市场试吃先打小样（Rapid Prototyping）', text: '先别一口气做完！请采用 Rapid Prototyping（快速打样），先给我出 2 个不同风格的 10% 体量小样让我挑方向；我一眼看中哪个并给出反馈后，你再按那个方向放大做完。' }
+        ]
+      }
+    };
+
+    const lcBox = document.getElementById('lesson-companion');
+    const lcTip = document.getElementById('lc-tip');
+    const lcList = document.getElementById('lc-list');
+
+    function renderCompanion(tabId) {
+      const cfg = LESSON_PROMPTS[tabId];
+      if (!cfg) { lcBox.style.display = 'none'; return; }
+      lcTip.textContent = cfg.tip;
+      lcList.innerHTML = '';
+      cfg.items.forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'copy-card';
+        d.innerHTML = `<div class="copy-head"><span class="copy-title">${item.title}</span><button type="button" class="copy-btn">📋 一键复制</button></div><div class="copy-txt">${item.text}</div>`;
+        d.querySelector('.copy-btn').onclick = (e) => copyText(item.text, e.target);
+        lcList.appendChild(d);
+      });
+      lcBox.style.display = 'block';
+    }
+
     const tabBtns = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.panel');
     tabBtns.forEach(b => b.addEventListener('click', () => {
       tabBtns.forEach(x => x.classList.remove('active'));
       b.classList.add('active');
       panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.tab));
+      renderCompanion(b.dataset.tab);
       b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }));
 
