@@ -138,6 +138,19 @@
       h1 { font-size: 17.5px; }
       .arcade-btn { font-size: 13px; padding: 11px 10px; }
     }
+  
+    /* Per-Lesson Pro-Term Companion Copy Card */
+    .lc-card { border-color: var(--primary) !important; }
+    .lc-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .lc-title { font-size: 16px; font-weight: 800; color: var(--primary); margin: 0; }
+    .lc-badge { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); color: var(--primary); }
+    .lc-tip { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .lc-item { background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-top: 9px; display: flex; flex-direction: column; gap: 7px; }
+    .lc-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .lc-item-name { font-size: 13px; font-weight: 800; color: var(--fg); }
+    .lc-copy-btn { padding: 5px 11px; border-radius: 8px; border: 1px solid var(--primary); background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+    .lc-copy-btn:active { transform: scale(0.97); }
+    .lc-txt { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; color: var(--fg); line-height: 1.6; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -203,6 +216,28 @@
         <div id="glossaryDetail" class="gloss-detail"></div>
       </div>
     </div>
+    <div id="lesson-companion" class="card lc-card">
+      <div class="lc-head-row">
+        <h2 class="lc-title">💬 第 11 课实战口令（大白话 + 高阶行话双杀）</h2>
+        <span class="lc-badge">每句独立一键复制</span>
+      </div>
+      <div class="lc-tip">安全防线绝不靠“嘴上说我是老板”！下面每句都嵌了精准安全术语，点对应按钮单独一键复制发给 AI：</div>
+      <div class="lc-item">
+        <div class="lc-item-head">
+          <span class="lc-item-name">🛡️ 招式 1：防越权与偷改考规（OWASP API5 + Policy Downgrade + CWE-269）</span>
+          <button type="button" class="lc-copy-btn" data-copy="请对这套接口与审批流做安全质检，重点排查 3 类漏洞：① 是否存在 OWASP API5 (BFLA) 只凭口头身份字段放行的功能级越权；② 施工 Agent 能否通过 Policy Downgrade（策略降级）绕过双人/三人互审；③ 侧门换证接口是否存在 CWE-269 二阶凭证提权。">📋 一键复制</button>
+        </div>
+        <div class="lc-txt">请对这套接口与审批流做安全质检，重点排查 3 类漏洞：① 是否存在 OWASP API5 (BFLA) 只凭口头身份字段放行的功能级越权；② 施工 Agent 能否通过 Policy Downgrade（策略降级）绕过双人/三人互审；③ 侧门换证接口是否存在 CWE-269 二阶凭证提权。</div>
+      </div>
+      <div class="lc-item">
+        <div class="lc-item-head">
+          <span class="lc-item-name">🔑 招式 2：真老板鉴权 + 路径白名单防伪装（Bootstrap + HttpOnly + CWE-78）</span>
+          <button type="button" class="lc-copy-btn" data-copy="请按高安全标准加固执行入口：① 管理端必须采用一次性 Bootstrap 启动门票换取浏览器 HttpOnly 凭证，防止本地脚本窃取权限；② 所有外部命令调用（如 git/python）必须锁死 CWE-78 完整绝对路径白名单，杜绝把 cmd.exe 改名伪装绕过检查。">📋 一键复制</button>
+        </div>
+        <div class="lc-txt">请按高安全标准加固执行入口：① 管理端必须采用一次性 Bootstrap 启动门票换取浏览器 HttpOnly 凭证，防止本地脚本窃取权限；② 所有外部命令调用（如 git/python）必须锁死 CWE-78 完整绝对路径白名单，杜绝把 cmd.exe 改名伪装绕过检查。</div>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -644,6 +679,33 @@
 
       switchTab("game");
       loop();
+    })();
+  </script>
+
+  <script id="lc-copy-script">
+    (function () {
+      function fallbackCopy(txt, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); cb();
+      }
+      document.querySelectorAll('.lc-copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var txt = btn.getAttribute('data-copy') || '';
+          var done = function () {
+            var old = btn.textContent;
+            btn.textContent = '✓ 已复制';
+            setTimeout(function () { btn.textContent = old; }, 1400);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt, done); });
+          } else {
+            fallbackCopy(txt, done);
+          }
+        });
+      });
     })();
   </script>
 </body>
