@@ -1,1233 +1,2342 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="day">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>动漫与视听制作实战课 · 4 大视听互动实验室 + 18 张一一对应翻转闪卡</title>
-<style>
-  :root, [data-theme="day"] {
-    --bg: #FAF7F0;
-    --bg-dot: rgba(34, 87, 214, 0.06);
-    --surface: #FFFFFF;
-    --surface-soft: #F3EFE4;
-    --border: #E5DEC9;
-    --border-strong: #D0C5A8;
-    --text: #141B2D;
-    --muted: #5A647A;
-    --coral: #E04F4B;
-    --blue: #2257D6;
-    --gold: #C88A1E;
-    --emerald: #0D9468;
-    --danger: #D9383A;
-    --code-bg: #EFECE2;
-    --shadow: 0 10px 30px rgba(20, 27, 45, 0.07);
-    --canvas-bg: #0B1124;
-  }
-  [data-theme="night"] {
-    --bg: #090E1D;
-    --bg-dot: rgba(242, 184, 75, 0.07);
-    --surface: #11182D;
-    --surface-soft: #17213D;
-    --border: #233054;
-    --border-strong: #354777;
-    --text: #F2F5FC;
-    --muted: #9AA8C7;
-    --coral: #FF6B66;
-    --blue: #5B8CFF;
-    --gold: #F2B84B;
-    --emerald: #2DD4A0;
-    --danger: #FF5D62;
-    --code-bg: #1A2544;
-    --shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
-    --canvas-bg: #070B17;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-    background-color: var(--bg);
-    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
-    background-size: 22px 22px;
-    color: var(--text);
-    line-height: 1.65;
-    font-size: 15px;
-    transition: background-color .25s ease, color .25s ease;
-  }
-  a { color: var(--blue); text-decoration: none; }
-  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🎬 动漫与视听制作学院 · 独立大页</title>
+  <style>
+    :root, [data-theme="day"] {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --border: #dde5f0;
+      --border-strong: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --accent-fg: #b45309;
+      --accent-border: #fcd34d;
+      --primary: #2563eb;
+      --ok: #10b981;
+      --err: #ef4444;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --code-bg: #f1f5f9;
+      --companion-bg: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+      --companion-border: #fcd34d;
+      --soon-bg: #fffbeb;
+    }
+    [data-theme="night"] {
+      --bg: #090e1d;
+      --card: #11182d;
+      --soft: #17213d;
+      --border: #233054;
+      --border-strong: #354777;
+      --fg: #f2f5fc;
+      --muted: #9aa8c7;
+      --accent: #f2b84b;
+      --accent-soft: rgba(242, 184, 75, 0.16);
+      --accent-fg: #fbbf24;
+      --accent-border: rgba(242, 184, 75, 0.45);
+      --primary: #5b8cff;
+      --ok: #2dd4a0;
+      --err: #ff6b66;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --code-bg: #1a2544;
+      --companion-bg: linear-gradient(180deg, #11182d 0%, #161f38 100%);
+      --companion-border: rgba(242, 184, 75, 0.4);
+      --soon-bg: #151e36;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      padding: 16px 12px 44px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .wrap { width: 100%; max-width: 940px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .top-bar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent-fg);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .top-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pill-act {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+      background: var(--soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .pill-act:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .pill-act.home { color: var(--primary); border-color: rgba(37, 99, 235, 0.32); }
+    h1 { font-size: 21px; font-weight: 800; line-height: 1.3; margin-top: 4px; }
+    h2 { font-size: 17px; font-weight: 800; line-height: 1.35; margin-bottom: 5px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
-  .topbar {
-    position: sticky; top: 0; z-index: 50;
-    backdrop-filter: blur(12px);
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    border-bottom: 1px solid var(--border);
-  }
-  .topbar-in {
-    max-width: 1140px; margin: 0 auto; padding: 10px 18px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
-  .brand-badge {
-    width: 30px; height: 30px; border-radius: 9px;
-    background: linear-gradient(135deg, var(--coral), var(--gold));
-    color: #fff; display: grid; place-items: center; font-size: 15px; font-weight: 900;
-    box-shadow: 0 4px 12px rgba(224,79,75,.3);
-  }
-  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
-  .nav-pill {
-    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-    color: var(--muted); border: 1px solid transparent; transition: .18s;
-  }
-  .nav-pill:hover, .nav-pill.active { color: var(--text); background: var(--surface); border-color: var(--border); }
-  .top-actions { display: flex; align-items: center; gap: 8px; }
-  .icon-btn {
-    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-    background: var(--surface); border: 1px solid var(--border); transition: .18s;
-  }
-  .icon-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+    /* Level 1 Stage Nav */
+    .stage-nav {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .stage-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .stage-btn:hover { border-color: var(--accent); }
+    .stage-btn.highlight { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-fg); }
+    .stage-btn.dashed { border-style: dashed; opacity: 0.85; }
+    .stage-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); opacity: 1; }
+    [data-theme="night"] .stage-btn.active { color: #090e1d; }
 
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 24px 18px 80px; }
+    .stage-subbar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+    }
+    .stage-subbar.open { display: block; }
+    .stage-desc { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.soon { opacity: 0.72; border-style: dashed; }
+    .swipe-hint { display: none; font-size: 11px; color: var(--muted); margin-top: 6px; }
 
-  .hero {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-    padding: 28px 26px; box-shadow: var(--shadow); position: relative; overflow: hidden; margin-bottom: 26px;
-  }
-  .hero::after {
-    content: ""; position: absolute; right: -40px; top: -40px; width: 240px; height: 240px; border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in srgb, var(--gold) 22%, transparent), transparent 68%);
-    pointer-events: none;
-  }
-  .hero-kicker {
-    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
-    background: var(--surface-soft); border: 1px solid var(--border); font-size: 12px; font-weight: 700;
-    color: var(--gold); margin-bottom: 12px;
-  }
-  .hero h1 { font-size: clamp(24px, 3.6vw, 36px); line-height: 1.24; font-weight: 900; margin-bottom: 10px; }
-  .hero p { color: var(--muted); max-width: 780px; font-size: 15px; margin-bottom: 18px; }
-  .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
-  .stat-chip {
-    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px;
-    padding: 8px 14px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 7px;
-  }
-  .stat-chip span { color: var(--muted); font-weight: 500; }
+    .panel { display: none; min-width: 0; }
+    .panel.active { display: block; }
 
-  .sec-head {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-    flex-wrap: wrap; margin: 34px 0 14px;
-  }
-  .sec-head h2 { font-size: 22px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
-  .sec-sub { color: var(--muted); font-size: 13px; }
+    /* Lesson Controls */
+    .ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .btn-group { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s;
+    }
+    .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.amber { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="night"] .btn.amber { color: #090e1d; }
+    .btn.danger { background: var(--err); color: #fff; border-color: var(--err); }
+    .btn.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    [data-theme="night"] .btn.ok { color: #090e1d; }
+    .slider-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .slider-pill input[type="range"] { width: 82px; accent-color: var(--accent); cursor: pointer; }
+    .slider-val { font-family: Consolas, monospace; min-width: 38px; text-align: right; color: var(--accent-fg); }
+    .meter { font-size: 12px; font-weight: 800; font-family: Consolas, monospace; color: var(--ok); white-space: nowrap; }
 
-  .lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-  .lab-tab {
-    padding: 10px 16px; border-radius: 14px; font-size: 14px; font-weight: 700;
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-    transition: .18s; display: flex; align-items: center; gap: 7px;
-  }
-  .lab-tab:hover { border-color: var(--blue); color: var(--text); }
-  .lab-tab.active {
-    background: linear-gradient(135deg, var(--blue), color-mix(in srgb, var(--blue) 78%, var(--coral)));
-    color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(34,87,214,.28);
-  }
+    /* Audio 4-track mini toggles */
+    .track-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin: 0 0 10px;
+    }
+    .track-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+      transition: all 0.14s;
+      text-align: left;
+    }
+    .track-chip.on { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.10); }
+    .track-chip.warn-on { border-color: rgba(239, 68, 68, 0.65); background: rgba(239, 68, 68, 0.12); color: var(--err); }
+    .track-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); flex-shrink: 0; }
+    .track-chip.on .track-dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .track-chip.warn-on .track-dot { background: var(--err); box-shadow: 0 0 8px var(--err); }
 
-  .lab-panel {
-    display: none; background: var(--surface); border: 1px solid var(--border);
-    border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
-  }
-  .lab-panel.active { display: block; }
-  .lab-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-  @media (max-width: 860px) { .lab-grid { grid-template-columns: 1fr; } }
+    /* v2.1 Deep-Space Obsidian Canvas Stage */
+    .stage-box {
+      position: relative;
+      width: 100%;
+      border: 1px solid #1e293b;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #070b15;
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.45);
+    }
+    .stage-box canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      touch-action: manipulation;
+    }
+    .fs-btn {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 5;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .fs-btn:hover { background: var(--accent); border-color: var(--accent); color: #090e1d; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend strong { color: var(--fg); }
+    .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 12.5px; }
 
-  .stage-box {
-    background: var(--canvas-bg); border-radius: 16px; overflow: hidden;
-    border: 1px solid var(--border-strong); position: relative;
-  }
-  .stage-box canvas { display: block; width: 100%; height: auto; }
-  .stage-hud {
-    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-    padding: 10px 14px; background: rgba(9, 14, 29, 0.92); color: #E2E8F8; font-size: 12px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-  }
-  .ctrl-card {
-    background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px;
-    padding: 16px; display: flex; flex-direction: column; gap: 12px;
-  }
-  .ctrl-title { font-size: 15px; font-weight: 800; }
-  .ctrl-desc { font-size: 13px; color: var(--muted); }
-  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
-  .btn {
-    padding: 9px 14px; border-radius: 11px; font-size: 13px; font-weight: 700;
-    border: 1px solid var(--border-strong); background: var(--surface); transition: .15s;
-  }
-  .btn:hover { transform: translateY(-1px); border-color: var(--blue); }
-  .btn.active-mode { background: var(--blue); color: #fff; border-color: var(--blue); }
-  .btn.primary { background: var(--coral); color: #fff; border-color: var(--coral); box-shadow: 0 6px 16px rgba(224,79,75,.28); }
-  .btn.success { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    /* Fullscreen Theater Overlay (auto-rotates 90deg on portrait phones!) */
+    .fs-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #070b15;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .fs-overlay.open { display: flex; }
+    .fs-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #070b15;
+      transform-origin: center center;
+    }
+    .fs-bar {
+      width: 100%;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .fs-bar-actions { display: flex; gap: 8px; }
+    .fs-act {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fs-act.exit { background: #ef4444; border-color: #ef4444; }
+    .fs-canvas-slot {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .fs-canvas-slot canvas {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #070b15;
+    }
 
-  .metric-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .metric-box { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px; }
-  .metric-k { font-size: 12px; color: var(--muted); }
-  .metric-v { font-size: 15px; font-weight: 900; margin-top: 2px; }
-  .v-good { color: var(--emerald); }
-  .v-bad { color: var(--danger); }
+    /* Flashcards (18 1:1 Bound + Mastery + Jump) */
+    .progress-bar-wrap {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .p-track { flex: 1; min-width: 140px; height: 9px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .p-fill { height: 100%; background: linear-gradient(90deg, var(--ok), var(--accent)); width: 0%; transition: width 0.28s; }
+    .fc-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .fc-cats { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .cat-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="night"] .cat-pill.active { color: #090e1d; }
+    .fc-search {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--soft);
+      color: var(--fg);
+      font-size: 12.5px;
+      min-width: 200px;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mini-card {
+      width: 100%;
+      min-width: 0;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 142px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      overflow-wrap: anywhere;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .mini-card:hover { border-color: var(--accent); }
+    .mini-card.flipped { background: var(--accent-soft); border-color: var(--accent-border); }
+    .mc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .mc-badge { font-size: 11px; font-weight: 800; color: var(--accent-fg); }
+    .jump-btn {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .jump-btn:hover { background: var(--primary); color: #fff; }
+    .en { font-size: 11.5px; font-weight: 800; color: var(--primary); font-family: Consolas, monospace; background: var(--code-bg); padding: 2px 7px; border-radius: 6px; display: inline-block; margin: 4px 0 3px; }
+    .cn { font-size: 14.5px; font-weight: 800; line-height: 1.3; }
+    .plain { font-size: 12.5px; line-height: 1.5; color: var(--fg); }
+    .tool-note { font-size: 11px; color: var(--muted); background: var(--card); border: 1px solid var(--border); border-radius: 7px; padding: 4px 7px; margin-top: 4px; }
+    .mc-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); }
+    .master-btn {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .master-btn.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+    [data-theme="night"] .master-btn.done { color: #090e1d; }
 
-  .toggle-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-  }
-  .toggle-row label { font-size: 13px; font-weight: 700; cursor: pointer; flex: 1; }
-  .toggle-row small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
-  .sw {
-    width: 44px; height: 24px; border-radius: 999px; background: var(--border-strong);
-    position: relative; transition: .2s; flex-shrink: 0;
-  }
-  .sw::after {
-    content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
-    border-radius: 50%; background: #fff; transition: .2s;
-  }
-  .sw.on { background: var(--emerald); }
-  .sw.on::after { left: 23px; }
-  .sw.warn-on { background: var(--danger); }
-  .sw.warn-on::after { left: 23px; }
+    .ext-drawer {
+      margin-top: 14px;
+      background: var(--soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .ext-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-top: 9px; }
+    .ext-form input, .ext-form select {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12.5px;
+    }
 
-  /* 1:1 Bound Flashcard Deck */
-  .fc-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-  .fc-cats { display: flex; flex-wrap: wrap; gap: 6px; }
-  .cat-pill {
-    padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted); transition: .15s;
-  }
-  .cat-pill.active { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .fc-search {
-    padding: 8px 13px; border-radius: 11px; border: 1px solid var(--border-strong);
-    background: var(--surface); color: var(--text); font-size: 13px; min-width: 220px;
-  }
-  .progress-bar-wrap {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-    padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  }
-  .p-track { flex: 1; min-width: 160px; height: 10px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
-  .p-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--blue)); width: 0%; transition: width .3s; }
+    /* Per-Lesson Copy-Paste Prompt Cards */
+    .copy-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .copy-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .copy-title { font-size: 13px; font-weight: 800; color: var(--fg); }
+    .copy-btn {
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    [data-theme="night"] .copy-btn { color: #090e1d; }
+    .copy-txt {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--fg);
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
 
-  .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
-  .fc-wrap { perspective: 1000px; height: 215px; }
-  .fc-inner {
-    position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
-    transition: transform .48s cubic-bezier(.22,.8,.28,1); cursor: pointer;
-  }
-  .fc-wrap.flipped .fc-inner { transform: rotateY(180deg); }
-  .fc-face {
-    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-    border-radius: 16px; padding: 16px; border: 1px solid var(--border); background: var(--surface);
-    box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .fc-front:hover { border-color: var(--blue); }
-  .fc-back {
-    transform: rotateY(180deg);
-    background: color-mix(in srgb, var(--surface) 92%, var(--emerald) 8%);
-    border-color: color-mix(in srgb, var(--emerald) 55%, var(--border));
-  }
-  .fc-top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .fc-tag { font-size: 12px; font-weight: 700; color: var(--gold); }
-  .jump-btn {
-    padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    background: color-mix(in srgb, var(--blue) 12%, transparent); color: var(--blue);
-  }
-  .jump-btn:hover { background: var(--blue); color: #fff; }
-  .fc-en { font-size: 12.5px; color: var(--blue); background: var(--code-bg); padding: 3px 8px; border-radius: 7px; align-self: flex-start; margin: 7px 0 4px; word-break: break-word; }
-  .fc-cn { font-size: 18px; font-weight: 900; line-height: 1.3; }
-  .fc-hint { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
-  .fc-back-title { font-size: 14px; font-weight: 900; color: var(--emerald); margin-bottom: 4px; }
-  .fc-back-plain { font-size: 13px; line-height: 1.5; }
-  .fc-back-tool { font-size: 12px; color: var(--muted); background: var(--surface); padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; }
-  .master-btn {
-    padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
-    border: 1px solid var(--border-strong); background: var(--surface);
-  }
-  .master-btn.done { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    /* Standards Table */
+    .std-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--soft); font-weight: 800; font-size: 12.5px; }
+    tr:last-child td { border-bottom: none; }
 
-  .ext-drawer {
-    margin-top: 18px; background: var(--surface); border: 1px dashed var(--border-strong);
-    border-radius: 16px; padding: 16px;
-  }
-  .ext-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
-  .ext-form input, .ext-form select {
-    padding: 8px 11px; border-radius: 10px; border: 1px solid var(--border-strong);
-    background: var(--surface-soft); color: var(--text); font-size: 13px;
-  }
+    /* Upcoming Direction Box */
+    .soon-box {
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px dashed var(--accent-border);
+      background: var(--soon-bg);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+    .soon-list { margin-top: 8px; padding-left: 18px; color: var(--muted); }
+    .soon-list li { margin-bottom: 4px; }
 
-  .prompt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
-  .prompt-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 15px 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
-  }
-  .prompt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .prompt-title { font-size: 14.5px; font-weight: 800; }
-  .copy-btn { padding: 5px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; background: var(--blue); color: #fff; }
-  .prompt-txt { font-size: 13px; color: var(--muted); background: var(--surface-soft); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); }
+    .companion-card {
+      border-color: var(--companion-border);
+      background: var(--companion-bg);
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s;
+      z-index: 10000;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 4px 0; }
 
-  .std-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
-  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-  th { background: var(--surface-soft); font-weight: 800; font-size: 13px; }
-  tr:last-child td { border-bottom: none; }
-
-  .toast {
-    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: #11182D; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
-    opacity: 0; pointer-events: none; transition: .25s; z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,.35);
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  footer {
-    text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 46px;
-    padding-top: 20px; border-top: 1px solid var(--border);
-  }
-</style>
+    @media (max-width: 680px) {
+      body { padding: 10px 8px 34px; }
+      .card { padding: 14px 12px; border-radius: 14px; }
+      h1 { font-size: 18px; }
+      h2 { font-size: 15.5px; }
+      .stage-nav, .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .stage-nav::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+      .swipe-hint { display: block; }
+      .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .track-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fs-btn { padding: 4px 9px; font-size: 11px; right: 6px; bottom: 6px; }
+    }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <!-- Academy Top Card (Unified Family Shell + Amber Accent + Day/Night + Audio) -->
+    <div class="card">
+      <div class="top-bar-row">
+        <div class="eyebrow">🎬 动漫与视听制作学院 · 独立大页（v2.1 电影物理标准）</div>
+        <div class="top-tools">
+          <button id="btnAudioMute" type="button" class="pill-act">🔊 音效开</button>
+          <button id="btnTheme" type="button" class="pill-act">🌙 暗夜模式</button>
+          <a href="../index.html" class="pill-act home">← 返回学习大厅</a>
+        </div>
+      </div>
+      <h1>动态全景总图开篇 · 4 大 v2.1 视听物理实验室 × 18 张 1:1 闪卡</h1>
+      <div class="sub">100% 纯视频/动漫/音频实战课（零代码术语）：先看全景总图立地图，再按用途阶段同屏秒切试玩与试听，每课底部直出大白话+行话双杀口令。</div>
 
-<header class="topbar">
-  <div class="topbar-in">
-    <div class="brand">
-      <div class="brand-badge">动</div>
-      <span>动漫与视听制作实战课</span>
+      <!-- Level 1: Tools + 3 Active Purpose Stages + 1 Expandable Direction Blueprint -->
+      <div class="stage-nav" id="stage-nav">
+        <button class="stage-btn highlight" data-stage="flash">⚡ 18张视听闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 5条制片口令</button>
+        <button class="stage-btn highlight" data-stage="std">🌐 国际视听规范</button>
+        <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与节拍光影</button>
+        <button class="stage-btn" data-stage="s2">🔵 阶段2·角色表演与骨骼</button>
+        <button class="stage-btn" data-stage="s3">🟠 阶段3·四轨调音与成片拼缝</button>
+        <button class="stage-btn dashed" data-stage="s4">➕ 待拓展方向</button>
+      </div>
+      <div class="swipe-hint">👈 左右滑动切换阶段，选定阶段后下方展开该阶段实验室</div>
+
+      <!-- Level 2: Sub-lessons -->
+      <div id="stage-subbar" class="stage-subbar open">
+        <div id="stage-desc" class="stage-desc"></div>
+        <div id="tab-strip" class="tabs"></div>
+      </div>
     </div>
-    <nav class="nav-links">
-      <a class="nav-pill" href="../index.html">🏛️ 返回学习大厅</a>
-      <a class="nav-pill active" href="#labs">🎮 4 大视听实验室</a>
-      <a class="nav-pill" href="#flashcards">📖 18 张一一对应闪卡</a>
-      <a class="nav-pill" href="#prompts">⚡ 4 句制片口令</a>
-      <a class="nav-pill" href="#standards">🌐 影视音频国际规范</a>
-    </nav>
-    <div class="top-actions">
-      <button class="icon-btn" id="btnAudioMute">🔊 音效开</button>
-      <button class="icon-btn" id="btnTheme">🌙 雨夜模式</button>
+
+    <!-- PANEL A0: Dynamic Panorama Map (Hybrid Video + Interactive, v1.6 + v2.1) -->
+    <div id="panel-a0" class="card panel active">
+      <h2>🟢 开篇总图 · 动漫与视听制作 4 阶全景地图（点击探索 · 随课更新）</h2>
+      <div class="sub">外行盲抽看连贯物理动画；剧场版 4 阶流水线直接点画布里 ① / ② / ③ / ④ 节点探索（绝不自动乱跳），点画布内按钮可直达对应实验室。</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="a0-bad" type="button" class="btn">😵 外行：一口气盲抽整片</button>
+          <button id="a0-good" type="button" class="btn amber">😎 剧场版：4阶全景流水线</button>
+          <button id="a0-replay" type="button" class="btn">↻ 重播</button>
+        </div>
+        <span id="a0-meter" class="meter">交互模式 · 节点 1 / 4</span>
+      </div>
+      <div class="stage-box" id="host-a0">
+        <canvas id="c0"></canvas>
+        <button type="button" class="fs-btn" data-fs="a0">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Timing &amp; Satsuei</strong>（节拍光影） · <strong>Acting &amp; Rig</strong>（表演骨骼） · <strong>4-Stem Audio</strong>（四轨混音） · <strong>Bottom-Up Ladder</strong>（爬梯拼缝）</span>
+        <span id="a0-hint" style="font-family:Consolas,monospace;">👆 点画布 ①②③④ 自由探索</span>
+      </div>
+    </div>
+
+    <!-- PANEL A1: Lab 1 - Timing, Radial Tear, Hit-Stop, Light Wrap (v2.1 Living Physics) -->
+    <div id="panel-a1" class="card panel">
+      <h2>🟢 阶段 1 · 节拍爆发与透过光棚（v2.1 电影物理场景 · 5 术语）</h2>
+      <div class="sub">对比 1 帧硬切 vs 基础一拍一 vs 局部爆发（一拍二+顿帧+指尖源点撕裂+透过光）；拖滑块调慢放显微镜，随时按空格打响指！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button type="button" class="btn" data-a1mode="fake">❌ 1帧硬切+贴纸边</button>
+          <button type="button" class="btn" data-a1mode="on1">✅ 基础一拍一</button>
+          <button type="button" class="btn amber" data-a1mode="burst">🔥 局部爆发(一拍二+顿帧+撕裂)</button>
+          <button id="btnA1Snap" type="button" class="btn primary">⚡ 打响指 (Space)</button>
+          <label class="slider-pill">
+            <span>🔬 倍速</span>
+            <input id="a1-speed" type="range" min="25" max="100" step="5" value="100" />
+            <span id="a1-speed-val" class="slider-val">1.00×</span>
+          </label>
+        </div>
+        <span id="a1-meter" class="meter">右半亮区 11.6% · 透过光 ON</span>
+      </div>
+      <div class="stage-box" id="host-a1">
+        <canvas id="c1"></canvas>
+        <button type="button" class="fs-btn" data-fs="a1">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Animating on Ones / Twos</strong>（一拍一/二） · <strong>Hit-Stop</strong>（顿帧） · <strong>Radial Tear</strong>（指尖撕裂） · <strong>Light Wrap</strong>（透过光）</span>
+        <button id="a1-replay" type="button" class="link-btn">↻ 重播响指</button>
+      </div>
+    </div>
+
+    <!-- PANEL A2: Lab 2 - Character Acting, Blink, Arm Chain, Liquify, Impact Frame -->
+    <div id="panel-a2" class="card panel">
+      <h2>🔵 阶段 2 · 角色表演、骨骼滞后与冲击帧（v2.1 电影物理场景 · 5 术语）</h2>
+      <div class="sub">一眼识破椭圆假嘴、闭眼漏蓝瞳与单图果冻液化；拖动「肘部滞后滑块」亲眼看僵直雨刷木棍变成丝滑肩→肘二级动画链！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button type="button" class="btn amber" data-a2mode="pro">✅ 真动漫原画</button>
+          <button type="button" class="btn" data-a2mode="oval">❌ 粉红椭圆假嘴</button>
+          <button type="button" class="btn" data-a2mode="bleed">❌ 闭眼漏蓝瞳</button>
+          <button type="button" class="btn" data-a2mode="jello">❌ 单图果冻液化</button>
+          <button id="btnA2Blink" type="button" class="btn primary">👁️ 触发眨眼</button>
+          <button id="btnA2Impact" type="button" class="btn ok">⚡ 1帧冲击帧</button>
+          <label class="slider-pill">
+            <span>🦾 肘部滞后</span>
+            <input id="a2-lag" type="range" min="0" max="100" value="85" />
+            <span id="a2-lag-val" class="slider-val">85%</span>
+          </label>
+        </div>
+        <span id="a2-meter" class="meter">蓝瞳残留 0px · 应变 0.11 PASS</span>
+      </div>
+      <div class="stage-box" id="host-a2">
+        <canvas id="c2"></canvas>
+        <button type="button" class="fs-btn" data-fs="a2">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Kuchipaku</strong>（原画口型） · <strong>Mepachi</strong>（0漏色眨眼） · <strong>Hierarchical Rig</strong>（二级臂链） · <strong>Liquify</strong>（果冻液化） · <strong>Impact Frame</strong>（冲击帧）</span>
+        <button id="a2-replay" type="button" class="link-btn">↻ 重播眨眼+冲击</button>
+      </div>
+    </div>
+
+    <!-- PANEL A3: Lab 3 - Multi-Track Stem Audio Mixer (Playable Web Audio + Live Ducking Slider) -->
+    <div id="panel-a3" class="card panel">
+      <h2>🟠 阶段 3 · 四轨广播调音台·可发声（v2.1 电影频谱物理 · 5 术语）</h2>
+      <div class="sub">点「▶ 试听混音」真听 4 轨合成差异！拖动「侧链闪避滑块」实时看金色 1–4kHz 人声黄金区怎么把配乐压低让路。</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="btnA3Play" type="button" class="btn primary">▶ 试听当前混音（4秒）</button>
+          <button id="btnA3Bad" type="button" class="btn danger">😵 外行糊成一团</button>
+          <button id="btnA3Pro" type="button" class="btn ok">🎧 广播级满配</button>
+          <label class="slider-pill">
+            <span>🎚️ BGM 闪避</span>
+            <input id="a3-duck" type="range" min="0" max="14" value="10" />
+            <span id="a3-duck-val" class="slider-val">-10 dB</span>
+          </label>
+        </div>
+        <span id="a3-meter" class="meter">SNR +10.1 dB · -13.8 LUFS PASS</span>
+      </div>
+      <div class="track-bar">
+        <button type="button" class="track-chip on" data-a3sw="voClean"><span>① VO 80Hz高通去齿</span><span class="track-dot"></span></button>
+        <button type="button" class="track-chip on" data-a3sw="bgmDuck"><span>② BGM 1-4kHz侧链</span><span class="track-dot"></span></button>
+        <button type="button" class="track-chip on" data-a3sw="sfxPunch"><span>③ SFX 干脆瞬态</span><span class="track-dot"></span></button>
+        <button type="button" class="track-chip" data-a3sw="badTanh"><span>⚠️ 粗暴削波发炸</span><span class="track-dot"></span></button>
+      </div>
+      <div class="stage-box" id="host-a3">
+        <canvas id="c3"></canvas>
+        <button type="button" class="fs-btn" data-fs="a3">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Multi-Track Stem</strong>（四轨分轨） · <strong>Dynamic Sidechain EQ</strong>（动态让位） · <strong>1–4kHz SNR</strong>（≥+6dB） · <strong>HPF &amp; De-Esser</strong> · <strong>EBU R128</strong></span>
+        <button id="a3-replay" type="button" class="link-btn">↻ 重新扫拍</button>
+      </div>
+    </div>
+
+    <!-- PANEL A4: Lab 4 - Bottom-Up Ladder (Interactive Click), Seam Continuity Slider, AV Sync Delay Slider -->
+    <div id="panel-a4" class="card panel">
+      <h2>🟠 阶段 3 · 逐镜爬梯、跨镜拼缝与毫秒卡点（v2.1 动静分治 · 3 术语）</h2>
+      <div class="sub">L0→L3 爬梯直接点画布 4 阶锁定查看（不自动乱跳）；切到拼缝或卡点，拖动滑块亲眼看/亲耳听「无缝 vs 穿帮」「0ms vs 拖拍」！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button type="button" class="btn amber" data-a4mode="ladder">🪜 L0→L3 逐层爬梯</button>
+          <button type="button" class="btn" data-a4mode="seam">🔗 S01→S02 跨镜拼缝</button>
+          <button type="button" class="btn" data-a4mode="sync">⏱️ 声画毫秒卡点</button>
+          <label id="a4-seam-ctrl" class="slider-pill" style="display:none;">
+            <span>🎚️ 拼缝偏差</span>
+            <input id="a4-seam-slider" type="range" min="0" max="100" value="0" />
+            <span id="a4-seam-val" class="slider-val">0%</span>
+          </label>
+          <label id="a4-sync-ctrl" class="slider-pill" style="display:none;">
+            <span>⏱️ 音画延迟</span>
+            <input id="a4-sync-slider" type="range" min="0" max="85" value="0" />
+            <span id="a4-sync-val" class="slider-val">0 ms</span>
+          </label>
+          <button id="btnA4Beep" type="button" class="btn primary" style="display:none;">▶ 试听响指卡点</button>
+        </div>
+        <span id="a4-meter" class="meter">逐层爬梯 · 点击阶梯查看门槛</span>
+      </div>
+      <div class="stage-box" id="host-a4">
+        <canvas id="c4"></canvas>
+        <button type="button" class="fs-btn" data-fs="a4">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Bottom-Up Ladder</strong>（L0→L3逐层爬梯） · <strong>Seam Continuity</strong>（跨镜拼缝连续性） · <strong>ITU-R BT.1359</strong>（声画≤1帧/16.7ms）</span>
+        <button id="a4-replay" type="button" class="link-btn">↻ 重播扫描</button>
+      </div>
+    </div>
+
+    <!-- PANEL: Expandable Direction Preview (v1.7 Dashed Blueprint) -->
+    <div id="panel-soon" class="card panel">
+      <h2 id="soon-title">➕ 待拓展视听方向</h2>
+      <div id="soon-sub" class="sub"></div>
+      <div class="soon-box">
+        <div id="soon-lead" style="font-weight:700;"></div>
+        <ul id="soon-list" class="soon-list"></ul>
+        <div style="margin-top:8px;font-size:12px;color:var(--muted);">💡 你随时想到要学哪个方向，直接开聊这一节，学完会自动点亮为 v2.1 交互实验室并同步更新开篇全景总图。</div>
+      </div>
+    </div>
+
+    <!-- PANEL: 18 Strictly 1:1 Bound Flashcards -->
+    <div id="panel-flash" class="card panel">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <h2 style="margin:0;">⚡ 18 张视听专业名词翻转闪卡（1:1 严格绑定上方 4 大实验室）</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 5 条制片口令 →</button>
+      </div>
+      <div class="sub">点任意卡片翻面看大白话；点卡片右上角「去看演示 ↗」立刻跳回对应 v2.1 实验室实操！</div>
+
+      <div class="progress-bar-wrap">
+        <strong id="fcProgressTxt">已掌握 0 / 18 张（0%）</strong>
+        <div class="p-track"><div class="p-fill" id="fcProgressFill"></div></div>
+        <button type="button" class="pill-act" id="btnResetProg">重置打卡</button>
+      </div>
+
+      <div class="fc-toolbar">
+        <div class="fc-cats" id="fcCats">
+          <button type="button" class="cat-pill active" data-cat="all">全部 (18)</button>
+          <button type="button" class="cat-pill" data-cat="a1">⚡ 节拍与光影 (5)</button>
+          <button type="button" class="cat-pill" data-cat="a2">🎭 表演与骨骼 (5)</button>
+          <button type="button" class="cat-pill" data-cat="a3">🎧 四轨音频 (5)</button>
+          <button type="button" class="cat-pill" data-cat="a4">🎞️ 爬梯与拼缝 (3)</button>
+        </div>
+        <input class="fc-search" id="fcSearch" type="search" placeholder="🔍 搜术语或大白话（如：抽帧、眨眼、侧链）…" />
+      </div>
+
+      <div id="fcGrid" class="grid-cards"></div>
+
+      <div class="ext-drawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong style="font-size:13px;">➕ 学到新视听名词？补完演示后可在这里追加闪卡并导出</strong>
+          <button type="button" class="pill-act" id="btnExportTerms">📋 复制全部闪卡 JSON</button>
+        </div>
+        <form class="ext-form" id="addTermForm">
+          <select id="newCat">
+            <option value="a1">⚡ 节拍与光影</option>
+            <option value="a2">🎭 表演与骨骼</option>
+            <option value="a3">🎧 四轨音频</option>
+            <option value="a4">🎞️ 爬梯与拼缝</option>
+          </select>
+          <input id="newEn" required placeholder="英文/影视术语名" />
+          <input id="newCn" required placeholder="大白话中文标题" />
+          <input id="newPlain" required placeholder="1 句人话解释" />
+          <input id="newTool" placeholder="对应演示或指标（选填）" />
+          <button class="btn amber" type="submit">＋ 添加到闪卡库</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PANEL: 5 Dual-Kill Production Prompts -->
+    <div id="panel-prompts" class="card panel">
+      <h2>📋 5 条制片实战口令（大白话 + 高阶行话双杀 · 每条独立一键复制）</h2>
+      <div class="sub">不用死背英文影视术语！每条已自然嵌入专业行话，直接复制发给画师、剪辑或 AI 制作会话即可激活剧场版标准。</div>
+      <div id="all-prompts"></div>
+    </div>
+
+    <!-- PANEL: International Audiovisual Standards -->
+    <div id="panel-std" class="card panel">
+      <h2>🌐 影视动画与广播音频国际规范速查表</h2>
+      <div class="sub">100% 纯视听领域国际权威标尺，彻底剔除代码无关条目，交付验收一眼对表。</div>
+      <div class="std-table-wrap">
+        <table>
+          <thead>
+            <tr><th>视听环节</th><th>国际权威规范</th><th>核心看什么（大白话）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>基础节拍与局部爆发</b></td><td>Disney 12 原则 / 日漫 Limited Animation</td><td>全片默认顺滑一拍一，只有高潮爆发镜才按需局部抽帧、2 帧顿帧与 1 帧冲击帧</td></tr>
+            <tr><td><b>原画表演与骨骼</b></td><td>Preston Blair 口型 / Animation Mentor 眨眼 / Spine 2D</td><td>真线稿对口型、快闭慢开自然眨眼且闭眼 0 蓝瞳漏色、肩→肘二级骨骼连贯无果冻液化</td></tr>
+            <tr><td><b>动漫摄影与爆发物理</b></td><td>日漫 Satsuei（撮影）透过光 / 因果扩散力学</td><td>环境冷蓝/暖金光包裹人物边缘去贴纸感；爆发裂口从指尖源点逐帧向外炸开，禁 1 帧硬切</td></tr>
+            <tr><td><b>四轨分轨与母带</b></td><td>AES 分轨流程 / Netflix 对白标准 / EBU R128</td><td>人声/配乐/音效/母带分 4 轨精修，说话时配乐 1–4kHz 动态让位，人声清晰度 ≥ +6dB</td></tr>
+            <tr><td><b>声画卡点与逐镜拼缝</b></td><td>ITU-R BT.1359 / ITU-R BT.1702 / Pixar 底层爬梯</td><td>声画误差 ≤ 1 帧（16.7ms）、防高频闪屏、先过 L0 单帧再逐镜打磨并核对相邻镜头无缝衔接</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Per-Lesson Companion Card (Always right below active lesson canvas) -->
+    <div id="lesson-companion" class="card companion-card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <h2 style="margin:0;color:var(--accent-fg);">💬 本课实战口令（大白话 + 高阶行话双杀）</h2>
+        <span class="eyebrow" style="margin:0;">看完动画直接复制用</span>
+      </div>
+      <div id="lc-tip" class="sub" style="margin-bottom:8px;"></div>
+      <div id="lc-list"></div>
+    </div>
+
+    <div class="footer">🎬 动漫与视听制作学院 · v2.1 电影物理标准 × 18 张 1:1 绑定闪卡 · 零外部 CDN 离线双击与手机横屏全屏可用</div>
+  </div>
+
+  <!-- Video-Player Fullscreen Overlay (auto-rotates 90deg on portrait mobile!) -->
+  <div id="fs-overlay" class="fs-overlay" aria-hidden="true">
+    <div id="fs-stage" class="fs-stage">
+      <div class="fs-bar">
+        <span id="fs-title">全屏影院模式</span>
+        <div class="fs-bar-actions">
+          <button id="fs-replay" type="button" class="fs-act">↻ 重播</button>
+          <button id="fs-close" type="button" class="fs-act exit">✕ 退出全屏</button>
+        </div>
+      </div>
+      <div id="fs-slot" class="fs-canvas-slot"></div>
     </div>
   </div>
-</header>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="hero-kicker">✦ 100% 纯视频/动漫/音频课程 · 有演示才进闪卡（1:1 严格绑定）· 零外部 CDN</div>
-    <h1>不用背任何影视英语术语！<br>4 个可玩视听实验室 ↔ 18 张一一对应大白话闪卡</h1>
-    <p>专为视频与动漫制作打造：彻底剔除无关的软件代码词条，每一张专业名词闪卡都严格对应上方一个可亲手操作/试听的 60fps 互动演示（绝不硬塞没演出来的名词）。未来遇到新视听术语，配好新演示即可持续增补！</p>
-    <div class="hero-stats">
-      <div class="stat-chip">🎬 4 个纯视听 60fps 实验室 <span>画面节拍 / 角色表演 / 四轨调音 / 逐镜拼缝</span></div>
-      <div class="stat-chip">📖 18 张 1:1 绑定闪卡 <span>每张卡可一键直达对应动画演示</span></div>
-      <div class="stat-chip">🎨 画廊昼夜双主题 <span>手工水彩纸 ↔ 雨夜黑曜金箔</span></div>
-    </div>
-  </section>
+  <div class="toast" id="toast">已复制到剪贴板</div>
 
-  <!-- SECTION 1: 4 PURE VIDEO / ANIME / AUDIO LABS -->
-  <section id="labs">
-    <div class="sec-head">
-      <h2>🎮 第一部分：4 大纯视听可玩实验室（每个名词都在这里演给你看）</h2>
-      <span class="sec-sub">点任意闪卡上的「去 Lab 看演示」可随时跳回对应实验</span>
-    </div>
-
-    <div class="lab-tabs" role="tablist">
-      <button class="lab-tab active" data-lab="lab1">⚡ 1. 节拍、爆发与透过光棚 (5词)</button>
-      <button class="lab-tab" data-lab="lab2">🎭 2. 角色表演与骨骼实验室 (5词)</button>
-      <button class="lab-tab" data-lab="lab3">🎧 3. 四轨广播调音台·可发声 (5词)</button>
-      <button class="lab-tab" data-lab="lab4">🎞️ 4. 逐镜爬梯、卡点与拼缝 (3词)</button>
-    </div>
-
-    <!-- LAB 1: TIMING, RADIAL TEAR, HIT-STOP, LIGHT WRAP -->
-    <div class="lab-panel active" id="lab1">
-      <div class="lab-grid">
-        <div class="stage-box">
-          <canvas id="cvLab1" width="640" height="360"></canvas>
-          <div class="stage-hud">
-            <span id="l1HudLeft">模式：🔥 局部爆发（一拍二抽帧 + 顿帧 + 指尖源点撕裂 + 透过光）</span>
-            <span class="mono" id="l1HudRight">右半亮区：11.6%</span>
-          </div>
-        </div>
-        <div class="ctrl-card">
-          <div class="ctrl-title">对比：基础一拍一 vs 局部爆发抽帧 + 指尖源点撕裂</div>
-          <div class="ctrl-desc">切换下面 3 种模式，点 <b>⚡ 打响指爆发</b>（或空格），开 <b>0.25× 慢放显微镜</b>，亲眼看 5 个术语的区别：</div>
-          <div class="btn-group">
-            <button class="btn" data-l1mode="fake">❌ 1帧硬切图层 + 无透过光</button>
-            <button class="btn" data-l1mode="on1">✅ 基础一拍一顺滑标准</button>
-            <button class="btn active-mode" data-l1mode="burst">🔥 局部爆发（一拍二+顿帧+源点撕裂）</button>
-          </div>
-          <div class="btn-group">
-            <button class="btn primary" id="btnL1Snap">⚡ 打响指爆发 (Space)</button>
-            <button class="btn" id="btnL1Slow">🔬 0.25× 慢放显微镜：关</button>
-          </div>
-          <div class="metric-row">
-            <div class="metric-box">
-              <div class="metric-k">裂口扩散方式</div>
-              <div class="metric-v v-good" id="l1MetricSteps">指尖向外 5 步扩散</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-k">环境透过光（Light Wrap）</div>
-              <div class="metric-v v-good" id="l1MetricWrap">暖金/冷蓝边缘回绕</div>
-            </div>
-          </div>
-          <div class="ctrl-desc" id="l1Explain">
-            <b>本实验室对应 5 张卡：</b>① 顺滑一拍一（基础默认）；② 局部抽帧一拍二（按需开启）；③ 打击顿帧 Hit-Stop；④ 指尖源点撕裂扩散；⑤ 透过光边缘回绕（Satsuei）。
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- LAB 2: CHARACTER ACTING, BLINK, ARM CHAIN, LIQUIFY, IMPACT FRAME -->
-    <div class="lab-panel" id="lab2">
-      <div class="lab-grid">
-        <div class="stage-box">
-          <canvas id="cvLab2" width="640" height="360"></canvas>
-          <div class="stage-hud">
-            <span id="l2HudLeft">当前演示：✅ 原画级口パク + 0px零漏色目パチ + 二级肩肘链</span>
-            <span class="mono" id="l2HudRight">闭眼蓝瞳像素：0 px</span>
-          </div>
-        </div>
-        <div class="ctrl-card">
-          <div class="ctrl-title">角色表演与骨骼：一眼看穿假嘴、闭眼漏色与果冻液化</div>
-          <div class="ctrl-desc">点不同按钮，在画布上直接对比“外行糊弄做法”和“真·剧场版动漫做法”：</div>
-          <div class="btn-group">
-            <button class="btn active-mode" data-l2mode="pro">✅ 真动漫原画（口パク+目パチ+二级臂链）</button>
-            <button class="btn" data-l2mode="oval">❌ 代码画粉红椭圆假嘴（13.9Hz抖动）</button>
-            <button class="btn" data-l2mode="bleed">❌ 闭眼漏出蓝瞳 + 创可贴肉块</button>
-            <button class="btn" data-l2mode="jello">❌ 单图果冻液化（背景楼房被扯弯）</button>
-          </div>
-          <div class="btn-group">
-            <button class="btn primary" id="btnL2Blink">👁️ 触发自然眨眼（目パチ）</button>
-            <button class="btn" id="btnL2Impact">⚡ 闪 1 帧作画冲击帧 (Impact Frame)</button>
-          </div>
-          <div class="metric-row">
-            <div class="metric-box">
-              <div class="metric-k">闭眼帧蓝瞳残留像素</div>
-              <div class="metric-v v-good" id="l2IrisPx">0 px PASS</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-k">背景/五官液化应变</div>
-              <div class="metric-v v-good" id="l2Strain">0.11 ≤ 0.18 PASS</div>
-            </div>
-          </div>
-          <div class="ctrl-desc" id="l2Explain">
-            <b>本实验室对应 5 张卡：</b>⑥ 原画对口型（口パク）；⑦ 非对称自然眨眼（目パチ）；⑧ 二级肩肘关节链（告别雨刷木棍）；⑨ 单图果冻液化反面对比；⑩ 1 帧作画冲击帧。
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- LAB 3: MULTI-TRACK STEM AUDIO MIXER (PLAYABLE WEB AUDIO) -->
-    <div class="lab-panel" id="lab3">
-      <div class="lab-grid">
-        <div class="stage-box">
-          <canvas id="cvLab3" width="640" height="360"></canvas>
-          <div class="stage-hud">
-            <span id="l3HudLeft">实时 32 段频谱（金框 = 1–4kHz 人声清晰度黄金区）</span>
-            <span class="mono" id="l3HudRight">对白信噪比 SNR: +10.1 dB</span>
-          </div>
-        </div>
-        <div class="ctrl-card">
-          <div class="ctrl-title">四轨广播调音台：边听边看 1–4kHz 怎么给对白让路</div>
-          <div class="ctrl-desc">点 <b>▶ 试听混音</b>，亲手开关 4 个音轨与母带处理，立刻听出广播级与糊成一团的差距：</div>
-          <div class="btn-group">
-            <button class="btn primary" id="btnL3Play">▶ 试听当前混音（4 秒）</button>
-            <button class="btn" id="btnL3Bad">😵 外行糊成一团</button>
-            <button class="btn success" id="btnL3Pro">🎧 广播级 4 轨满配</button>
-          </div>
-          <div class="toggle-row" data-l3sw="voClean">
-            <label>① VO 人声轨：80Hz 高通 + 窄带去齿音<small>去低频隆隆声，保留唇齿空气感、居中单声道</small></label>
-            <button class="sw on" id="swVoClean"></button>
-          </div>
-          <div class="toggle-row" data-l3sw="bgmDuck">
-            <label>② BGM 配乐轨：1–4kHz 动态侧链避让<small>说话时只把人声冲突频段压低，留住音乐低音温暖</small></label>
-            <button class="sw on" id="swBgmDuck"></button>
-          </div>
-          <div class="toggle-row" data-l3sw="sfxPunch">
-            <label>③ SFX 音效轨：雨声柔和避让 + 干脆响指瞬态<small>环境雨声不抢对白，响指瞬态爆发利落</small></label>
-            <button class="sw on" id="swSfxPunch"></button>
-          </div>
-          <div class="toggle-row" data-l3sw="badTanh">
-            <label>⚠️ 外行投机：粗暴削波 + 2.6kHz 全频闷糊<small>打开立刻听见发闷发炸（违背 EBU R128）</small></label>
-            <button class="sw" id="swBadTanh"></button>
-          </div>
-          <div class="metric-row">
-            <div class="metric-box">
-              <div class="metric-k">1–4kHz 对白信噪比（≥ +6dB）</div>
-              <div class="metric-v v-good" id="l3Snr">+10.1 dB PASS</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-k">合轨响度 / 真峰值（EBU R128）</div>
-              <div class="metric-v v-good" id="l3Lufs">-13.8 LUFS / -2.8 dBTP</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- LAB 4: SHOT-BY-SHOT LADDER, AV SYNC & SEAM CONTINUITY -->
-    <div class="lab-panel" id="lab4">
-      <div class="lab-grid">
-        <div class="stage-box">
-          <canvas id="cvLab4" width="640" height="360"></canvas>
-          <div class="stage-hud">
-            <span id="l4HudLeft">模式：✅ L0→L1→L2→L3 逐层爬梯 + 跨镜无缝拼接</span>
-            <span class="mono" id="l4HudRight">声画误差：0.0 ms</span>
-          </div>
-        </div>
-        <div class="ctrl-card">
-          <div class="ctrl-title">逐镜爬梯、毫秒卡点与跨镜拼缝连续性</div>
-          <div class="ctrl-desc">看影视制作怎么靠 <b>自底向上爬梯</b> 省下 99% 算力，以及两个单镜拼在一起时怎么做到无缝衔接：</div>
-          <div class="btn-group">
-            <button class="btn active-mode" data-l4mode="ladder">🪜 L0→L3 逐层爬梯（省算力）</button>
-            <button class="btn" data-l4mode="seam">🔗 S01→S02 跨镜拼缝对比</button>
-            <button class="btn" data-l4mode="sync">⏱️ 声画同步卡点（0ms vs 拖拍）</button>
-          </div>
-          <div class="metric-row">
-            <div class="metric-box">
-              <div class="metric-k">拼缝响度/调性差</div>
-              <div class="metric-v v-good" id="l4Seam">0.4 LU · 同调 C#m9</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-k">声画同步红线（≤1帧）</div>
-              <div class="metric-v v-good" id="l4Sync">0.0 ms ≤ 16.7 ms</div>
-            </div>
-          </div>
-          <div class="ctrl-desc" id="l4Explain">
-            <b>本实验室对应 3 张卡：</b>⑯ 自底向上爬梯（先过 L0 单帧再放量，杜绝 373 次盲抽）；⑰ 跨镜拼缝连续性（相邻镜头色调、雨速、响度自然衔接）；⑱ 声画毫秒级卡点（ITU-R BT.1359）。
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 2: 18 STRICTLY 1:1 BOUND FLASHCARDS -->
-  <section id="flashcards">
-    <div class="sec-head">
-      <h2>📖 第二部分：18 张视听专业名词翻转闪卡（100% 严格对应上方 4 个实验室）</h2>
-      <span class="sec-sub">绝不硬塞没演出来的名词 · 点卡片翻面看人话，点右上角直达对应演示</span>
-    </div>
-
-    <div class="progress-bar-wrap">
-      <strong id="fcProgressTxt">已掌握 0 / 18 张（0%）</strong>
-      <div class="p-track"><div class="p-fill" id="fcProgressFill"></div></div>
-      <button class="icon-btn" id="btnResetProg">重置打卡</button>
-    </div>
-
-    <div class="fc-toolbar">
-      <div class="fc-cats" id="fcCats">
-        <button class="cat-pill active" data-cat="all">全部 (18)</button>
-        <button class="cat-pill" data-cat="lab1">⚡ Lab 1 节拍与爆发 (5)</button>
-        <button class="cat-pill" data-cat="lab2">🎭 Lab 2 表演与骨骼 (5)</button>
-        <button class="cat-pill" data-cat="lab3">🎧 Lab 3 四轨音频 (5)</button>
-        <button class="cat-pill" data-cat="lab4">🎞️ Lab 4 爬梯与拼缝 (3)</button>
-      </div>
-      <input class="fc-search" id="fcSearch" type="search" placeholder="🔍 搜索术语或大白话（如：抽帧、眨眼、侧链）…" />
-    </div>
-
-    <div class="fc-grid" id="fcGrid"></div>
-
-    <div class="ext-drawer">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-        <strong>➕ 后续新镜头学到新视听名词？补完演示后可在这里追加闪卡并导出同步</strong>
-        <button class="icon-btn" id="btnExportTerms">📋 复制全部闪卡 JSON</button>
-      </div>
-      <form class="ext-form" id="addTermForm">
-        <select id="newCat">
-          <option value="lab1">⚡ Lab 1 节拍与爆发</option>
-          <option value="lab2">🎭 Lab 2 表演与骨骼</option>
-          <option value="lab3">🎧 Lab 3 四轨音频</option>
-          <option value="lab4">🎞️ Lab 4 爬梯与拼缝</option>
-        </select>
-        <input id="newEn" required placeholder="英文/影视术语名" />
-        <input id="newCn" required placeholder="大白话中文标题" />
-        <input id="newPlain" required placeholder="1 句人话解释" />
-        <input id="newTool" placeholder="对应检查指标或用法（选填）" />
-        <button class="btn primary" type="submit">＋ 添加到闪卡库</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- SECTION 3: 4 PURE VIDEO/ANIME PRODUCTION PROMPTS -->
-  <section id="prompts">
-    <div class="sec-head">
-      <h2>⚡ 第三部分：不用背名词！4 句一键复制的视听制片口令</h2>
-      <span class="sec-sub">直接发给画师或制作会话，一句话说清专业要求</span>
-    </div>
-    <div class="prompt-grid" id="promptGrid"></div>
-  </section>
-
-  <!-- SECTION 4: PURE VIDEO / ANIME / AUDIO STANDARDS -->
-  <section id="standards">
-    <div class="sec-head">
-      <h2>🌐 第四部分：影视动画与音频国际规范速查表</h2>
-      <span class="sec-sub">只保留与视频/动漫/声音直接相关的国际权威标准</span>
-    </div>
-    <div class="std-table-wrap">
-      <table>
-        <thead>
-          <tr><th>视听环节</th><th>国际权威规范</th><th>核心看什么（大白话）</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><b>基础节拍与局部爆发</b></td><td>Disney 12 原则 / 日漫 Limited Animation</td><td>全片默认顺滑一拍一，只有高潮爆发镜才按需局部抽帧、2 帧顿帧与 1 帧冲击帧</td></tr>
-          <tr><td><b>原画表演与骨骼</b></td><td>Preston Blair 口型 / Animation Mentor 眨眼 / Spine 2D</td><td>真线稿对口型、快闭慢开自然眨眼且闭眼 0 蓝瞳漏色、肩→肘二级骨骼连贯无果冻液化</td></tr>
-          <tr><td><b>动漫摄影与爆发物理</b></td><td>日漫 Satsuei（撮影）透过光 / 因果扩散力学</td><td>环境冷蓝/暖金光包裹人物边缘去贴纸感；爆发裂口从指尖源点逐帧向外炸开，禁 1 帧硬切</td></tr>
-          <tr><td><b>四轨分轨与母带</b></td><td>AES 分轨流程 / Netflix 对白标准 / EBU R128</td><td>人声/配乐/音效/母带分 4 轨精修，说话时配乐 1–4kHz 动态让位，人声清晰度 ≥ +6dB</td></tr>
-          <tr><td><b>声画卡点与逐镜拼缝</b></td><td>ITU-R BT.1359 / ITU-R BT.1702 / Pixar 底层爬梯</td><td>声画误差 ≤ 1 帧（16.7ms）、防高频闪屏、先过 L0 单帧再逐镜打磨并核对相邻镜头无缝衔接</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <footer>
-    动漫与视听制作实战课 · 100% 纯视听领域 · 4 大实验室与 18 张闪卡严格 1:1 绑定 · 零外部 CDN
-  </footer>
-</main>
-
-<div class="toast" id="toast">已复制到剪贴板</div>
-
-<script>
-(function(){
-  let audioMuted = false, audioCtx = null;
-  function getCtx(){
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    return audioCtx;
-  }
-  function beep(freq, dur, type='sine', gain=0.07){
-    if (audioMuted) return;
-    try {
-      const ctx = getCtx(), o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type; o.frequency.value = freq;
-      g.gain.setValueAtTime(gain, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
-    } catch(_){}
-  }
-  function toast(msg){
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.add('show');
-    clearTimeout(t._tid); t._tid = setTimeout(()=>t.classList.remove('show'), 1900);
-  }
-  const btnTheme = document.getElementById('btnTheme');
-  const savedTheme = localStorage.getItem('aqc_v2_theme') || 'day';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  btnTheme.textContent = savedTheme === 'night' ? '☀️ 水彩白日' : '🌙 雨夜模式';
-  btnTheme.onclick = () => {
-    const cur = document.documentElement.getAttribute('data-theme') === 'night' ? 'day' : 'night';
-    document.documentElement.setAttribute('data-theme', cur);
-    localStorage.setItem('aqc_v2_theme', cur);
-    btnTheme.textContent = cur === 'night' ? '☀️ 水彩白日' : '🌙 雨夜模式';
-    beep(520, 0.08, 'triangle', 0.05);
-  };
-  document.getElementById('btnAudioMute').onclick = (e) => {
-    audioMuted = !audioMuted;
-    e.target.textContent = audioMuted ? '🔇 音效关' : '🔊 音效开';
-  };
-
-  let activeLab = 'lab1';
-  function switchLab(id){
-    activeLab = id;
-    document.querySelectorAll('.lab-tab').forEach(b => b.classList.toggle('active', b.dataset.lab === id));
-    document.querySelectorAll('.lab-panel').forEach(p => p.classList.toggle('active', p.id === id));
-  }
-  document.querySelectorAll('.lab-tab').forEach(btn => {
-    btn.onclick = () => { switchLab(btn.dataset.lab); beep(640, 0.06, 'sine', 0.04); };
-  });
-
-  /* ==================== LAB 1: TIMING, RADIAL TEAR, HIT-STOP, LIGHT WRAP ==================== */
-  const cv1 = document.getElementById('cvLab1'), cx1 = cv1.getContext('2d');
-  let l1Mode = 'burst', l1Slow = false, l1Time = 0, l1SnapT = -10;
-  const rainDrops = Array.from({length: 55}, (_,i)=>({x:(i*73)%640, y:(i*41)%360, sp: 260 + (i%5)*55, len: 12 + (i%4)*5}));
-
-  function triggerL1Snap(){
-    l1SnapT = l1Time;
-    beep(1180, 0.055, 'triangle', 0.11);
-    setTimeout(()=>beep(190, 0.14, 'sine', 0.10), 25);
-  }
-  document.getElementById('btnL1Snap').onclick = triggerL1Snap;
-  document.getElementById('btnL1Slow').onclick = (e) => {
-    l1Slow = !l1Slow;
-    e.target.textContent = l1Slow ? '🔬 0.25× 慢放显微镜：开' : '🔬 0.25× 慢放显微镜：关';
-    e.target.classList.toggle('active-mode', l1Slow);
-  };
-  document.querySelectorAll('[data-l1mode]').forEach(btn => {
-    btn.onclick = () => {
-      l1Mode = btn.dataset.l1mode;
-      document.querySelectorAll('[data-l1mode]').forEach(b=>b.classList.toggle('active-mode', b===btn));
-      const hud = document.getElementById('l1HudLeft'), mS = document.getElementById('l1MetricSteps'), mW = document.getElementById('l1MetricWrap');
-      if (l1Mode === 'fake'){
-        hud.textContent = '模式：❌ 1 帧硬切背景图层 + 死板贴纸边（无透过光）';
-        mS.textContent = '1 帧瞬间跳满 FAIL'; mS.className = 'metric-v v-bad';
-        mW.textContent = '无（硬剪贴纸边）'; mW.className = 'metric-v v-bad';
-      } else if (l1Mode === 'on1'){
-        hud.textContent = '模式：✅ 全片基础标准（顺滑一拍一 + 环境透过光）';
-        mS.textContent = '平滑推进（无抽帧）'; mS.className = 'metric-v v-good';
-        mW.textContent = '冷蓝/暖金透过光 ON'; mW.className = 'metric-v v-good';
-      } else {
-        hud.textContent = '模式：🔥 局部爆发特例（一拍二 + 顿帧 + 指尖源点撕裂 + 透过光）';
-        mS.textContent = '指尖向外 5 步扩散'; mS.className = 'metric-v v-good';
-        mW.textContent = '暖金透过光随波铺开'; mW.className = 'metric-v v-good';
-      }
-      triggerL1Snap();
-    };
-  });
-
-  function drawLab1(dt){
-    const step = l1Slow ? dt * 0.25 : dt;
-    l1Time += step;
-    const W = 640, H = 360, snapAge = l1Time - l1SnapT, originX = 378, originY = 122;
-    let tearProg = 0;
-    if (snapAge >= 0 && snapAge < 2.8) {
-      tearProg = l1Mode === 'fake' ? 1.0 : (1 - Math.pow(1 - Math.min(1, snapAge / 0.18), 3));
+  <script>
+  (function() {
+    // ================= 0. CORE UTILS: AUDIO, TOAST, THEME, COPY =================
+    let audioMuted = false, audioCtx = null;
+    function getCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
     }
-    const gBg = cx1.createLinearGradient(0, 0, 0, H);
-    gBg.addColorStop(0, '#0B1026'); gBg.addColorStop(1, '#1A2347');
-    cx1.fillStyle = gBg; cx1.fillRect(0, 0, W, H);
-    cx1.fillStyle = '#070B1A';
-    for (let i = 0; i < 16; i++){
-      const bx = i * 44 - 8, bh = 80 + ((i * 53) % 130);
-      cx1.fillRect(bx, H - bh, 36, bh);
-      cx1.fillStyle = i % 3 === 0 ? 'rgba(91,140,255,0.45)' : 'rgba(255,107,102,0.35)';
-      cx1.fillRect(bx + 7, H - bh + 14, 8, 5); cx1.fillStyle = '#070B1A';
+    function beep(freq, dur, type = 'sine', gain = 0.065) {
+      if (audioMuted) return;
+      try {
+        const ctx = getCtx(), o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(gain, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + dur);
+      } catch (_) {}
     }
-    if (tearProg > 0.005) {
-      cx1.save(); cx1.beginPath();
-      if (l1Mode === 'fake') cx1.rect(350, 0, W - 350, H);
-      else {
-        const rad = 26 + tearProg * 420;
-        for (let a = 0; a <= 48; a++){
-          const ang = (a / 48) * Math.PI * 2;
-          const jag = 1 + 0.08 * Math.sin(ang * 13 + 1.2) + 0.05 * Math.cos(ang * 23);
-          const rx = originX + Math.cos(ang) * rad * jag, ry = originY + Math.sin(ang) * rad * jag * 0.92;
-          a === 0 ? cx1.moveTo(rx, ry) : cx1.lineTo(rx, ry);
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._tid); t._tid = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+    function fallbackCopy(t, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta); cb();
+    }
+    function copyText(text, btn) {
+      const done = () => {
+        if (btn) {
+          const old = btn.textContent;
+          btn.textContent = '✓ 已复制';
+          btn.style.background = '#10b981';
+          btn.style.borderColor = '#10b981';
+          btn.style.color = '#fff';
+          setTimeout(() => {
+            btn.textContent = old;
+            btn.style.background = '';
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }, 1500);
         }
-        cx1.closePath();
-      }
-      cx1.clip();
-      const gSun = cx1.createRadialGradient(originX + 40, originY + 30, 10, originX + 40, originY + 30, 380);
-      gSun.addColorStop(0, '#FFFDF7'); gSun.addColorStop(0.45, '#FFE4B8'); gSun.addColorStop(1, '#F7B4A0');
-      cx1.fillStyle = gSun; cx1.fillRect(0, 0, W, H);
-      for (let s = 0; s < 7; s++){
-        cx1.fillStyle = s % 2 === 0 ? '#E8A82C' : '#E04F4B';
-        cx1.beginPath(); cx1.arc(410 + ((s * 67) % 210), 45 + ((s * 51) % 260), 6 + (s%3)*3, 0, Math.PI*2); cx1.fill();
-      }
-      cx1.restore();
-      if (l1Mode !== 'fake' && tearProg < 0.99) {
-        const rad = 26 + tearProg * 420;
-        cx1.save(); cx1.beginPath();
-        for (let a = 0; a <= 48; a++){
-          const ang = (a / 48) * Math.PI * 2;
-          const jag = 1 + 0.08 * Math.sin(ang * 13 + 1.2) + 0.05 * Math.cos(ang * 23);
-          const rx = originX + Math.cos(ang) * rad * jag, ry = originY + Math.sin(ang) * rad * jag * 0.92;
-          a === 0 ? cx1.moveTo(rx, ry) : cx1.lineTo(rx, ry);
-        }
-        cx1.closePath(); cx1.strokeStyle = '#FFF9EC'; cx1.lineWidth = 7; cx1.stroke();
-        cx1.strokeStyle = 'rgba(242,184,75,0.85)'; cx1.lineWidth = 2.5; cx1.stroke(); cx1.restore();
-      }
-    }
-    cx1.strokeStyle = 'rgba(175,212,255,0.34)'; cx1.lineWidth = 1.2;
-    rainDrops.forEach(r => {
-      r.y = (r.y + r.sp * step) % (H + 20); r.x = (r.x - r.sp * 0.18 * step + W) % W;
-      cx1.beginPath(); cx1.moveTo(r.x, r.y); cx1.lineTo(r.x - 4, r.y + r.len); cx1.stroke();
-    });
-    let tChar = l1Time;
-    if (l1Mode === 'burst') {
-      if (snapAge >= 0 && snapAge < 0.05) tChar = l1SnapT;
-      else tChar = Math.floor(l1Time * 12) / 12;
-    }
-    const bobY = Math.sin(tChar * 2.1) * 8;
-    const shAng = Math.sin(tChar * 2.4) * 0.14 + (snapAge >= 0 && snapAge < 0.25 ? -0.22 * Math.exp(-snapAge*10) : 0);
-    const elbowLag = l1Mode === 'fake' ? 0 : Math.sin(tChar * 2.4 - 0.7) * 0.18;
-
-    cx1.save(); cx1.translate(250, 195 + bobY); cx1.rotate(Math.sin(tChar * 1.5) * 0.04);
-    if (l1Mode !== 'fake') {
-      cx1.shadowColor = tearProg > 0.2 ? 'rgba(255,210,125,0.88)' : 'rgba(110,175,255,0.72)';
-      cx1.shadowBlur = 18;
-    }
-    cx1.fillStyle = '#F7F3EB'; cx1.strokeStyle = '#1C243C'; cx1.lineWidth = 2.5;
-    cx1.beginPath(); cx1.roundRect(-42, -52, 84, 96, 22); cx1.fill(); cx1.stroke();
-    cx1.fillStyle = '#25335E'; cx1.fillRect(-42, -52, 26, 48);
-    cx1.save(); cx1.translate(10, 62);
-    cx1.fillStyle = '#FFE7D6'; cx1.beginPath(); cx1.arc(0, 0, 34, 0, Math.PI*2); cx1.fill(); cx1.stroke();
-    cx1.fillStyle = '#2257D6';
-    cx1.beginPath(); cx1.arc(-11, 4, 5.5, 0, Math.PI*2); cx1.arc(12, 4, 5.5, 0, Math.PI*2); cx1.fill();
-    cx1.restore();
-    cx1.save(); cx1.translate(36, -34); cx1.rotate(-0.55 + shAng);
-    cx1.fillStyle = '#F7F3EB'; cx1.beginPath(); cx1.roundRect(0, -13, 56, 26, 12); cx1.fill(); cx1.stroke();
-    cx1.translate(52, 0); cx1.rotate(elbowLag);
-    cx1.fillStyle = '#E04F4B'; cx1.fillRect(0, -12, 12, 24);
-    cx1.fillStyle = '#FFE7D6'; cx1.beginPath(); cx1.arc(24, 0, 14, 0, Math.PI*2); cx1.fill(); cx1.stroke();
-    const openF = snapAge >= 0.04 && snapAge < 2.8;
-    cx1.strokeStyle = '#FFE7D6'; cx1.lineWidth = 4; cx1.lineCap = 'round';
-    for (let fi = -2; fi <= 2; fi++){
-      const fa = openF ? fi * 0.34 : fi * 0.09;
-      cx1.beginPath(); cx1.moveTo(28, 0); cx1.lineTo(28 + Math.cos(fa)*20, Math.sin(fa)*20); cx1.stroke();
-    }
-    cx1.restore(); cx1.restore();
-    document.getElementById('l1HudRight').textContent = `右半亮区：${(11.6 + tearProg * 52.6).toFixed(1)}%` + (l1Slow ? ' [0.25× 慢放]' : '');
-  }
-
-  /* ==================== LAB 2: CHARACTER ACTING, BLINK, ARM CHAIN, LIQUIFY, IMPACT FRAME ==================== */
-  const cv2 = document.getElementById('cvLab2'), cx2 = cv2.getContext('2d');
-  let l2Mode = 'pro', l2T = 0, l2BlinkT = -5, l2ImpactT = -5;
-  document.getElementById('btnL2Blink').onclick = () => { l2BlinkT = l2T; beep(620, 0.06, 'sine', 0.05); };
-  document.getElementById('btnL2Impact').onclick = () => { l2ImpactT = l2T; beep(1350, 0.07, 'triangle', 0.10); };
-  document.querySelectorAll('[data-l2mode]').forEach(btn => {
-    btn.onclick = () => {
-      l2Mode = btn.dataset.l2mode;
-      document.querySelectorAll('[data-l2mode]').forEach(b => b.classList.toggle('active-mode', b === btn));
-      const hL = document.getElementById('l2HudLeft'), hR = document.getElementById('l2HudRight');
-      const iris = document.getElementById('l2IrisPx'), str = document.getElementById('l2Strain');
-      if (l2Mode === 'pro') {
-        hL.textContent = '✅ 真动漫：原画口パク(5.9Hz) + 0px零漏色目パチ + 二级肩肘链';
-        hR.textContent = '闭眼蓝瞳：0 px'; iris.textContent = '0 px PASS'; iris.className = 'metric-v v-good';
-        str.textContent = '0.11 ≤ 0.18 PASS'; str.className = 'metric-v v-good';
-      } else if (l2Mode === 'oval') {
-        hL.textContent = '❌ 假口型：代码画粉红椭圆豆子 + 13.9Hz 鬼畜狂抖';
-        hR.textContent = '口型频率：13.9 Hz FAIL'; iris.textContent = '0 px'; iris.className = 'metric-v v-good';
-        str.textContent = '画风割裂 FAIL'; str.className = 'metric-v v-bad';
-      } else if (l2Mode === 'bleed') {
-        hL.textContent = '❌ 假眨眼：肉色创可贴没遮住，闭眼帧漏出蓝色瞳孔！';
-        hR.textContent = '闭眼蓝瞳：84 px FAIL'; iris.textContent = '84 px 漏色 FAIL'; iris.className = 'metric-v v-bad';
-        str.textContent = '0.12'; str.className = 'metric-v v-good';
-        l2BlinkT = l2T;
+        toast('✅ 口令已复制到剪贴板');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
       } else {
-        hL.textContent = '❌ 单图果冻液化：未做前景抠像，把背后摩天楼和五官扯歪！';
-        hR.textContent = '应变张量：1.84 FAIL'; iris.textContent = '五官变形'; iris.className = 'metric-v v-bad';
-        str.textContent = '1.84 > 0.48 FAIL'; str.className = 'metric-v v-bad';
+        fallbackCopy(text, done);
       }
-      beep(520, 0.06, 'triangle', 0.05);
+    }
+
+    // Theme toggle (Default: Day unified light shell; optional Night obsidian)
+    const btnTheme = document.getElementById('btnTheme');
+    const savedTheme = localStorage.getItem('anime_v21_theme') || 'day';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    btnTheme.textContent = savedTheme === 'night' ? '☀️ 清爽浅色' : '🌙 暗夜模式';
+    btnTheme.onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'night' ? 'day' : 'night';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('anime_v21_theme', next);
+      btnTheme.textContent = next === 'night' ? '☀️ 清爽浅色' : '🌙 暗夜模式';
+      beep(540, 0.07, 'triangle', 0.045);
     };
-  });
-
-  function drawLab2(dt){
-    l2T += dt;
-    const W = 640, H = 360;
-    const impactOn = (l2T - l2ImpactT) >= 0 && (l2T - l2ImpactT) < 0.085;
-    if (impactOn) {
-      // High-contrast Sakuga 1-Frame Impact Frame!
-      cx2.fillStyle = '#070A18'; cx2.fillRect(0, 0, W, H);
-      cx2.strokeStyle = '#FFF5CC'; cx2.lineWidth = 3.5;
-      for (let i = 0; i < 24; i++){
-        const a = (i / 24) * Math.PI * 2;
-        cx2.beginPath(); cx2.moveTo(320 + Math.cos(a)*50, 180 + Math.sin(a)*50);
-        cx2.lineTo(320 + Math.cos(a)*340, 180 + Math.sin(a)*340); cx2.stroke();
-      }
-      cx2.fillStyle = '#F2B84B'; cx2.font = '900 26px sans-serif';
-      cx2.fillText('⚡ 1 帧作画冲击帧 (Impact Frame)', 135, 190);
-      return;
-    }
-
-    cx2.fillStyle = '#0D142B'; cx2.fillRect(0, 0, W, H);
-    // Background building lines (bent like Jell-O in 'jello' mode, razor-straight otherwise!)
-    cx2.strokeStyle = 'rgba(91,140,255,0.35)'; cx2.lineWidth = 3;
-    for (let bx = 50; bx < W; bx += 75) {
-      cx2.beginPath();
-      for (let y = 20; y <= H - 20; y += 16) {
-        const warp = l2Mode === 'jello' ? Math.sin(l2T * 4.5 + y * 0.035) * 18 : 0;
-        y === 20 ? cx2.moveTo(bx + warp, y) : cx2.lineTo(bx + warp, y);
-      }
-      cx2.stroke();
-    }
-
-    // Left: Face Acting Close-up (Kuchipaku + Mepachi)
-    const faceWob = l2Mode === 'jello' ? Math.sin(l2T * 4.5) * 8 : 0;
-    cx2.save(); cx2.translate(205 + faceWob, 185);
-    cx2.fillStyle = '#FFE7D6'; cx2.strokeStyle = '#251D1B'; cx2.lineWidth = 3;
-    cx2.beginPath(); cx2.arc(0, 0, 92, 0, Math.PI*2); cx2.fill(); cx2.stroke();
-
-    // Natural auto-blink every 2.8s or manual trigger
-    const autoBlink = (l2T % 2.8) > 2.45 && (l2T % 2.8) < 2.68;
-    const manualBlink = (l2T - l2BlinkT) >= 0 && (l2T - l2BlinkT) < 0.45;
-    const isClosed = l2Mode === 'bleed' ? true : (autoBlink || manualBlink);
-
-    if (isClosed) {
-      if (l2Mode === 'bleed') {
-        // Fake beige band-aid + leaking blue pupil!
-        cx2.fillStyle = '#2257D6';
-        cx2.beginPath(); cx2.arc(-34, -12, 13, 0, Math.PI*2); cx2.arc(34, -12, 13, 0, Math.PI*2); cx2.fill();
-        cx2.fillStyle = 'rgba(255,222,202,0.82)';
-        cx2.beginPath(); cx2.ellipse(-34, -18, 26, 13, 0, 0, Math.PI*2); cx2.ellipse(34, -18, 26, 13, 0, 0, Math.PI*2); cx2.fill();
-        cx2.strokeStyle = '#251D1B'; cx2.lineWidth = 2;
-        cx2.beginPath(); cx2.arc(-34, -16, 18, 0.2, Math.PI - 0.2); cx2.stroke();
-        cx2.beginPath(); cx2.arc(34, -16, 18, 0.2, Math.PI - 0.2); cx2.stroke();
-      } else {
-        // Clean anime curved long eyelashes, 0px blue iris!
-        cx2.strokeStyle = '#1E1718'; cx2.lineWidth = 5; cx2.lineCap = 'round';
-        cx2.beginPath(); cx2.arc(-34, -12, 18, 0.2, Math.PI - 0.2); cx2.stroke();
-        cx2.beginPath(); cx2.arc(34, -12, 18, 0.2, Math.PI - 0.2); cx2.stroke();
-      }
-    } else {
-      cx2.fillStyle = '#2257D6';
-      cx2.beginPath(); cx2.arc(-34, -12, 14, 0, Math.PI*2); cx2.arc(34, -12, 14, 0, Math.PI*2); cx2.fill();
-      cx2.fillStyle = '#F2B84B';
-      cx2.beginPath(); cx2.arc(-34, -17, 6, 0, Math.PI*2); cx2.arc(34, -17, 6, 0, Math.PI*2); cx2.fill();
-    }
-
-    // Mouth: Real stepped anime Kuchipaku vs Rapid MS-Paint oval bean
-    if (l2Mode === 'oval') {
-      const ry = 7 + Math.abs(Math.sin(l2T * 44)) * 18;
-      cx2.fillStyle = '#F08080'; cx2.strokeStyle = '#5B2020'; cx2.lineWidth = 4;
-      cx2.beginPath(); cx2.ellipse(0, 38, 22, ry, 0, 0, Math.PI*2); cx2.fill(); cx2.stroke();
-    } else {
-      const stepV = Math.floor(l2T * 5.5) % 4; // Crisp 5.5Hz Kuchipaku!
-      if (stepV === 0) {
-        cx2.strokeStyle = '#8B4D45'; cx2.lineWidth = 3;
-        cx2.beginPath(); cx2.arc(0, 32, 18, 0.2, Math.PI - 0.2); cx2.stroke();
-      } else {
-        const mh = stepV === 1 ? 10 : (stepV === 2 ? 19 : 14);
-        cx2.fillStyle = '#E67C7A'; cx2.strokeStyle = '#6E3230'; cx2.lineWidth = 2.6;
-        cx2.beginPath(); cx2.roundRect(-18, 28, 36, mh, [4, 4, 14, 14]); cx2.fill(); cx2.stroke();
-        cx2.fillStyle = '#FFFDF9'; cx2.fillRect(-13, 30, 26, 4);
-      }
-    }
-    cx2.restore();
-
-    // Right: 2-Stage Shoulder -> Elbow Arm Chain Visualization
-    cx2.save(); cx2.translate(425, 195);
-    const shA = Math.sin(l2T * 2.5) * 0.35;
-    const elA = (l2Mode === 'pro') ? Math.sin(l2T * 2.5 - 0.65) * 0.48 : 0; // Follow-through lag!
-    cx2.fillStyle = '#E2E8F8'; cx2.font = 'bold 13px sans-serif';
-    cx2.fillText(l2Mode === 'pro' ? '✅ 肩→肘二级滞后链' : '⚠️ 单支点僵直木棍', -30, -110);
-    // Upper arm
-    cx2.rotate(shA);
-    cx2.fillStyle = '#F7F3EB'; cx2.strokeStyle = '#2257D6'; cx2.lineWidth = 2.5;
-    cx2.beginPath(); cx2.roundRect(0, -15, 76, 30, 14); cx2.fill(); cx2.stroke();
-    cx2.fillStyle = '#F2B84B'; cx2.beginPath(); cx2.arc(0, 0, 6, 0, Math.PI*2); cx2.fill(); // Shoulder pivot
-    // Forearm + Hand
-    cx2.translate(72, 0); cx2.rotate(elA);
-    cx2.fillStyle = '#FFE7D6'; cx2.strokeStyle = '#2DD4A0';
-    cx2.beginPath(); cx2.roundRect(0, -13, 72, 26, 12); cx2.fill(); cx2.stroke();
-    cx2.fillStyle = '#2DD4A0'; cx2.beginPath(); cx2.arc(0, 0, 6, 0, Math.PI*2); cx2.fill(); // Elbow pivot
-    cx2.restore();
-  }
-
-  /* ==================== LAB 3: MULTI-TRACK STEM AUDIO MIXER ==================== */
-  const cv3 = document.getElementById('cvLab3'), cx3 = cv3.getContext('2d');
-  const l3State = { voClean: true, bgmDuck: true, sfxPunch: true, badTanh: false, phase: 0 };
-
-  function updateL3UI(){
-    document.getElementById('swVoClean').className = 'sw' + (l3State.voClean ? ' on' : '');
-    document.getElementById('swBgmDuck').className = 'sw' + (l3State.bgmDuck ? ' on' : '');
-    document.getElementById('swSfxPunch').className = 'sw' + (l3State.sfxPunch ? ' on' : '');
-    document.getElementById('swBadTanh').className = 'sw' + (l3State.badTanh ? ' warn-on' : '');
-    let snr = 1.4 + (l3State.voClean?2.3:0) + (l3State.bgmDuck?4.6:0) + (l3State.sfxPunch?1.8:0) - (l3State.badTanh?4.8:0);
-    const pass = snr >= 6.0 && !l3State.badTanh;
-    const sEl = document.getElementById('l3Snr'), lEl = document.getElementById('l3Lufs');
-    sEl.textContent = `${snr>=0?'+':''}${snr.toFixed(1)} dB ${pass?'PASS':'FAIL (<+6dB)'}`;
-    sEl.className = 'metric-v ' + (pass ? 'v-good' : 'v-bad');
-    lEl.textContent = l3State.badTanh ? '-9.4 LUFS / 0.0 dBTP 削波!' : '-13.8 LUFS / -2.8 dBTP';
-    lEl.className = 'metric-v ' + (l3State.badTanh ? 'v-bad' : 'v-good');
-    document.getElementById('l3HudRight').textContent = `对白信噪比 SNR: ${snr>=0?'+':''}${snr.toFixed(1)} dB`;
-  }
-  document.querySelectorAll('[data-l3sw]').forEach(row => {
-    row.onclick = () => { const k = row.dataset.l3sw; l3State[k] = !l3State[k]; updateL3UI(); beep(l3State[k]?680:380, 0.06, 'sine', 0.05); };
-  });
-  document.getElementById('btnL3Bad').onclick = () => { Object.assign(l3State,{voClean:false,bgmDuck:false,sfxPunch:false,badTanh:true}); updateL3UI(); beep(210,0.14,'sawtooth',0.07); };
-  document.getElementById('btnL3Pro').onclick = () => { Object.assign(l3State,{voClean:true,bgmDuck:true,sfxPunch:true,badTanh:false}); updateL3UI(); beep(780,0.10,'triangle',0.06); };
-  document.getElementById('btnL3Play').onclick = () => {
-    if (audioMuted) { toast('已静音，请先点右上角开启音效 🔊'); return; }
-    const ctx = getCtx(), now = ctx.currentTime;
-    const bgmG = ctx.createGain(), bgmF = ctx.createBiquadFilter();
-    bgmF.type = l3State.badTanh ? 'lowpass' : 'peaking';
-    bgmF.frequency.value = 2200; bgmF.gain.value = l3State.bgmDuck ? -10 : 0;
-    bgmG.gain.setValueAtTime(l3State.bgmDuck ? 0.05 : 0.14, now);
-    bgmG.gain.linearRampToValueAtTime(0.11, now + 2.3);
-    bgmG.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
-    bgmF.connect(bgmG); bgmG.connect(ctx.destination);
-    [277.18, 329.63, 415.30, 493.88].forEach((f, idx) => {
-      const o = ctx.createOscillator(); o.type = l3State.badTanh ? 'sawtooth' : 'triangle';
-      o.frequency.setValueAtTime(f, now); o.frequency.setValueAtTime(f * 1.122, now + 2.2);
-      o.connect(bgmF); o.start(now + idx*0.03); o.stop(now + 3.8);
-    });
-    const voF = ctx.createBiquadFilter(), voG = ctx.createGain();
-    voF.type = l3State.voClean ? 'highpass' : 'lowpass'; voF.frequency.value = l3State.voClean ? 120 : 1800;
-    voG.gain.setValueAtTime(l3State.voClean ? 0.14 : 0.08, now + 0.15);
-    voG.gain.exponentialRampToValueAtTime(0.001, now + 2.15);
-    voF.connect(voG); voG.connect(ctx.destination);
-    [523, 587, 659, 587, 784].forEach((f, idx) => {
-      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
-      o.connect(voF); o.start(now + 0.18 + idx*0.36); o.stop(now + 0.46 + idx*0.36);
-    });
-    const sO = ctx.createOscillator(), sG = ctx.createGain();
-    sO.type = 'triangle'; sO.frequency.setValueAtTime(l3State.sfxPunch ? 1650 : 600, now + 2.2);
-    sO.frequency.exponentialRampToValueAtTime(140, now + 2.29);
-    sG.gain.setValueAtTime(l3State.sfxPunch ? 0.22 : 0.06, now + 2.2);
-    sG.gain.exponentialRampToValueAtTime(0.001, now + 2.32);
-    sO.connect(sG); sG.connect(ctx.destination); sO.start(now + 2.2); sO.stop(now + 2.33);
-    l3State.phase = 0; toast('🎧 正在播放四轨合成试听');
-  };
-  updateL3UI();
-
-  function drawLab3(dt){
-    l3State.phase = (l3State.phase + dt) % 4.0;
-    const W = 640, H = 360;
-    cx3.fillStyle = '#090F21'; cx3.fillRect(0, 0, W, H);
-    cx3.fillStyle = 'rgba(242, 184, 75, 0.10)'; cx3.fillRect(240, 26, 200, 268);
-    cx3.strokeStyle = 'rgba(242, 184, 75, 0.55)'; cx3.setLineDash([5,4]); cx3.strokeRect(240, 26, 200, 268); cx3.setLineDash([]);
-    cx3.fillStyle = '#F2B84B'; cx3.font = 'bold 12px sans-serif'; cx3.fillText('1–4kHz 人声清晰度黄金区', 268, 44);
-
-    const speaking = l3State.phase > 0.2 && l3State.phase < 2.2, snapping = Math.abs(l3State.phase - 2.3) < 0.14;
-    for (let i = 0; i < 32; i++){
-      const bx = 28 + i * 18.5, inSp = i >= 12 && i <= 22, inLo = i < 5, inHi = i > 23;
-      const wv = 0.5 + 0.5 * Math.sin(l3State.phase * 7 + i * 0.65);
-      let bgmH = (75 + wv * 55) * (inHi && l3State.badTanh ? 0.18 : 1);
-      if (speaking && inSp && l3State.bgmDuck) bgmH *= 0.32;
-      if (l3State.badTanh) bgmH *= 1.25;
-      cx3.fillStyle = 'rgba(91, 140, 255, 0.55)'; cx3.fillRect(bx, 294 - bgmH, 13, bgmH);
-      let voH = 0;
-      if (speaking) {
-        if (inSp) voH = (115 + wv * 75) * (l3State.voClean ? 1.05 : 0.72);
-        else if (inLo) voH = l3State.voClean ? 8 : 72;
-        else if (inHi) voH = l3State.badTanh ? 10 : (l3State.voClean ? 48 : 85);
-      }
-      if (voH > 2) { cx3.fillStyle = 'rgba(45, 212, 160, 0.88)'; cx3.fillRect(bx + 2, 294 - voH, 9, voH); }
-      if (snapping && i >= 10 && i <= 25) {
-        const sH = l3State.sfxPunch ? 165 : 55;
-        cx3.fillStyle = 'rgba(255, 107, 102, 0.92)'; cx3.fillRect(bx + 4, 294 - sH, 5, sH);
-      }
-    }
-    cx3.fillStyle = '#9AA8C7'; cx3.font = '12px monospace';
-    cx3.fillText('30Hz', 28, 316); cx3.fillText('200Hz', 120, 316); cx3.fillText('1kHz', 240, 316); cx3.fillText('4kHz', 420, 316); cx3.fillText('12kHz', 565, 316);
-    cx3.fillStyle = '#2DD4A0'; cx3.fillRect(30, 334, 12, 10); cx3.fillStyle = '#E2E8F8'; cx3.fillText('VO 人声', 48, 343);
-    cx3.fillStyle = '#5B8CFF'; cx3.fillRect(126, 334, 12, 10); cx3.fillStyle = '#E2E8F8'; cx3.fillText('BGM 配乐', 144, 343);
-    cx3.fillStyle = '#FF6B66'; cx3.fillRect(230, 334, 12, 10); cx3.fillStyle = '#E2E8F8'; cx3.fillText('SFX 响指瞬态', 248, 343);
-  }
-
-  /* ==================== LAB 4: LADDER, SEAM CONTINUITY, AV SYNC ==================== */
-  const cv4 = document.getElementById('cvLab4'), cx4 = cv4.getContext('2d');
-  let l4Mode = 'ladder', l4T = 0;
-  document.querySelectorAll('[data-l4mode]').forEach(btn => {
-    btn.onclick = () => {
-      l4Mode = btn.dataset.l4mode;
-      document.querySelectorAll('[data-l4mode]').forEach(b=>b.classList.toggle('active-mode', b===btn));
-      const hL = document.getElementById('l4HudLeft'), hR = document.getElementById('l4HudRight');
-      if (l4Mode === 'ladder') { hL.textContent = '模式：🪜 影视自底向上爬梯（L0 单帧 → L1 1秒 → L2 逐镜 → L3 全片）'; hR.textContent = 'AI 生图仅 1–4 次'; }
-      else if (l4Mode === 'seam') { hL.textContent = '模式：🔗 跨镜拼缝对比（S01 尾帧 ↔ S02 首帧同雨色/同调/同响度）'; hR.textContent = '拼缝差：0.4 LU PASS'; }
-      else { hL.textContent = '模式：⏱️ 声画毫秒级卡点（响指帧 vs 音频瞬态峰误差 ≤ 16.7ms）'; hR.textContent = 'SyncMed: 0.0 ms PASS'; }
-      beep(560, 0.07, 'triangle', 0.05);
+    document.getElementById('btnAudioMute').onclick = (e) => {
+      audioMuted = !audioMuted;
+      e.target.textContent = audioMuted ? '🔇 音效关' : '🔊 音效开';
     };
-  });
 
-  function drawLab4(dt){
-    l4T += dt;
-    const W = 640, H = 360;
-    cx4.fillStyle = '#0A1023'; cx4.fillRect(0, 0, W, H);
-    if (l4Mode === 'ladder') {
-      const steps = [
-        {x: 56, y: 252, w: 122, h: 68, t: 'L0 单帧母版', s: '抠像+0漏色', col: '#2DD4A0'},
-        {x: 196, y: 192, w: 122, h: 68, t: 'L1 1秒原子', s: '零液化零重影', col: '#5B8CFF'},
-        {x: 336, y: 132, w: 122, h: 68, t: 'L2 逐镜精磨', s: '口型+4轨+切镜', col: '#F2B84B'},
-        {x: 476, y: 64, w: 122, h: 68, t: 'L3 全片总成', s: '拼缝连贯交付', col: '#FF6B66'}
-      ];
-      steps.forEach((st, i) => {
-        const pulse = Math.floor(l4T * 1.4) % 4 === i;
-        cx4.fillStyle = pulse ? st.col : 'rgba(255,255,255,0.08)';
-        cx4.strokeStyle = st.col; cx4.lineWidth = 2.5;
-        cx4.beginPath(); cx4.roundRect(st.x, st.y, st.w, st.h, 12); cx4.fill(); cx4.stroke();
-        cx4.fillStyle = pulse ? '#090E1D' : '#F2F5FC'; cx4.font = 'bold 14px sans-serif';
-        cx4.fillText(st.t, st.x + 14, st.y + 28);
-        cx4.font = '12px sans-serif'; cx4.fillText(st.s, st.x + 14, st.y + 50);
-        if (i < 3) {
-          cx4.strokeStyle = '#9AA8C7'; cx4.lineWidth = 2;
-          cx4.beginPath(); cx4.moveTo(st.x + st.w + 4, st.y + 20); cx4.lineTo(steps[i+1].x - 6, steps[i+1].y + 42); cx4.stroke();
-        }
+    // ================= 1. STAGES, PROMPTS & 18 1:1 FLASHCARDS =================
+    const STAGES = {
+      flash: { directPanel: 'flash' },
+      prompts: { directPanel: 'prompts' },
+      std: { directPanel: 'std' },
+      s1: {
+        desc: '🟢 阶段 1 · 先用动态全景图建立 4 阶视听制片全局观，再亲手玩转一拍一/一拍二、顿帧与透过光',
+        lessons: [
+          { id: 'a0', label: '01 · 视听 4 阶全景总图' },
+          { id: 'a1', label: '02 · 节拍爆发与透过光棚 (5词)' }
+        ]
+      },
+      s2: {
+        desc: '🔵 阶段 2 · 一眼识破程序椭圆假嘴、闭眼漏蓝瞳与单图果冻液化，掌握二级关节链与 1 帧冲击帧',
+        lessons: [
+          { id: 'a2', label: '01 · 原画口型、眨眼与二级臂链 (5词)' }
+        ]
+      },
+      s3: {
+        desc: '🟠 阶段 3 · 边听边调 4 轨广播混音与 1–4kHz 动态避让，再用 L0→L3 爬梯与拼缝卡点稳稳交付',
+        lessons: [
+          { id: 'a3', label: '01 · 四轨广播调音台·可发声 (5词)' },
+          { id: 'a4', label: '02 · 逐镜爬梯、跨镜拼缝与毫秒卡点 (3词)' }
+        ]
+      },
+      s4: {
+        desc: '➕ 按需扩展预留区 · 还没定死方向！下面列出 3 条常见视听进阶路线，想学哪条随时点亮入库',
+        lessons: [
+          {
+            id: 'soon-ai-drama', soon: true, label: '方向A · 待开课：AI 漫剧/短剧实战',
+            title: '➕ 扩展方向 A · AI 漫剧与短剧生产流水线（按需点亮）',
+            sub: '如果你平时用 AI 工具做漫剧、短剧或动态漫画，这条路线最贴手：',
+            lead: '推荐按需拆成 3 节微课：',
+            items: [
+              '① 分镜脚本与景别运镜（特写 / 中景 / 推拉摇移，用镜头讲情绪）',
+              '② 多镜角色锁脸与画风一致（参考图母版、服装锚点、告别每镜换脸）',
+              '③ 首尾帧接力与局部重绘修穿帮（把翻车率从 80% 压到 10% 以下）'
+            ]
+          },
+          {
+            id: 'soon-editing', soon: true, label: '方向B · 待开课：通用剪辑与调色',
+            title: '➕ 扩展方向 B · 通用视频剪辑节奏、转场与调色（按需点亮）',
+            sub: '如果你想做口播、宣传片、Vlog 或混剪，这条路线上手最快：',
+            lead: '推荐按需拆成 3 节微课：',
+            items: [
+              '① 黄金 3 秒钩子与 J-Cut / L-Cut 声画错位剪辑（告别生硬 PPT 切镜）',
+              '② 构图三分法、视线留白与色彩情绪冷暖对照（一眼看出大片高级感）',
+              '③ 动效字幕呼吸感与多平台清晰度导出参数（抖音/B站/微信不糊不压缩）'
+            ]
+          },
+          {
+            id: 'soon-delivery', soon: true, label: '方向C · 待开课：商业成片与送审验收',
+            title: '➕ 扩展方向 C · 商业成片技术规范与送审验收（按需点亮）',
+            sub: '如果你需要给客户交片或走平台/短剧送审，这条路线帮你零返工过审：',
+            lead: '推荐按需拆成 3 节微课：',
+            items: [
+              '① 成片分辨率、帧率、码率与安全框红线（彻底告别黑边、字幕被 UI 遮挡）',
+              '② 平台响度验收与 AI 标识/片头合规标注（一键核对不踩退回雷区）',
+              '③ 交付母版命名、分轨归档与交接验收单（团队协作不丢工程不翻车）'
+            ]
+          }
+        ]
+      }
+    };
+
+    const PROMPTS = [
+      {
+        title: '🗺️ 1. 视听四阶总控口令（Bottom-Up Ladder + Stem + Seam Continuity）',
+        text: '请按剧场版视听 4 阶流水线推进这个镜头，严禁一口气盲抽整片：① 先过 L0 单帧母版（构图/光影/0漏色）与 L1 1秒动作验证；② 画面默认 Animating on Ones，高潮才开 Twos+Hit-Stop+Satsuei Light Wrap；③ 音频严格做 Multi-Track Stem（VO/BGM/SFX/Master 四轨）并保 1–4kHz 对白清晰度；④ 交付时附相邻镜头 Seam Continuity 拼缝对照与 ≤16.7ms 声画同步检查。'
+      },
+      {
+        title: '⚡ 2. 节拍爆发与透过光口令（Ones/Twos + Hit-Stop + Radial Tear + Light Wrap）',
+        text: '画面节拍请以 Animating on Ones（顺滑一拍一）为基础默认标准，严禁全片胡乱抽帧！仅在高潮爆发镜按需启用局部 Animating on Twos（一拍二）+ 2 帧 Hit-Stop（打击顿帧）；爆发裂口必须做 Radial Tear Propagation（从指尖源点逐帧向外扩散 5–8 帧，严禁 1 帧硬切背景），并加 Satsuei Light Wrap（环境透过光包裹人物边缘）消除贴纸感。'
+      },
+      {
+        title: '🎭 3. 原画表演与骨骼口令（Kuchipaku + Mepachi 0px + Hierarchical Rig + 防 Liquify）',
+        text: '角色表演请严格走原画标准：① 说话必须用同画风原画线稿嘴型 Kuchipaku（3–6Hz 匹配真实音频波形，严禁程序椭圆假嘴）；② 眨眼做快闭慢开 Mepachi，且闭眼帧瞳孔残留必须为 0 px（严禁贴肉色创可贴）；③ 肢体拆成 Hierarchical Cutout Rig（肩→肘二级滞后关节链），严禁对未抠像整图做 Liquify 果冻液化扯弯背景；④ 高潮爆发点可插 1 帧高反差 Impact Frame。'
+      },
+      {
+        title: '🎧 4. 广播级四轨分轨混音口令（Multi-Track Stem + Dynamic Sidechain EQ + EBU R128）',
+        text: '音频必须按 Multi-Track Stem 独立输出 vo_stem / bgm_stem / sfx_stem / master.wav 四轨精修：① VO 人声做 80Hz HPF 高通与温和窄带 De-Esser 去齿音（保空气感、禁一刀切闷糊）；② BGM 在对白期间做 1–4kHz Dynamic Sidechain EQ 动态让位，确保对白信噪比 SNR ≥ +6dB（Netflix 标准）；③ 母带对齐 EBU R128（-14 LUFS，真峰值 ≤ -1.5 dBTP），严禁粗暴削波发炸。'
+      },
+      {
+        title: '🎞️ 5. 逐镜爬梯、跨镜拼缝与声画卡点口令（L0→L3 + Seam Continuity + ITU-R BT.1359）',
+        text: '严禁跳过验证直接渲长片！请严格遵循 Bottom-Up Ladder（L0 单帧母版 → L1 1秒原子动作 → L2 逐镜精磨 → L3 全片总成）省算力推进；每交一个新 L2 单镜必须附上一镜尾帧与本镜首帧的 Seam Continuity 拼缝对照（色调、雨速、调性与响度差在 ±0.5 LU 内），并按 ITU-R BT.1359 把关键动作与音效瞬态误差锁在 1 帧（≤16.7ms）以内。'
+      }
+    ];
+
+    const LESSON_PROMPTS = {
+      a0: { tip: '开启任何新动画/短剧镜头前，复制总控口令定好 4 阶规矩，彻底防盲抽烧算力：', indices: [0] },
+      a1: { tip: '想让画面告别“生硬贴纸 + 1帧硬切”，复制这句让制作方按日漫摄影与爆发节拍出片：', indices: [1] },
+      a2: { tip: '治假嘴、闭眼漏色、木棍手臂与果冻液化，直接复制这句锁定原画表演底线：', indices: [2] },
+      a3: { tip: '彻底告别“音乐盖过人声、声音发闷发炸”，直接复制这句要求四轨广播级混音：', indices: [3] },
+      a4: { tip: '多镜头拼片不跳戏、响指动作严丝合缝卡点，复制这句要求逐镜爬梯与拼缝验收：', indices: [4, 0] }
+    };
+
+    const DEFAULT_TERMS = [
+      // a1 (5)
+      { cat: 'a1', en: 'Animating on Ones (一拍一)', cn: '顺滑一拍一（全片基础标准）', plain: '每一帧都在顺滑更新，没有刻意抽帧跳动。日常镜头默认走一拍一，保证干净流畅。', tool: '阶段1·节拍光影可切换「基础一拍一」实看' },
+      { cat: 'a1', en: 'Animating on Twos (一拍二)', cn: '局部抽帧节奏（按需特例）', plain: '角色每 2 帧换一次动作、但雨丝与运镜仍 60fps 丝滑；只在响指高潮等爆发镜按需开启。', tool: '阶段1·节拍光影可切换「局部爆发」实看' },
+      { cat: 'a1', en: 'Hit-Stop (打击顿帧)', cn: '爆发瞬间定格 2 帧', plain: '打响指或撞击那一刻故意定格 2 帧（33ms），让大脑接住冲击力，力量感瞬间翻倍。', tool: '拉慢「🔬 倍速」滑块到 0.25× 肉眼可见停顿' },
+      { cat: 'a1', en: 'Radial Tear Propagation', cn: '指尖源点撕裂扩散', plain: '画面裂口必须从响指指尖坐标逐帧向外炸裂铺开（5–8 帧），绝不能 1 帧硬切开关图层。', tool: '对比「❌ 1帧硬切」vs「🔥 局部爆发」' },
+      { cat: 'a1', en: 'Satsuei / Light Wrap (撮影透过光)', cn: '环境光边缘回绕融合', plain: '把雨夜冷蓝光或爆发暖金光柔和裹在发丝和肩袖边缘，彻底消灭生硬的剪贴纸白边。', tool: '对比有无环境边缘光晕回绕融合' },
+      // a2 (5)
+      { cat: 'a2', en: 'Kuchipaku (口パク / Viseme)', cn: '动漫原画对口型', plain: '用同画风原画线稿（闭口/半张/畅张）跟着真实说话波形 3–6Hz 张合，禁用程序椭圆假嘴。', tool: '阶段2·表演骨骼对比「真原画」vs「椭圆假嘴」' },
+      { cat: 'a2', en: 'Mepachi (目パチ)', cn: '非对称自然眨眼（0漏色）', plain: '真实眨眼是“快闭慢开”约 200ms，且闭眼帧蓝瞳残留必须彻底归零（0 px），禁贴创可贴。', tool: '阶段2·对比「0px 目パチ」vs「闭眼漏蓝瞳」' },
+      { cat: 'a2', en: 'Hierarchical Cutout Rig', cn: '二级肩肘关节滞后链', plain: '把手臂拆成上臂+小臂两段父子关节，肩带动肘、肘滞后跟随，告别僵直木棍雨刷摆动。', tool: '拖动「🦾 肘部滞后」滑块实时感受丝滑差异' },
+      { cat: 'a2', en: 'Liquify / Strain Distortion', cn: '单图果冻液化（反面教材）', plain: '没做前景抠像分层就硬扯整张图，会把背后笔直的高楼和人物五官一起拉成果冻。', tool: '切换「❌ 单图果冻液化」亲眼看楼房被扯弯' },
+      { cat: 'a2', en: 'Impact Frame (作画冲击帧)', cn: '1 帧高反差作画爆闪', plain: '在爆发当帧插入 1 帧黑白/金蓝极强对比张力帧，安全不伤眼又瞬间拉满剧场版大片味。', tool: '点「⚡ 1帧冲击帧」按钮实时体验爆闪张力' },
+      // a3 (5)
+      { cat: 'a3', en: 'Multi-Track Stem Mixing', cn: '四轨分轨独立混音', plain: '把人声（VO）、配乐（BGM）、音效（SFX）和母带彻底分 4 轨独立精修再合轨，绝不糊成一锅汤。', tool: '阶段3·调音台实时开关 4 轨并点击试听' },
+      { cat: 'a3', en: 'Dynamic Sidechain EQ', cn: '配乐 1–4kHz 动态让位', plain: '人一说话，自动只把配乐里和人声打架的 1–4kHz 压低，同时保住音乐低音温暖和琴弦光泽。', tool: '拖动「🎚️ BGM 闪避」滑块看金色频段变化' },
+      { cat: 'a3', en: 'Dialogue-to-M&E 1–4kHz SNR', cn: '人声清晰度信噪比', plain: '说话时人声在 1–4kHz 必须比配乐+音效响出至少 +6dB（Netflix 标准），手机外放也字字清晰。', tool: '实时观察右上角 SNR 仪表盘（红线 ≥ +6dB）' },
+      { cat: 'a3', en: 'HPF & De-Esser', cn: '人声 80Hz 高通 + 窄带去齿音', plain: '切掉 80Hz 以下隆隆闷响、温和压住刺耳齿音，同时保住人声唇齿空气感，绝不一刀切闷死。', tool: '开关「① VO 80Hz高通去齿」对比听感' },
+      { cat: 'a3', en: 'EBU R128 LUFS & True Peak', cn: '广播级响度与真峰值限幅', plain: '整体响度稳在 -13.5..-14.5 LUFS、真峰值 ≤ -1.5 dBTP，严禁粗暴削波导致刺耳发炸。', tool: '开启「⚠️ 粗暴削波发炸」对比听感与响度' },
+      // a4 (3)
+      { cat: 'a4', en: 'Bottom-Up Ladder (L0→L3)', cn: '影视自底向上逐层爬梯', plain: '先验死 L0 单帧抠像 → 再过 L1 1秒动作 → 再逐镜打磨 L2 → 最后拼 L3 全片，省 99% 算力。', tool: '阶段3·爬梯拼缝点画布 4 阶逐层探索' },
+      { cat: 'a4', en: 'Integration Seam Continuity', cn: '跨镜拼缝连续性', plain: '相邻镜头拼在一起时，雨丝方向、亮度色调、调性与响度必须无缝衔接，绝不跳戏。', tool: '切「🔗 跨镜拼缝」拖偏差滑块看无缝 vs 穿帮' },
+      { cat: 'a4', en: 'ITU-R BT.1359 AV Sync', cn: '毫秒级声画卡点同步', plain: '画面响指爆发帧与音频响指瞬态峰对齐误差压在 1 帧（16.7ms）以内，爽感严丝合缝。', tool: '切「⏱️ 声画卡点」拖延迟滑块亲听亲看' }
+    ];
+
+    // Render Prompts
+    function renderPromptList(containerId, indices) {
+      const box = document.getElementById(containerId);
+      box.innerHTML = '';
+      const list = indices ? indices.map(i => PROMPTS[i]) : PROMPTS;
+      list.forEach(p => {
+        const d = document.createElement('div');
+        d.className = 'copy-card';
+        d.innerHTML = `<div class="copy-head"><span class="copy-title">${p.title}</span><button type="button" class="copy-btn">📋 一键复制</button></div><div class="copy-txt">${p.text}</div>`;
+        d.querySelector('.copy-btn').onclick = (e) => copyText(p.text, e.target);
+        box.appendChild(d);
       });
-    } else if (l4Mode === 'seam') {
-      // S01 Tail vs S02 Head Split Screen Seam Check
-      cx4.fillStyle = '#111A38'; cx4.fillRect(36, 56, 278, 224);
-      cx4.fillStyle = '#152044'; cx4.fillRect(326, 56, 278, 224);
-      cx4.strokeStyle = '#2DD4A0'; cx4.lineWidth = 3;
-      cx4.beginPath(); cx4.moveTo(320, 44); cx4.lineTo(320, 294); cx4.stroke();
-      cx4.fillStyle = '#F2F5FC'; cx4.font = 'bold 14px sans-serif';
-      cx4.fillText('S01 尾帧 (t=3.97s)', 56, 86);
-      cx4.fillText('S02 首帧 (t=0.00s)', 346, 86);
-      cx4.fillStyle = '#2DD4A0'; cx4.font = '13px monospace';
-      cx4.fillText('-14.2 LUFS | C#m9 | Luma 72', 56, 255);
-      cx4.fillText('-13.8 LUFS | C#m9 | Luma 82', 346, 255);
-      // Matching slanted rain across the seam!
-      cx4.strokeStyle = 'rgba(170,210,255,0.45)'; cx4.lineWidth = 1.4;
-      for (let i = 0; i < 18; i++) {
-        const rx = 50 + i * 31, ry = 100 + ((l4T * 180 + i * 37) % 130);
-        cx4.beginPath(); cx4.moveTo(rx, ry); cx4.lineTo(rx - 5, ry + 18); cx4.stroke();
-      }
-      cx4.fillStyle = '#F2B84B'; cx4.font = 'bold 13px sans-serif';
-      cx4.fillText('✅ 同向雨丝 · 同调和声 · 响度差仅 0.4 LU（无缝拼装）', 135, 326);
-    } else {
-      // AV Sync timeline bar
-      const px = 60 + ((l4T * 220) % 520);
-      const hitX = 320;
-      cx4.strokeStyle = 'rgba(255,255,255,0.18)'; cx4.lineWidth = 2;
-      cx4.beginPath(); cx4.moveTo(60, 140); cx4.lineTo(580, 140); cx4.moveTo(60, 235); cx4.lineTo(580, 235); cx4.stroke();
-      // Visual impact spike at hitX
-      cx4.fillStyle = '#F2B84B'; cx4.fillRect(hitX - 6, 85, 12, 55);
-      cx4.fillStyle = '#F2F5FC'; cx4.font = 'bold 13px sans-serif'; cx4.fillText('🎬 画面响指爆发帧 (f=249)', 80, 108);
-      // Audio transient spike at hitX (0ms!)
-      cx4.fillStyle = '#2DD4A0'; cx4.fillRect(hitX - 6, 180, 12, 55);
-      cx4.fillStyle = '#F2F5FC'; cx4.fillText('🎧 音频响指瞬态峰 (4.150s)', 80, 205);
-      // Playhead
-      cx4.strokeStyle = '#FF6B66'; cx4.lineWidth = 3;
-      cx4.beginPath(); cx4.moveTo(px, 60); cx4.lineTo(px, 275); cx4.stroke();
-      if (Math.abs(px - hitX) < 12) {
-        cx4.fillStyle = 'rgba(242,184,75,0.28)'; cx4.beginPath(); cx4.arc(hitX, 180, 42, 0, Math.PI*2); cx4.fill();
-      }
-      cx4.fillStyle = '#2DD4A0'; cx4.font = 'bold 14px monospace';
-      cx4.fillText('对齐误差：0.0 ms ≤ 16.7 ms (1 帧 @ 60fps · ITU-R BT.1359 PASS)', 78, 320);
     }
-  }
+    renderPromptList('all-prompts');
 
-  let lastTs = performance.now();
-  function loop(ts){
-    const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
-    if (activeLab === 'lab1') drawLab1(dt);
-    else if (activeLab === 'lab2') drawLab2(dt);
-    else if (activeLab === 'lab3') drawLab3(dt);
-    else if (activeLab === 'lab4') drawLab4(dt);
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-  window.addEventListener('keydown', (e) => {
-    if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
-    if (activeLab === 'lab1' && e.code === 'Space') { e.preventDefault(); triggerL1Snap(); }
-  });
+    // ================= 2. STAGE & LESSON NAVIGATION =================
+    let activePanel = 'a0';
+    const stageBtns = document.querySelectorAll('.stage-btn');
+    const subbar = document.getElementById('stage-subbar');
+    const stageDesc = document.getElementById('stage-desc');
+    const tabStrip = document.getElementById('tab-strip');
+    const companion = document.getElementById('lesson-companion');
 
-  /* ==================== 18 STRICTLY 1:1 BOUND VIDEO/ANIME/AUDIO FLASHCARDS ==================== */
-  const DEFAULT_TERMS = [
-    // Lab 1 (5)
-    {cat:'lab1', en:'Animating on Ones (一拍一)', cn:'顺滑一拍一（全片基础标准）', plain:'每一帧都在顺滑更新，没有刻意抽帧跳动。AI/引擎制作全片日常镜头默认走一拍一。', tool:'Lab 1 可切换「基础一拍一」实看'},
-    {cat:'lab1', en:'Animating on Twos (一拍二)', cn:'局部抽帧节奏（按需特例）', plain:'角色每 2 帧换一次动作、但雨丝与运镜仍 60fps 丝滑；只在响指高潮等特定镜头按需开启，不污染全片。', tool:'Lab 1 可切换「局部爆发」实看'},
-    {cat:'lab1', en:'Hit-Stop (打击顿帧)', cn:'爆发瞬间定格 2 帧', plain:'打响指或撞击那一刻故意停顿 2 帧（33ms），让眼睛和大脑接住冲击力，爆发感瞬间翻倍。', tool:'Lab 1 点「0.25× 慢放」肉眼可见停顿'},
-    {cat:'lab1', en:'Radial Tear Propagation', cn:'指尖源点撕裂扩散', plain:'画面裂口必须从响指指尖坐标逐帧向外炸裂铺开（5–8 帧），绝不能 1 帧内瞬间开关背景图层。', tool:'Lab 1 对比「1帧硬切」vs「指尖源点撕裂」'},
-    {cat:'lab1', en:'Satsuei / Light Wrap (撮影透过光)', cn:'环境光边缘回绕融合', plain:'把雨夜冷蓝光或撕裂暖金光柔和裹在人物发丝和肩袖边上，消灭生硬的剪贴纸边缘。', tool:'Lab 1 对比有/无边缘光晕融合'},
+    function showPanel(id) {
+      activePanel = id;
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('panel-' + id);
+      if (target) target.classList.add('active');
+      const lp = LESSON_PROMPTS[id];
+      if (lp) {
+        document.getElementById('lc-tip').textContent = lp.tip;
+        renderPromptList('lc-list', lp.indices);
+        companion.style.display = 'block';
+      } else {
+        companion.style.display = 'none';
+      }
+      if (id === 'a1') triggerA1Snap(true);
+    }
 
-    // Lab 2 (5)
-    {cat:'lab2', en:'Kuchipaku (口パク / Viseme)', cn:'动漫原画对口型', plain:'用同画风原画线稿（闭口/半张/畅张）跟着真实说话波形 3–6Hz 张合，说完立刻闭口微笑，禁用程序椭圆假嘴。', tool:'Lab 2 对比「原画口パク」vs「粉红椭圆假嘴」'},
-    {cat:'lab2', en:'Mepachi (目パチ)', cn:'非对称自然眨眼（0漏色）', plain:'真实眨眼是“快闭慢开”约 200ms，且闭眼帧里蓝瞳孔像素必须彻底归零（0 px），绝不贴肉色创可贴。', tool:'Lab 2 对比「0px 目パチ」vs「闭眼蓝瞳漏色」'},
-    {cat:'lab2', en:'Hierarchical Cutout Rig', cn:'二级肩肘关节滞后链', plain:'把手臂拆成上臂+小臂两段父子关节，肩带动肘、肘带动手滞后跟随，彻底告别单木棍雨刷器摆动。', tool:'Lab 2 右侧实时对比二级滞后 vs 单支点木棍'},
-    {cat:'lab2', en:'Liquify / Strain Distortion', cn:'单图果冻液化（反面教材）', plain:'没做前后景抠像分层就直接拉扯整张图，会把背后笔直的高楼和人物五官一起拉成果冻。', tool:'Lab 2 切换「单图果冻液化」亲眼看楼房被扯弯'},
-    {cat:'lab2', en:'Impact Frame (作画冲击帧)', cn:'1 帧高反差作画爆闪', plain:'在响指爆发当帧插入 1 帧黑白/金蓝极强对比手绘张力帧，安全不伤眼又一眼剧场版大片味。', tool:'Lab 2 点「闪 1 帧作画冲击帧」实时体验'},
+    window.selectStage = function(key, targetLessonId) {
+      stageBtns.forEach(b => b.classList.toggle('active', b.dataset.stage === key));
+      const cfg = STAGES[key];
+      if (!cfg) return;
+      if (cfg.directPanel) {
+        subbar.classList.remove('open');
+        showPanel(cfg.directPanel);
+        return;
+      }
+      stageDesc.textContent = cfg.desc;
+      tabStrip.innerHTML = '';
+      let targetIdx = 0;
+      cfg.lessons.forEach((l, idx) => {
+        if (targetLessonId && l.id === targetLessonId) targetIdx = idx;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab-btn' + (l.soon ? ' soon' : '');
+        b.textContent = l.label;
+        b.onclick = () => {
+          tabStrip.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          if (l.soon) {
+            document.getElementById('soon-title').textContent = l.title;
+            document.getElementById('soon-sub').textContent = l.sub;
+            document.getElementById('soon-lead').textContent = l.lead;
+            document.getElementById('soon-list').innerHTML = l.items.map(it => `<li>${it}</li>`).join('');
+            showPanel('soon');
+          } else {
+            showPanel(l.id);
+          }
+          beep(620, 0.05, 'sine', 0.035);
+        };
+        tabStrip.appendChild(b);
+      });
+      subbar.classList.add('open');
+      if (tabStrip.children[targetIdx]) tabStrip.children[targetIdx].click();
+    };
+    stageBtns.forEach(b => b.addEventListener('click', () => selectStage(b.dataset.stage)));
 
-    // Lab 3 (5)
-    {cat:'lab3', en:'Multi-Track Stem Mixing', cn:'四轨分轨独立混音', plain:'把人声（VO）、配乐（BGM）、音效（SFX）和总母带彻底分 4 轨导出、各自精修再合轨，绝不混成一锅糊汤。', tool:'Lab 3 实时开关 4 轨并点击试听'},
-    {cat:'lab3', en:'Dynamic Sidechain EQ', cn:'配乐 1–4kHz 动态让位', plain:'人一说话，自动只把配乐里和人声打架的 1–4kHz 压低，但保住音乐低音温暖和琴弦光泽。', tool:'Lab 3 开关「② BGM 侧链」看金色频段变化'},
-    {cat:'lab3', en:'Dialogue-to-M&E 1–4kHz SNR', cn:'人声清晰度信噪比', plain:'说话时人声在 1–4kHz 必须比配乐+音效响出至少 +6dB（Netflix 标准），手机外放也能字字清晰。', tool:'Lab 3 实时观察 SNR 仪表盘（红线 ≥ +6dB）'},
-    {cat:'lab3', en:'HPF & De-Esser', cn:'人声 80Hz 高通 + 窄带去齿音', plain:'切掉 80Hz 以下隆隆闷响、温和压住刺耳齿音，同时保住人声唇齿空气感，绝不一刀切闷死。', tool:'Lab 3 开关「① VO 人声轨」对比清晰度'},
-    {cat:'lab3', en:'EBU R128 LUFS & True Peak', cn:'广播级响度与真峰值限幅', plain:'整体响度稳在 -13.5..-14.5 LUFS、真峰值 ≤ -1.5 dBTP，用真线性校准，严禁粗暴削波发炸。', tool:'Lab 3 打开「⚠️ 粗暴削波」对比听感与响度'},
+    function jumpToLesson(lessonId) {
+      const map = { a0: 's1', a1: 's1', a2: 's2', a3: 's3', a4: 's3' };
+      const st = map[lessonId] || 's1';
+      selectStage(st, lessonId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-    // Lab 4 (3)
-    {cat:'lab4', en:'Bottom-Up Ladder (L0→L3)', cn:'影视自底向上逐层爬梯', plain:'先验死 L0 单帧抠像 → 再过 L1 1 秒动作 → 再逐镜打磨 L2 → 最后拼 L3 全片，避免直接渲长片白烧算力。', tool:'Lab 4 切换「🪜 逐层爬梯」查看 4 阶流程'},
-    {cat:'lab4', en:'Integration Seam Continuity', cn:'跨镜拼缝连续性', plain:'单个镜头各自达标还不够，相邻镜头拼在一起时雨丝方向、亮度色调、调性与响度必须无缝衔接。', tool:'Lab 4 切换「🔗 S01→S02 拼缝对比」实看'},
-    {cat:'lab4', en:'ITU-R BT.1359 AV Sync', cn:'毫秒级声画卡点同步', plain:'画面响指爆发帧与音频响指瞬态峰对齐误差压在 1 帧（16.7ms）以内，爽感严丝合缝。', tool:'Lab 4 切换「⏱️ 声画同步卡点」看 0.0ms 对齐'}
-  ];
+    // ================= 3. SHARED CANVAS HELPERS (DPR + ROUNDED RECT + POINTER) =================
+    const LW = 640, LH = 360;
+    function fitCanvas(cv) {
+      if (!cv) return null;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const tw = LW * dpr, th = LH * dpr;
+      if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
+      const ctx = cv.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, W: LW, H: LH };
+    }
+    function rr(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+    function drawObsidianBg(ctx, W, H, tintHex, tick) {
+      const bg = ctx.createRadialGradient(W * 0.5, H * 0.45, 24, W * 0.5, H * 0.5, 420);
+      bg.addColorStop(0, tintHex);
+      bg.addColorStop(1, '#060a14');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148,163,184,0.065)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      // subtle ambient floating motes for living depth
+      ctx.fillStyle = 'rgba(242, 184, 75, 0.22)';
+      for (let i = 0; i < 10; i++) {
+        const mx = (i * 71 + tick * (0.22 + (i % 3) * 0.12)) % W;
+        const my = (i * 47 + Math.sin(tick * 0.02 + i) * 18 + H) % H;
+        ctx.beginPath(); ctx.arc(mx, my, 1.3 + (i % 2) * 0.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function getLogicalPointer(cv, e) {
+      const rect = cv.getBoundingClientRect();
+      const rx = (e.clientX - rect.left) / rect.width;
+      const ry = (e.clientY - rect.top) / rect.height;
+      if (fsState.open && fsState.rotated && fsState.canvas === cv) {
+        // rotated 90deg clockwise
+        return { x: ry * LW, y: (1 - rx) * LH };
+      }
+      return { x: rx * LW, y: ry * LH };
+    }
 
-  let terms = [];
-  try { terms = [...DEFAULT_TERMS, ...JSON.parse(localStorage.getItem('aqc_v2_custom') || '[]')]; } catch(_) { terms = [...DEFAULT_TERMS]; }
-  let mastered = new Set();
-  try { mastered = new Set(JSON.parse(localStorage.getItem('aqc_v2_mastered') || '[]')); } catch(_){}
-  let curCat = 'all', curQuery = '';
+    // ================= 4. FULLSCREEN THEATER OVERLAY (AUTO-ROTATES ON PORTRAIT PHONES) =================
+    const fsOverlay = document.getElementById('fs-overlay');
+    const fsStage = document.getElementById('fs-stage');
+    const fsSlot = document.getElementById('fs-slot');
+    const fsTitle = document.getElementById('fs-title');
+    const fsState = { open: false, id: null, canvas: null, host: null, rotated: false };
+    const FS_TITLES = {
+      a0: '开篇总图 · 动漫与视听制作 4 阶全景地图',
+      a1: '阶段 1 · 节拍爆发与透过光棚',
+      a2: '阶段 2 · 角色表演、骨骼滞后与冲击帧',
+      a3: '阶段 3 · 四轨广播调音台（可发声）',
+      a4: '阶段 3 · 逐镜爬梯、跨镜拼缝与毫秒卡点'
+    };
+    function layoutFullscreen() {
+      if (!fsState.open) return;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const portrait = vh > vw;
+      fsState.rotated = portrait;
+      if (portrait) {
+        fsStage.style.width = vh + 'px';
+        fsStage.style.height = vw + 'px';
+        fsStage.style.transform = 'rotate(90deg)';
+      } else {
+        fsStage.style.width = vw + 'px';
+        fsStage.style.height = vh + 'px';
+        fsStage.style.transform = 'none';
+      }
+    }
+    function openFullscreen(id) {
+      const host = document.getElementById('host-' + id);
+      const cv = host ? host.querySelector('canvas') : null;
+      if (!cv) return;
+      fsState.open = true; fsState.id = id; fsState.canvas = cv; fsState.host = host;
+      fsTitle.textContent = FS_TITLES[id] || '全屏影院模式';
+      fsSlot.appendChild(cv);
+      fsOverlay.classList.add('open');
+      fsOverlay.setAttribute('aria-hidden', 'false');
+      layoutFullscreen();
+    }
+    function closeFullscreen() {
+      if (!fsState.open) return;
+      if (fsState.host && fsState.canvas) fsState.host.insertBefore(fsState.canvas, fsState.host.firstChild);
+      fsOverlay.classList.remove('open');
+      fsOverlay.setAttribute('aria-hidden', 'true');
+      fsState.open = false; fsState.rotated = false; fsState.canvas = null; fsState.host = null;
+    }
+    document.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => openFullscreen(b.dataset.fs));
+    document.getElementById('fs-close').onclick = closeFullscreen;
+    document.getElementById('fs-replay').onclick = () => {
+      if (fsState.id === 'a0') a0Replay();
+      else if (fsState.id === 'a1') triggerA1Snap(false);
+      else if (fsState.id === 'a2') { a2BlinkT = a2T; a2ImpactT = a2T + 0.35; }
+      else if (fsState.id === 'a3') { a3State.phase = 0; }
+      else if (fsState.id === 'a4') { a4T = 0; }
+    };
+    window.addEventListener('resize', layoutFullscreen);
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && fsState.open) closeFullscreen();
+    });
 
-  function updateProgress(){
-    const pct = terms.length ? Math.round((mastered.size / terms.length) * 100) : 0;
-    document.getElementById('fcProgressTxt').textContent = `已掌握 ${mastered.size} / ${terms.length} 张（${pct}%）`;
-    document.getElementById('fcProgressFill').style.width = pct + '%';
-    const c = {all: terms.length, lab1:0, lab2:0, lab3:0, lab4:0};
-    terms.forEach(t => { if (c[t.cat] !== undefined) c[t.cat]++; });
-    const lb = {all:`全部 (${c.all})`, lab1:`⚡ Lab 1 节拍与爆发 (${c.lab1})`, lab2:`🎭 Lab 2 表演与骨骼 (${c.lab2})`, lab3:`🎧 Lab 3 四轨音频 (${c.lab3})`, lab4:`🎞️ Lab 4 爬梯与拼缝 (${c.lab4})`};
-    document.querySelectorAll('.cat-pill').forEach(p => { if (lb[p.dataset.cat]) p.textContent = lb[p.dataset.cat]; });
-  }
+    // ================= 5. LESSON A0: DYNAMIC PANORAMA MAP (HYBRID v1.6 + v2.1) =================
+    const c0 = document.getElementById('c0');
+    const a0Meter = document.getElementById('a0-meter');
+    const a0Hint = document.getElementById('a0-hint');
+    const a0BadBtn = document.getElementById('a0-bad');
+    const a0GoodBtn = document.getElementById('a0-good');
+    let a0Mode = 'good', a0Step = 0, a0Tick = 0, a0Hits = [];
+    const a0BadCoins = Array.from({ length: 8 }, (_, i) => ({ t: i / 8, yOff: (i % 3 - 1) * 18 }));
+    const a0Sparks = [];
+    const A0_NODES = [
+      {
+        id: 'a1', num: '①', short: '节拍光影', color: '#f59e0b',
+        title: '① 画面节拍与透过光棚（Timing & Satsuei）',
+        desc: '日常顺滑一拍一，高潮才开局部一拍二 + 2帧顿帧 + 指尖源点撕裂 + 透过光融边。',
+        terms: ['Animating on Ones / Twos', 'Hit-Stop', 'Radial Tear', 'Light Wrap'],
+        btn: '🚀 去玩节拍光影实验室 ↗'
+      },
+      {
+        id: 'a2', num: '②', short: '表演骨骼', color: '#38bdf8',
+        title: '② 角色表演与二级骨骼链（Acting & Rig）',
+        desc: '原画线稿对口型、快闭慢开 0px 零漏色眨眼、肩→肘滞后链告别果冻液化 + 1帧冲击帧。',
+        terms: ['Kuchipaku 口型', 'Mepachi 0漏色', 'Hierarchical Rig', 'Impact Frame'],
+        btn: '🚀 去玩角色表演实验室 ↗'
+      },
+      {
+        id: 'a3', num: '③', short: '四轨调音', color: '#34d399',
+        title: '③ 四轨广播调音台（Multi-Track Stem）',
+        desc: 'VO / BGM / SFX / Master 四轨独立精修，1–4kHz 动态让位保人声 SNR ≥ +6dB，拒绝发炸。',
+        terms: ['Multi-Track Stem', 'Dynamic Sidechain EQ', 'HPF & De-Esser', 'EBU R128'],
+        btn: '🚀 去听四轨调音台 ↗'
+      },
+      {
+        id: 'a4', num: '④', short: '爬梯拼缝', color: '#fb7185',
+        title: '④ 逐镜爬梯、拼缝与卡点（Ladder & Seam）',
+        desc: 'L0单帧→L1 1秒→L2逐镜→L3全片省 99% 算力；相邻镜头同调同雨同响度，声画误差 ≤16.7ms。',
+        terms: ['Bottom-Up Ladder', 'Seam Continuity', 'ITU-R BT.1359'],
+        btn: '🚀 去玩爬梯拼缝实验室 ↗'
+      }
+    ];
+    function spawnA0Spark(x, y, col, n) {
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, s = 0.9 + Math.random() * 2.4;
+        a0Sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col, sz: 1.6 + Math.random() * 2 });
+      }
+    }
+    function a0Replay() { a0Tick = 0; spawnA0Spark(320, 140, '#f59e0b', 16); }
+    a0BadBtn.onclick = () => {
+      a0Mode = 'bad'; a0BadBtn.className = 'btn danger'; a0GoodBtn.className = 'btn';
+      a0Hint.textContent = '🎬 连续物理演示 · 盲抽烧算力翻车现场';
+      beep(240, 0.12, 'sawtooth', 0.055);
+    };
+    a0GoodBtn.onclick = () => {
+      a0Mode = 'good'; a0GoodBtn.className = 'btn amber'; a0BadBtn.className = 'btn';
+      a0Hint.textContent = '👆 点画布 ①②③④ 自由探索（绝不自动乱跳）';
+      beep(660, 0.07, 'triangle', 0.05);
+    };
+    document.getElementById('a0-replay').onclick = a0Replay;
 
-  function renderCards(){
-    const grid = document.getElementById('fcGrid'), q = curQuery.trim().toLowerCase();
-    const list = terms.filter(t => (curCat === 'all' || t.cat === curCat) && (!q || (t.en+' '+t.cn+' '+t.plain+' '+(t.tool||'')).toLowerCase().includes(q)));
-    const labLbl = {lab1:'Lab 1', lab2:'Lab 2', lab3:'Lab 3', lab4:'Lab 4'};
-    grid.innerHTML = list.map(t => {
-      const done = mastered.has(t.en), lNum = labLbl[t.cat] || 'Lab 1';
-      return `
-        <div class="fc-wrap">
-          <div class="fc-inner">
-            <div class="fc-face fc-front">
-              <div>
-                <div class="fc-top-row">
-                  <span class="fc-tag">🎬 对应 ${lNum}</span>
-                  <button class="jump-btn" data-jump="${t.cat}">去看演示 ↗</button>
-                </div>
-                <div class="fc-en mono">${t.en}</div>
-                <div class="fc-cn">${t.cn}</div>
-              </div>
-              <div class="fc-hint">
-                <span>点我翻转看人话 →</span>
-                <button class="master-btn ${done?'done':''}" data-master="${t.en.replace(/"/g,'&quot;')}">${done?'✓ 已掌握':'打卡'}</button>
-              </div>
-            </div>
-            <div class="fc-face fc-back">
-              <div>
-                <div class="fc-back-title">✅ ${t.cn}</div>
-                <div class="fc-back-plain">${t.plain}</div>
-                ${t.tool ? `<div class="fc-back-tool">🎯 ${t.tool}</div>` : ''}
-              </div>
-              <div class="fc-hint">
-                <span>← 再点翻回</span>
-                <button class="master-btn ${done?'done':''}" data-master="${t.en.replace(/"/g,'&quot;')}">${done?'✓ 已掌握':'标为掌握'}</button>
-              </div>
-            </div>
-          </div>
-        </div>`;
-    }).join('');
-
-    grid.querySelectorAll('.fc-wrap').forEach(w => {
-      w.onclick = (e) => {
-        const jBtn = e.target.closest('[data-jump]');
-        if (jBtn) {
-          e.stopPropagation();
-          switchLab(jBtn.dataset.jump);
-          document.getElementById('labs').scrollIntoView({behavior:'smooth'});
-          beep(700, 0.06, 'sine', 0.05);
-          return;
+    c0.addEventListener('click', (e) => {
+      if (a0Mode !== 'good') return;
+      const p = getLogicalPointer(c0, e);
+      for (const h of a0Hits) {
+        if (p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h) {
+          h.fn(); return;
         }
-        const mBtn = e.target.closest('[data-master]');
-        if (mBtn) {
-          e.stopPropagation();
-          const k = mBtn.dataset.master;
-          if (mastered.has(k)) mastered.delete(k); else mastered.add(k);
-          localStorage.setItem('aqc_v2_mastered', JSON.stringify([...mastered]));
-          beep(mastered.has(k)?760:420, 0.07, 'sine', 0.05);
-          updateProgress(); renderCards();
-          return;
+      }
+    });
+    c0.addEventListener('mousemove', (e) => {
+      if (a0Mode !== 'good') { c0.style.cursor = 'default'; return; }
+      const p = getLogicalPointer(c0, e);
+      const hit = a0Hits.some(h => p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h);
+      c0.style.cursor = hit ? 'pointer' : 'default';
+    });
+
+    function drawA0() {
+      const f = fitCanvas(c0); if (!f) return;
+      const { ctx, W, H } = f;
+      a0Tick++;
+      a0Hits = [];
+
+      if (a0Mode === 'bad') {
+        drawObsidianBg(ctx, W, H, '#2a1020', a0Tick);
+        a0Meter.textContent = '视频演示 · 算力浪费 96% · 4 项全穿帮';
+        a0Meter.style.color = '#ef4444';
+
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('⚠ 外行做法：跳过分阶验证，一口气直接盲抽整片 = 狂烧算力 + 全片返工！', W / 2, 28);
+
+        // Left: GPU coins feeding continuously into burning furnace
+        ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2;
+        rr(ctx, 26, 86, 132, 162, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('💸 盲抽预算', 92, 114);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11.5px sans-serif'; ctx.fillText('直接丢给 AI', 92, 138);
+        ctx.fillText('“一步出成片”', 92, 158);
+        const burnCnt = 120 + (Math.floor(a0Tick * 0.45) % 254);
+        ctx.fillStyle = '#f43f5e'; ctx.font = 'bold 15px Consolas, monospace'; ctx.fillText(`第 ${burnCnt} 次抽卡`, 92, 206);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif'; ctx.fillText('还是不能用...', 92, 228);
+
+        // Center: Spinning red furnace vortex swallowing coins
+        const fx = 300, fy = 168;
+        for (let r = 3; r >= 1; r--) {
+          ctx.strokeStyle = `rgba(244,63,94,${0.25 + r * 0.18})`; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(fx, fy, 26 + r * 16, a0Tick * 0.05 * (r % 2 ? 1 : -1), a0Tick * 0.05 * (r % 2 ? 1 : -1) + Math.PI * 1.4); ctx.stroke();
         }
-        w.classList.toggle('flipped');
-        beep(560, 0.05, 'triangle', 0.035);
+        const fGrad = ctx.createRadialGradient(fx, fy, 6, fx, fy, 46);
+        fGrad.addColorStop(0, '#fb7185'); fGrad.addColorStop(1, 'rgba(244,63,94,0)');
+        ctx.fillStyle = fGrad; ctx.beginPath(); ctx.arc(fx, fy, 46, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('🔥', fx, fy + 7);
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('盲抽黑洞', fx, fy + 82);
+
+        // Flying coins into vortex
+        a0BadCoins.forEach(c => {
+          c.t = (c.t + 0.014) % 1;
+          const cx = 160 + c.t * 135;
+          const cy = 168 + c.yOff * (1 - c.t) + Math.sin(c.t * 9) * 8;
+          ctx.save(); ctx.globalAlpha = 1 - c.t * 0.5;
+          ctx.fillStyle = '#fbbf24'; ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.arc(cx, cy, 8 * (1 - c.t * 0.35), 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#090e1d'; ctx.font = 'bold 9px sans-serif'; ctx.fillText('¥', cx, cy + 3);
+          ctx.restore();
+          if (c.t > 0.96) spawnA0Spark(fx, fy, '#fb7185', 4);
+        });
+
+        // Right: Jittery broken preview cards
+        const jx = Math.sin(a0Tick * 0.65) * 2.2;
+        const bugs = [
+          { y: 66, txt: '❌ 1帧硬切贴纸边 + 假嘴狂抖' },
+          { y: 120, txt: '❌ 闭眼漏蓝瞳 + 楼房果冻弯' },
+          { y: 174, txt: '❌ BGM 淹没人声 + 削波发炸' },
+          { y: 228, txt: '❌ 切镜跳戏 + 响指声画拖拍' }
+        ];
+        bugs.forEach((b, idx) => {
+          const wob = Math.sin(a0Tick * 0.4 + idx) * 2;
+          ctx.fillStyle = 'rgba(30,15,28,0.9)'; ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 1.6;
+          rr(ctx, 412 + jx, b.y + wob, 206, 40, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fecdd3'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(b.txt, 424 + jx, b.y + wob + 24);
+        });
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 12px sans-serif';
+        ctx.fillText('💥 切回「😎 剧场版 4 阶流水线」，点画布节点看专业团队怎么逐阶锁死质量！', W / 2, H - 14);
+      } else {
+        drawObsidianBg(ctx, W, H, '#0e1d36', a0Tick);
+        const cur = A0_NODES[a0Step];
+        a0Meter.textContent = `交互模式 · 节点 ${a0Step + 1} / 4（${cur.short}）`;
+        a0Meter.style.color = '#10b981';
+
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🎬 剧场版 4 阶视听流水线（点任意发光节点锁定查看 · 永不自动乱跳）', W / 2, 26);
+
+        // Glowing conduit rail connecting 4 nodes
+        const ny = 92;
+        const xs = [98, 246, 394, 542];
+        ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(xs[0], ny); ctx.lineTo(xs[3], ny); ctx.stroke();
+
+        // Living energy pulses continuously traveling along the pipeline (v2.1 perpetual physics!)
+        ctx.strokeStyle = 'rgba(242,184,75,0.55)'; ctx.lineWidth = 3; ctx.setLineDash([10, 10]); ctx.lineDashOffset = -a0Tick * 1.6;
+        ctx.beginPath(); ctx.moveTo(xs[0], ny); ctx.lineTo(xs[3], ny); ctx.stroke(); ctx.setLineDash([]);
+        for (let p = 0; p < 3; p++) {
+          const prog = ((a0Tick * 0.008) + p / 3) % 1;
+          const px = xs[0] + prog * (xs[3] - xs[0]);
+          ctx.save(); ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 12;
+          ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(px, ny, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // Draw 4 Clickable Nodes
+        A0_NODES.forEach((n, i) => {
+          const x = xs[i], active = i === a0Step;
+          const nw = 114, nh = 54;
+          if (active) {
+            ctx.save();
+            ctx.strokeStyle = n.color; ctx.lineWidth = 2; ctx.globalAlpha = 0.55 + 0.35 * Math.sin(a0Tick * 0.09);
+            rr(ctx, x - nw / 2 - 5, ny - nh / 2 - 5, nw + 10, nh + 10, 16); ctx.stroke();
+            ctx.restore();
+          }
+          ctx.save();
+          ctx.fillStyle = active ? 'rgba(15,23,42,0.96)' : 'rgba(15,23,42,0.72)';
+          ctx.strokeStyle = active ? n.color : 'rgba(148,163,184,0.34)';
+          ctx.lineWidth = active ? 2.6 : 1.4;
+          if (active) { ctx.shadowColor = n.color; ctx.shadowBlur = 16; }
+          rr(ctx, x - nw / 2, ny - nh / 2, nw, nh, 12); ctx.fill(); ctx.stroke();
+          ctx.restore();
+
+          ctx.fillStyle = active ? n.color : '#cbd5e1';
+          ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(`${n.num} ${n.short}`, x, ny - 3);
+          ctx.fillStyle = active ? '#f8fafc' : '#64748b';
+          ctx.font = '10.5px sans-serif';
+          ctx.fillText(active ? '● 当前锁定' : '点击探索', x, ny + 15);
+
+          a0Hits.push({
+            x: x - nw / 2, y: ny - nh / 2, w: nw, h: nh,
+            fn: () => { a0Step = i; spawnA0Spark(x, ny, n.color, 14); beep(560 + i * 70, 0.06, 'triangle', 0.045); }
+          });
+        });
+
+        // Magnetic pointer beam from active node down to detail dock
+        const ax = xs[a0Step];
+        const beam = ctx.createLinearGradient(ax, ny + 28, ax, 152);
+        beam.addColorStop(0, cur.color); beam.addColorStop(1, 'rgba(15,23,42,0)');
+        ctx.strokeStyle = beam; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(ax, ny + 28); ctx.lineTo(ax, 152); ctx.stroke();
+
+        // Detail Dock Card (rock-solid steady, interactive jump CTA inside!)
+        ctx.save();
+        ctx.fillStyle = 'rgba(13, 21, 39, 0.92)';
+        ctx.strokeStyle = cur.color; ctx.lineWidth = 2;
+        ctx.shadowColor = cur.color; ctx.shadowBlur = 12;
+        rr(ctx, 28, 152, W - 56, 174, 16); ctx.fill(); ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = cur.color; ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(cur.title, 48, 184);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '13px sans-serif';
+        ctx.fillText(cur.desc, 48, 212);
+
+        // Term pills
+        let tx = 48;
+        cur.terms.forEach(tm => {
+          ctx.font = 'bold 11.5px Consolas, sans-serif';
+          const tw = ctx.measureText(tm).width + 18;
+          ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.strokeStyle = 'rgba(148,163,184,0.32)'; ctx.lineWidth = 1;
+          rr(ctx, tx, 228, tw, 26, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#cbd5e1'; ctx.fillText(tm, tx + 9, 245);
+          tx += tw + 8;
+        });
+
+        // Clickable in-canvas Jump Button to open that specific lab!
+        const bx = 48, by = 270, bw = 224, bh = 38;
+        ctx.save();
+        ctx.fillStyle = cur.color; ctx.shadowColor = cur.color; ctx.shadowBlur = 12;
+        rr(ctx, bx, by, bw, bh, 10); ctx.fill(); ctx.restore();
+        ctx.fillStyle = '#070b15'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(cur.btn, bx + bw / 2, by + 24);
+        a0Hits.push({ x: bx, y: by, w: bw, h: bh, fn: () => jumpToLesson(cur.id) });
+
+        // Live mini-indicator on right of detail dock
+        ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.strokeStyle = 'rgba(148,163,184,0.2)'; ctx.lineWidth = 1;
+        rr(ctx, 304, 270, 288, 38, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('💡 共 18 张 1:1 闪卡 · 随新课持续点亮节点', 318, 294);
+      }
+
+      // Sparks
+      for (let i = a0Sparks.length - 1; i >= 0; i--) {
+        const s = a0Sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.032;
+        if (s.life <= 0) { a0Sparks.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+    }
+
+    // ================= 6. LESSON A1: TIMING, RADIAL TEAR, HIT-STOP, LIGHT WRAP =================
+    const c1 = document.getElementById('c1');
+    const a1Meter = document.getElementById('a1-meter');
+    const a1Speed = document.getElementById('a1-speed');
+    const a1SpeedVal = document.getElementById('a1-speed-val');
+    let a1Mode = 'burst', a1Time = 0, a1SnapT = 0.2;
+    const a1Rain = Array.from({ length: 64 }, (_, i) => ({ x: (i * 73) % 640, y: (i * 41) % 360, sp: 240 + (i % 5) * 58, len: 11 + (i % 4) * 5 }));
+    const a1BurstSparks = [];
+
+    function spawnA1Burst() {
+      for (let i = 0; i < 24; i++) {
+        const a = Math.random() * Math.PI * 2, s = 2.2 + Math.random() * 5.2;
+        a1BurstSparks.push({ x: 378, y: 122, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col: i % 2 ? '#fde68a' : '#fb7185', sz: 1.8 + Math.random() * 2.5 });
+      }
+    }
+    function triggerA1Snap(silent = false) {
+      a1SnapT = a1Time;
+      spawnA1Burst();
+      if (!silent) {
+        beep(1180, 0.055, 'triangle', 0.10);
+        setTimeout(() => beep(190, 0.14, 'sine', 0.09), 24);
+      }
+    }
+    document.getElementById('btnA1Snap').onclick = () => triggerA1Snap(false);
+    document.getElementById('a1-replay').onclick = () => triggerA1Snap(false);
+    a1Speed.oninput = () => { a1SpeedVal.textContent = (Number(a1Speed.value) / 100).toFixed(2) + '×'; };
+    document.querySelectorAll('[data-a1mode]').forEach(btn => {
+      btn.onclick = () => {
+        a1Mode = btn.dataset.a1mode;
+        document.querySelectorAll('[data-a1mode]').forEach(b => { b.className = b === btn ? (a1Mode === 'fake' ? 'btn danger' : 'btn amber') : 'btn'; });
+        triggerA1Snap(false);
       };
     });
-    updateProgress();
-  }
 
-  document.querySelectorAll('.cat-pill').forEach(p => {
-    p.onclick = () => { curCat = p.dataset.cat; document.querySelectorAll('.cat-pill').forEach(x=>x.classList.toggle('active', x===p)); renderCards(); };
-  });
-  document.getElementById('fcSearch').oninput = (e) => { curQuery = e.target.value; renderCards(); };
-  document.getElementById('btnResetProg').onclick = () => { mastered.clear(); localStorage.removeItem('aqc_v2_mastered'); updateProgress(); renderCards(); toast('已重置打卡'); };
-  document.getElementById('addTermForm').onsubmit = (e) => {
-    e.preventDefault();
-    const item = { cat:document.getElementById('newCat').value, en:document.getElementById('newEn').value.trim(), cn:document.getElementById('newCn').value.trim(), plain:document.getElementById('newPlain').value.trim(), tool:document.getElementById('newTool').value.trim() };
-    if (!item.en || !item.cn || !item.plain) return;
-    terms.unshift(item);
-    const custom = JSON.parse(localStorage.getItem('aqc_v2_custom') || '[]'); custom.unshift(item);
-    localStorage.setItem('aqc_v2_custom', JSON.stringify(custom));
-    e.target.reset(); renderCards(); toast(`✅ 已添加「${item.cn}」并保存`);
-  };
-  document.getElementById('btnExportTerms').onclick = () => {
-    navigator.clipboard.writeText(JSON.stringify(terms, null, 2)).then(()=>toast('📋 已复制全部闪卡 JSON！')).catch(()=>toast('复制失败'));
-  };
-  renderCards();
+    function drawA1(dt) {
+      const f = fitCanvas(c1); if (!f) return;
+      const { ctx, W, H } = f;
+      const mult = Number(a1Speed.value) / 100;
+      const step = dt * mult;
+      a1Time += step;
+      // Auto-trigger every 3.4s so canvas is always alive (v2.1 perpetual physics!)
+      if (a1Time - a1SnapT > 3.4) triggerA1Snap(true);
 
-  /* ==================== 4 PURE VIDEO/ANIME PROMPTS ==================== */
-  const PROMPTS = [
-    {t:'1. 逐镜爬梯 + 基础一拍一（防跳级烧算力）', txt:'严禁直接渲染整片！按 L0 单帧抠像 → L1 1秒动作 → L2 逐镜精磨推进。基础标准默认顺滑一拍一，只有高潮爆发镜才单独开启局部抽帧与指尖源点撕裂扩散，平时默认关闭。'},
-    {t:'2. 原画级表演（口型、眨眼与二级臂链）', txt:'说话必须用同画风原画线稿嘴型（口パク）配真实配音波形，严禁代码画椭圆假嘴；眨眼要快闭慢开且闭眼帧蓝瞳像素归零（0 px）；手臂拆成肩→肘二级延迟跟随，告别木棍雨刷感。'},
-    {t:'3. 广播级四轨分轨混音（VO / BGM / SFX / Master）', txt:'声音独立导出 vo_stem / bgm_stem / sfx_stem / master.wav 四轨：VO 做 80Hz 高通与窄带去齿音保空气感，BGM 在说话时做 1–4kHz 动态侧链让位（对白信噪比 ≥ +6dB），严禁粗暴削波和 2.6kHz 闷糊。'},
-    {t:'4. 跨镜拼缝连续性检查（S01 → S02 → S03）', txt:'每交一个新 L2 单镜，必须同时输出它与前一镜的拼缝对照图：核对相邻镜头亮度、色调、雨丝方向速度、音乐调性与响度差（±0.5 LU 内），确保拼起来浑然一体。'}
-  ];
-  const pGrid = document.getElementById('promptGrid');
-  pGrid.innerHTML = PROMPTS.map((p,i)=>`<div class="prompt-card"><div class="prompt-top"><div class="prompt-title">${p.t}</div><button class="copy-btn" data-pidx="${i}">一键复制</button></div><div class="prompt-txt">${p.txt}</div></div>`).join('');
-  pGrid.querySelectorAll('.copy-btn').forEach(b => { b.onclick = () => { navigator.clipboard.writeText(PROMPTS[Number(b.dataset.pidx)].txt).then(()=>toast('✅ 口令已复制！')); }; });
-})();
-</script>
+      const snapAge = a1Time - a1SnapT, originX = 378, originY = 122;
+      let tearProg = 0;
+      if (snapAge >= 0 && snapAge < 2.6) {
+        tearProg = a1Mode === 'fake' ? 1.0 : (1 - Math.pow(1 - Math.min(1, snapAge / 0.22), 3));
+      }
+
+      // Obsidian night skyline
+      const gBg = ctx.createLinearGradient(0, 0, 0, H);
+      gBg.addColorStop(0, '#070c1e'); gBg.addColorStop(1, '#142042');
+      ctx.fillStyle = gBg; ctx.fillRect(0, 0, W, H);
+      for (let i = 0; i < 16; i++) {
+        const bx = i * 44 - 8, bh = 84 + ((i * 53) % 130);
+        ctx.fillStyle = '#060a17'; ctx.fillRect(bx, H - bh, 36, bh);
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(56,189,248,0.45)' : 'rgba(251,113,133,0.34)';
+        ctx.fillRect(bx + 7, H - bh + 14, 8, 5);
+        ctx.fillRect(bx + 20, H - bh + 28, 7, 4);
+      }
+
+      // Radial Tear Daylight Rift
+      if (tearProg > 0.005) {
+        ctx.save(); ctx.beginPath();
+        if (a1Mode === 'fake') {
+          ctx.rect(350, 0, W - 350, H);
+        } else {
+          const rad = 24 + tearProg * 425;
+          for (let a = 0; a <= 48; a++) {
+            const ang = (a / 48) * Math.PI * 2;
+            const jag = 1 + 0.08 * Math.sin(ang * 13 + 1.2) + 0.05 * Math.cos(ang * 23);
+            const rx = originX + Math.cos(ang) * rad * jag, ry = originY + Math.sin(ang) * rad * jag * 0.92;
+            a === 0 ? ctx.moveTo(rx, ry) : ctx.lineTo(rx, ry);
+          }
+          ctx.closePath();
+        }
+        ctx.clip();
+        const gSun = ctx.createRadialGradient(originX + 40, originY + 30, 10, originX + 40, originY + 30, 390);
+        gSun.addColorStop(0, '#fffdf7'); gSun.addColorStop(0.45, '#ffe4b8'); gSun.addColorStop(1, '#f7b4a0');
+        ctx.fillStyle = gSun; ctx.fillRect(0, 0, W, H);
+        for (let s = 0; s < 8; s++) {
+          ctx.fillStyle = s % 2 === 0 ? '#e8a82c' : '#e04f4b';
+          ctx.beginPath(); ctx.arc(410 + ((s * 67) % 210), 42 + ((s * 51) % 260), 5 + (s % 3) * 3, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        // Glowing shockwave rim along tear boundary
+        if (a1Mode !== 'fake' && tearProg < 0.99) {
+          const rad = 24 + tearProg * 425;
+          ctx.save(); ctx.beginPath();
+          for (let a = 0; a <= 48; a++) {
+            const ang = (a / 48) * Math.PI * 2;
+            const jag = 1 + 0.08 * Math.sin(ang * 13 + 1.2) + 0.05 * Math.cos(ang * 23);
+            const rx = originX + Math.cos(ang) * rad * jag, ry = originY + Math.sin(ang) * rad * jag * 0.92;
+            a === 0 ? ctx.moveTo(rx, ry) : ctx.lineTo(rx, ry);
+          }
+          ctx.closePath();
+          ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 18;
+          ctx.strokeStyle = '#fff9ec'; ctx.lineWidth = 6.5; ctx.stroke();
+          ctx.strokeStyle = 'rgba(242,184,75,0.9)'; ctx.lineWidth = 2.5; ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Continuous 60fps angled rain
+      ctx.strokeStyle = 'rgba(175,212,255,0.36)'; ctx.lineWidth = 1.2;
+      a1Rain.forEach(r => {
+        r.y = (r.y + r.sp * step) % (H + 20); r.x = (r.x - r.sp * 0.18 * step + W) % W;
+        ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x - 4, r.y + r.len); ctx.stroke();
+      });
+
+      // Timing: Ones vs Twos + Hit-Stop freeze!
+      let tChar = a1Time, inHitStop = false;
+      if (a1Mode === 'burst') {
+        if (snapAge >= 0 && snapAge < 0.06) { tChar = a1SnapT; inHitStop = true; }
+        else tChar = Math.floor(a1Time * 12) / 12;
+      }
+      const bobY = Math.sin(tChar * 2.1) * 8;
+      const shAng = Math.sin(tChar * 2.4) * 0.14 + (snapAge >= 0 && snapAge < 0.25 ? -0.22 * Math.exp(-snapAge * 10) : 0);
+      const elbowLag = a1Mode === 'fake' ? 0 : Math.sin(tChar * 2.4 - 0.7) * 0.18;
+
+      // Character + Satsuei Light Wrap Rim Glow
+      ctx.save(); ctx.translate(250, 198 + bobY); ctx.rotate(Math.sin(tChar * 1.5) * 0.04);
+      if (a1Mode !== 'fake') {
+        ctx.shadowColor = tearProg > 0.2 ? 'rgba(255,210,125,0.92)' : 'rgba(96,175,255,0.8)';
+        ctx.shadowBlur = 22;
+      }
+      ctx.fillStyle = '#f7f3eb'; ctx.strokeStyle = '#1c243c'; ctx.lineWidth = 2.5;
+      rr(ctx, -42, -52, 84, 96, 22); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#25335e'; ctx.fillRect(-42, -52, 26, 48);
+      ctx.save(); ctx.translate(10, 62);
+      ctx.fillStyle = '#ffe7d6'; ctx.beginPath(); ctx.arc(0, 0, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2257d6';
+      ctx.beginPath(); ctx.arc(-11, 4, 5.5, 0, Math.PI * 2); ctx.arc(12, 4, 5.5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.save(); ctx.translate(36, -34); ctx.rotate(-0.55 + shAng);
+      ctx.fillStyle = '#f7f3eb'; rr(ctx, 0, -13, 56, 26, 12); ctx.fill(); ctx.stroke();
+      ctx.translate(52, 0); ctx.rotate(elbowLag);
+      ctx.fillStyle = '#e04f4b'; ctx.fillRect(0, -12, 12, 24);
+      ctx.fillStyle = '#ffe7d6'; ctx.beginPath(); ctx.arc(24, 0, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const openF = snapAge >= 0.04 && snapAge < 2.6;
+      ctx.strokeStyle = '#ffe7d6'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      for (let fi = -2; fi <= 2; fi++) {
+        const fa = openF ? fi * 0.34 : fi * 0.09;
+        ctx.beginPath(); ctx.moveTo(28, 0); ctx.lineTo(28 + Math.cos(fa) * 20, Math.sin(fa) * 20); ctx.stroke();
+      }
+      ctx.restore(); ctx.restore();
+
+      // Fingertip burst sparks
+      for (let i = a1BurstSparks.length - 1; i >= 0; i--) {
+        const sp = a1BurstSparks[i]; sp.x += sp.vx * mult; sp.y += sp.vy * mult; sp.life -= 0.032 * mult;
+        if (sp.life <= 0) { a1BurstSparks.splice(i, 1); continue; }
+        ctx.save(); ctx.globalAlpha = sp.life; ctx.fillStyle = sp.col; ctx.shadowColor = sp.col; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+
+      // Top obsidian glass status pill inside canvas
+      ctx.fillStyle = 'rgba(7,11,21,0.78)'; ctx.strokeStyle = a1Mode === 'fake' ? '#f43f5e' : '#fbbf24'; ctx.lineWidth = 1.4;
+      rr(ctx, 14, 12, 412, 28, 999); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = a1Mode === 'fake' ? '#fda4af' : '#fde68a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      const label = a1Mode === 'fake'
+        ? '❌ 1帧硬切背景图层 + 无透过光（生硬贴纸边）'
+        : (a1Mode === 'on1' ? '✅ 全片默认一拍一（丝滑更新 + 环境透过光）' : '🔥 局部爆发：一拍二抽帧 + 2帧顿帧 + 指尖源点撕裂');
+      ctx.fillText(label, 26, 30);
+
+      if (inHitStop) {
+        ctx.fillStyle = '#fbbf24'; rr(ctx, 438, 12, 186, 28, 999); ctx.fill();
+        ctx.fillStyle = '#070b15'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('⚡ HIT-STOP 顿帧定格中!', 531, 30);
+      }
+
+      const brightPct = (11.6 + tearProg * 52.6).toFixed(1);
+      a1Meter.textContent = a1Mode === 'fake'
+        ? `硬切 FAIL · 无透过光 · 倍速 ${mult.toFixed(2)}×`
+        : `亮区 ${brightPct}% · 透过光 ON · ${mult.toFixed(2)}×`;
+      a1Meter.style.color = a1Mode === 'fake' ? '#ef4444' : '#10b981';
+    }
+
+    // ================= 7. LESSON A2: CHARACTER ACTING, BLINK, ARM CHAIN, LIQUIFY, IMPACT FRAME =================
+    const c2 = document.getElementById('c2');
+    const a2Meter = document.getElementById('a2-meter');
+    const a2Lag = document.getElementById('a2-lag');
+    const a2LagVal = document.getElementById('a2-lag-val');
+    let a2Mode = 'pro', a2T = 0, a2BlinkT = -5, a2ImpactT = -5;
+    const a2Trail = [];
+
+    document.getElementById('btnA2Blink').onclick = () => { a2BlinkT = a2T; beep(620, 0.06, 'sine', 0.05); };
+    document.getElementById('btnA2Impact').onclick = () => { a2ImpactT = a2T; beep(1350, 0.07, 'triangle', 0.09); };
+    document.getElementById('a2-replay').onclick = () => { a2BlinkT = a2T; a2ImpactT = a2T + 0.35; beep(680, 0.06, 'triangle', 0.05); };
+    a2Lag.oninput = () => { a2LagVal.textContent = a2Lag.value + '%'; };
+    document.querySelectorAll('[data-a2mode]').forEach(btn => {
+      btn.onclick = () => {
+        a2Mode = btn.dataset.a2mode;
+        document.querySelectorAll('[data-a2mode]').forEach(b => { b.className = b === btn ? (a2Mode === 'pro' ? 'btn amber' : 'btn danger') : 'btn'; });
+        if (a2Mode === 'bleed') a2BlinkT = a2T;
+        beep(a2Mode === 'pro' ? 660 : 280, 0.065, 'triangle', 0.05);
+      };
+    });
+
+    function drawA2(dt) {
+      const f = fitCanvas(c2); if (!f) return;
+      const { ctx, W, H } = f;
+      a2T += dt;
+      const impactOn = (a2T - a2ImpactT) >= 0 && (a2T - a2ImpactT) < 0.095;
+      if (impactOn) {
+        ctx.fillStyle = '#070a18'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = '#fff5cc'; ctx.lineWidth = 3.5;
+        for (let i = 0; i < 28; i++) {
+          const a = (i / 28) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(a) * 44, H / 2 + Math.sin(a) * 44);
+          ctx.lineTo(W / 2 + Math.cos(a) * 360, H / 2 + Math.sin(a) * 360); ctx.stroke();
+        }
+        ctx.fillStyle = '#f2b84b'; ctx.font = '900 26px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('⚡ 1 帧作画冲击帧 (Sakuga Impact Frame)', W / 2, H / 2 + 10);
+        return;
+      }
+
+      drawObsidianBg(ctx, W, H, a2Mode === 'pro' ? '#0c1c36' : '#261124', a2T * 60);
+
+      // Background skyline vertical architecture lines (bent like Jell-O in 'jello' mode!)
+      ctx.strokeStyle = a2Mode === 'jello' ? 'rgba(244,63,94,0.55)' : 'rgba(56,189,248,0.28)';
+      ctx.lineWidth = 2.6;
+      for (let bx = 48; bx < W; bx += 72) {
+        ctx.beginPath();
+        for (let y = 44; y <= H - 24; y += 14) {
+          const warp = a2Mode === 'jello' ? Math.sin(a2T * 4.8 + y * 0.036) * 20 : 0;
+          y === 44 ? ctx.moveTo(bx + warp, y) : ctx.lineTo(bx + warp, y);
+        }
+        ctx.stroke();
+      }
+
+      // Left: Face Acting Close-up (Kuchipaku + Mepachi)
+      const faceWob = a2Mode === 'jello' ? Math.sin(a2T * 4.8) * 9 : 0;
+      ctx.save(); ctx.translate(198 + faceWob, 186);
+      ctx.shadowColor = a2Mode === 'pro' ? 'rgba(56,189,248,0.4)' : 'rgba(244,63,94,0.45)'; ctx.shadowBlur = 18;
+      ctx.fillStyle = '#ffe7d6'; ctx.strokeStyle = '#251d1b'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 86, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      const autoBlink = (a2T % 2.6) > 2.28 && (a2T % 2.6) < 2.50;
+      const manualBlink = (a2T - a2BlinkT) >= 0 && (a2T - a2BlinkT) < 0.45;
+      const isClosed = a2Mode === 'bleed' ? true : (autoBlink || manualBlink);
+
+      if (isClosed) {
+        if (a2Mode === 'bleed') {
+          ctx.fillStyle = '#2257d6';
+          ctx.beginPath(); ctx.arc(-32, -12, 13, 0, Math.PI * 2); ctx.arc(32, -12, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255,222,202,0.82)';
+          ctx.beginPath(); ctx.ellipse(-32, -18, 24, 12, 0, 0, Math.PI * 2); ctx.ellipse(32, -18, 24, 12, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#251d1b'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(-32, -16, 17, 0.2, Math.PI - 0.2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(32, -16, 17, 0.2, Math.PI - 0.2); ctx.stroke();
+        } else {
+          ctx.strokeStyle = '#1e1718'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(-32, -12, 17, 0.2, Math.PI - 0.2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(32, -12, 17, 0.2, Math.PI - 0.2); ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = '#2257d6';
+        ctx.beginPath(); ctx.arc(-32, -12, 13.5, 0, Math.PI * 2); ctx.arc(32, -12, 13.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f2b84b';
+        ctx.beginPath(); ctx.arc(-32, -16, 5.5, 0, Math.PI * 2); ctx.arc(32, -16, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-27, -18, 2.5, 0, Math.PI * 2); ctx.arc(37, -18, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+
+      if (a2Mode === 'oval') {
+        const ry = 7 + Math.abs(Math.sin(a2T * 44)) * 18;
+        ctx.fillStyle = '#f08080'; ctx.strokeStyle = '#5b2020'; ctx.lineWidth = 3.8;
+        ctx.beginPath(); ctx.ellipse(0, 36, 21, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else {
+        const stepV = Math.floor(a2T * 5.5) % 4;
+        if (stepV === 0) {
+          ctx.strokeStyle = '#8b4d45'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(0, 30, 17, 0.2, Math.PI - 0.2); ctx.stroke();
+        } else {
+          const mh = stepV === 1 ? 10 : (stepV === 2 ? 19 : 14);
+          ctx.fillStyle = '#e67c7a'; ctx.strokeStyle = '#6e3230'; ctx.lineWidth = 2.5;
+          rr(ctx, -17, 26, 34, mh, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#fffdf9'; ctx.fillRect(-12, 28, 24, 4);
+        }
+      }
+      ctx.restore();
+
+      // Live voice waveform strip below face
+      ctx.strokeStyle = a2Mode === 'oval' ? '#f43f5e' : '#34d399'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 112; x <= 284; x += 4) {
+        const freq = a2Mode === 'oval' ? 42 : 11;
+        const amp = a2Mode === 'oval' ? 12 : 8;
+        const wy = 304 + Math.sin(a2T * freq + x * 0.14) * amp * Math.sin((x - 112) / 172 * Math.PI);
+        x === 112 ? ctx.moveTo(x, wy) : ctx.lineTo(x, wy);
+      }
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '11px Consolas, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(a2Mode === 'oval' ? '13.9Hz 椭圆鬼畜抖动 FAIL' : '5.5Hz 真音频口パク波形', 198, 330);
+
+      // Right: 2-Stage Shoulder -> Elbow Arm Chain with Live Draggable Follow-Through Lag!
+      const lagRatio = Number(a2Lag.value) / 100;
+      const shX = 412, shY = 192;
+      const shA = Math.sin(a2T * 2.6) * 0.38;
+      const elA = (a2Mode === 'pro' ? lagRatio : 0) * Math.sin(a2T * 2.6 - 0.72) * 0.58;
+      const handX = shX + Math.cos(shA) * 76 + Math.cos(shA + elA) * 74;
+      const handY = shY + Math.sin(shA) * 76 + Math.sin(shA + elA) * 74;
+      a2Trail.push({ x: handX, y: handY });
+      if (a2Trail.length > 26) a2Trail.shift();
+
+      // Luminous kinetic motion ribbon trail
+      for (let i = 1; i < a2Trail.length; i++) {
+        ctx.strokeStyle = `rgba(45,212,160,${(i / a2Trail.length) * 0.65})`;
+        ctx.lineWidth = 2 + (i / a2Trail.length) * 4;
+        ctx.beginPath(); ctx.moveTo(a2Trail[i - 1].x, a2Trail[i - 1].y); ctx.lineTo(a2Trail[i].x, a2Trail[i].y); ctx.stroke();
+      }
+
+      ctx.save(); ctx.translate(shX, shY);
+      ctx.fillStyle = (a2Mode === 'pro' && lagRatio > 0.2) ? '#6ee7b7' : '#fda4af';
+      ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText((a2Mode === 'pro' && lagRatio > 0.2) ? `✅ 肩→肘二级滞后链 (${a2Lag.value}%)` : '⚠️ 单支点僵直雨刷木棍 (0%)', 64, -104);
+      ctx.rotate(shA);
+      ctx.fillStyle = '#f7f3eb'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4;
+      rr(ctx, 0, -14, 78, 28, 13); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fbbf24'; ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.translate(74, 0); ctx.rotate(elA);
+      ctx.fillStyle = '#ffe7d6'; ctx.strokeStyle = '#2dd4a0';
+      rr(ctx, 0, -12, 74, 24, 11); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2dd4a0'; ctx.shadowColor = '#2dd4a0'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.arc(0, 0, 6.5, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+      ctx.restore();
+
+      // Top status bar
+      ctx.fillStyle = 'rgba(7,11,21,0.8)'; ctx.strokeStyle = a2Mode === 'pro' ? '#34d399' : '#f43f5e'; ctx.lineWidth = 1.4;
+      rr(ctx, 14, 12, 470, 28, 999); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = a2Mode === 'pro' ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
+      const msg = a2Mode === 'pro' ? '✅ 真动漫原画：口パク(5.5Hz) + 0px 零漏色眨眼 + 二级肩肘链'
+        : (a2Mode === 'oval' ? '❌ 外行假口型：代码画粉红椭圆豆子 13.9Hz 鬼畜狂抖'
+        : (a2Mode === 'bleed' ? '❌ 假眨眼：肉色创可贴没盖住，闭眼帧漏出 84px 蓝瞳！'
+        : '❌ 单图果冻液化：未抠像直接拉扯，背后高楼和五官一起歪！'));
+      ctx.fillText(msg, 26, 30);
+
+      if (a2Mode === 'pro') { a2Meter.textContent = `蓝瞳 0px · 应变 0.11 · 滞后 ${a2Lag.value}%`; a2Meter.style.color = '#10b981'; }
+      else if (a2Mode === 'bleed') { a2Meter.textContent = '闭眼蓝瞳 84px 漏色 FAIL'; a2Meter.style.color = '#ef4444'; }
+      else if (a2Mode === 'oval') { a2Meter.textContent = '口型频率 13.9Hz 鬼畜 FAIL'; a2Meter.style.color = '#ef4444'; }
+      else { a2Meter.textContent = '背景液化应变 1.84 > 0.48 FAIL'; a2Meter.style.color = '#ef4444'; }
+    }
+
+    // ================= 8. LESSON A3: 4-TRACK STEM AUDIO MIXER (PLAYABLE WEB AUDIO + PEAK CAPS) =================
+    const c3 = document.getElementById('c3');
+    const a3Meter = document.getElementById('a3-meter');
+    const a3DuckSlider = document.getElementById('a3-duck');
+    const a3DuckVal = document.getElementById('a3-duck-val');
+    const a3State = { voClean: true, bgmDuck: true, sfxPunch: true, badTanh: false, phase: 0 };
+    const a3Peaks = Array(32).fill(0);
+
+    function syncA3UI() {
+      const duckDb = Number(a3DuckSlider.value);
+      a3DuckVal.textContent = '-' + duckDb + ' dB';
+      document.querySelectorAll('[data-a3sw]').forEach(el => {
+        const k = el.dataset.a3sw;
+        el.className = 'track-chip' + (a3State[k] ? (k === 'badTanh' ? ' warn-on' : ' on') : '');
+      });
+      const duckBonus = a3State.bgmDuck ? (duckDb / 10) * 4.6 : 0;
+      const snr = 1.4 + (a3State.voClean ? 2.3 : 0) + duckBonus + (a3State.sfxPunch ? 1.8 : 0) - (a3State.badTanh ? 4.8 : 0);
+      const pass = snr >= 6.0 && !a3State.badTanh;
+      const lufs = a3State.badTanh ? '-9.4 LUFS 削波!' : '-13.8 LUFS / -2.8 dBTP';
+      a3Meter.textContent = `SNR ${snr >= 0 ? '+' : ''}${snr.toFixed(1)} dB · ${lufs}`;
+      a3Meter.style.color = pass ? '#10b981' : '#ef4444';
+    }
+    document.querySelectorAll('[data-a3sw]').forEach(el => {
+      el.onclick = () => {
+        const k = el.dataset.a3sw; a3State[k] = !a3State[k];
+        if (k === 'bgmDuck' && a3State.bgmDuck && Number(a3DuckSlider.value) === 0) a3DuckSlider.value = 10;
+        syncA3UI(); beep(a3State[k] ? 680 : 380, 0.06, 'sine', 0.045);
+      };
+    });
+    a3DuckSlider.oninput = () => {
+      a3State.bgmDuck = Number(a3DuckSlider.value) > 0;
+      syncA3UI();
+    };
+    document.getElementById('btnA3Bad').onclick = () => {
+      Object.assign(a3State, { voClean: false, bgmDuck: false, sfxPunch: false, badTanh: true });
+      a3DuckSlider.value = 0; syncA3UI(); beep(210, 0.14, 'sawtooth', 0.07);
+    };
+    document.getElementById('btnA3Pro').onclick = () => {
+      Object.assign(a3State, { voClean: true, bgmDuck: true, sfxPunch: true, badTanh: false });
+      a3DuckSlider.value = 10; syncA3UI(); beep(780, 0.10, 'triangle', 0.06);
+    };
+    document.getElementById('a3-replay').onclick = () => { a3State.phase = 0; };
+    document.getElementById('btnA3Play').onclick = () => {
+      if (audioMuted) { toast('已静音，请先点右上角开启音效 🔊'); return; }
+      const ctx = getCtx(), now = ctx.currentTime;
+      const duckDb = a3State.bgmDuck ? Number(a3DuckSlider.value) : 0;
+      const bgmG = ctx.createGain(), bgmF = ctx.createBiquadFilter();
+      bgmF.type = a3State.badTanh ? 'lowpass' : 'peaking';
+      bgmF.frequency.value = 2200; bgmF.gain.value = -duckDb;
+      bgmG.gain.setValueAtTime(a3State.bgmDuck ? Math.max(0.035, 0.14 - duckDb * 0.008) : 0.14, now);
+      bgmG.gain.linearRampToValueAtTime(0.11, now + 2.3);
+      bgmG.gain.exponentialRampToValueAtTime(0.001, now + 3.8);
+      bgmF.connect(bgmG); bgmG.connect(ctx.destination);
+      [277.18, 329.63, 415.30, 493.88].forEach((fr, idx) => {
+        const o = ctx.createOscillator(); o.type = a3State.badTanh ? 'sawtooth' : 'triangle';
+        o.frequency.setValueAtTime(fr, now); o.frequency.setValueAtTime(fr * 1.122, now + 2.2);
+        o.connect(bgmF); o.start(now + idx * 0.03); o.stop(now + 3.8);
+      });
+      const voF = ctx.createBiquadFilter(), voG = ctx.createGain();
+      voF.type = a3State.voClean ? 'highpass' : 'lowpass'; voF.frequency.value = a3State.voClean ? 120 : 1800;
+      voG.gain.setValueAtTime(a3State.voClean ? 0.14 : 0.08, now + 0.15);
+      voG.gain.exponentialRampToValueAtTime(0.001, now + 2.15);
+      voF.connect(voG); voG.connect(ctx.destination);
+      [523, 587, 659, 587, 784].forEach((fr, idx) => {
+        const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = fr;
+        o.connect(voF); o.start(now + 0.18 + idx * 0.36); o.stop(now + 0.46 + idx * 0.36);
+      });
+      const sO = ctx.createOscillator(), sG = ctx.createGain();
+      sO.type = 'triangle'; sO.frequency.setValueAtTime(a3State.sfxPunch ? 1650 : 600, now + 2.2);
+      sO.frequency.exponentialRampToValueAtTime(140, now + 2.29);
+      sG.gain.setValueAtTime(a3State.sfxPunch ? 0.22 : 0.06, now + 2.2);
+      sG.gain.exponentialRampToValueAtTime(0.001, now + 2.32);
+      sO.connect(sG); sG.connect(ctx.destination); sO.start(now + 2.2); sO.stop(now + 2.33);
+      a3State.phase = 0; toast('🎧 正在播放四轨实时合成试听（4秒）');
+    };
+    syncA3UI();
+
+    function drawA3(dt) {
+      const f = fitCanvas(c3); if (!f) return;
+      const { ctx, W, H } = f;
+      a3State.phase = (a3State.phase + dt) % 4.0;
+      const duckRatio = a3State.bgmDuck ? Number(a3DuckSlider.value) / 14 : 0;
+
+      drawObsidianBg(ctx, W, H, a3State.badTanh ? '#2b0f1d' : '#091a2e', a3State.phase * 60);
+
+      // Golden 1-4kHz vocal clarity magnetic field
+      ctx.fillStyle = 'rgba(242,184,75,0.09)'; ctx.fillRect(242, 42, 204, 248);
+      ctx.strokeStyle = 'rgba(242,184,75,0.6)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);
+      ctx.strokeRect(242, 42, 204, 248); ctx.setLineDash([]);
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`✨ 1–4kHz 人声清晰度黄金区 (侧链 -${a3State.bgmDuck ? a3DuckSlider.value : 0}dB)`, 344, 34);
+
+      const speaking = a3State.phase > 0.2 && a3State.phase < 2.2;
+      const snapping = Math.abs(a3State.phase - 2.3) < 0.14;
+
+      for (let i = 0; i < 32; i++) {
+        const bx = 26 + i * 18.5, inSp = i >= 12 && i <= 22, inLo = i < 5, inHi = i > 23;
+        const wv = 0.5 + 0.5 * Math.sin(a3State.phase * 7.5 + i * 0.65);
+        let bgmH = (72 + wv * 54) * (inHi && a3State.badTanh ? 0.18 : 1);
+        if (speaking && inSp && a3State.bgmDuck) bgmH *= (1 - duckRatio * 0.72);
+        if (a3State.badTanh) bgmH *= 1.24;
+
+        // Glowing BGM bar
+        const bgGrad = ctx.createLinearGradient(0, 290 - bgmH, 0, 290);
+        bgGrad.addColorStop(0, a3State.badTanh ? '#fb7185' : '#60a5fa');
+        bgGrad.addColorStop(1, 'rgba(37,99,235,0.22)');
+        ctx.fillStyle = bgGrad; ctx.fillRect(bx, 290 - bgmH, 13, bgmH);
+
+        let voH = 0;
+        if (speaking) {
+          if (inSp) voH = (118 + wv * 76) * (a3State.voClean ? 1.06 : 0.7);
+          else if (inLo) voH = a3State.voClean ? 8 : 74;
+          else if (inHi) voH = a3State.badTanh ? 10 : (a3State.voClean ? 48 : 84);
+        }
+        if (voH > 2) {
+          ctx.fillStyle = 'rgba(45,212,160,0.92)'; ctx.shadowColor = '#2dd4a0'; ctx.shadowBlur = 8;
+          ctx.fillRect(bx + 2, 290 - voH, 9, voH); ctx.shadowBlur = 0;
+        }
+        let sH = 0;
+        if (snapping && i >= 10 && i <= 25) {
+          sH = a3State.sfxPunch ? 172 : 56;
+          ctx.fillStyle = '#ff6b66'; ctx.shadowColor = '#ff6b66'; ctx.shadowBlur = 10;
+          ctx.fillRect(bx + 4, 290 - sH, 5, sH); ctx.shadowBlur = 0;
+        }
+        // Physics peak-hold cap with gravity drop!
+        const topH = Math.max(bgmH, voH, sH);
+        if (topH > a3Peaks[i]) a3Peaks[i] = topH;
+        else a3Peaks[i] = Math.max(0, a3Peaks[i] - 58 * dt);
+        ctx.fillStyle = '#fde68a';
+        ctx.fillRect(bx, 287 - a3Peaks[i], 13, 2.6);
+      }
+
+      // Playhead timeline bar at bottom
+      const pProg = a3State.phase / 4.0;
+      ctx.fillStyle = 'rgba(255,255,255,0.08)'; rr(ctx, 26, 298, 588, 6, 3); ctx.fill();
+      ctx.fillStyle = speaking ? '#2dd4a0' : (snapping ? '#ff6b66' : '#60a5fa');
+      rr(ctx, 26, 298, 588 * pProg, 6, 3); ctx.fill();
+
+      ctx.fillStyle = '#94a3b8'; ctx.font = '11.5px Consolas, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('30Hz', 26, 322); ctx.fillText('200Hz', 120, 322); ctx.fillText('1kHz', 242, 322); ctx.fillText('4kHz', 426, 322); ctx.fillText('12kHz', 572, 322);
+      ctx.fillStyle = '#2dd4a0'; ctx.fillRect(26, 336, 11, 9); ctx.fillStyle = '#e2e8f0'; ctx.font = '11.5px sans-serif'; ctx.fillText('VO 人声', 42, 344);
+      ctx.fillStyle = '#60a5fa'; ctx.fillRect(114, 336, 11, 9); ctx.fillStyle = '#e2e8f0'; ctx.fillText('BGM 配乐', 130, 344);
+      ctx.fillStyle = '#ff6b66'; ctx.fillRect(210, 336, 11, 9); ctx.fillStyle = '#e2e8f0'; ctx.fillText('SFX 响指瞬态', 226, 344);
+      ctx.fillStyle = speaking ? '#6ee7b7' : (snapping ? '#fda4af' : '#94a3b8'); ctx.textAlign = 'right';
+      ctx.fillText(speaking ? '🎙️ 角色对白中（侧链生效）' : (snapping ? '⚡ 响指瞬态爆发！' : '🎵 音乐尾韵呼吸中'), 614, 344);
+    }
+
+    // ================= 9. LESSON A4: LADDER (INTERACTIVE CLICK), SEAM SLIDER, AV SYNC SLIDER =================
+    const c4 = document.getElementById('c4');
+    const a4Meter = document.getElementById('a4-meter');
+    const a4SeamCtrl = document.getElementById('a4-seam-ctrl');
+    const a4SeamSlider = document.getElementById('a4-seam-slider');
+    const a4SeamVal = document.getElementById('a4-seam-val');
+    const a4SyncCtrl = document.getElementById('a4-sync-ctrl');
+    const a4SyncSlider = document.getElementById('a4-sync-slider');
+    const a4SyncVal = document.getElementById('a4-sync-val');
+    const btnA4Beep = document.getElementById('btnA4Beep');
+    let a4Mode = 'ladder', a4Step = 0, a4T = 0, a4Hits = [], a4FlashT = -5;
+
+    const A4_LADDER = [
+      { x: 38, y: 214, w: 128, h: 64, t: 'L0 单帧母版', s: '抠像+0漏色', col: '#2dd4a0', gate: '先验死 1 张静态母版（抠像干净、无蓝瞳漏色），成本几乎为 0！' },
+      { x: 184, y: 162, w: 128, h: 64, t: 'L1 1秒原子', s: '零液化零重影', col: '#38bdf8', gate: '只试跑 1 秒验证动作物理与背景不液化，不合格立刻止损不放量。' },
+      { x: 330, y: 110, w: 128, h: 64, t: 'L2 逐镜精磨', s: '口型+4轨+卡点', col: '#fbbf24', gate: 'L1 达标后再放量打磨单个完整镜头（口パク + 4 轨混音 + 声画对齐）。' },
+      { x: 476, y: 58, w: 128, h: 64, t: 'L3 全片总成', s: '拼缝连贯交付', col: '#fb7185', gate: '把过关的 L2 单镜拼接并做跨镜拼缝核对，算力节省 99% 稳出大片！' }
+    ];
+
+    function updateA4Controls() {
+      a4SeamCtrl.style.display = a4Mode === 'seam' ? 'inline-flex' : 'none';
+      a4SyncCtrl.style.display = a4Mode === 'sync' ? 'inline-flex' : 'none';
+      btnA4Beep.style.display = a4Mode === 'sync' ? 'inline-block' : 'none';
+    }
+    document.querySelectorAll('[data-a4mode]').forEach(btn => {
+      btn.onclick = () => {
+        a4Mode = btn.dataset.a4mode;
+        document.querySelectorAll('[data-a4mode]').forEach(b => { b.className = b === btn ? 'btn amber' : 'btn'; });
+        updateA4Controls();
+        beep(580, 0.06, 'triangle', 0.045);
+      };
+    });
+    a4SeamSlider.oninput = () => { a4SeamVal.textContent = a4SeamSlider.value + '%'; };
+    a4SyncSlider.oninput = () => { a4SyncVal.textContent = a4SyncSlider.value + ' ms'; };
+    document.getElementById('a4-replay').onclick = () => { a4T = 0; };
+    btnA4Beep.onclick = () => {
+      const delayMs = Number(a4SyncSlider.value);
+      a4FlashT = a4T;
+      if (audioMuted) { toast('已静音，可看画面脉冲偏差'); return; }
+      setTimeout(() => {
+        beep(1480, 0.06, 'triangle', 0.14);
+        setTimeout(() => beep(220, 0.10, 'sine', 0.10), 20);
+      }, delayMs);
+      toast(delayMs <= 16 ? `✅ 延迟 ${delayMs}ms（≤1帧严丝合缝）` : `⚠️ 延迟 +${delayMs}ms（明显拖拍错位！）`);
+    };
+
+    c4.addEventListener('click', (e) => {
+      if (a4Mode !== 'ladder') return;
+      const p = getLogicalPointer(c4, e);
+      for (const h of a4Hits) {
+        if (p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h) { h.fn(); return; }
+      }
+    });
+    c4.addEventListener('mousemove', (e) => {
+      if (a4Mode !== 'ladder') { c4.style.cursor = 'default'; return; }
+      const p = getLogicalPointer(c4, e);
+      c4.style.cursor = a4Hits.some(h => p.x >= h.x && p.x <= h.x + h.w && p.y >= h.y && p.y <= h.y + h.h) ? 'pointer' : 'default';
+    });
+
+    function drawA4(dt) {
+      const f = fitCanvas(c4); if (!f) return;
+      const { ctx, W, H } = f;
+      a4T += dt;
+      a4Hits = [];
+
+      if (a4Mode === 'ladder') {
+        drawObsidianBg(ctx, W, H, '#0c1c36', a4T * 60);
+        const cur = A4_LADDER[a4Step];
+        a4Meter.textContent = `逐层爬梯 · 当前锁定 ${cur.t}（点击切换）`;
+        a4Meter.style.color = '#10b981';
+
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🪜 影视自底向上爬梯（点击任意阶梯锁定查看 · 绝不自动乱跳）', W / 2, 26);
+
+        // Energy conveyor climbing rails + continuous flowing orbs (v2.1 perpetual physics!)
+        for (let i = 0; i < 3; i++) {
+          const s1 = A4_LADDER[i], s2 = A4_LADDER[i + 1];
+          const lit = i < a4Step;
+          ctx.strokeStyle = lit ? s2.col : 'rgba(148,163,184,0.28)';
+          ctx.lineWidth = lit ? 3 : 2;
+          ctx.beginPath(); ctx.moveTo(s1.x + s1.w, s1.y + 22); ctx.lineTo(s2.x, s2.y + 42); ctx.stroke();
+          // moving photon orb climbing the rail
+          const p = (a4T * 0.9 + i * 0.3) % 1;
+          const ox = s1.x + s1.w + (s2.x - (s1.x + s1.w)) * p;
+          const oy = s1.y + 22 + ((s2.y + 42) - (s1.y + 22)) * p;
+          ctx.save(); ctx.fillStyle = lit ? s2.col : '#64748b'; ctx.shadowColor = s2.col; ctx.shadowBlur = lit ? 10 : 0;
+          ctx.beginPath(); ctx.arc(ox, oy, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+
+        A4_LADDER.forEach((st, i) => {
+          const active = i === a4Step;
+          ctx.save();
+          ctx.fillStyle = active ? 'rgba(15,23,42,0.96)' : 'rgba(15,23,42,0.7)';
+          ctx.strokeStyle = st.col; ctx.lineWidth = active ? 3 : 1.6;
+          if (active) { ctx.shadowColor = st.col; ctx.shadowBlur = 16; }
+          rr(ctx, st.x, st.y, st.w, st.h, 12); ctx.fill(); ctx.stroke();
+          ctx.restore();
+          ctx.fillStyle = active ? st.col : '#f2f5fc'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(st.t, st.x + 12, st.y + 27);
+          ctx.fillStyle = '#cbd5e1'; ctx.font = '11.5px sans-serif';
+          ctx.fillText(st.s, st.x + 12, st.y + 48);
+          a4Hits.push({ x: st.x, y: st.y, w: st.w, h: st.h, fn: () => { a4Step = i; beep(540 + i * 80, 0.06, 'triangle', 0.045); } });
+        });
+
+        // Bottom steady detail banner
+        ctx.fillStyle = 'rgba(15,23,42,0.9)'; ctx.strokeStyle = cur.col; ctx.lineWidth = 1.6;
+        rr(ctx, 28, 294, W - 56, 48, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = cur.col; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`🎯 ${cur.t} 通关门槛：`, 42, 315);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '12px sans-serif';
+        ctx.fillText(cur.gate, 42, 333);
+
+      } else if (a4Mode === 'seam') {
+        const dev = Number(a4SeamSlider.value) / 100; // 0 = seamless, 1 = broken
+        const pass = dev <= 0.25;
+        drawObsidianBg(ctx, W, H, pass ? '#0b1e33' : '#2a1020', a4T * 60);
+        const luDiff = (0.4 + dev * 5.8).toFixed(1);
+        a4Meter.textContent = pass ? `拼缝差 ${luDiff} LU · 同调 C#m9 PASS` : `拼缝跳戏 +${luDiff} LU · 严重穿帮 FAIL`;
+        a4Meter.style.color = pass ? '#10b981' : '#ef4444';
+
+        // Left S01 tail frame
+        ctx.fillStyle = '#111a38'; rr(ctx, 32, 48, 282, 232, 12); ctx.fill();
+        // Right S02 head frame (shifts warm/jarring as deviation increases!)
+        const rHue = Math.round(22 + dev * 95), gHue = Math.round(34 + dev * 28), bHue = Math.round(68 - dev * 36);
+        ctx.fillStyle = `rgb(${rHue},${gHue},${bHue})`; rr(ctx, 326, 48, 282, 232, 12); ctx.fill();
+
+        // Rain on S01 (consistent left-slanted)
+        ctx.strokeStyle = 'rgba(170,210,255,0.48)'; ctx.lineWidth = 1.5;
+        for (let i = 0; i < 12; i++) {
+          const rx = 50 + i * 22, ry = 88 + ((a4T * 185 + i * 37) % 145);
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 6, ry + 18); ctx.stroke();
+        }
+        // Rain on S02 (matches S01 at dev=0, flips opposite angle + chaotic color as dev increases!)
+        ctx.strokeStyle = pass ? 'rgba(170,210,255,0.48)' : 'rgba(255,180,120,0.65)';
+        const slant = -6 + dev * 18;
+        for (let i = 0; i < 12; i++) {
+          const rx = 344 + i * 22, ry = 88 + ((a4T * (185 + dev * 140) + i * 37) % 145);
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + slant, ry + 18); ctx.stroke();
+        }
+
+        // Animated vertical laser seam scanner beam
+        const scanY = 48 + ((a4T * 120) % 232);
+        ctx.strokeStyle = pass ? '#2dd4a0' : '#f43f5e'; ctx.lineWidth = 3;
+        ctx.shadowColor = pass ? '#2dd4a0' : '#f43f5e'; ctx.shadowBlur = 12;
+        ctx.beginPath(); ctx.moveTo(320, 42); ctx.lineTo(320, 288); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(320, scanY, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = '#f2f5fc'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('S01 尾帧 (t = 3.97s)', 48, 76);
+        ctx.fillText('S02 首帧 (t = 0.00s)', 344, 76);
+        ctx.fillStyle = '#2dd4a0'; ctx.font = '12.5px Consolas, monospace';
+        ctx.fillText('-14.2 LUFS | C#m9 | 雨角 -18°', 48, 260);
+        ctx.fillStyle = pass ? '#2dd4a0' : '#fda4af';
+        const lufs2 = (-13.8 + dev * 5.8).toFixed(1);
+        const deg2 = Math.round(-18 + dev * 42);
+        ctx.fillText(`${lufs2} LUFS | ${pass ? 'C#m9' : 'F# 大跳'} | 雨角 ${deg2}°`, 344, 260);
+
+        ctx.fillStyle = pass ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(pass ? `✅ 同向雨丝 · 同调和声 · 响度差仅 ${luDiff} LU（无缝拼装 PASS）` : `💥 色温突变 + 雨丝反向 + 响度跳变 ${luDiff} LU（拖动滑块归 0% 修复）`, W / 2, 326);
+
+      } else {
+        const delayMs = Number(a4SyncSlider.value);
+        const pass = delayMs <= 16;
+        drawObsidianBg(ctx, W, H, pass ? '#0b1e33' : '#2a1020', a4T * 60);
+        a4Meter.textContent = pass ? `声画误差 ${delayMs}.0 ms ≤ 16.7ms PASS` : `拖拍 +${delayMs}.0 ms > 1帧 FAIL`;
+        a4Meter.style.color = pass ? '#10b981' : '#ef4444';
+
+        const px = 60 + ((a4T * 210) % 520);
+        const hitX = 280;
+        const audioX = hitX + delayMs * 2.1;
+
+        // Track rails
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(60, 142); ctx.lineTo(580, 142); ctx.moveTo(60, 232); ctx.lineTo(580, 232); ctx.stroke();
+
+        // Red/Green offset bridge showing exact gap
+        if (delayMs > 0) {
+          ctx.fillStyle = pass ? 'rgba(45,212,160,0.2)' : 'rgba(244,63,94,0.28)';
+          ctx.fillRect(hitX, 142, audioX - hitX, 90);
+        }
+
+        // Visual impact spike
+        ctx.fillStyle = '#fbbf24'; ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 12;
+        rr(ctx, hitX - 6, 86, 12, 56, 4); ctx.fill(); ctx.shadowBlur = 0;
+        ctx.fillStyle = '#f2f5fc'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText('🎬 画面响指爆发帧 (t = 4.150s)', 64, 72);
+
+        // Audio transient spike (shifts right with delayMs!)
+        ctx.fillStyle = pass ? '#2dd4a0' : '#f43f5e'; ctx.shadowColor = pass ? '#2dd4a0' : '#f43f5e'; ctx.shadowBlur = 12;
+        rr(ctx, audioX - 6, 176, 12, 56, 4); ctx.fill(); ctx.shadowBlur = 0;
+        ctx.fillStyle = '#f2f5fc';
+        ctx.fillText(`🎧 音频响指瞬态峰 (+${delayMs} ms)`, 64, 260);
+
+        // Sweeping glowing playhead
+        ctx.strokeStyle = '#ff6b66'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(px, 50); ctx.lineTo(px, 276); ctx.stroke();
+
+        // Hit ripples when playhead crosses visual / audio spikes (or on manual beep!)
+        if (Math.abs(px - hitX) < 14 || (a4T - a4FlashT >= 0 && a4T - a4FlashT < 0.14)) {
+          ctx.fillStyle = 'rgba(251,191,36,0.32)'; ctx.beginPath(); ctx.arc(hitX, 114, 38, 0, Math.PI * 2); ctx.fill();
+        }
+        if (Math.abs(px - audioX) < 14) {
+          ctx.fillStyle = pass ? 'rgba(45,212,160,0.34)' : 'rgba(244,63,94,0.38)';
+          ctx.beginPath(); ctx.arc(audioX, 204, 38, 0, Math.PI * 2); ctx.fill();
+        }
+
+        ctx.fillStyle = pass ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 13.5px Consolas, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(pass
+          ? `✅ 对齐误差：${delayMs}.0 ms ≤ 16.7 ms (1 帧 @ 60fps · ITU-R BT.1359 PASS)`
+          : `⚠ 拖拍误差：+${delayMs}.0 ms（超过 1 帧红线！画面响完声音才到）`, W / 2, 322);
+      }
+    }
+
+    // ================= 10. 18 1:1 BOUND FLASHCARDS DECK =================
+    let terms = [];
+    try { terms = [...DEFAULT_TERMS, ...JSON.parse(localStorage.getItem('aqc_v2_custom') || '[]')]; } catch (_) { terms = [...DEFAULT_TERMS]; }
+    // normalize legacy lab1..lab4 custom categories to a1..a4
+    terms = terms.map(t => ({ ...t, cat: t.cat.replace(/^lab/, 'a') }));
+    let mastered = new Set();
+    try { mastered = new Set(JSON.parse(localStorage.getItem('aqc_v2_mastered') || '[]')); } catch (_) {}
+    let curCat = 'all', curQuery = '';
+
+    function updateProgress() {
+      const pct = terms.length ? Math.round((mastered.size / terms.length) * 100) : 0;
+      document.getElementById('fcProgressTxt').textContent = `已掌握 ${mastered.size} / ${terms.length} 张（${pct}%）`;
+      document.getElementById('fcProgressFill').style.width = pct + '%';
+      const c = { all: terms.length, a1: 0, a2: 0, a3: 0, a4: 0 };
+      terms.forEach(t => { if (c[t.cat] !== undefined) c[t.cat]++; });
+      const lb = {
+        all: `全部 (${c.all})`,
+        a1: `⚡ 节拍与光影 (${c.a1})`,
+        a2: `🎭 表演与骨骼 (${c.a2})`,
+        a3: `🎧 四轨音频 (${c.a3})`,
+        a4: `🎞️ 爬梯与拼缝 (${c.a4})`
+      };
+      document.querySelectorAll('.cat-pill').forEach(p => { if (lb[p.dataset.cat]) p.textContent = lb[p.dataset.cat]; });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('fcGrid'), q = curQuery.trim().toLowerCase();
+      const list = terms.filter(t => (curCat === 'all' || t.cat === curCat) && (!q || (t.en + ' ' + t.cn + ' ' + t.plain + ' ' + (t.tool || '')).toLowerCase().includes(q)));
+      const labLbl = { a1: '阶段1·节拍光影', a2: '阶段2·表演骨骼', a3: '阶段3·四轨音频', a4: '阶段3·爬梯拼缝' };
+      grid.innerHTML = '';
+      list.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'mini-card';
+        let flipped = false;
+        const paint = () => {
+          const done = mastered.has(t.en);
+          card.classList.toggle('flipped', flipped);
+          if (!flipped) {
+            card.innerHTML = `
+              <div>
+                <div class="mc-top">
+                  <span class="mc-badge">🎬 ${labLbl[t.cat] || '视听实验'}</span>
+                  <button type="button" class="jump-btn" data-jump="${t.cat}">去看演示 ↗</button>
+                </div>
+                <div class="en">${t.en}</div>
+                <div class="cn">${t.cn}</div>
+              </div>
+              <div class="mc-foot">
+                <span>👆 点击翻面看大白话</span>
+                <button type="button" class="master-btn ${done ? 'done' : ''}" data-master="1">${done ? '✓ 已掌握' : '打卡'}</button>
+              </div>`;
+          } else {
+            card.innerHTML = `
+              <div>
+                <div class="mc-top">
+                  <span class="mc-badge" style="color:var(--ok);">✅ ${t.cn}</span>
+                  <button type="button" class="jump-btn" data-jump="${t.cat}">去看演示 ↗</button>
+                </div>
+                <div class="plain">${t.plain}</div>
+                ${t.tool ? `<div class="tool-note">🎯 ${t.tool}</div>` : ''}
+              </div>
+              <div class="mc-foot">
+                <span>👆 再点翻回</span>
+                <button type="button" class="master-btn ${done ? 'done' : ''}" data-master="1">${done ? '✓ 已掌握' : '标为掌握'}</button>
+              </div>`;
+          }
+        };
+        card.onclick = (e) => {
+          const jBtn = e.target.closest('[data-jump]');
+          if (jBtn) { e.stopPropagation(); jumpToLesson(jBtn.dataset.jump); beep(700, 0.06, 'sine', 0.045); return; }
+          const mBtn = e.target.closest('[data-master]');
+          if (mBtn) {
+            e.stopPropagation();
+            if (mastered.has(t.en)) mastered.delete(t.en); else mastered.add(t.en);
+            localStorage.setItem('aqc_v2_mastered', JSON.stringify([...mastered]));
+            beep(mastered.has(t.en) ? 760 : 420, 0.07, 'sine', 0.045);
+            updateProgress(); paint(); return;
+          }
+          flipped = !flipped; paint(); beep(560, 0.05, 'triangle', 0.03);
+        };
+        paint();
+        grid.appendChild(card);
+      });
+      updateProgress();
+    }
+
+    document.querySelectorAll('.cat-pill').forEach(p => {
+      p.onclick = () => { curCat = p.dataset.cat; document.querySelectorAll('.cat-pill').forEach(x => x.classList.toggle('active', x === p)); renderCards(); };
+    });
+    document.getElementById('fcSearch').oninput = (e) => { curQuery = e.target.value; renderCards(); };
+    document.getElementById('btnResetProg').onclick = () => {
+      mastered.clear(); localStorage.removeItem('aqc_v2_mastered'); renderCards(); toast('已重置打卡进度');
+    };
+    document.getElementById('addTermForm').onsubmit = (e) => {
+      e.preventDefault();
+      const item = {
+        cat: document.getElementById('newCat').value,
+        en: document.getElementById('newEn').value.trim(),
+        cn: document.getElementById('newCn').value.trim(),
+        plain: document.getElementById('newPlain').value.trim(),
+        tool: document.getElementById('newTool').value.trim()
+      };
+      if (!item.en || !item.cn || !item.plain) return;
+      terms.unshift(item);
+      const custom = JSON.parse(localStorage.getItem('aqc_v2_custom') || '[]');
+      custom.unshift(item);
+      localStorage.setItem('aqc_v2_custom', JSON.stringify(custom));
+      e.target.reset(); renderCards(); toast(`✅ 已添加「${item.cn}」并保存`);
+    };
+    document.getElementById('btnExportTerms').onclick = (e) => copyText(JSON.stringify(terms, null, 2), e.target);
+    renderCards();
+
+    // ================= 11. MAIN 60FPS ANIMATION LOOP & KEYBOARD =================
+    let lastTs = performance.now();
+    function loop(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (activePanel === 'a0') drawA0();
+      else if (activePanel === 'a1') drawA1(dt);
+      else if (activePanel === 'a2') drawA2(dt);
+      else if (activePanel === 'a3') drawA3(dt);
+      else if (activePanel === 'a4') drawA4(dt);
+      requestAnimationFrame(loop);
+    }
+    selectStage('s1', 'a0');
+    requestAnimationFrame(loop);
+
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (activePanel === 'a1' && e.code === 'Space') { e.preventDefault(); triggerA1Snap(false); }
+    });
+  })();
+  </script>
 </body>
 </html>
