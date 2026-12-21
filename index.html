@@ -13,6 +13,7 @@
       --fg: #0f172a;
       --muted: #64748b;
       --primary: #2563eb;
+      --teal: #0d9488;
       --amber: #d97706;
       --ok: #10b981;
     }
@@ -70,6 +71,8 @@
     .academy:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09); }
     .academy.ai { border-color: #93c5fd; }
     .academy.ai:hover { border-color: var(--primary); }
+    .academy.github { border-color: #5eead4; }
+    .academy.github:hover { border-color: var(--teal); }
     .academy.anime { border-color: #fcd34d; }
     .academy.anime:hover { border-color: var(--amber); }
     .academy.future { border-style: dashed; background: var(--soft); cursor: default; }
@@ -79,6 +82,7 @@
     .ac-icon { font-size: 28px; line-height: 1; }
     .ac-pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
     .ai .ac-pill { background: #dbeafe; color: #1d4ed8; }
+    .github .ac-pill { background: #ccfbf1; color: #0f766e; }
     .anime .ac-pill { background: #fef3c7; color: #b45309; }
     .future .ac-pill { background: #e2e8f0; color: #475569; }
 
@@ -106,6 +110,7 @@
       text-align: center;
     }
     .ai .ac-cta { background: var(--primary); }
+    .github .ac-cta { background: var(--teal); }
     .anime .ac-cta { background: var(--amber); }
 
     .proto-card {
@@ -182,6 +187,23 @@
           </div>
         </div>
         <div class="ac-cta">进入 AI 工程学院 →</div>
+      </a>
+
+      <a class="academy github" href="./github-guide/index.html">
+        <div>
+          <div class="ac-top">
+            <span class="ac-icon">🐙</span>
+            <span class="ac-pill">独立大页 · 小白 &amp; 同事共学</span>
+          </div>
+          <div class="ac-title">开源宝库与 GitHub 实战学院</div>
+          <div class="ac-desc">零代码门槛看懂陌生开源项目：先立 3 步交互全景总图，再逐个拆透门面 README、Releases 挑安装包、跨平台差异与 AI 联动。</div>
+          <div class="ac-tags">
+            <span class="ac-tag">动态交互全景总图</span>
+            <span class="ac-tag">6 张高频词闪卡</span>
+            <span class="ac-tag">3 条拆库双杀口令</span>
+          </div>
+        </div>
+        <div class="ac-cta">进入 GitHub 实战学院 →</div>
       </a>
 
       <a class="academy anime" href="./anime/index.html">

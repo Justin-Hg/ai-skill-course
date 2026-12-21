@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🐙 开源宝库与 GitHub 实战学院 · 独立大页</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --border: #dde5f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --teal: #0d9488;
+      --ok: #10b981;
+      --err: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; max-width: 100vw; overflow-x: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      padding: 16px 12px 44px;
+    }
+    .wrap { width: 100%; max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      width: 100%;
+      min-width: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    h1 { font-size: 21px; font-weight: 800; line-height: 1.3; margin-top: 6px; }
+    h2 { font-size: 17px; font-weight: 800; line-height: 1.35; margin-bottom: 5px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Level 1 Stage Nav */
+    .stage-nav {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .stage-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .stage-btn.highlight { border-color: #99f6e4; background: #f0fdfa; color: #0f766e; }
+    .stage-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .stage-subbar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+    }
+    .stage-subbar.open { display: block; }
+    .stage-desc { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.soon { opacity: 0.65; border-style: dashed; }
+    .swipe-hint { display: none; font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    .panel { display: none; min-width: 0; }
+    .panel.active { display: block; }
+
+    /* Lesson Controls */
+    .ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .btn-group { display: flex; gap: 7px; flex-wrap: wrap; }
+    .btn {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s;
+    }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.danger { background: var(--err); color: #fff; border-color: var(--err); }
+    .meter { font-size: 12px; font-weight: 800; font-family: Consolas, monospace; color: var(--primary); white-space: nowrap; }
+
+    /* Hybrid Canvas Stage (zero CDN, offline-ready) */
+    .stage-box {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 560 / 296;
+      height: auto;
+      touch-action: manipulation;
+    }
+    .fs-btn {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      z-index: 5;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend strong { color: var(--fg); }
+    .link-btn { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; font-size: 12.5px; }
+
+    /* Fullscreen Theater Overlay (auto-rotates 90deg on portrait phones!) */
+    .fs-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b1120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .fs-overlay.open { display: flex; }
+    .fs-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0b1120;
+      transform-origin: center center;
+    }
+    .fs-bar {
+      width: 100%;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .fs-bar-actions { display: flex; gap: 8px; }
+    .fs-act {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fs-act.exit { background: #ef4444; border-color: #ef4444; }
+    .fs-canvas-slot {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .fs-canvas-slot canvas {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: auto;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    /* Flashcards */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .mini-card {
+      width: 100%;
+      min-width: 0;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-wrap: anywhere;
+    }
+    .mini-card:hover { border-color: var(--primary); }
+    .en { font-size: 12px; font-weight: 800; color: var(--primary); font-family: Consolas, monospace; line-height: 1.3; }
+    .cn { font-size: 14px; font-weight: 800; margin-top: 4px; line-height: 1.3; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .tag-ok { color: var(--ok); font-weight: 800; font-size: 12px; margin-bottom: 3px; }
+
+    /* Per-Lesson Copy-Paste Prompt Card */
+    .copy-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .copy-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .copy-title { font-size: 13px; font-weight: 800; color: var(--fg); }
+    .copy-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-txt {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: #1e293b;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .soon-box {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px dashed #93c5fd;
+      background: #f8fbff;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.7;
+    }
+    .footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 4px 0; }
+
+    @media (max-width: 640px) {
+      body { padding: 10px 8px 34px; }
+      .card { padding: 14px 12px; border-radius: 14px; }
+      h1 { font-size: 18px; }
+      h2 { font-size: 15.5px; }
+      .stage-nav, .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .stage-nav::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+      .swipe-hint { display: block; }
+      .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .fs-btn { padding: 4px 9px; font-size: 11px; right: 6px; bottom: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Academy Top Card -->
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
+        <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
+      </div>
+      <h1>动态全景总图开篇 · 零基础与同事共学</h1>
+      <div class="sub">先用交互全景总图建立全局地图（随后续新课持续更新节点），再逐个拆透安装包挑法、跨平台区别与 AI 联动；零 CDN 离线双击即可看。</div>
+
+      <!-- Level 1: Tools + 3 Restrained Purpose Stages -->
+      <div class="stage-nav" id="stage-nav">
+        <button class="stage-btn highlight" data-stage="flash">⚡ 6张高频闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 3条行话口令</button>
+        <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
+        <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
+        <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
+      </div>
+      <div class="swipe-hint">👈 左右滑动切换阶段，选定阶段后下方展开该阶段微课</div>
+
+      <!-- Level 2: Dynamic Sub-lessons -->
+      <div id="stage-subbar" class="stage-subbar open">
+        <div id="stage-desc" class="stage-desc"></div>
+        <div id="tab-strip" class="tabs"></div>
+      </div>
+    </div>
+
+    <!-- PANEL: Standalone Lesson 1 (Dynamic Panorama Map — Hybrid Video + Interactive) -->
+    <div id="panel-g1" class="card panel active">
+      <h2>🟢 开篇总图 · 3 步看懂陌生 GitHub 仓库（动态全景图 · 随课更新）</h2>
+      <div class="sub">新手误区看连贯视频，老手 3 步动线直接点画布里的 ① / ② / ③ 交互探索（绝不自动乱跳）。</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g1-bad" type="button" class="btn">😵 新手：误闯代码区</button>
+          <button id="g1-good" type="button" class="btn primary">😎 老手：3步全景动线</button>
+          <button id="g1-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <span id="g1-meter" class="meter">交互模式 · 步骤 1 / 3</span>
+      </div>
+      <div class="stage-box" id="stage-host">
+        <canvas id="c1"></canvas>
+        <button id="fs-open" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Repository</strong>（仓库） · <strong>README</strong>（门面菜单） · <strong>Releases / Assets</strong>（安装包柜台） · <strong>License</strong>（店规）</span>
+        <span id="g1-hint" style="font-family:Consolas,monospace;">👆 点画布 ①②③ 自由切换</span>
+      </div>
+    </div>
+
+    <!-- PANEL: Upcoming Sub-lessons Preview -->
+    <div id="panel-soon" class="card panel">
+      <h2 id="soon-title">待细拆微课</h2>
+      <div id="soon-sub" class="sub"></div>
+      <div id="soon-body" class="soon-box" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- PANEL: Flashcards -->
+    <div id="panel-flash" class="card panel">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <h2 style="margin:0;">⚡ 6 张高频专业词汇闪卡（点击翻面）</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
+      </div>
+      <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
+      <div id="flashcards" class="grid-cards"></div>
+    </div>
+
+    <!-- PANEL: Prompts -->
+    <div id="panel-prompts" class="card panel">
+      <h2>📋 开源宝库 · 大白话 + 高阶行话双杀口令</h2>
+      <div class="sub">每条口令独立一键复制，自己拆库或整理发给同事都能 10 秒搞定。</div>
+      <div id="all-prompts"></div>
+    </div>
+
+    <!-- Per-Lesson Companion Prompt Card (right below active lesson animation) -->
+    <div id="lesson-companion" class="card" style="border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <h2 style="margin:0;color:#1d4ed8;">💬 本课实战口令（大白话 + 高阶行话双杀）</h2>
+        <span class="eyebrow" style="margin:0;background:#dbeafe;color:#1d4ed8;">看完直接复制用</span>
+      </div>
+      <div class="sub" style="margin-bottom:8px;">遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 3 步全走完：</div>
+      <div id="lc-list"></div>
+    </div>
+
+    <div class="footer">🐙 开源宝库与 GitHub 实战学院 · 零 CDN 离线双击与手机在线同步可用 · 欢迎分享给同事</div>
+  </div>
+
+  <!-- Video-Player Fullscreen Overlay -->
+  <div id="fs-overlay" class="fs-overlay" aria-hidden="true">
+    <div id="fs-stage" class="fs-stage">
+      <div class="fs-bar">
+        <span>开篇总图 · 3 步看懂陌生 GitHub 仓库</span>
+        <div class="fs-bar-actions">
+          <button id="fs-replay" type="button" class="fs-act">↻ 重播</button>
+          <button id="fs-close" type="button" class="fs-act exit">✕ 退出全屏</button>
+        </div>
+      </div>
+      <div id="fs-slot" class="fs-canvas-slot"></div>
+    </div>
+  </div>
+
+  <script>
+    // ================= 1. STAGES, FLASHCARDS, PROMPTS =================
+    const STAGES = {
+      flash: { directPanel: 'flash' },
+      prompts: { directPanel: 'prompts' },
+      s1: {
+        desc: '🟢 阶段 1 · 全景总图独立作开篇第 1 课（随课持续更新节点），再细拆门面 README 与真免费辨别',
+        lessons: [
+          { id: 'g1', label: '01 · 3步全景总图 (动态更新)' },
+          { id: 'soon-readme', label: '02 · 待开课：门面 README 与真免费辨别', soon: true,
+            title: '🟢 阶段 1 · 细拆：门面 README 与 License 真免费辨别',
+            sub: '下节微课：专讲怎么 10 秒看清“商业 Pro 试用按钮”和“本地开源永久免费”的边界。',
+            body: '本课上完后会自动归位到此，并同步把新要点更新进开篇「动态全景总图」。' }
+        ]
+      },
+      s2: {
+        desc: '🔵 阶段 2 · 逐个细拆“找不到安装包”“18 个文件挑花眼”与“单平台/跨平台差异”',
+        lessons: [
+          { id: 'soon-rel', label: '01 · 待开课：Releases 与折叠 Assets', soon: true,
+            title: '🔵 阶段 2 · 细拆：Releases 藏在哪 & /releases 万能直达招',
+            sub: '下节微课：解决窄屏看不到右侧栏、满屏日志看不到折叠 Assets 两大暗坑。',
+            body: '上完后会自动入库并同步更新开篇全景总图。' },
+          { id: 'soon-ext', label: '02 · 待开课：后缀钥匙孔与 x64/arm64', soon: true,
+            title: '🔵 阶段 2 · 细拆：文件名 5 块积木 & 3 刀挑 .exe / .dmg',
+            sub: '下节微课：彻底搞懂 .exe / .dmg / .AppImage 与 x64 / arm64 芯片暗号。',
+            body: '上完后会自动入库并同步更新开篇全景总图。' },
+          { id: 'soon-plat', label: '03 · 待开课：单平台 vs 跨平台 vs 命令行', soon: true,
+            title: '🔵 阶段 2 · 细拆：为什么有的软件挑系统，有的连 .exe 都没有？',
+            sub: '下节微课：用大白话讲透原生软件、跨平台套壳、网页与命令行脚本三类形态。',
+            body: '上完后会自动入库并同步更新开篇全景总图。' }
+        ]
+      },
+      s3: {
+        desc: '🟠 阶段 3 · 下之前先看 Issues 排雷，看到 MCP / skills 直接交给 AI 接管干活',
+        lessons: [
+          { id: 'soon-issues', label: '01 · 待开课：Issues 避坑与 AI 联动彩蛋', soon: true,
+            title: '🟠 阶段 3 · 细拆：30 秒看 Issues 验货 + 认出 skills/ 与 MCP',
+            sub: '下节微课：一眼避开烂尾项目和闪退坑，认出能接进 Antigravity / Codex 的神器。',
+            body: '上完后会自动入库并同步更新开篇全景总图。' }
+        ]
+      }
+    };
+
+    const FLASHCARDS = [
+      { en: 'Repository (Repo)', cn: '代码仓库（整家餐厅）', desc: '一个开源项目的完整大本营：包含后厨代码、门面说明书、安装包柜台和顾客问题区。' },
+      { en: 'README', cn: '项目说明书（图文菜单）', desc: '仓库下方的图文介绍页。看任何项目先找顶部「简体中文」和首屏大图，30 秒懂用途。' },
+      { en: 'Releases', cn: '发行版（成品安装包柜台）', desc: '作者把程序打包好放这里供普通人直接下载。找不到按钮时，在网址末尾加 /releases 直达！' },
+      { en: 'Assets', cn: '发行附件（打包文件清单）', desc: '藏在每次版本更新日志最底部的折叠列表，点开后挑体积几百 MB、后缀是 .exe / .dmg 的那个。' },
+      { en: 'License', cn: '开源许可证（餐厅店规）', desc: '写明能否免费使用与二次开发（如 MIT / Apache / AGPL）。分清开源免费与商业 Pro 按钮就看它。' },
+      { en: 'x64 / arm64', cn: '芯片代号（架构匹配）', desc: '99% Windows 电脑和老款 Intel Mac 选 x64 (amd64)；苹果 M1/M2/M3/M4 芯片 Mac 选 arm64。' }
+    ];
+
+    const PROMPTS = [
+      {
+        title: '🎯 招式 1：陌生仓库 10 秒全景体检（Repository + README + License + Releases）',
+        text: '帮我拆解这个 GitHub Repository：[贴网址]。请跳过源码，直接查它的 README、License 和最新 Releases 里的 Assets，用大白话告诉我：① 它干嘛用；② 开源版是不是真免费、有没有 Pro 收费坑；③ 我是 Windows x64 电脑，直接给我唯一要下的 .exe 安装包直链。'
+      },
+      {
+        title: '📦 招式 2：从一堆 Assets 里锁死唯一安装包（防误点 .blockmap）',
+        text: '这是某个项目 Releases 里的 Assets 列表（或截图）：[贴链接或截图]。我是 Windows 64位（x64）零基础用户，请直接帮我挑出唯一需要双击安装的成品安装包（排除 .blockmap / .yml / Source code 等干扰文件），并告诉我文件大概多大。'
+      },
+      {
+        title: '🤝 招式 3：一键转成发给非技术同事的 1 分钟速览卡',
+        text: '请把刚才拆解的这个开源项目，改写成一段发给非技术同事的 1 分钟速览：全程用大白话、不甩代码术语，只写清 ① 它能帮团队省什么事；② 同事怎么 3 步下载试用；③ 有哪些需要注意的收费或系统限制。'
+      }
+    ];
+
+    // ================= 2. COPY + RENDER FLASHCARDS & PROMPTS =================
+    function fallbackCopy(t, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); cb();
+    }
+    function copyText(text, btn) {
+      const done = () => {
+        const old = btn.textContent;
+        btn.textContent = '✓ 已复制';
+        btn.style.background = '#10b981';
+        btn.style.borderColor = '#10b981';
+        setTimeout(() => {
+          btn.textContent = old;
+          btn.style.background = '';
+          btn.style.borderColor = '';
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function renderPromptList(id) {
+      const box = document.getElementById(id);
+      box.innerHTML = '';
+      PROMPTS.forEach(p => {
+        const d = document.createElement('div');
+        d.className = 'copy-card';
+        d.innerHTML = `<div class="copy-head"><span class="copy-title">${p.title}</span><button type="button" class="copy-btn">📋 一键复制</button></div><div class="copy-txt">${p.text}</div>`;
+        d.querySelector('.copy-btn').onclick = (e) => copyText(p.text, e.target);
+        box.appendChild(d);
+      });
+    }
+    renderPromptList('lc-list');
+    renderPromptList('all-prompts');
+
+    const fcBox = document.getElementById('flashcards');
+    FLASHCARDS.forEach(f => {
+      const el = document.createElement('div');
+      el.className = 'mini-card';
+      let flipped = false;
+      const paint = () => {
+        if (!flipped) {
+          el.innerHTML = `<div><div class="en">${f.en}</div><div class="cn">${f.cn}</div></div><div class="hint">👆 点击翻面看大白话</div>`;
+          el.style.background = '';
+        } else {
+          el.innerHTML = `<div><div class="tag-ok">✓ ${f.en}</div><div style="font-size:12px;color:#1e293b;line-height:1.55;">${f.desc}</div></div><div class="hint">👆 再点翻回</div>`;
+          el.style.background = '#eff6ff';
+        }
+      };
+      el.onclick = () => { flipped = !flipped; paint(); };
+      paint();
+      fcBox.appendChild(el);
+    });
+
+    // ================= 3. STAGE & SUB-LESSON NAVIGATION =================
+    const stageBtns = document.querySelectorAll('.stage-btn');
+    const subbar = document.getElementById('stage-subbar');
+    const stageDesc = document.getElementById('stage-desc');
+    const tabStrip = document.getElementById('tab-strip');
+    const companion = document.getElementById('lesson-companion');
+
+    function showPanel(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('panel-' + id);
+      if (target) target.classList.add('active');
+      companion.style.display = (id === 'g1') ? 'block' : 'none';
+    }
+
+    window.selectStage = function(key) {
+      stageBtns.forEach(b => b.classList.toggle('active', b.dataset.stage === key));
+      const cfg = STAGES[key];
+      if (!cfg) return;
+      if (cfg.directPanel) {
+        subbar.classList.remove('open');
+        showPanel(cfg.directPanel);
+        return;
+      }
+      stageDesc.textContent = cfg.desc;
+      tabStrip.innerHTML = '';
+      cfg.lessons.forEach((l, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab-btn' + (l.soon ? ' soon' : '') + (idx === 0 ? ' active' : '');
+        b.textContent = l.label;
+        b.onclick = () => {
+          tabStrip.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          if (l.soon) {
+            document.getElementById('soon-title').textContent = l.title;
+            document.getElementById('soon-sub').textContent = l.sub;
+            document.getElementById('soon-body').textContent = l.body;
+            showPanel('soon');
+          } else {
+            showPanel(l.id);
+          }
+        };
+        tabStrip.appendChild(b);
+      });
+      subbar.classList.add('open');
+      tabStrip.children[0].click();
+    };
+    stageBtns.forEach(b => b.addEventListener('click', () => selectStage(b.dataset.stage)));
+
+    // ================= 4. HYBRID CANVAS (VIDEO FOR NOVICE + INTERACTIVE FOR PRO) =================
+    const canvas = document.getElementById('c1');
+    const ctx = canvas.getContext('2d');
+    const meterEl = document.getElementById('g1-meter');
+    const hintEl = document.getElementById('g1-hint');
+    const btnBad = document.getElementById('g1-bad');
+    const btnGood = document.getElementById('g1-good');
+    const btnReplay = document.getElementById('g1-replay');
+
+    const W = 560, H = 296;
+    let mode = 'good';
+    let proStep = 0;
+    let assetsOpen = false;
+    let cut1On = true;
+    let cut2On = true;
+    let frame = 0;
+    let raf = null;
+    let hitBoxes = [];
+
+    const C = {
+      bg: '#f8fafc',
+      panel: '#ffffff',
+      soft: '#f1f5f9',
+      border: '#cbd5e1',
+      fg: '#0f172a',
+      muted: '#64748b',
+      dim: '#94a3b8',
+      blue: '#2563eb',
+      blueBg: '#dbeafe',
+      green: '#059669',
+      greenBg: '#d1fae5',
+      red: '#dc2626',
+      redBg: '#fee2e2',
+      amber: '#d97706',
+      amberBg: '#fef3c7'
+    };
+
+    function syncDPR() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    syncDPR();
+    window.addEventListener('resize', () => { syncDPR(); draw(); });
+
+    function rr(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function badge(x, y, txt, bg, fg, strokeCol) {
+      ctx.font = 'bold 11px sans-serif';
+      const w = ctx.measureText(txt).width + 14;
+      rr(x, y, w, 20, 10);
+      ctx.fillStyle = bg;
+      ctx.fill();
+      if (strokeCol) {
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+      ctx.fillStyle = fg;
+      ctx.fillText(txt, x + 7, y + 14);
+      return w;
+    }
+
+    function addHit(x, y, w, h, onClick) {
+      hitBoxes.push({ x, y, w, h, onClick });
+    }
+
+    function drawChrome(urlBase, urlSuffix) {
+      rr(10, 10, W - 20, H - 20, 12);
+      ctx.fillStyle = C.panel;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ['#ef4444', '#f59e0b', '#10b981'].forEach((dot, i) => {
+        ctx.beginPath();
+        ctx.arc(26 + i * 13, 25, 4, 0, Math.PI * 2);
+        ctx.fillStyle = dot;
+        ctx.fill();
+      });
+
+      rr(70, 15, 336, 20, 6);
+      ctx.fillStyle = C.soft;
+      ctx.fill();
+      ctx.strokeStyle = urlSuffix ? C.amber : C.border;
+      ctx.lineWidth = urlSuffix ? 1.8 : 1;
+      ctx.stroke();
+
+      ctx.font = '11.5px Consolas, monospace';
+      ctx.fillStyle = C.fg;
+      ctx.fillText(urlBase, 80, 29);
+      if (urlSuffix) {
+        const bw = ctx.measureText(urlBase).width;
+        ctx.fillStyle = C.amber;
+        ctx.font = 'bold 11.5px Consolas, monospace';
+        ctx.fillText(urlSuffix, 80 + bw, 29);
+      }
+      badge(416, 15, 'OpenChatCut 样本', C.blueBg, C.blue);
+    }
+
+    function drawClickableSteps() {
+      const steps = ['① 跳过代码看 README', '② /releases 展 Assets', '③ 3刀挑 .exe 安装包'];
+      const bw = 168;
+      steps.forEach((s, i) => {
+        const x = 22 + i * (bw + 6);
+        const y = 42, h = 24;
+        const active = i === proStep;
+        rr(x, y, bw, h, 7);
+        ctx.fillStyle = active ? C.blue : C.soft;
+        ctx.fill();
+        ctx.strokeStyle = active ? C.blue : C.border;
+        ctx.lineWidth = active ? 1.8 : 1.2;
+        ctx.stroke();
+        ctx.fillStyle = active ? '#ffffff' : C.fg;
+        ctx.font = active ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(s, x + bw / 2, y + 16);
+        addHit(x, y, bw, h, () => {
+          proStep = i;
+          if (i === 1) assetsOpen = false;
+          restartSettle();
+        });
+      });
+      ctx.textAlign = 'left';
+    }
+
+    function drawBad(p) {
+      drawChrome('github.com/0xsline/OpenChatCut', '');
+      const dizzy = Math.min(98, Math.round(18 + p * 80));
+      meterEl.textContent = `视频演示 · 劝退值 ${dizzy}%`;
+      meterEl.style.color = C.red;
+
+      rr(22, 46, 322, 228, 10);
+      ctx.fillStyle = C.soft;
+      ctx.fill();
+      ctx.strokeStyle = C.red;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = C.red;
+      ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillText('🔥 误闯后厨代码区（满屏英文文件）', 34, 68);
+
+      const files = [
+        '📁 src/components/timeline/engine.ts',
+        '📁 server/mcp/ffmpeg-worker.mjs',
+        '📁 remotion/compositions/Scene.tsx',
+        '📄 tsconfig.node.json',
+        '📄 package-lock.json (12,480 行)',
+        '📄 Dockerfile  ·  .dockerignore'
+      ];
+      files.forEach((f, i) => {
+        const y = 90 + i * 28;
+        const sh = (p > 0.3 && p < 0.98) ? Math.sin(frame * 0.4 + i) * 2.2 : 0;
+        rr(34 + sh, y - 14, 298, 22, 5);
+        ctx.fillStyle = i % 2 === 0 ? C.redBg : C.panel;
+        ctx.fill();
+        ctx.fillStyle = C.muted;
+        ctx.font = '11px Consolas, monospace';
+        ctx.fillText(f, 42 + sh, y + 1);
+      });
+
+      rr(356, 46, 182, 228, 10);
+      ctx.fillStyle = C.soft;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.font = '46px sans-serif';
+      ctx.fillText(p < 0.35 ? '🤨' : (p < 0.7 ? '😵' : '🤯'), 447, 114);
+      ctx.fillStyle = C.red;
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(p < 0.4 ? '点进 src/ 看看…' : (p < 0.75 ? '全是天书！安装包呢？' : '算了，关网页放弃！'), 447, 146);
+
+      rr(375, 164, 144, 14, 7);
+      ctx.fillStyle = C.panel;
+      ctx.fill();
+      rr(375, 164, Math.max(12, 144 * dizzy / 100), 14, 7);
+      ctx.fillStyle = C.red;
+      ctx.fill();
+      ctx.fillStyle = C.red;
+      ctx.font = 'bold 12px Consolas, monospace';
+      ctx.fillText(`大脑劝退值 ${dizzy}%`, 447, 198);
+
+      rr(373, 214, 148, 46, 8);
+      ctx.fillStyle = C.redBg;
+      ctx.fill();
+      ctx.fillStyle = C.red;
+      ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText('普通用户看 GitHub', 447, 234);
+      ctx.fillText('千万别先点代码文件夹！', 447, 251);
+      ctx.textAlign = 'left';
+    }
+
+    function drawProStep1(p) {
+      drawChrome('github.com/0xsline/OpenChatCut', '');
+      drawClickableSteps();
+      meterEl.textContent = '交互模式 · 步骤 1 / 3';
+      meterEl.style.color = C.blue;
+
+      rr(22, 74, 516, 40, 8);
+      ctx.fillStyle = C.soft;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.stroke();
+      ctx.fillStyle = C.dim;
+      ctx.font = '11px Consolas, monospace';
+      ctx.fillText('📁 src/   📁 server/   📁 remotion/   📄 package.json ...', 34, 98);
+      badge(408, 84, '后厨源码·跳过 ⏭', C.panel, C.muted);
+
+      ctx.fillStyle = C.green;
+      ctx.font = 'bold 11.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('⬇ 直接往下滚，只看门面 README（点击上方 ② 继续） ⬇', W / 2, 129);
+      ctx.textAlign = 'left';
+
+      rr(22, 138, 516, 136, 10);
+      ctx.fillStyle = C.soft;
+      ctx.fill();
+      ctx.strokeStyle = C.green;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = C.green;
+      ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillText('📖 README 门面说明书 — 30 秒只扫这 3 处：', 34, 160);
+
+      const cards = [
+        { x: 34, t: '1. 找「简体中文」', d1: '顶部一秒切全中文', d2: '不用硬啃英文', show: p > 0.05, col: C.blue },
+        { x: 204, t: '2. 看首屏大截图', d1: 'AI 剪真实多轨时间线', d2: '3秒懂它干嘛的', show: p > 0.25, col: C.green },
+        { x: 374, t: '3. 辨开源 vs Pro', d1: '橙按钮=Pro 7天试用', d2: 'License=开源永久免费', show: p > 0.45, col: C.amber }
+      ];
+      cards.forEach(cd => {
+        ctx.save();
+        ctx.globalAlpha = cd.show ? 1 : 0.3;
+        rr(cd.x, 172, 152, 90, 8);
+        ctx.fillStyle = C.panel;
+        ctx.fill();
+        ctx.strokeStyle = cd.show ? cd.col : C.border;
+        ctx.lineWidth = cd.show ? 1.8 : 1;
+        ctx.stroke();
+        ctx.fillStyle = C.fg;
+        ctx.font = 'bold 12px sans-serif';
+        ctx.fillText(cd.t, cd.x + 10, 195);
+        ctx.fillStyle = C.fg;
+        ctx.font = '11px sans-serif';
+        ctx.fillText(cd.d1, cd.x + 10, 222);
+        ctx.fillStyle = C.muted;
+        ctx.fillText(cd.d2, cd.x + 10, 244);
+        ctx.restore();
+      });
+    }
+
+    function drawProStep2() {
+      drawChrome('github.com/0xsline/OpenChatCut', '/releases');
+      drawClickableSteps();
+      meterEl.textContent = '交互模式 · 步骤 2 / 3';
+      meterEl.style.color = C.blue;
+
+      rr(22, 74, 224, 200, 10);
+      ctx.fillStyle = C.soft;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.stroke();
+
+      ctx.fillStyle = C.muted;
+      ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText('怎么进安装包柜台？', 34, 94);
+
+      rr(34, 104, 200, 78, 8);
+      ctx.fillStyle = C.panel;
+      ctx.fill();
+      ctx.strokeStyle = C.blue;
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.fillStyle = C.fg;
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('🏷️ 首页右侧栏 Releases', 44, 126);
+      ctx.fillStyle = C.green;
+      ctx.font = 'bold 11.5px Consolas, monospace';
+      ctx.fillText('v0.2.18 · 2026-12-13', 44, 148);
+      ctx.fillStyle = C.muted;
+      ctx.font = '11px sans-serif';
+      ctx.fillText('最近刚更新 = 活项目', 44, 168);
+
+      rr(34, 192, 200, 70, 8);
+      ctx.fillStyle = C.amberBg;
+      ctx.fill();
+      ctx.fillStyle = C.amber;
+      ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText('⚡ 万能懒人绝招', 44, 212);
+      ctx.fillStyle = C.fg;
+      ctx.font = '11px sans-serif';
+      ctx.fillText('窄屏找不到右侧栏？', 44, 232);
+      ctx.fillText('网址末尾直接加 /releases！', 44, 250);
+
+      ctx.fillStyle = C.amber;
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText('➜', 253, 178);
+
+      rr(280, 74, 258, 200, 10);
+      ctx.fillStyle = C.soft;
+      ctx.fill();
+      ctx.strokeStyle = C.amber;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = C.amber;
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('滚过日志，亲手点下方 Assets 试试 👇', 292, 94);
+
+      rr(292, 104, 234, 42, 7);
+      ctx.fillStyle = C.panel;
+      ctx.fill();
+      ctx.fillStyle = C.muted;
+      ctx.font = '11px sans-serif';
+      ctx.fillText('更新日志 v0.2.18（修复若干问题…）', 302, 122);
+      ctx.fillText('⬇ 直接往下滚跳过文字 ⬇', 302, 139);
+
+      const ax = 292, ay = 154, aw = 234, ah = assetsOpen ? 110 : 36;
+      rr(ax, ay, aw, ah, 8);
+      ctx.fillStyle = C.panel;
+      ctx.fill();
+      ctx.strokeStyle = assetsOpen ? C.green : C.blue;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = assetsOpen ? C.green : C.blue;
+      ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText(assetsOpen ? '▼ 资产 / Assets (18 已展开！点收起)' : '▶ 资产 / Assets (18)  👆 点我展开', ax + 10, ay + 22);
+
+      addHit(ax, ay, aw, 36, () => { assetsOpen = !assetsOpen; draw(); });
+
+      if (assetsOpen) {
+        ctx.font = '10.5px Consolas, monospace';
+        ctx.fillStyle = C.muted;
+        ctx.fillText('latest-x64.yml          350 B', ax + 10, ay + 46);
+        ctx.fillText('OpenChatCut-arm64.dmg   732 MB', ax + 10, ay + 64);
+        ctx.fillStyle = C.green;
+        ctx.font = 'bold 10.5px Consolas, monospace';
+        ctx.fillText('OpenChatCut-x64.exe     724 MB ✨', ax + 10, ay + 82);
+        ctx.fillStyle = C.muted;
+        ctx.font = '10.5px Consolas, monospace';
+        ctx.fillText('...x64.exe.blockmap     736 KB', ax + 10, ay + 100);
+      }
+    }
+
+    function drawProStep3() {
+      drawChrome('github.com/0xsline/OpenChatCut', '/releases');
+      drawClickableSteps();
+      meterEl.textContent = '交互模式 · 步骤 3 / 3';
+      meterEl.style.color = C.blue;
+
+      const w1 = badge(22, 74, cut1On ? '✅ 1刀：已砍 Bytes/KB 碎片' : '🔪 点我：砍掉 Bytes/KB 碎片', cut1On ? C.greenBg : C.soft, cut1On ? C.green : C.fg, cut1On ? C.green : C.border);
+      addHit(22, 74, w1, 20, () => { cut1On = !cut1On; draw(); });
+
+      const x2 = 22 + w1 + 8;
+      const w2 = badge(x2, 74, cut2On ? '✅ 2刀：已砍 Mac/Linux' : '🔪 点我：只留 Windows .exe', cut2On ? C.greenBg : C.soft, cut2On ? C.green : C.fg, cut2On ? C.green : C.border);
+      addHit(x2, 74, w2, 20, () => { cut2On = !cut2On; draw(); });
+
+      badge(x2 + w2 + 8, 74, (cut1On && cut2On) ? '🎯 已锁定唯一安装包' : '👆 点左侧按钮开关过滤', (cut1On && cut2On) ? C.blueBg : C.soft, (cut1On && cut2On) ? C.blue : C.muted);
+
+      rr(22, 102, 516, 172, 10);
+      ctx.fillStyle = C.soft;
+      ctx.fill();
+      ctx.strokeStyle = C.border;
+      ctx.stroke();
+
+      const rows = [
+        { name: 'latest-x64.yml', size: '350 B', cut: cut1On, note: '更新碎片·砍' },
+        { name: 'OpenChatCut-0.2.18-arm64.dmg', size: '732 MB', cut: cut2On, note: '苹果Mac·砍' },
+        { name: 'OpenChatCut-0.2.18-x64.exe', size: '724 MB', win: true },
+        { name: 'OpenChatCut-0.2.18-x64.exe.blockmap', size: '736 KB', cut: cut1On, note: 'blockmap·砍' },
+        { name: 'OpenChatCut-0.2.18-x86_64.AppImage', size: '573 MB', cut: cut2On, note: 'Linux用·砍' }
+      ];
+
+      rows.forEach((r, i) => {
+        const y = 112 + i * 31;
+        const winLit = r.win && cut1On && cut2On;
+        rr(34, y, 492, 25, 6);
+        ctx.fillStyle = winLit ? C.greenBg : C.panel;
+        ctx.fill();
+        if (winLit) {
+          ctx.strokeStyle = C.green;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        ctx.font = winLit ? 'bold 11.5px Consolas, monospace' : '11px Consolas, monospace';
+        ctx.fillStyle = winLit ? C.green : (r.cut ? C.dim : C.fg);
+        ctx.fillText(r.name, 44, y + 16);
+
+        ctx.fillStyle = winLit ? C.green : (r.cut ? C.dim : C.muted);
+        ctx.fillText(r.size, 312, y + 16);
+
+        ctx.font = 'bold 11px sans-serif';
+        if (winLit) {
+          ctx.fillStyle = C.green;
+          ctx.fillText('✅ 点它双击装！', 404, y + 16);
+        } else if (r.cut) {
+          ctx.fillStyle = C.red;
+          ctx.fillText('✕ ' + r.note, 412, y + 16);
+        }
+      });
+    }
+
+    function draw() {
+      hitBoxes = [];
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = C.bg;
+      ctx.fillRect(0, 0, W, H);
+      if (mode === 'bad') {
+        drawBad(Math.min(1, frame / 135));
+      } else {
+        const p = Math.min(1, frame / 32);
+        if (proStep === 0) drawProStep1(p);
+        else if (proStep === 1) drawProStep2();
+        else drawProStep3();
+      }
+    }
+
+    function tick() {
+      frame++;
+      draw();
+      const maxF = mode === 'bad' ? 145 : 36;
+      if (frame < maxF) raf = requestAnimationFrame(tick);
+    }
+
+    function restartSettle() {
+      if (raf) cancelAnimationFrame(raf);
+      frame = 0;
+      tick();
+    }
+
+    function setMode(next) {
+      mode = next;
+      btnBad.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood.className = next === 'good' ? 'btn primary' : 'btn';
+      hintEl.textContent = next === 'bad' ? '🎬 单场景连贯视频演示' : '👆 点画布 ①②③ 自由切换';
+      restartSettle();
+    }
+
+    function toCanvasXY(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * W,
+        y: ((e.clientY - rect.top) / rect.height) * H
+      };
+    }
+    canvas.addEventListener('click', (e) => {
+      const pt = toCanvasXY(e);
+      for (const h of hitBoxes) {
+        if (pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) {
+          h.onClick();
+          break;
+        }
+      }
+    });
+    canvas.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY(e);
+      const over = hitBoxes.some(h => pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h);
+      canvas.style.cursor = over ? 'pointer' : 'default';
+    });
+
+    btnBad.onclick = () => setMode('bad');
+    btnGood.onclick = () => setMode('good');
+    btnReplay.onclick = () => restartSettle();
+
+    // ================= 5. FULLSCREEN THEATER =================
+    const fsOverlay = document.getElementById('fs-overlay');
+    const fsStage = document.getElementById('fs-stage');
+    const fsSlot = document.getElementById('fs-slot');
+    const stageHost = document.getElementById('stage-host');
+    const fsOpen = document.getElementById('fs-open');
+    const fsClose = document.getElementById('fs-close');
+    const fsReplay = document.getElementById('fs-replay');
+
+    function layoutFs() {
+      if (!fsOverlay.classList.contains('open')) return;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      if (vh > vw) {
+        fsStage.style.width = vh + 'px';
+        fsStage.style.height = vw + 'px';
+        fsStage.style.transform = 'rotate(90deg)';
+      } else {
+        fsStage.style.width = vw + 'px';
+        fsStage.style.height = vh + 'px';
+        fsStage.style.transform = 'none';
+      }
+    }
+    fsOpen.onclick = () => { fsSlot.appendChild(canvas); fsOverlay.classList.add('open'); layoutFs(); draw(); };
+    fsClose.onclick = () => { stageHost.insertBefore(canvas, fsOpen); fsOverlay.classList.remove('open'); draw(); };
+    fsReplay.onclick = () => restartSettle();
+    window.addEventListener('resize', layoutFs);
+
+    selectStage('s1');
+    setMode('good');
+  </script>
+</body>
+</html>
