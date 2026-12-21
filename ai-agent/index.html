@@ -423,7 +423,7 @@
     <!-- TAB 0 (OPENING DEFAULT): DYNAMIC PANORAMA PLAN MAP -->
     <div id="panel-pano" class="card panel active">
       <h2>🗺️ AI 实战学院 · 动态全景总图（当前学习计划）</h2>
-      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 25 课 · 虚线=待开预告 1 课），后续随学随亮。</div>
+      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 25 课 · 虚线=待开预告 3 课），后续随学随亮。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button type="button" class="btn primary pano-pick" data-idx="0">①沟通</button>
@@ -436,7 +436,7 @@
       </div>
       <div class="stage-box"><canvas id="c-pano" style="cursor:pointer;"></canvas></div>
       <div class="legend">
-        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>25 课</strong> · 待开预告 <strong>1 课</strong></span>
+        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>25 课</strong> · 待开预告 <strong>3 课</strong></span>
         <button id="pano-reset" class="link-btn">↻ 回到阶段1</button>
       </div>
     </div>
@@ -2568,7 +2568,7 @@
       { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会提问、日常说话不绕弯、长文档不爆案板也不漏中间细节', done: ['🚀 新领域2招', '💬 3句话沟通', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
       { key: 's2', x: 174, y: 92, col: '#38bdf8', short: '② 工具', title: '🔵 阶段 2 · 治偷懒与造工具', mission: '精准活交给小脚本、大小模型分层省钱、MCP 按需插拔瘦身不塞爆', done: ['🧠 大脑vs机器', '🔍 现成扫码枪', '👔 老板治懒', '🎯 Skill封面', '💰 模型分级', '🔌 MCP插头', '✂️ 治MCP臃肿'], todo: ['⏳ 格式模具(按需)'] },
       { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['💣 埋雷验真', '🧪 防敷衍试跑', '⚓ 防AI瞎编', '🛡️ X光安检', '⚡ 防死循环熔断'], todo: [] },
-      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗口不健忘、不同项目隔离不串台，且 1 份纯文本底座跨端/跨 AI 秒同步', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '🌐 跨端记忆同步'], todo: [] },
+      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗口不健忘、跨端秒同步，且学会防补丁屎山与分抽屉不撑爆案板', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '🌐 跨端记忆同步'], todo: ['⏳ 防补丁屎山', '⏳ 规矩分抽屉防爆'] },
       { key: 's5', x: 492, y: 92, col: '#f43f5e', short: '⑤ 团队', title: '🔴 阶段 5 · 多 AI 协作与架构', mission: '从单兵进阶多 AI 团队——微内核热插拔、主动敲门唤醒、优雅退场', done: ['🔌 主板微内核', '📡 主动敲门', '🚦 防积压高速', '🏢 动态入驻封存'], todo: [] }
     ];
     const panoPulses = Array.from({ length: 6 }, (_, i) => ({ seg: i % 4, t: (i * 0.17) % 1 }));
