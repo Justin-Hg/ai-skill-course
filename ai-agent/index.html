@@ -396,14 +396,14 @@
   <div class="wrap">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
-      <h1>5 大成长阶段 + 71 闪卡 + 19 行话口令</h1>
+      <h1>5 大成长阶段 + 74 闪卡 + 20 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
 
       <!-- Level 1: Panorama Opening + Tools + 5 Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
         <button class="stage-btn highlight active" data-stage="pano">🗺️ 全景总图</button>
-        <button class="stage-btn highlight" data-stage="flash">⚡ 71张闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 19大行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 74张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 20大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
@@ -423,7 +423,7 @@
     <!-- TAB 0 (OPENING DEFAULT): DYNAMIC PANORAMA PLAN MAP -->
     <div id="panel-pano" class="card panel active">
       <h2>🗺️ AI 实战学院 · 动态全景总图（当前学习计划）</h2>
-      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 23 课 · 虚线=待开预告 3 课），后续随学随亮。</div>
+      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 24 课 · 虚线=待开预告 2 课），后续随学随亮。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button type="button" class="btn primary pano-pick" data-idx="0">①沟通</button>
@@ -436,7 +436,7 @@
       </div>
       <div class="stage-box"><canvas id="c-pano" style="cursor:pointer;"></canvas></div>
       <div class="legend">
-        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>23 课</strong> · 待开预告 <strong>3 课</strong></span>
+        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>24 课</strong> · 待开预告 <strong>2 课</strong></span>
         <button id="pano-reset" class="link-btn">↻ 回到阶段1</button>
       </div>
     </div>
@@ -444,19 +444,19 @@
     <!-- TAB 1: 71 FLASHCARDS -->
     <div id="panel-l5" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <h2 style="margin:0">⚡ 71 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 19 条「大白话+行话双杀」口令 →</button>
+        <h2 style="margin:0">⚡ 74 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 20 条「大白话+行话双杀」口令 →</button>
       </div>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 23 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 24 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 19 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 20 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！19 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！20 个高频场景一键复制口令（已嵌专业词）</h3>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -899,6 +899,28 @@
       </div>
     </div>
 
+    <div id="panel-l24" class="card panel">
+      <h2>🟠 阶段 3 · AI 改错越改越错、狂烧额度怎么办？（v2.2 三振熔断器 + 干净存档回滚）</h2>
+      <div class="sub">同一个报错绝不让 AI 原地硬怼超过 3 次！调滑块设定熔断次数，看熔断拉闸如何秒停死循环、把改烂的文件回滚回干净存档！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group" style="align-items:center;">
+          <button id="l24-bad" class="btn danger">🔥 没装熔断（死循环硬怼）</button>
+          <button id="l24-good" class="btn">🛡️ 开启三振熔断 + 回滚</button>
+          <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--soft);font-size:12px;font-weight:700;">
+            <span>最多试</span>
+            <input id="l24-slider" type="range" min="2" max="5" value="3" style="width:72px;accent-color:var(--primary);cursor:pointer;" />
+            <span id="l24-lim" style="font-family:Consolas,monospace;min-width:26px;text-align:right;">3次</span>
+          </label>
+        </div>
+        <span id="l24-meter" class="meter"></span>
+      </div>
+      <div class="stage-box" style="background:#060a14;"><canvas id="c24"></canvas></div>
+      <div class="legend">
+        <span><strong>Doom Loop</strong>（死循环硬怼） · <strong>Circuit Breaker</strong>（三振熔断器） · <strong>Checkpoint Rollback</strong>（干净存档回滚）</span>
+        <button id="l24-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <!-- Per-Lesson Companion Card: Pro-Term Copy-Paste Prompt right below the active lesson animation -->
     <div id="lesson-companion" class="card" style="display:none;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
@@ -1080,6 +1102,12 @@
         items: [
           { title: '💎 超长文档防漏看口令（Lost in the Middle + Chunking + RAG）', text: '这份资料太长，严防 Lost in the Middle（中间失忆漏看细节）！不要一次性整本硬塞进上下文：请先做 Chunking（按章节/文件切片建简短目录索引），再用脚本检索或 RAG 思路精准捞出与【我的具体问题】最相关的原始片段及页码/行号，最后只基于捞出的原文给我结论！' }
         ]
+      },
+      l24: {
+        tip: '治 AI 改错原地打转狂烧额度的终极止损闸：提前设死 Circuit Breaker（最多连续试 3 次），满次立刻 Checkpoint Rollback 回滚并换思路！',
+        items: [
+          { title: '⚡ 防死循环与自动熔断口令（Circuit Breaker + Checkpoint Rollback）', text: '请为本次修复/改稿加上 Circuit Breaker（三振熔断规则），严防 Doom Loop（死循环硬怼烧额度）：① 动手大改前先保留干净基线；② 同一个报错或卡点最多只许连续尝试 3 次，只要第 3 次仍未通过，立刻强制停机并执行 Checkpoint Rollback（退回干净状态，严禁继续糊补丁）；③ 停机后只给我 3 行摘要：卡在哪 + 为什么前 3 次无效 + 2 个完全不同的新方案让我拍板，或新开干净分身重来！' }
+        ]
       }
     };
 
@@ -1154,7 +1182,8 @@
           { tab: 'l7new', label: '埋雷验真假' },
           { tab: 'l8new', label: '防敷衍+真试跑' },
           { tab: 'l20', label: '⚓ 防AI胡说八道(幻觉)' },
-          { tab: 'l11', label: '🛡️ 安全X光安检' }
+          { tab: 'l11', label: '🛡️ 安全X光安检' },
+          { tab: 'l24', label: '⚡ 防死循环熔断' }
         ]
       },
       s4: {
@@ -1414,7 +1443,10 @@
       { en: 'CLI-First', cn: '脚本/命令行优先（0占用）', desc: '阶段2｜凡是本机命令行或Python脚本能干完的活，绝不盲目堆重型MCP，0案板占用且更快。' },
       { en: 'Lost in the Middle', cn: '中间失忆症（首尾清中间漏）', desc: '阶段1｜超长文档整本硬塞时AI对开头结尾最敏感，夹在正中间的关键细节极易看漏。' },
       { en: 'Chunking', cn: '切片建目录（化整为零）', desc: '阶段1｜把50–500页大部头按章节逻辑切成小块并生成简短目录，方便精准定位。' },
-      { en: 'RAG', cn: '检索增强（先捞关键段再答）', desc: '阶段1｜从海量文件或长文档中只精准吸出最相关的2–3段原文送上案板，又省脑子又防漏看。' }
+      { en: 'RAG', cn: '检索增强（先捞关键段再答）', desc: '阶段1｜从海量文件或长文档中只精准吸出最相关的2–3段原文送上案板，又省脑子又防漏看。' },
+      { en: 'Doom Loop', cn: '死循环硬怼（越改越烂烧额度）', desc: '阶段3｜AI对着同一个报错反复瞎猜打补丁，报错日志越堆越多污染脑子，把额度烧光还把文件改烂。' },
+      { en: 'Circuit Breaker', cn: '三振熔断器（满次自动拉闸）', desc: '阶段3｜给AI定死上限：同一错最多连续试2–3次，一到红线立刻强制停机汇报，绝不原地死磕。' },
+      { en: 'Checkpoint Rollback', cn: '干净存档回滚（撤回烂补丁）', desc: '阶段3｜熔断拉闸后一键把改乱的文件退回动手前的干净快照，换干净脑子或新方案重来。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
@@ -1443,7 +1475,8 @@
       { title: '⚓ 16. 防 AI 一本正经瞎编（Grounding + Citation-First + Permission to Abstain）', text: '回答这个问题必须严防 Hallucination（AI 幻觉）：① 严格执行 Grounding（事实锚定），先读取真实文件或实时检索一手来源，严禁凭记忆背诵；② 采用 Citation-First，每条关键结论必须附原始文件路径/行号或真实网址出处；③ 明确给予 Permission to Abstain：查不到的地方直接写“未查到”，绝不脑补瞎编！' },
       { title: '🔌 17. 让 AI 用 MCP 自动干活不越权（Tool Discovery + Least Privilege + HITL）', text: '这件事不要让我手动复制粘贴！请先做 Tool Discovery 检查当前已连接的 MCP Server（如浏览器/桌面/飞书），直接通过 MCP 帮我读取并整理；同时严格遵守 Least Privilege（最小权限）：只读查询自动完成，涉及删除、覆盖或对外发送前必须触发 HITL 等我拍板！' },
       { title: '✂️ 18. 防 MCP 装太多变笨（CLI-First + 防 Tool Bloat + Lazy Loading）', text: '这件事请遵循 CLI-First 原则并严防 Tool Bloat（工具臃肿）：不要让我额外装一堆重型 MCP！能直接用本机现成 CLI 或本地 Python 脚本解决的直接跑脚本（0 案板占用）；确实必须连外部软件时，只按需调用已启用的 Lazy Tool Loading MCP。' },
-      { title: '💎 19. 超长文档/海量文件防漏细节（Lost in the Middle + Chunking + RAG）', text: '这份资料太长，严防 Lost in the Middle（中间失忆漏看细节）！不要一次性整本硬塞进上下文：请先做 Chunking（按章节/文件切片建简短目录索引），再用脚本检索或 RAG 思路精准捞出与【我的具体问题】最相关的原始片段及页码/行号，最后只基于捞出的原文给我结论！' }
+      { title: '💎 19. 超长文档/海量文件防漏细节（Lost in the Middle + Chunking + RAG）', text: '这份资料太长，严防 Lost in the Middle（中间失忆漏看细节）！不要一次性整本硬塞进上下文：请先做 Chunking（按章节/文件切片建简短目录索引），再用脚本检索或 RAG 思路精准捞出与【我的具体问题】最相关的原始片段及页码/行号，最后只基于捞出的原文给我结论！' },
+      { title: '⚡ 20. 防 AI 死循环越改越错（Doom Loop + Circuit Breaker + Rollback）', text: '请为本次修复/改稿加上 Circuit Breaker（三振熔断规则），严防 Doom Loop（死循环硬怼烧额度）：① 动手大改前先保留干净基线；② 同一个报错或卡点最多只许连续尝试 3 次，只要第 3 次仍未通过，立刻强制停机并执行 Checkpoint Rollback（退回干净状态，严禁继续糊补丁）；③ 停机后只给我 3 行摘要：卡在哪 + 为什么前 3 次无效 + 2 个完全不同的新方案让我拍板，或新开干净分身重来！' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -2501,7 +2534,7 @@
     const PANO_DATA = [
       { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会提问、日常说话不绕弯、长文档不爆案板也不漏中间细节', done: ['🚀 新领域2招', '💬 3句话沟通', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
       { key: 's2', x: 174, y: 92, col: '#38bdf8', short: '② 工具', title: '🔵 阶段 2 · 治偷懒与造工具', mission: '精准活交给小脚本、大小模型分层省钱、MCP 按需插拔瘦身不塞爆', done: ['🧠 大脑vs机器', '🔍 现成扫码枪', '👔 老板治懒', '🎯 Skill封面', '💰 模型分级', '🔌 MCP插头', '✂️ 治MCP臃肿'], todo: ['⏳ 格式模具(按需)'] },
-      { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉与越权红线', done: ['💣 埋雷验真', '🧪 防敷衍试跑', '⚓ 防AI瞎编', '🛡️ X光安检'], todo: ['⏳ 防死循环熔断'] },
+      { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['💣 埋雷验真', '🧪 防敷衍试跑', '⚓ 防AI瞎编', '🛡️ X光安检', '⚡ 防死循环熔断'], todo: [] },
       { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗口记住铁律不健忘，同时严控规则行数、不同项目隔离不串台', done: ['📓 错题本+闸机', '🧹 零囤积隔离'], todo: ['⏳ 跨端记忆同步'] },
       { key: 's5', x: 492, y: 92, col: '#f43f5e', short: '⑤ 团队', title: '🔴 阶段 5 · 多 AI 协作与架构', mission: '从单兵进阶多 AI 团队——微内核热插拔、主动敲门唤醒、优雅退场', done: ['🔌 主板微内核', '📡 主动敲门', '🚦 防积压高速', '🏢 动态入驻封存'], todo: [] }
     ];
@@ -2593,6 +2626,118 @@
     }
     renderCompanion('pano');
 
+    // ================= LESSON 24 (v2.2 LIVE 60FPS PHYSICS): DOOM LOOP vs CIRCUIT BREAKER + ROLLBACK =================
+    let l24On = false, l24Tick = 0, l24Ang = Math.PI, l24Tries = 0, l24Quota = 12, l24Tripped = false, l24Hold = 0, l24Shake = 0;
+    const c24 = document.getElementById('c24'), l24Meter = document.getElementById('l24-meter'), l24Bad = document.getElementById('l24-bad'), l24Good = document.getElementById('l24-good'), l24Slider = document.getElementById('l24-slider'), l24Lim = document.getElementById('l24-lim');
+    const l24Sparks = [], l24Waste = [];
+    function spawnL24(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 0.8 + Math.random() * 2.4; l24Sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col, sz: 1.6 + Math.random() * 2.1 }); } }
+    function resetL24() { l24Ang = Math.PI; l24Tries = 0; l24Quota = 12; l24Tripped = false; l24Hold = 0; l24Waste.length = 0; }
+    function drawL24() {
+      const f = fitCanvas(c24); if (!f) return;
+      const { ctx, W, H } = f;
+      l24Tick++;
+      const limit = Number(l24Slider ? l24Slider.value : 3);
+      if (l24Lim) l24Lim.textContent = limit + '次';
+
+      const loopCX = 192, loopCY = 166, rx = 112, ry = 62;
+      if (!l24Tripped) {
+        const prev = l24Ang; l24Ang += l24On ? 0.082 : 0.095;
+        if (Math.floor(l24Ang / (Math.PI * 2)) > Math.floor(prev / (Math.PI * 2))) {
+          l24Tries++; l24Shake = 6;
+          spawnL24(loopCX + rx, loopCY, '#f43f5e', 14);
+          if (!l24On) {
+            l24Quota = Math.min(99, l24Quota + 11);
+            if (l24Waste.length < 12) l24Waste.push({ x: loopCX + rx - 18, y: loopCY + 10, tx: 356 + (l24Waste.length % 4) * 44, ty: 222 - Math.floor(l24Waste.length / 4) * 26, label: `报错#${l24Tries}` });
+            if (l24Tries >= 14) resetL24();
+          } else {
+            l24Quota = Math.min(26, l24Quota + 4);
+            if (l24Tries >= limit) { l24Tripped = true; l24Hold = 0; spawnL24(280, 120, '#34d399', 24); }
+          }
+        }
+      } else { l24Hold++; if (l24Hold > 175) resetL24(); }
+      if (l24Shake > 0) l24Shake *= 0.82;
+
+      const bg = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 340);
+      bg.addColorStop(0, l24Tripped ? '#082c36' : (!l24On && l24Tries >= 3 ? '#2c0f22' : '#12213a')); bg.addColorStop(1, '#060a14');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      const gOff = (l24Tick * 0.35) % 28;
+      ctx.strokeStyle = 'rgba(148,163,184,0.055)'; ctx.lineWidth = 1;
+      for (let x = -28 + gOff; x < W + 28; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      ctx.fillStyle = l24Tripped ? '#6ee7b7' : (!l24On ? '#fda4af' : '#7dd3fc'); ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l24Tripped ? `⚡ 啪！第 ${limit} 次撞墙立刻熔断拉闸 → 回滚干净存档 + 换思路汇报！` : (!l24On ? '🔥 死循环现场（Doom Loop）：AI 对着同一报错反复硬撞，狂烧额度！' : `🛡️ 熔断器监控中（上限 ${limit} 次）：超次立刻强制停机止损！`), W / 2, 24);
+
+      ctx.save();
+      if (l24Shake > 0.3) ctx.translate((Math.random() - 0.5) * l24Shake, (Math.random() - 0.5) * l24Shake);
+      ctx.strokeStyle = l24Tripped ? 'rgba(52,211,153,0.22)' : 'rgba(244,63,94,0.38)'; ctx.lineWidth = 3.5; ctx.setLineDash([8, 6]); ctx.lineDashOffset = l24Tripped ? 0 : -l24Tick * 2.2;
+      ctx.beginPath(); ctx.ellipse(loopCX, loopCY, rx, ry, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+
+      const cpX = loopCX - rx, cpY = loopCY, wallX = loopCX + rx, wallY = loopCY;
+      ctx.save(); ctx.shadowColor = '#34d399'; ctx.shadowBlur = l24Tripped ? 18 : 8; ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.2;
+      rr(ctx, cpX - 38, cpY - 24, 76, 48, 12); ctx.fill(); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText('💾 干净存档', cpX, cpY - 4);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '9px sans-serif'; ctx.fillText(l24Tripped ? '已安全回滚✓' : '修改前快照', cpX, cpY + 12);
+
+      ctx.save(); ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = l24Tripped ? 4 : 16; ctx.fillStyle = l24Tripped ? 'rgba(71,85,105,0.4)' : 'rgba(244,63,94,0.28)'; ctx.strokeStyle = l24Tripped ? '#64748b' : '#f43f5e'; ctx.lineWidth = 2.2;
+      rr(ctx, wallX - 22, wallY - 38, 44, 76, 10); ctx.fill(); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = l24Tripped ? '#94a3b8' : '#fda4af'; ctx.font = 'bold 10px sans-serif'; ctx.fillText('🧱报错墙', wallX, wallY - 6);
+      ctx.font = 'bold 9.5px monospace'; ctx.fillText(`撞×${l24Tries}`, wallX, wallY + 12);
+
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = l24Tripped ? '#34d399' : (l24On ? '#fbbf24' : '#475569'); ctx.lineWidth = 2;
+      rr(ctx, loopCX - 52, loopCY - 22, 104, 44, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = l24Tripped ? '#6ee7b7' : (l24On ? '#fde68a' : '#94a3b8'); ctx.font = 'bold 10.5px sans-serif';
+      ctx.fillText(l24Tripped ? '⚡ 已拉闸熔断!' : (l24On ? `🛡️ 阈值 ${l24Tries}/${limit}` : '❌ 无熔断保护'), loopCX, loopCY - 3);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '9px sans-serif'; ctx.fillText(l24Tripped ? '禁止再盲猜硬怼' : (l24On ? '满次立刻止损' : '撞到额度归零'), loopCX, loopCY + 13);
+
+      if (!l24Tripped) {
+        const ox = loopCX + Math.cos(l24Ang) * rx, oy = loopCY + Math.sin(l24Ang) * ry, oc = !l24On && l24Tries >= 3 ? '#f43f5e' : '#38bdf8';
+        ctx.save(); ctx.shadowColor = oc; ctx.shadowBlur = 14; ctx.fillStyle = oc; ctx.beginPath(); ctx.arc(ox, oy, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(!l24On && l24Tries >= 3 ? '😵' : '🤖', ox, oy + 4); ctx.restore();
+      } else {
+        const p = Math.min(1, l24Hold / 38), rxPos = wallX + (cpX - wallX) * p;
+        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.setLineDash([5, 4]); ctx.lineDashOffset = l24Tick * 2;
+        ctx.beginPath(); ctx.moveTo(wallX - 22, loopCY - 46); ctx.quadraticCurveTo(loopCX, 54, cpX, cpY - 26); ctx.stroke(); ctx.setLineDash([]);
+        ctx.save(); ctx.shadowColor = '#34d399'; ctx.shadowBlur = 14; ctx.fillStyle = '#6ee7b7'; ctx.beginPath(); ctx.arc(rxPos, loopCY - 46 - Math.sin(p * Math.PI) * 32, 6, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.strokeStyle = l24Tripped ? '#34d399' : (!l24On && l24Tries >= 2 ? '#f43f5e' : '#334155'); ctx.lineWidth = 1.8;
+      rr(ctx, 344, 62, 200, 198, 12); ctx.fill(); ctx.stroke();
+      if (!l24On) {
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('💸 额度燃烧 & 污染池', 444, 84);
+        ctx.fillStyle = '#1e293b'; rr(ctx, 356, 94, 176, 16, 8); ctx.fill();
+        ctx.fillStyle = l24Quota > 50 ? '#f43f5e' : '#f59e0b'; rr(ctx, 356, 94, Math.max(12, 176 * (l24Quota / 100)), 16, 8); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px monospace'; ctx.fillText(`已烧额度 ${l24Quota}%`, 444, 106);
+        l24Waste.forEach(b => {
+          b.x += (b.tx - b.x) * 0.14; b.y += (b.ty - b.y) * 0.14;
+          ctx.fillStyle = 'rgba(244,63,94,0.34)'; ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 1; rr(ctx, b.x, b.y, 40, 21, 5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#ffe4e6'; ctx.font = 'bold 8px monospace'; ctx.fillText(b.label, b.x + 20, b.y + 14);
+        });
+      } else {
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(l24Tripped ? '✅ 止损成功 · 清晰上报' : '🛡️ 额度保护盾运行中', 444, 84);
+        ctx.fillStyle = '#1e293b'; rr(ctx, 356, 94, 176, 16, 8); ctx.fill();
+        ctx.fillStyle = '#10b981'; rr(ctx, 356, 94, Math.max(14, 176 * (l24Quota / 100)), 16, 8); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px monospace'; ctx.fillText(`仅耗额度 ${l24Quota}%`, 444, 106);
+        const steps = [`① 撞墙 ${limit} 次自动拉闸`, '② 烂改文件回滚干净存档', '③ 换新分身或给2方案拍板'];
+        steps.forEach((st, idx) => {
+          const sy = 128 + idx * 38;
+          ctx.fillStyle = l24Tripped ? 'rgba(16,185,129,0.18)' : 'rgba(30,41,59,0.75)'; ctx.strokeStyle = l24Tripped ? '#34d399' : '#475569'; ctx.lineWidth = 1.2;
+          rr(ctx, 356, sy, 176, 28, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = l24Tripped ? '#a7f3d0' : '#94a3b8'; ctx.font = 'bold 9.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(st, 364, sy + 18); ctx.textAlign = 'center';
+        });
+      }
+
+      for (let i = l24Sparks.length - 1; i >= 0; i--) { const s = l24Sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.038; if (s.life <= 0) { l24Sparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+      ctx.fillStyle = l24Tripped ? '#6ee7b7' : (!l24On ? '#fda4af' : '#7dd3fc'); ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(!l24On ? '💥 同一错硬怼只会越改越烂！切到「三振熔断」看第 3 次如何自动止损！' : '⚡ 铁律：同一错绝不硬怼超 3 次！熔断停机 + 回滚干净存档 + 换干净分身！', W / 2, H - 14);
+      l24Meter.textContent = !l24On ? `已撞×${l24Tries} · 烧${l24Quota}%` : (l24Tripped ? `已熔断 · 仅耗${l24Quota}%` : `监控 ${l24Tries}/${limit}`); l24Meter.style.color = !l24On ? '#ef4444' : '#10b981';
+    }
+    l24Bad.onclick = () => { l24On = false; l24Bad.className = 'btn danger'; l24Good.className = 'btn'; resetL24(); spawnL24(280, 165, '#fb7185', 18); };
+    l24Good.onclick = () => { l24On = true; l24Good.className = 'btn primary'; l24Bad.className = 'btn'; resetL24(); spawnL24(280, 165, '#34d399', 18); };
+    if (l24Slider) l24Slider.oninput = () => { if (l24On) resetL24(); };
+    document.getElementById('l24-replay').onclick = () => resetL24();
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -2612,7 +2757,7 @@
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
       if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
-      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23();
+      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24();
       requestAnimationFrame(loop);
     }
     loop();

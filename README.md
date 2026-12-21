@@ -8,7 +8,7 @@
 - 👉 **🏛️ 个人跨领域学习大厅（总入口）**：https://justin-hg.github.io/ai-skill-course/
 - 👉 **🤖 AI 协作与工具工程学院（独立大页 · 开篇全景总图 + 5 阶段 + 24 套动画 + 74 闪卡 + 20 口令）**：https://justin-hg.github.io/ai-skill-course/ai-agent/
 - 👉 **🐙 开源宝库与 GitHub 实战学院（独立大页 · 5 套动静分治课 + 14 闪卡 + 7 口令）**：https://justin-hg.github.io/ai-skill-course/github-guide/
-- 👉 **🎬 动漫与视听制作学院（独立大页 · 开篇全景总图 + 4 大 v2.1 实验室 + 18 闪卡 + 5 口令）**：https://justin-hg.github.io/ai-skill-course/anime/
+- 👉 **🎬 动漫与视听制作学院（独立大页 · 4 阶段 + 12 节聚焦微课 + 18 闪卡 + 12 口令）**：https://justin-hg.github.io/ai-skill-course/anime/
 
 ---
 
@@ -69,7 +69,7 @@
 - [05 · 单平台 vs 跨平台 vs 命令行：为啥有的库连 .exe 都没有？](./02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/05_单平台vs跨平台vs命令行_为啥有的库连exe都没有.md)
 
 ### 🎬 专项赛道（跨领域扩展区）
-- [动漫与视听制作学院（开篇全景总图 + 4 大 v2.1 实验室 ↔ 18 闪卡 + 5 口令）](https://justin-hg.github.io/ai-skill-course/anime/) · [扩展区说明](./02_课程讲义_按用途阶段/06_专项赛道_扩展区/README.md)
+- [动漫与视听制作学院（4 大阶段 × 12 节聚焦物理微课 ↔ 18 闪卡 + 12 口令）](https://justin-hg.github.io/ai-skill-course/anime/) · [扩展区说明](./02_课程讲义_按用途阶段/06_专项赛道_扩展区/README.md)
 
 ---
 
@@ -81,7 +81,7 @@
 | `index.html` | 🏛️ 个人学习大厅（总入口，各领域卡片物理分离且按关联度与重要度动态排序） |
 | [`ai-agent/`](./ai-agent/) | 🤖 AI 协作与工具工程学院（独立大页：5 大阶段 + 22 套同屏动画 + 每课口令） |
 | [`github-guide/`](./github-guide/) | 🐙 开源宝库与 GitHub 实战学院（独立大页：动态全景总图开篇 + 5 套交互课 + 14 闪卡 + 7 口令） |
-| [`anime/`](./anime/) | 🎬 动漫与视听制作学院（独立大页：3 大阶段 + 开篇全景总图 + 4 大 v2.1 实验室 + 18 闪卡 + 5 口令） |
+| [`anime/`](./anime/) | 🎬 动漫与视听制作学院（独立大页：4 大阶段 × 12 节聚焦物理微课 + 18 闪卡 + 12 专场口令） |
 | [`01_速查与口令/`](./01_速查与口令/) | ⚡ 专业词速查表 + 18 大行话激活口令手册 + 2026 标准选型 |
 | [`02_课程讲义_按用途阶段/`](./02_课程讲义_按用途阶段/) | 🎓 按 5 大阶段归档的文字讲义与新赛道扩展区 |
 | [`03_2026标准与工具包/`](./03_2026标准与工具包/) | 🧰 DazhuangSkill-Creator、Anthropic 官方 Skills 范例库、AgentSkills 开放标准 |
