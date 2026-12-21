@@ -1340,8 +1340,8 @@
 
       const lics = [
         { name: 'MIT 协议', tag: '🟢 最宽松', short: '几乎随便用', selfUse: '✅ 个人/公司日常使用：100% 免费', modUse: '✅ 拿代码二次开发卖钱：允许（留个原作者署名即可）', tip: '看到 MIT 闭眼放心用，没有任何隐藏商业陷阱！' },
-        { name: 'Apache 2.0', tag: '🟢 大厂最爱', short: '免费 + 防专利碰瓷', selfUse: '✅ 个人/公司日常使用：100% 免费', modUse: '✅ 商用改代码：允许，还额外赠送“专利保护盾”', tip: '大厂开源标配（如安卓、众多 AI 工具），极度靠谱安全！' },
-        { name: 'GPL / AGPL', tag: '🟡 互惠开源', short: '自用免费 · 改了要共享', selfUse: '✅ 个人下载当软件用：100% 免费（如 OpenChatCut）', modUse: '⚠️ 若拿源码魔改并上线卖服务：必须把你改的代码也开源', tip: '普通人只下载软件自己用，完全免费无风险；程序员拿去套壳卖钱才受限。' }
+        { name: 'Apache 2.0', tag: '🟢 大厂最爱', short: '免费带专利盾', selfUse: '✅ 个人/公司日常使用：100% 免费', modUse: '✅ 商用改代码：允许，还额外赠送“专利保护盾”', tip: '大厂开源标配（如安卓、众多 AI 工具），极度靠谱安全！' },
+        { name: 'GPL / AGPL', tag: '🟡 互惠开源', short: '自用免费/改须共享', selfUse: '✅ 个人下载当软件用：100% 免费（如 OpenChatCut）', modUse: '⚠️ 若拿源码魔改并上线卖服务：必须把你改的代码也开源', tip: '普通人只下载软件自己用，完全免费无风险；程序员拿去套壳卖钱才受限。' }
       ];
 
       ctx2.fillStyle = C.muted; ctx2.font = 'bold 11.5px sans-serif';
@@ -1355,9 +1355,9 @@
         ctx2.fillStyle = on ? C.blueBg : C.soft; ctx2.fill();
         ctx2.strokeStyle = on ? C.blue : C.border; ctx2.lineWidth = on ? 2 : 1.2; ctx2.stroke();
         ctx2.fillStyle = on ? C.blue : C.fg; ctx2.font = 'bold 13px sans-serif';
-        ctx2.fillText(l.name, x + 12, y + 24);
-        ctx2.fillStyle = C.muted; ctx2.font = '11px sans-serif';
-        ctx2.fillText(l.tag + ' · ' + l.short, x + 12, y + 46);
+        ctx2.fillText(l.name, x + 10, y + 24);
+        ctx2.fillStyle = C.muted; ctx2.font = '10.5px sans-serif';
+        ctx2.fillText(l.tag + ' · ' + l.short, x + 10, y + 46);
         addHit2(x, y, cw, h, () => { activeLic2 = i; draw2(); });
       });
 
