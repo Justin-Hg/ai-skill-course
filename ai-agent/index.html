@@ -834,16 +834,21 @@
     </div>
 
     <div id="panel-l22" class="card panel">
-      <h2>🔵 阶段 2 · MCP 装太多会变笨？（治 Tool Bloat 与 CLI 优先）</h2>
-      <div class="sub">没装 MCP 别硬装！优先走 0 占用的脚本/CLI，真刚需只留 1–3 个并开懒加载，案板保持 95% 满血！</div>
+      <h2>🔵 阶段 2 · MCP 装太多会变笨？（v2.0 电影物理场景 · 治 Tool Bloat）</h2>
+      <div class="sub">拖一下滑块看沉重 MCP 箱子如何砸爆案板、弹回任务光球；点一下「开懒加载」看所有箱子缩成微芯片吸上货架！</div>
       <div class="ctrl-bar">
-        <div class="btn-group">
-          <button id="l22-bad" class="btn danger">🤯 乱装 10 个常驻 MCP（工具塞爆）</button>
-          <button id="l22-good" class="btn">✂️ CLI 优先 + 懒加载（清爽省脑）</button>
+        <div class="btn-group" style="align-items:center;">
+          <button id="l22-bad" class="btn danger">🔥 常驻全加载（砸爆案板）</button>
+          <button id="l22-good" class="btn">✨ 开启懒加载 + CLI优先</button>
+          <label style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:var(--soft);font-size:12px;font-weight:700;">
+            <span>MCP数</span>
+            <input id="l22-slider" type="range" min="1" max="10" value="8" style="width:76px;accent-color:var(--primary);cursor:pointer;" />
+            <span id="l22-cnt" style="font-family:Consolas,monospace;min-width:16px;text-align:right;">8</span>
+          </label>
         </div>
         <span id="l22-meter" class="meter"></span>
       </div>
-      <div class="stage-box"><canvas id="c22"></canvas></div>
+      <div class="stage-box" style="background:#080d1a;"><canvas id="c22"></canvas></div>
       <div class="legend">
         <span><strong>Tool Bloat</strong>（工具臃肿） · <strong>Lazy Tool Loading</strong>（工具懒加载） · <strong>CLI-First</strong>（脚本优先）</span>
         <button id="l22-replay" class="link-btn">↻ 重播</button>
@@ -2213,49 +2218,81 @@
     l21Good.onclick = () => { l21Mode = 'good'; l21t = 0; l21Good.className = 'btn primary'; l21Bad.className = 'btn'; };
     document.getElementById('l21-replay').onclick = () => { l21t = 0; };
 
-    // ================= LESSON 22: ANTI TOOL BLOAT & CLI-FIRST =================
-    let l22Mode = 'bad', l22t = 0;
-    const c22 = document.getElementById('c22'), l22Meter = document.getElementById('l22-meter'), l22Bad = document.getElementById('l22-bad'), l22Good = document.getElementById('l22-good');
+    // ================= LESSON 22 (v2.0 CINEMATIC LIVING PHYSICS): ANTI TOOL BLOAT =================
+    let l22Lazy = false, l22Tick = 0;
+    const c22 = document.getElementById('c22'), l22Meter = document.getElementById('l22-meter'), l22Bad = document.getElementById('l22-bad'), l22Good = document.getElementById('l22-good'), l22Slider = document.getElementById('l22-slider'), l22Cnt = document.getElementById('l22-cnt');
+    const l22Names = ['日历', '邮件', '设计', '表格', '数据库', '天气', '笔记', '工单', 'CRM', '审批'];
+    const l22Cols = ['#f43f5e', '#fb923c', '#f59e0b', '#a855f7', '#ec4899', '#ef4444', '#f97316', '#e11d48', '#d946ef', '#fb7185'];
+    const l22Crates = l22Names.map((name, i) => ({ name, col: l22Cols[i], x: 180 + (i % 5) * 44, y: -25 - i * 16, w: 40, h: 32, rot: 0 }));
+    const l22Orbs = Array.from({ length: 4 }, (_, i) => ({ x: 76 - i * 120, y: 210, bounced: false, alpha: 1 }));
+    const l22Bursts = [];
+    function spawnL22Burst(x, y, col, n) {
+      for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 0.8 + Math.random() * 2.3; l22Bursts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col, sz: 1.8 + Math.random() * 2 }); }
+    }
     function drawL22() {
       const f = fitCanvas(c22); if (!f) return;
       const { ctx, W, H } = f;
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      if (l22Mode === 'bad') {
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('Tool Bloat（工具臃肿）：还没开始聊天，200+ 工具说明书先把案板吃掉一半！', W / 2, 24);
-        const bx = 22, bw = 516, by = 46, bh = 220;
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.2; rr(ctx, bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('新对话刚点开（AI 案板 Context Window）', W / 2, by + 26);
-        ['日历MCP(22按钮)', '邮件MCP(35按钮)', '设计MCP(40按钮)', '表格MCP(28按钮)', '数据库MCP(30按钮)', '天气MCP(12按钮)', '笔记MCP(26按钮)', '工单MCP(34按钮)'].forEach((m, i) => {
-          const p = ease((l22t - i * 0.08) / 0.25); if (p <= 0.01) return;
-          const col = i % 2, row = Math.floor(i / 2), cx = bx + 16 + col * 246, cy = by + 40 + row * 35;
-          ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = row >= 2 ? '#ef4444' : '#f59e0b'; rr(ctx, cx, cy, 236, 27, 6); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('🔌 ' + m, cx + 118, cy + 18); ctx.restore();
-        });
-        if (l22t > 0.68) { ctx.fillStyle = '#fef2f2'; ctx.strokeStyle = '#ef4444'; rr(ctx, bx + 20, by + 180, bw - 40, 30, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('😵 227 个按钮说明书糊满脸 → AI 选错工具、变慢、额度白烧！', W / 2, by + 199); }
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('MCP 比 Skill 更吃案板！绝不能见一个装一个全常驻！', W / 2, H - 14);
-        l22Meter.textContent = '起步占用：48%（还没干活先累垮）'; l22Meter.style.color = '#ef4444';
-      } else {
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('2026 防臃肿 3 招：能用脚本不装 MCP + 只留刚需 + 开启懒加载！', W / 2, 24);
-        [{ x: 14, w: 166, t: '① CLI-First 优先', s: '没装 MCP 照样能干', c: '#10b981', st: 0.0 }, { x: 197, w: 166, t: '② Lazy 懒加载', s: '只留 1–3 个刚需 MCP', c: '#2563eb', st: 0.25 }, { x: 380, w: 166, t: '③ 案板 95% 满血', s: '精准不挑错按钮', c: '#10b981', st: 0.55 }].forEach((col, idx) => {
-          const p = ease((l22t - col.st) / 0.28); ctx.save(); ctx.globalAlpha = Math.max(0.25, p);
-          ctx.fillStyle = '#fff'; ctx.strokeStyle = p > 0.5 ? col.c : '#cbd5e1'; ctx.lineWidth = p > 0.5 ? 2.2 : 1.4; rr(ctx, col.x, 46, col.w, 220, 12); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = col.c; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText(col.t, col.x + col.w / 2, 70);
-          ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText(col.s, col.x + col.w / 2, 88);
-          if (idx === 0) { ['📁 硬盘文件 → Python', '🐙 GitHub → gh CLI', '📊 表格批处理 → 脚本'].forEach((s, si) => { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.2; rr(ctx, col.x + 10, 102 + si * 39, col.w - 20, 30, 6); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText(s, col.x + col.w / 2, 121 + si * 39); }); ctx.fillStyle = '#10b981'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('占案板 0% · 不用装!', col.x + col.w / 2, 244); }
-          else if (idx === 1 && p > 0.1) { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.4; rr(ctx, col.x + 10, 104, col.w - 20, 64, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('💤 平时只挂工具名', col.x + col.w / 2, 130); ctx.fillStyle = '#0f172a'; ctx.font = '11.5px sans-serif'; ctx.fillText('用到才翻开说明书', col.x + col.w / 2, 154); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.4; rr(ctx, col.x + 10, 180, col.w - 20, 56, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('🔌 偶用 MCP 用完就关', col.x + col.w / 2, 204); ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText('按项目开关不常驻', col.x + col.w / 2, 225); }
-          else if (idx === 2 && p > 0.1) { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.8; rr(ctx, col.x + 14, 104, col.w - 28, 104, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#2563eb'; rr(ctx, col.x + 16, 106, col.w - 32, 10, 4); ctx.fill(); ctx.fillStyle = '#10b981'; ctx.font = 'bold 21px sans-serif'; ctx.fillText('95% 全空', col.x + col.w / 2, 160); ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif'; ctx.fillText('又快又准省算力', col.x + col.w / 2, 190); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 绝不挑错工具!', col.x + col.w / 2, 240); }
-          ctx.restore();
-        });
-        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; [[180, 197], [363, 380]].forEach(([x1, x2], ai) => { if (l22t < (ai === 0 ? 0.22 : 0.52)) return; ctx.beginPath(); ctx.moveTo(x1 + 2, 155); ctx.lineTo(x2 - 2, 155); ctx.stroke(); });
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('铁律：没 MCP 优先用脚本/CLI；真要装也只留 1–3 个刚需并开懒加载！', W / 2, H - 14);
-        l22Meter.textContent = '起步占用：5%（95% 满血清爽）'; l22Meter.style.color = '#10b981';
+      l22Tick++;
+      const count = Number(l22Slider ? l22Slider.value : 8);
+      if (l22Cnt) l22Cnt.textContent = count;
+      const jammed = !l22Lazy && count >= 5;
+      const bg = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 350);
+      bg.addColorStop(0, jammed ? '#2c1020' : (l22Lazy ? '#0b2a34' : '#162038')); bg.addColorStop(1, '#070b15');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148,163,184,0.07)'; ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.fillStyle = jammed ? '#fda4af' : '#6ee7b7'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(jammed ? '⚠ Tool Bloat：沉重 MCP 说明书砸满案板，你的真实任务被直接弹回！' : (l22Lazy ? '✨ 懒加载生效：MCP 缩成微芯片吸上货架，任务光球 0 阻力飞过案板！' : '少量 MCP 时通道还算顺畅（试着把滑块拉到 8 看看！）'), W / 2, 22);
+      ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.strokeStyle = l22Lazy ? 'rgba(52,211,153,0.65)' : 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1.4;
+      rr(ctx, 130, 38, 300, 34, 9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = l22Lazy ? '#34d399' : '#64748b'; ctx.font = 'bold 10.5px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(l22Lazy ? '💤 懒加载微芯片货架（仅占 3% 案板）' : '💤 懒加载货架（未开启 · 闲置）', 142, 51);
+      const wbX = 130, wbY = 130, wbW = 300, wbH = 130, shakeX = jammed ? Math.sin(l22Tick * 0.55) * 1.6 : 0;
+      ctx.save(); ctx.translate(shakeX, 0);
+      ctx.fillStyle = 'rgba(15,23,42,0.8)'; ctx.strokeStyle = jammed ? '#f43f5e' : '#34d399'; ctx.lineWidth = 2.2;
+      ctx.shadowColor = jammed ? '#f43f5e' : '#10b981'; ctx.shadowBlur = jammed ? 15 : 11;
+      rr(ctx, wbX, wbY, wbW, wbH, 16); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = jammed ? 'rgba(244,63,94,0.25)' : 'rgba(52,211,153,0.38)'; ctx.lineWidth = 3; ctx.setLineDash([8, 8]); ctx.lineDashOffset = -(l22Tick * (jammed ? 0.3 : 2.2));
+      ctx.beginPath(); ctx.moveTo(wbX + 12, 210); ctx.lineTo(wbX + wbW - 12, 210); ctx.stroke(); ctx.setLineDash([]);
+      const bcx = 280, bcy = 108 + Math.sin(l22Tick * 0.08) * 3;
+      ctx.fillStyle = '#0f172a'; ctx.strokeStyle = jammed ? '#f43f5e' : '#38bdf8'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(bcx, bcy, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = jammed ? 'rgba(244,63,94,0.6)' : 'rgba(56,189,248,0.6)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(bcx, bcy, 27, l22Tick * 0.04, l22Tick * 0.04 + Math.PI * 1.2); ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(jammed ? '😵' : (l22Lazy ? '😎' : '🙂'), bcx, bcy + 6);
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('AI 案板通道（Context Window）', 280, wbY + wbH + 17); ctx.restore();
+      ctx.fillStyle = 'rgba(30,41,59,0.82)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6; rr(ctx, 14, 166, 88, 72, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('💬 你的任务', 58, 196); ctx.fillStyle = '#94a3b8'; ctx.font = '10.5px sans-serif'; ctx.fillText('源源不断进来', 58, 216);
+      ctx.fillStyle = 'rgba(30,41,59,0.82)'; ctx.strokeStyle = jammed ? '#f43f5e' : '#10b981'; ctx.lineWidth = 1.6; rr(ctx, 458, 166, 88, 72, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = jammed ? '#f43f5e' : '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(jammed ? '🐢 卡慢出错' : '⚡ 极速出货', 502, 196); ctx.fillStyle = '#94a3b8'; ctx.font = '10.5px sans-serif'; ctx.fillText(jammed ? '选错工具/掉帧' : '又快又准省钱', 502, 216);
+      for (let i = 0; i < count; i++) {
+        const c = l22Crates[i];
+        const tx = l22Lazy ? 142 + i * 28 : 148 + (i % 5) * 54, ty = l22Lazy ? 55 : 210 - Math.floor(i / 5) * 40, tw = l22Lazy ? 24 : 48, th = l22Lazy ? 13 : 34, tr = l22Lazy ? 0 : ((i % 2 === 0 ? 1 : -1) * 0.05) + Math.sin(l22Tick * 0.06 + i) * (jammed ? 0.03 : 0);
+        c.x += (tx - c.x) * 0.14; c.y += (ty - c.y) * 0.14; c.w += (tw - c.w) * 0.14; c.h += (th - c.h) * 0.14; c.rot += (tr - c.rot) * 0.14;
+        ctx.save(); ctx.translate(c.x + c.w / 2, c.y + c.h / 2); ctx.rotate(c.rot);
+        ctx.fillStyle = l22Lazy ? 'rgba(16,185,129,0.28)' : c.col; ctx.strokeStyle = l22Lazy ? '#34d399' : '#fff'; ctx.lineWidth = l22Lazy ? 1.2 : 1;
+        rr(ctx, -c.w / 2, -c.h / 2, c.w, c.h, l22Lazy ? 3 : 6); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.font = l22Lazy ? 'bold 8px sans-serif' : 'bold 10.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(l22Lazy ? c.name.slice(0, 1) : c.name, 0, 3);
+        if (!l22Lazy && c.h > 26) { ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = '8.5px sans-serif'; ctx.fillText('25按钮', 0, 13); }
+        ctx.restore();
       }
+      if (jammed && l22Tick % 18 === 0) spawnL22Burst(170 + Math.random() * 220, 155 + Math.random() * 60, '#fb7185', 5);
+      l22Orbs.forEach(o => {
+        if (jammed) { if (!o.bounced) { o.x += 2.1; if (o.x >= 122) { o.bounced = true; spawnL22Burst(126, o.y, '#fb7185', 6); } } else { o.x -= 1.3; o.alpha -= 0.03; if (o.alpha <= 0) { o.x = 76; o.bounced = false; o.alpha = 1; } } }
+        else { o.bounced = false; o.alpha = 1; o.x += l22Lazy ? 3.8 : 2.3; if (o.x > 466) { spawnL22Burst(462, o.y, '#34d399', 8); o.x = 76; } }
+        ctx.save(); ctx.globalAlpha = Math.max(0, o.alpha); const oc = o.bounced ? '#f43f5e' : (l22Lazy ? '#34d399' : '#38bdf8');
+        ctx.shadowColor = oc; ctx.shadowBlur = 12; ctx.fillStyle = oc; ctx.beginPath(); ctx.arc(o.x, o.y, 7.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(o.x, o.y, 3, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      });
+      for (let i = l22Bursts.length - 1; i >= 0; i--) { const b = l22Bursts[i]; b.x += b.vx; b.y += b.vy; b.life -= 0.035; if (b.life <= 0) { l22Bursts.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = b.life; ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(b.x, b.y, b.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+      ctx.fillStyle = jammed ? '#fda4af' : '#6ee7b7'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(jammed ? '💥 任务光球被满桌 MCP 大箱子直接弹回——这就是装太多常驻 MCP 变笨的物理真相！' : '⚡ 懒加载把所有大箱子缩成顶部微芯片，任务光球 0 阻塞秒穿案板！', W / 2, H - 10);
+      const pct = l22Lazy ? Math.round(count * 0.8 + 1) : Math.min(88, count * 8);
+      l22Meter.textContent = jammed ? `案板占用：${pct}%（通道堵死）` : `案板占用：${pct}%（极速通畅）`; l22Meter.style.color = jammed ? '#ef4444' : '#10b981';
     }
-    l22Bad.onclick = () => { l22Mode = 'bad'; l22t = 0; l22Bad.className = 'btn danger'; l22Good.className = 'btn'; };
-    l22Good.onclick = () => { l22Mode = 'good'; l22t = 0; l22Good.className = 'btn primary'; l22Bad.className = 'btn'; };
-    document.getElementById('l22-replay').onclick = () => { l22t = 0; };
+    l22Bad.onclick = () => { l22Lazy = false; l22Bad.className = 'btn danger'; l22Good.className = 'btn'; spawnL22Burst(280, 175, '#fb7185', 18); };
+    l22Good.onclick = () => { l22Lazy = true; l22Good.className = 'btn primary'; l22Bad.className = 'btn'; spawnL22Burst(280, 175, '#34d399', 18); };
+    document.getElementById('l22-replay').onclick = () => { l22Crates.forEach((c, i) => { c.y = -25 - i * 16; }); };
 
     function loop() {
       l1Tick++;
@@ -2276,7 +2313,6 @@
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
       if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
-      if (l22t < 1) l22t = Math.min(1, l22t + 0.013);
       drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22();
       requestAnimationFrame(loop);
     }
