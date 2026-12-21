@@ -399,9 +399,10 @@
       <h1>5 大成长阶段 + 71 闪卡 + 19 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
 
-      <!-- Level 1: Tools + 5 Purpose Stages + Special Track -->
+      <!-- Level 1: Panorama Opening + Tools + 5 Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight active" data-stage="flash">⚡ 71张闪卡</button>
+        <button class="stage-btn highlight active" data-stage="pano">🗺️ 全景总图</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 71张闪卡</button>
         <button class="stage-btn highlight" data-stage="prompts">📋 19大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
@@ -419,8 +420,29 @@
       </div>
     </div>
 
+    <!-- TAB 0 (OPENING DEFAULT): DYNAMIC PANORAMA PLAN MAP -->
+    <div id="panel-pano" class="card panel active">
+      <h2>🗺️ AI 实战学院 · 动态全景总图（当前学习计划）</h2>
+      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 23 课 · 虚线=待开预告 3 课），后续随学随亮。</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button type="button" class="btn primary pano-pick" data-idx="0">①沟通</button>
+          <button type="button" class="btn pano-pick" data-idx="1">②工具</button>
+          <button type="button" class="btn pano-pick" data-idx="2">③验真</button>
+          <button type="button" class="btn pano-pick" data-idx="3">④记忆</button>
+          <button type="button" class="btn pano-pick" data-idx="4">⑤团队</button>
+        </div>
+        <button id="pano-jump" type="button" class="copy-btn">🚀 进入「阶段 1」上课 →</button>
+      </div>
+      <div class="stage-box"><canvas id="c-pano" style="cursor:pointer;"></canvas></div>
+      <div class="legend">
+        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>23 课</strong> · 待开预告 <strong>3 课</strong></span>
+        <button id="pano-reset" class="link-btn">↻ 回到阶段1</button>
+      </div>
+    </div>
+
     <!-- TAB 1: 71 FLASHCARDS -->
-    <div id="panel-l5" class="card panel active">
+    <div id="panel-l5" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
         <h2 style="margin:0">⚡ 71 张高频专业词汇速查卡</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 19 条「大白话+行话双杀」口令 →</button>
@@ -907,6 +929,12 @@
   <script>
     // ---------- Tabs + Dynamic Per-Lesson Companion Prompt Card ----------
     const LESSON_PROMPTS = {
+      pano: {
+        tip: '不知道下一节该学啥、或换了新对话怕聊偏？直接把这句发给 AI，让它先对齐你的动态全景计划再开讲：',
+        items: [
+          { title: '🗺️ 开课对齐全局计划口令（Curriculum Map + 动态点亮）', text: '请先对照我个人学院开篇的《动态全景总图》（已点亮节点 + 虚线待开课计划），结合我现在最想解决的实际痛点，推荐下 1 节最值得攻克的内容；讲完后直接按我的教学协议把新课动态点亮进总图里！' }
+        ]
+      },
       l1: {
         tip: '用 Progressive Disclosure（渐进式披露）保住 AI 的 Context Window（案板），别一上来全塞聊天。',
         items: [
@@ -1094,6 +1122,7 @@
 
     // ================= 5-STAGE PURPOSE LEARNING MAP (NO CHAOTIC LESSON NUMBERS) =================
     const STAGES = {
+      pano: { directTab: 'pano' },
       flash: { directTab: 'l5' },
       prompts: { directTab: 'std' },
       s1: {
@@ -2465,6 +2494,104 @@
     l23Good.onclick = () => { l23Smart = true; l23Good.className = 'btn primary'; l23Bad.className = 'btn'; l23Probes.length = 0; spawnL23(280, 165, '#34d399', 18); };
     document.getElementById('l23-replay').onclick = () => { l23LiftY = 0; l23Probes.length = 0; };
 
+    // ================= OPENING LESSON (v2.2): DYNAMIC INTERACTIVE PANORAMA MAP =================
+    const cPano = document.getElementById('c-pano'), panoJump = document.getElementById('pano-jump'), panoBtns = document.querySelectorAll('.pano-pick');
+    let panoIdx = 0, panoTick = 0, panoRingX = 68;
+    const PANO_DATA = [
+      { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会提问、日常说话不绕弯、长文档不爆案板也不漏中间细节', done: ['🚀 新领域2招', '💬 3句话沟通', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
+      { key: 's2', x: 174, y: 92, col: '#38bdf8', short: '② 工具', title: '🔵 阶段 2 · 治偷懒与造工具', mission: '精准活交给小脚本、大小模型分层省钱、MCP 按需插拔瘦身不塞爆', done: ['🧠 大脑vs机器', '🔍 现成扫码枪', '👔 老板治懒', '🎯 Skill封面', '💰 模型分级', '🔌 MCP插头', '✂️ 治MCP臃肿'], todo: ['⏳ 格式模具(按需)'] },
+      { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉与越权红线', done: ['💣 埋雷验真', '🧪 防敷衍试跑', '⚓ 防AI瞎编', '🛡️ X光安检'], todo: ['⏳ 防死循环熔断'] },
+      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗口记住铁律不健忘，同时严控规则行数、不同项目隔离不串台', done: ['📓 错题本+闸机', '🧹 零囤积隔离'], todo: ['⏳ 跨端记忆同步'] },
+      { key: 's5', x: 492, y: 92, col: '#f43f5e', short: '⑤ 团队', title: '🔴 阶段 5 · 多 AI 协作与架构', mission: '从单兵进阶多 AI 团队——微内核热插拔、主动敲门唤醒、优雅退场', done: ['🔌 主板微内核', '📡 主动敲门', '🚦 防积压高速', '🏢 动态入驻封存'], todo: [] }
+    ];
+    const panoPulses = Array.from({ length: 6 }, (_, i) => ({ seg: i % 4, t: (i * 0.17) % 1 }));
+    const panoSparks = [];
+    function spawnPano(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 0.7 + Math.random() * 2.1; panoSparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col, sz: 1.6 + Math.random() * 2 }); } }
+    function setPano(idx) {
+      panoIdx = idx;
+      const st = PANO_DATA[idx];
+      spawnPano(st.x, st.y, st.col, 14);
+      panoBtns.forEach((b, i) => { b.className = i === idx ? 'btn primary pano-pick' : 'btn pano-pick'; });
+      if (panoJump) panoJump.textContent = `🚀 进入「阶段 ${idx + 1}」上课 →`;
+    }
+    panoBtns.forEach(b => b.addEventListener('click', () => setPano(Number(b.dataset.idx))));
+    if (panoJump) panoJump.onclick = () => selectStage(PANO_DATA[panoIdx].key);
+    document.getElementById('pano-reset').onclick = () => setPano(0);
+    cPano.addEventListener('click', (e) => {
+      const r = cPano.getBoundingClientRect();
+      const lx = ((e.clientX - r.left) / r.width) * LW, ly = ((e.clientY - r.top) / r.height) * LH;
+      PANO_DATA.forEach((st, idx) => { if (Math.hypot(lx - st.x, ly - st.y) <= 34) setPano(idx); });
+    });
+    function drawPano() {
+      const f = fitCanvas(cPano); if (!f) return;
+      const { ctx, W, H } = f;
+      panoTick++;
+      const cur = PANO_DATA[panoIdx];
+      panoRingX += (cur.x - panoRingX) * 0.16;
+
+      const bg = ctx.createRadialGradient(panoRingX, 100, 20, W / 2, H / 2, 360);
+      bg.addColorStop(0, '#10223b'); bg.addColorStop(1, '#060a14');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      const gOff = (panoTick * 0.25) % 28;
+      ctx.strokeStyle = 'rgba(148,163,184,0.055)'; ctx.lineWidth = 1;
+      for (let x = -28 + gOff; x < W + 28; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('🗺️ AI 实战学院 · 动态学习全景总图（实心=已点亮 · 虚线=待开计划）', W / 2, 24);
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(PANO_DATA[0].x, 92); ctx.lineTo(PANO_DATA[4].x, 92); ctx.stroke();
+
+      panoPulses.forEach(p => {
+        p.t += 0.013; if (p.t >= 1) { p.t = 0; p.seg = (p.seg + 1) % 4; }
+        const a = PANO_DATA[p.seg], b = PANO_DATA[p.seg + 1], px = a.x + (b.x - a.x) * p.t;
+        ctx.save(); ctx.shadowColor = b.col; ctx.shadowBlur = 10; ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath(); ctx.arc(px, 92, 3.6, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      });
+
+      ctx.strokeStyle = cur.col; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.lineDashOffset = -panoTick * 1.2;
+      ctx.beginPath(); ctx.moveTo(panoRingX, 120); ctx.lineTo(panoRingX, 152); ctx.stroke(); ctx.setLineDash([]);
+
+      PANO_DATA.forEach((st, idx) => {
+        const isAct = idx === panoIdx, ny = st.y + Math.sin(panoTick * 0.07 + idx * 1.1) * 2.2;
+        if (isAct) {
+          ctx.save(); ctx.translate(st.x, ny); ctx.rotate(panoTick * 0.045); ctx.strokeStyle = st.col; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 1.35); ctx.stroke(); ctx.restore();
+        }
+        ctx.save(); ctx.shadowColor = st.col; ctx.shadowBlur = isAct ? 18 : 7; ctx.fillStyle = isAct ? '#0f172a' : '#0b1222'; ctx.strokeStyle = st.col; ctx.lineWidth = isAct ? 2.6 : 1.6;
+        ctx.beginPath(); ctx.arc(st.x, ny, isAct ? 24 : 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = '#f8fafc'; ctx.font = isAct ? 'bold 10.5px sans-serif' : 'bold 9.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(st.short, st.x, ny + 1);
+        ctx.fillStyle = st.col; ctx.font = 'bold 8.5px monospace';
+        ctx.fillText(st.todo.length ? `${st.done.length}课+${st.todo.length}待` : `${st.done.length}课全亮`, st.x, ny + 13);
+      });
+
+      ctx.save(); ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.strokeStyle = cur.col; ctx.lineWidth = 1.6; ctx.shadowColor = cur.col; ctx.shadowBlur = 10;
+      rr(ctx, 18, 152, W - 36, 152, 12); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(cur.title, 32, 175);
+      ctx.fillStyle = cur.col; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'right';
+      ctx.fillText(cur.todo.length ? `已亮 ${cur.done.length} 课 · 待开 ${cur.todo.length} 课` : `${cur.done.length}/${cur.done.length} 全部点亮 ✓`, W - 32, 175);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(cur.mission, 32, 195);
+
+      const allChips = [...cur.done.map(t => ({ t, todo: false })), ...cur.todo.map(t => ({ t, todo: true }))];
+      let cx = 32, cy = 210; ctx.font = 'bold 10px sans-serif';
+      allChips.forEach(ch => {
+        const tw = ctx.measureText(ch.t).width + 16;
+        if (cx + tw > W - 30) { cx = 32; cy += 30; }
+        ctx.save();
+        if (ch.todo) { ctx.fillStyle = 'rgba(245,158,11,0.12)'; ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]); }
+        else { ctx.fillStyle = 'rgba(30,41,59,0.92)'; ctx.strokeStyle = cur.col; ctx.lineWidth = 1.2; }
+        rr(ctx, cx, cy, tw, 23, 999); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = ch.todo ? '#fde68a' : '#f1f5f9'; ctx.textAlign = 'left'; ctx.fillText(ch.t, cx + 8, cy + 15); ctx.restore();
+        cx += tw + 6;
+      });
+      ctx.restore();
+
+      for (let i = panoSparks.length - 1; i >= 0; i--) { const s = panoSparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.04; if (s.life <= 0) { panoSparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+    }
+    renderCompanion('pano');
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -2484,7 +2611,7 @@
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
       if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
-      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23();
+      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23();
       requestAnimationFrame(loop);
     }
     loop();
