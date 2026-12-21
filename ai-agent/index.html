@@ -396,14 +396,14 @@
   <div class="wrap">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
-      <h1>5 大成长阶段 + 79 闪卡 + 22 行话口令</h1>
+      <h1>5 大成长阶段 + 81 闪卡 + 23 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
 
       <!-- Level 1: Panorama Opening + Tools + 5 Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
         <button class="stage-btn highlight active" data-stage="pano">🗺️ 全景总图</button>
-        <button class="stage-btn highlight" data-stage="flash">⚡ 79张闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 22大行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 81张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 23大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
@@ -423,7 +423,7 @@
     <!-- TAB 0 (OPENING DEFAULT): DYNAMIC PANORAMA PLAN MAP -->
     <div id="panel-pano" class="card panel active">
       <h2>🗺️ AI 实战学院 · 动态全景总图（当前学习计划）</h2>
-      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 26 课 · 虚线=待开预告 2 课），后续随学随亮。</div>
+      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（实心=已点亮 27 课 · 虚线=待开预告 1 课），后续随学随亮。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button type="button" class="btn primary pano-pick" data-idx="0">①沟通</button>
@@ -436,7 +436,7 @@
       </div>
       <div class="stage-box"><canvas id="c-pano" style="cursor:pointer;"></canvas></div>
       <div class="legend">
-        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>26 课</strong> · 待开预告 <strong>2 课</strong></span>
+        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>27 课</strong> · 待开预告 <strong>1 课</strong></span>
         <button id="pano-reset" class="link-btn">↻ 回到阶段1</button>
       </div>
     </div>
@@ -444,19 +444,19 @@
     <!-- TAB 1: 71 FLASHCARDS -->
     <div id="panel-l5" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <h2 style="margin:0">⚡ 79 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 22 条「大白话+行话双杀」口令 →</button>
+        <h2 style="margin:0">⚡ 81 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 23 条「大白话+行话双杀」口令 →</button>
       </div>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 26 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 27 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 22 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 23 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！22 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！23 个高频场景一键复制口令（已嵌专业词）</h3>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -965,6 +965,26 @@
       </div>
     </div>
 
+    <div id="panel-l27" class="card panel">
+      <h2>🟣 阶段 4 · 规矩全是对的、但场景太多怎么分抽屉？（宪法 + 场景抽屉防撑爆）</h2>
+      <div class="sub">不同场景的好规矩绝不一起摊在案板上！点下面切换「学课 / 代码 / 动漫」，看抽屉如何只拉开当前一格、其余 0% 占用！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group" style="align-items:center;">
+          <button id="l27-bad" class="btn danger">⛓️ 全摊1张纸（变笼子）</button>
+          <button id="l27-good" class="btn">🗄️ 宪法 + 场景抽屉</button>
+          <button type="button" class="btn l27-sc" data-sc="0">🎓学课</button>
+          <button type="button" class="btn l27-sc" data-sc="1">💻代码</button>
+          <button type="button" class="btn l27-sc" data-sc="2">🎬动漫</button>
+        </div>
+        <span id="l27-meter" class="meter"></span>
+      </div>
+      <div class="stage-box" style="background:#060a14;"><canvas id="c27"></canvas></div>
+      <div class="legend">
+        <span><strong>Living Constitution</strong>（顶层极简宪法） · <strong>Scoped Profile</strong>（按需场景抽屉）</span>
+        <button id="l27-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <!-- Per-Lesson Companion Card: Pro-Term Copy-Paste Prompt right below the active lesson animation -->
     <div id="lesson-companion" class="card" style="display:none;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
@@ -1164,6 +1184,12 @@
         items: [
           { title: '🧹 防补丁屎山口令（防 Patch Bloat + Rule Compaction 原地合并重写）', text: '请把我的新想法更新进这份文档，但严防 Patch Bloat（补丁屎山）：禁止在末尾直接追加“补充/例外/备注”！请做一次 Rule Compaction（原地合并重写）——只要不丢原本核心意思，直接把重复和过时的旧话删掉，把新旧意思揉成更短更干净的句子写回原位，改完用 1 句话告诉我删合并了什么！' }
         ]
+      },
+      l27: {
+        tip: '好规矩越攒越多但不想让它们挤爆新对话？以后把新想法交给 AI 归档时带上这 1 句，自动按“极简宪法 + 场景抽屉”分流：',
+        items: [
+          { title: '🗄️ 规矩分抽屉防撑爆口令（Living Constitution + Scoped Profile）', text: '请帮我把这条新规矩按 Living Constitution（顶层极简宪法）和 Scoped Profile（按需场景抽屉）自动归位：只有跨所有场景都成立的通用底线才留进顶层总协议；属于特定领域或当下玩法的细则一律放进对应独立场景抽屉（平时 0 占用、用到再拉开），绝不把不同场景的规矩全堆在一张纸里撑爆案板！' }
+        ]
       }
     };
 
@@ -1248,7 +1274,8 @@
           { tab: 'l9new', label: '错题本+铁闸机' },
           { tab: 'l10new', label: '零囤积与项目隔离' },
           { tab: 'l25', label: '🌐 跨端记忆同步' },
-          { tab: 'l26', label: '🧹 防补丁屎山' }
+          { tab: 'l26', label: '🧹 防补丁屎山' },
+          { tab: 'l27', label: '🗄️ 规矩分抽屉防爆' }
         ]
       },
       s5: {
@@ -1509,7 +1536,9 @@
       { en: 'Portable Context', cn: '可携带纯文本记忆（不绑死软件）', desc: '阶段4｜把规矩和偏好存成普通.md文本而非某个APP里的封闭设置，换任何AI都能1秒读懂接着干。' },
       { en: 'Secret Hygiene', cn: '密钥卫生（密码绝不上云）', desc: '阶段4｜同步协议里只放方法、习惯和公开目录，严禁写入API Key、密码、公司内网路径或隐私数据。' },
       { en: 'Patch Bloat', cn: '补丁屎山（只加不删越改越乱）', desc: '阶段4｜AI怕背锅不敢删旧话，每次只在末尾粘补充/例外补丁，改几次后新旧条款互相打架。' },
-      { en: 'Rule Compaction', cn: '原地合并重写（黑板擦思维）', desc: '阶段4｜更新规矩或文档时先擦掉重复与过时旧话，把新旧意思揉成更短一句写回原位，改10次也清爽。' }
+      { en: 'Rule Compaction', cn: '原地合并重写（黑板擦思维）', desc: '阶段4｜更新规矩或文档时先擦掉重复与过时旧话，把新旧意思揉成更短一句写回原位，改10次也清爽。' },
+      { en: 'Living Constitution', cn: '顶层极简宪法（只留通用底线）', desc: '阶段4｜总协议永远压缩在1页以内，只放跨所有场景都通用的性格与底线，绝不变成限制想象力的笼子。' },
+      { en: 'Scoped Profile', cn: '按需场景抽屉（平时0占用）', desc: '阶段4｜教学、代码、动漫等各自正确的好规矩分门别类放进独立抽屉，今天干哪类活才拉开哪格，不撑爆案板。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
@@ -1541,7 +1570,8 @@
       { title: '💎 19. 超长文档/海量文件防漏细节（Lost in the Middle + Chunking + RAG）', text: '这份资料太长，严防 Lost in the Middle（中间失忆漏看细节）！不要一次性整本硬塞进上下文：请先做 Chunking（按章节/文件切片建简短目录索引），再用脚本检索或 RAG 思路精准捞出与【我的具体问题】最相关的原始片段及页码/行号，最后只基于捞出的原文给我结论！' },
       { title: '⚡ 20. 防 AI 死循环越改越错（Doom Loop + Circuit Breaker + Rollback）', text: '请为本次修复/改稿加上 Circuit Breaker（三振熔断规则），严防 Doom Loop（死循环硬怼烧额度）：① 动手大改前先保留干净基线；② 同一个报错或卡点最多只许连续尝试 3 次，只要第 3 次仍未通过，立刻强制停机并执行 Checkpoint Rollback（退回干净状态，严禁继续糊补丁）；③ 停机后只给我 3 行摘要：卡在哪 + 为什么前 3 次无效 + 2 个完全不同的新方案让我拍板，或新开干净分身重来！' },
       { title: '🌐 21. 跨设备 / 跨 AI 秒同步规矩不泄密（SSOT + Portable Context + Secret Hygiene）', text: '请遵循 Single Source of Truth（唯一真理源）和 Portable Context（纯文本可携带记忆）原则：把我刚定好的新习惯/新规矩直接合并更新进我唯一的共享 .md 协议文件里，不要散落建多个重复文档；同步前严格执行 Secret Hygiene（严禁把 API Key、密码、公司内部路径或隐私信息写入公开同步文件），完成后给我 1 句同步确认！' },
-      { title: '🧹 22. 改文档/改规矩防变补丁屎山（防 Patch Bloat + Rule Compaction）', text: '请把我的新想法更新进这份文档，但严防 Patch Bloat（补丁屎山）：禁止在末尾直接追加“补充/例外/备注”！请做一次 Rule Compaction（原地合并重写）——只要不丢原本核心意思，直接把重复和过时的旧话删掉，把新旧意思揉成更短更干净的句子写回原位，改完用 1 句话告诉我删合并了什么！' }
+      { title: '🧹 22. 改文档/改规矩防变补丁屎山（防 Patch Bloat + Rule Compaction）', text: '请把我的新想法更新进这份文档，但严防 Patch Bloat（补丁屎山）：禁止在末尾直接追加“补充/例外/备注”！请做一次 Rule Compaction（原地合并重写）——只要不丢原本核心意思，直接把重复和过时的旧话删掉，把新旧意思揉成更短更干净的句子写回原位，改完用 1 句话告诉我删合并了什么！' },
+      { title: '🗄️ 23. 不同场景好规矩分抽屉存放不撑爆案板（Living Constitution + Scoped Profile）', text: '请帮我把这条新规矩按 Living Constitution（顶层极简宪法）和 Scoped Profile（按需场景抽屉）自动归位：只有跨所有场景都成立的通用底线才留进顶层总协议；属于特定领域或当下玩法的细则一律放进对应独立场景抽屉（平时 0 占用、用到再拉开），绝不把不同场景的规矩全堆在一张纸里撑爆案板！' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -2600,7 +2630,7 @@
       { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会提问、日常说话不绕弯、长文档不爆案板也不漏中间细节', done: ['🚀 新领域2招', '💬 3句话沟通', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
       { key: 's2', x: 174, y: 92, col: '#38bdf8', short: '② 工具', title: '🔵 阶段 2 · 治偷懒与造工具', mission: '精准活交给小脚本、大小模型分层省钱、MCP 按需插拔瘦身不塞爆', done: ['🧠 大脑vs机器', '🔍 现成扫码枪', '👔 老板治懒', '🎯 Skill封面', '💰 模型分级', '🔌 MCP插头', '✂️ 治MCP臃肿'], todo: ['⏳ 格式模具(按需)'] },
       { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['💣 埋雷验真', '🧪 防敷衍试跑', '⚓ 防AI瞎编', '🛡️ X光安检', '⚡ 防死循环熔断'], todo: [] },
-      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗口不健忘、跨端秒同步，且学会原地合并重写防屎山（下节拆抽屉）', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '🌐 跨端记忆同步', '♻️ 防补丁屎山'], todo: ['⏳ 规矩分抽屉防爆'] },
+      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗不健忘、跨端秒同步、合并重写防屎山，且按场景分抽屉永不撑爆案板', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '🌐 跨端记忆同步', '♻️ 防补丁屎山', '🗄️ 规矩分抽屉'], todo: [] },
       { key: 's5', x: 492, y: 92, col: '#f43f5e', short: '⑤ 团队', title: '🔴 阶段 5 · 多 AI 协作与架构', mission: '从单兵进阶多 AI 团队——微内核热插拔、主动敲门唤醒、优雅退场', done: ['🔌 主板微内核', '📡 主动敲门', '🚦 防积压高速', '🏢 动态入驻封存'], todo: [] }
     ];
     const panoPulses = Array.from({ length: 6 }, (_, i) => ({ seg: i % 4, t: (i * 0.17) % 1 }));
@@ -2964,6 +2994,99 @@
     l26Good.onclick = () => { l26Clean = true; l26Good.className = 'btn primary'; l26Bad.className = 'btn'; l26Fly.length = 0; l26Wipe = 156; spawnL26(280, 160, '#34d399', 18); };
     document.getElementById('l26-replay').onclick = () => { l26Fly.length = 0; if (l26Clean) l26Wipe = 156; };
 
+    // ================= LESSON 27 (SINGLE-FOCUS 60FPS): LIVING CONSTITUTION + SCOPED DRAWERS =================
+    let l27Split = false, l27Sc = 0, l27Tick = 0;
+    const c27 = document.getElementById('c27'), l27Meter = document.getElementById('l27-meter'), l27Bad = document.getElementById('l27-bad'), l27Good = document.getElementById('l27-good'), l27ScBtns = document.querySelectorAll('.l27-sc');
+    const l27Drawers = [{ name: '🎓 教学抽屉', tag: '学课规矩', col: '#38bdf8', slide: 0 }, { name: '💻 代码抽屉', tag: '工程规矩', col: '#a855f7', slide: 0 }, { name: '🎬 动漫抽屉', tag: '视听规矩', col: '#f59e0b', slide: 0 }];
+    const l27Orbs = Array.from({ length: 3 }, (_, i) => ({ x: 430 + i * 44, y: 184, alpha: 1, bounced: false }));
+    const l27Sparks = [], l27Pulses = [];
+    function spawnL27(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 0.8 + Math.random() * 2.2; l27Sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col, sz: 1.6 + Math.random() * 2 }); } }
+    function setL27Sc(idx) { l27Sc = idx; l27ScBtns.forEach((b, i) => { b.className = i === idx ? 'btn primary l27-sc' : 'btn l27-sc'; }); spawnL27(102, 112 + idx * 58, l27Drawers[idx].col, 14); }
+    l27ScBtns.forEach(b => b.addEventListener('click', () => setL27Sc(Number(b.dataset.sc))));
+    function drawL27() {
+      const f = fitCanvas(c27); if (!f) return;
+      const { ctx, W, H } = f;
+      l27Tick++;
+      const curD = l27Drawers[l27Sc];
+      const bg = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 340);
+      bg.addColorStop(0, l27Split ? '#082c36' : '#2a0f22'); bg.addColorStop(1, '#060a14');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      const gOff = (l27Tick * 0.3) % 28;
+      ctx.strokeStyle = 'rgba(148,163,184,0.055)'; ctx.lineWidth = 1;
+      for (let x = -28 + gOff; x < W + 28; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      ctx.fillStyle = l27Split ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l27Split ? `🗄️ 宪法 + 抽屉：今天做「${curD.name}」，只拉开这一格，其余 0% 占用！` : `⛓️ 全摊 1 张纸：哪怕全正确，今天只「${curD.tag}」却把所有规矩全压上桌！`, W / 2, 22);
+
+      ctx.fillStyle = 'rgba(15,23,42,0.72)'; ctx.strokeStyle = 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1.4; rr(ctx, 14, 52, 138, 224, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 9.5px sans-serif'; ctx.fillText(l27Split ? '🗄️ 场景抽屉柜' : '📦 全部规矩全倒出', 83, 72);
+
+      l27Drawers.forEach((dr, idx) => {
+        const ts = l27Split ? (idx === l27Sc ? 18 : 0) : 12; dr.slide += (ts - dr.slide) * 0.16;
+        const dx = 22 + dr.slide, dy = 88 + idx * 60, isAct = !l27Split || idx === l27Sc;
+        ctx.save(); if (isAct) { ctx.shadowColor = dr.col; ctx.shadowBlur = 12; }
+        ctx.fillStyle = isAct ? 'rgba(15,23,42,0.95)' : 'rgba(15,23,42,0.55)'; ctx.strokeStyle = isAct ? dr.col : 'rgba(100,116,139,0.4)'; ctx.lineWidth = isAct ? 2 : 1.2;
+        rr(ctx, dx, dy, 114, 46, 8); ctx.fill(); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = isAct ? '#f8fafc' : '#64748b'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(dr.name, dx + 8, dy + 20);
+        ctx.fillStyle = isAct ? dr.col : '#475569'; ctx.font = 'bold 8.5px monospace'; ctx.fillText(l27Split ? (idx === l27Sc ? '🟢 已拉开使用' : '🔒 关闭·0%占') : '🔥 强行倒上桌', dx + 8, dy + 37);
+      });
+      ctx.textAlign = 'center';
+
+      if (l27Tick % 22 === 0) {
+        if (l27Split) l27Pulses.push({ sx: 156, sy: 112 + l27Sc * 60, tx: 224, ty: 176, t: 0, col: curD.col });
+        else { const i = Math.floor(l27Tick / 22) % 3; l27Pulses.push({ sx: 150, sy: 112 + i * 60, tx: 224, ty: 136 + i * 42, t: 0, col: l27Drawers[i].col }); }
+      }
+
+      const wbX = 216, wbY = 52, wbW = 214, wbH = 224, sx = !l27Split ? Math.sin(l27Tick * 0.45) * 1.4 : 0;
+      ctx.save(); ctx.translate(sx, 0);
+      ctx.fillStyle = 'rgba(15,23,42,0.90)'; ctx.strokeStyle = l27Split ? '#34d399' : '#f43f5e'; ctx.lineWidth = 2.2; ctx.shadowColor = l27Split ? '#10b981' : '#f43f5e'; ctx.shadowBlur = 14;
+      rr(ctx, wbX, wbY, wbW, wbH, 14); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+
+      ctx.fillStyle = 'rgba(16,185,129,0.20)'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.4; rr(ctx, wbX + 10, wbY + 12, wbW - 20, 30, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 9.5px sans-serif'; ctx.fillText('📜 顶层极简宪法（5条底线 · 6%）', wbX + wbW / 2, wbY + 31);
+
+      if (!l27Split) {
+        [{ t: '🎓 教学规矩 × 12条', col: '#38bdf8' }, { t: '💻 代码规矩 × 15条', col: '#a855f7' }, { t: '🎬 动漫规矩 × 10条', col: '#f59e0b' }, { t: '✍️ 写作规矩 × 8条', col: '#fb7185' }].forEach((p, i) => {
+          const py = wbY + 54 + i * 38;
+          ctx.fillStyle = 'rgba(244,63,94,0.22)'; ctx.strokeStyle = p.col; ctx.lineWidth = 1.2; rr(ctx, wbX + 10, py, wbW - 20, 29, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 9.5px sans-serif'; ctx.fillText(p.t + '（全占着）', wbX + wbW / 2, py + 19);
+        });
+        ctx.fillStyle = '#fda4af'; ctx.font = 'bold 9.5px sans-serif'; ctx.fillText('⛓️ 案板占 86%！好规矩堆成笼子！', wbX + wbW / 2, wbY + wbH - 9);
+      } else {
+        ctx.fillStyle = 'rgba(56,189,248,0.18)'; ctx.strokeStyle = curD.col; ctx.lineWidth = 1.6; rr(ctx, wbX + 10, wbY + 54, wbW - 20, 32, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 10px sans-serif'; ctx.fillText(`只载入：${curD.name}（8%）`, wbX + wbW / 2, wbY + 74);
+        ctx.fillStyle = 'rgba(16,185,129,0.08)'; ctx.strokeStyle = 'rgba(52,211,153,0.45)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); rr(ctx, wbX + 10, wbY + 98, wbW - 20, 112, 10); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✨ 86% 宽敞自由空间', wbX + wbW / 2, wbY + 148);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '9.5px sans-serif'; ctx.fillText('脑子清爽 · 想法随便发挥不设限', wbX + wbW / 2, wbY + 170);
+      }
+      ctx.restore();
+
+      ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.strokeStyle = l27Split ? '#34d399' : '#f43f5e'; ctx.lineWidth = 1.8; rr(ctx, 446, 98, 100, 134, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = l27Split ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText('💬 今天的活', 496, 128);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '9px sans-serif'; ctx.fillText(l27Split ? '丝滑进入案板' : '案板太挤弹回', 496, 152);
+      ctx.fillStyle = l27Split ? '#34d399' : '#f43f5e'; ctx.font = 'bold 10px monospace'; ctx.fillText(l27Split ? '自由 86% ✓' : '仅剩 14% ✗', 496, 180);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '8.5px sans-serif'; ctx.fillText('点上方切场景', 496, 208);
+
+      l27Orbs.forEach(o => {
+        if (!l27Split) {
+          if (!o.bounced) { o.x -= 1.8; if (o.x <= wbX + wbW + 10) { o.bounced = true; spawnL27(wbX + wbW + 6, o.y, '#f43f5e', 6); } }
+          else { o.x += 1.4; o.alpha -= 0.035; if (o.alpha <= 0) { o.x = 468; o.bounced = false; o.alpha = 1; } }
+        } else { o.bounced = false; o.alpha = 1; o.x -= 2.4; if (o.x <= wbX + 36) { spawnL27(wbX + 42, o.y, '#34d399', 6); o.x = 468; } }
+        ctx.save(); ctx.globalAlpha = Math.max(0, o.alpha); const oc = o.bounced ? '#f43f5e' : '#34d399'; ctx.shadowColor = oc; ctx.shadowBlur = 10; ctx.fillStyle = oc; ctx.beginPath(); ctx.arc(o.x, o.y, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(o.x, o.y, 2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      });
+      for (let i = l27Pulses.length - 1; i >= 0; i--) { const p = l27Pulses[i]; p.t += 0.04; const px = p.sx + (p.tx - p.sx) * p.t, py = p.sy + (p.ty - p.sy) * p.t; if (p.t >= 1) { spawnL27(p.tx, p.ty, p.col, 5); l27Pulses.splice(i, 1); continue; } ctx.save(); ctx.shadowColor = p.col; ctx.shadowBlur = 10; ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+      for (let i = l27Sparks.length - 1; i >= 0; i--) { const s = l27Sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.04; if (s.life <= 0) { l27Sparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+      ctx.fillStyle = l27Split ? '#6ee7b7' : '#fda4af'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(l27Split ? '⚡ 通用底线留「极简宪法」，细分好规矩全装「场景抽屉」，做哪类活才拉哪格！' : '💥 就算每条规矩全对，全摊 1 张纸照样压爆案板！切分抽屉并点场景试试！', W / 2, H - 12);
+      l27Meter.textContent = l27Split ? '案板仅占 14% · 宽敞' : '案板 86% · 变笼子'; l27Meter.style.color = l27Split ? '#10b981' : '#ef4444';
+    }
+    l27Bad.onclick = () => { l27Split = false; l27Bad.className = 'btn danger'; l27Good.className = 'btn'; l27Pulses.length = 0; spawnL27(280, 160, '#fb7185', 18); };
+    l27Good.onclick = () => { l27Split = true; l27Good.className = 'btn primary'; l27Bad.className = 'btn'; l27Pulses.length = 0; spawnL27(280, 160, '#34d399', 18); };
+    document.getElementById('l27-replay').onclick = () => { l27Pulses.length = 0; };
+    setL27Sc(0);
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -2983,7 +3106,7 @@
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
       if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
-      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24(); drawL25(); drawL26();
+      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24(); drawL25(); drawL26(); drawL27();
       requestAnimationFrame(loop);
     }
     loop();
