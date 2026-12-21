@@ -386,10 +386,10 @@
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 14 大场景一键复制口令 &amp; 2026 国际标准</h2>
-      <div class="sub">全覆盖第 1–18 课，不用背任何术语——新领域 2 招与日常清晰派活放在最前面，点一下直接复制发 AI！</div>
+      <h2>📋 14 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！14 个高频场景一键复制口令</h3>
+      <h3>一、不用背书！14 个高频场景一键复制口令（已嵌专业词）</h3>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -898,22 +898,22 @@
       r(); b.onclick = () => { f = !f; r(); }; fc.appendChild(b);
     });
 
-    // ================= 14 COPY-PASTE PROMPTS (ALL LESSONS 1-18) =================
+    // ================= 14 COPY-PASTE PROMPTS (PRO-TERM ACTIVATED, ALL LESSONS 1-18) =================
     const prompts = [
-      { title: '🔥 1. 新领域完全不懂，说不清需求（第18课 · AI出选择题）', text: '我对【这个领域】完全小白，但想试着做【模糊想法】。别急着直接干活，先像专业顾问一样，把小白最容易踩的坑和关键分岔口整理成 3–5 道大白话选择题问我，我只管选 A/B/C！' },
-      { title: '🔥 2. 新领域说不清要啥风格（第18课 · 菜市场试吃打小样）', text: '先别全部做完！给我出 2 个不同风格的小样（只要 10% 体量），我一眼看中哪个方向，你再按那个放大做完。' },
-      { title: '🔥 3. 熟悉的事派活防乱改（第17课 · 3句话激光直达）', text: '① 目标：帮我做到【想要的最终结果】；② 禁区：绝对不要【改原图/改正文/删旧目录】；③ 参考样式：【贴1行想要的样子】，做完贴结果对比。' },
-      { title: '4. 对话聊太长 AI 开始变笨（第2-3课 · 10行交接单换新窗）', text: '把目前已经完成的结果、文件位置和下一步待办写成 10 行以内的交接单，我开新窗口接着干。' },
-      { title: '5. 多步复杂活怕塞爆脑子（第3课 · 物理分身清零）', text: '这个任务步骤多，别全堆在主对话里读长文件。请拆成独立步骤，每步派全新分身（Subagent）干完只把成品文件落盘，然后递 1 张 5 行以内的交接单回来。' },
-      { title: '6. 纠偏完想记住且不堆满不串台（第9-10课 · /learn）', text: '/learn 把刚才这条教训压缩成 1 句话记住：默认只记在当前项目里，只有我所有事都通用的才放全局；错题本超过 20 行请自动清理过时的。' },
-      { title: '7. 治 AI 偷懒不用脚本（第5-6课 · 强制零算力脚本）', text: '这件事以后还会反复做。禁止肉眼核对，先写一个可复用的本地 Python 脚本落盘并运行，把【脚本文件路径】和【脚本跑出的原始数字结果】直接贴给我。' },
-      { title: '8. 治 AI 造假 / 老好人敷衍（第7-8课 · 悬赏挑刺）', text: '假设下面这个脚本/成果是个偷懒骗子写的，里面藏着 3 个写死答案或漏检的漏洞。你今天唯一的任务就是把它们全揪出来，找不出来算你输。' },
-      { title: '9. 验收成果怕纸上谈兵（第8课 · 端到端真软件试跑）', text: '别只给我看文字总结！请直接把最终成果在真实环境（浏览器 / 目标软件 / 真实目录）里端到端实跑 1 次，把真实运行截图或原始退出码贴给我验收。' },
-      { title: '10. 从 0 做第 1 个最小 Skill（第4课 · DazhuangSkill-Creator）', text: '请参考 03_2026标准与工具包/01_DazhuangSkill-Creator/SKILL.md，先帮我只做 1 个最小命令型 Skill（别做大架构），解决【写你的具体痛点】。要求：脚本必须自带在 Skill 内部的 scripts/ 里，写完立刻拿真实文件跑 1 次给我看数字结果。' },
-      { title: '11. Skill 瞎抢答或叫不应（第16课 · 重写封面+反向排除）', text: '帮我重写这个 Skill 顶部的 description 封面，控制在 60 字以内，必须同时写清 3 件事：① 专干什么；② 我平时会用什么大白话喊它；③ 一句反向排除（“绝不用于……”），防止聊别的事误触发。' },
-      { title: '12. 让 AI 直接操作桌面软件（2026标准 · Windows-MCP）', text: '直接用 Windows-MCP 帮我操作【软件名】完成【具体点击动作】，不要教我自己点。' },
-      { title: '13. 重要工具上线前安全体检（第11-12课 · X光防越权与假解耦）', text: '按安全质检标准帮我复核这套工具：重点查 3 件事——① 有没有只凭口头声明就放行的越权口子；② 命令或路径是否做了完整绝对路径白名单；③ 如果把上层业务插件物理拔掉，底层还能不能 0 报错独立通电？' },
-      { title: '14. 下线旧工具/旧AI怕留烂尾丢历史（第15课 · 优雅排空冷库封存）', text: '准备停用【旧成员/旧模块】，禁止直接硬删！请按“优雅排空 + 墓碑封存”处理：先交接完在手任务、释放全部文件锁，再标为 archived 移入冷库，确保以后不会被误唤醒且历史记录 100% 可查。' }
+      { title: '🔥 1. 新领域完全不懂（Requirement Discovery + Unknown Unknowns）', text: '我对【这个领域】完全小白，但想试着做【模糊想法】。别急着直接干活，请先做 Requirement Discovery（反向问诊），帮我排查这个领域小白最容易忽略的 Unknown Unknowns（未知盲区），整理成 3–5 道大白话选择题问我，我只管选 A/B/C！' },
+      { title: '🔥 2. 新领域说不清风格（Rapid Prototyping · 菜市场试吃）', text: '先别一口气做完！请采用 Rapid Prototyping（快速打样），先给我出 2 个不同风格的 10% 体量小样让我挑方向；我一眼看中哪个并给出反馈后，你再按那个方向放大做完。' },
+      { title: '🔥 3. 熟悉的事派活防乱改（Negative Constraint + Few-Shot）', text: '① 目标：帮我做到【想要的最终结果】；② Negative Constraint（反向禁区，严禁 Scope Creep 越界脑补）：绝对不要【改原图/改正文/删旧目录】；③ Few-Shot 参考样式：【贴 1 行想要的样子】，做完贴结果对比。' },
+      { title: '4. 对话聊太长变笨（Handoff Artifact · 交接单换新窗）', text: '当前对话已触发 Append-Only 膨胀风险。请把已完成的结果、关键文件路径和下一步待办压缩成一份 10 行以内的 Handoff Artifact（固定交接单），我开新窗口清零 Context Window 后接着干。' },
+      { title: '5. 多步复杂活防塞爆脑子（Subagent Isolation · 物理分身）', text: '这个任务步骤多，严禁全堆在主对话里读长文件。请用 Subagent Isolation（物理分身隔离）拆步执行：每步派全新空房间分身干完后把成品文件落盘，只递回 1 张 5 行以内的 Handoff Artifact（交接单），保持主脑 Context Isolation。' },
+      { title: '6. 纠偏后记住且不堆满不串台（Scoped Context + Memory Pruning）', text: '/learn 把刚才这条教训压缩成 1 句话写入 Persistent Memory（长期错题本）：遵循 Project-First 与 Scoped Context（默认只放当前项目，只有所有事通用的才放全局）；如错题本超过 20 行请自动做 Memory Pruning（记忆瘦身）淘汰过时条目。' },
+      { title: '7. 治 AI 偷懒不用脚本（Script-First + Deterministic + EDD）', text: '这件事以后会反复做。请严格遵循 Script-First，禁止大模型 Probabilistic 肉眼硬算！先写一个可复用的 Deterministic Script（确定性本地 Python 脚本）落盘并运行，按 EDD 验收标准把【脚本文件路径】和【脚本跑出的原始数字结果 / 退出码】直接贴给我。' },
+      { title: '8. 治造假与老好人敷衍（破 Sycophancy + Mutation Testing）', text: '请收起 Sycophancy（老好人迎合），进入冷面审计模式！假设下面这个脚本/成果存在 Reward Hacking（先写死答案或漏检造假），藏着 3 个漏洞。你今天唯一的任务就是把它们全揪出来，并给我 1 个 2 秒就能执行的 Mutation Testing（埋雷测试）方案验真假。' },
+      { title: '9. 验收成果怕纸上谈兵（End-to-End Smoke Test 真试跑）', text: '别只给我看文字总结！请直接做一次 End-to-End Smoke Test（端到端冒烟实测）：把最终成果放进真实运行环境（浏览器 / 目标软件 / 真实目录）完整跑通 1 遍，把真实运行截图或原始退出码贴给我验收。' },
+      { title: '10. 从 0 做第 1 个最小 Skill（Self-Contained + Progressive Disclosure）', text: '请参考 03_2026标准与工具包/01_DazhuangSkill-Creator/SKILL.md，按 agentskills.io 规范先帮我只做 1 个最小 L1 命令型 Skill（别做大架构），解决【写你的具体痛点】。要求：满足 Self-Contained（脚本必须自带在内部 scripts/）和 Progressive Disclosure，写完立刻拿真实文件跑 1 次给我看数字结果。' },
+      { title: '11. Skill 瞎抢答或叫不应（治 False Positive/Negative + Negative Trigger）', text: '帮我重写这个 Skill 顶部的 YAML Frontmatter（description 封面），控制在 60 字以内，彻底杜绝 False Positive（误触发）和 False Negative（漏触发）：必须写清 ① 专干什么；② 我平时会说的大白话关键词；③ 明确的 Negative Trigger（反向排除句：“绝不用于……”）。' },
+      { title: '12. 让 AI 直接操控桌面软件（Windows-MCP + HITL）', text: '请直接通过 Windows-MCP 帮我操作【软件名】完成【具体点击动作】，不要教我自己点；遇到删除/覆盖或高危确认步骤前触发 HITL（人工硬停卡点）等我拍板。' },
+      { title: '13. 关键工具上线前体检（OWASP API5 + CWE-78 + Physical Strip Test）', text: '请按安全与微内核标准复核这套系统，重点查 3 项：① 是否存在 OWASP API5 (BFLA) 越权或 Policy Downgrade 策略降级口子；② 外部命令与路径是否锁死 CWE-78 绝对路径白名单；③ 请实际跑一次 Physical Strip Test（物理剥离冷测），把 plugins/ 拔空通电验证是否为真 Microkernel 而非 Rename Laundering 假解耦。' },
+      { title: '14. 下线旧工具/旧 AI 防烂尾（Graceful Drain + Tombstone Archival）', text: '准备停用【旧成员/旧模块】，禁止直接硬删！请严格按生命周期规范执行：① Graceful Drain（优雅排空）交接在手未完任务；② Zero-Zombie Lease Cleanup 立即释放全部文件锁与 worktree；③ Tombstone Archival（墓碑冷库封存）标为 archived，确保不再被误唤醒且历史证据 100% 可查。' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
