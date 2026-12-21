@@ -7,7 +7,7 @@
 
 - 👉 **🏛️ 个人跨领域学习大厅（总入口）**：https://justin-hg.github.io/ai-skill-course/
 - 👉 **🤖 AI 协作与工具工程学院（独立大页 · 5 阶段 + 23 套动画 + 71 闪卡 + 19 口令）**：https://justin-hg.github.io/ai-skill-course/ai-agent/
-- 👉 **🐙 开源宝库与 GitHub 实战学院（独立大页 · 2 套动静分治课 + 8 闪卡 + 4 口令）**：https://justin-hg.github.io/ai-skill-course/github-guide/
+- 👉 **🐙 开源宝库与 GitHub 实战学院（独立大页 · 3 套动静分治课 + 10 闪卡 + 5 口令）**：https://justin-hg.github.io/ai-skill-course/github-guide/
 - 👉 **🎬 动漫与视听制作学院（独立大页 · 4 大实验室 ↔ 18 闪卡）**：https://justin-hg.github.io/ai-skill-course/anime/
 
 ---
@@ -63,6 +63,7 @@
 ### 🐙 开源宝库与 GitHub 实战学院（零基础 & 同事共学）
 - [01 · 3 步全景总图：看懂陌生 GitHub 仓库与秒挑安装包（动态交互地图）](./02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/01_3步全景总图_看懂陌生GitHub仓库与秒挑安装包.md) · [在线独立学院](https://justin-hg.github.io/ai-skill-course/github-guide/)
 - [02 · 门面 README 与真免费辨别：识破 Pro 按钮与看懂 License](./02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/02_门面README与真免费辨别_识破Pro按钮与看懂License.md)
+- [03 · 一秒直达 Releases 与折叠 Assets：告别误点绿按钮下错源码](./02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/03_一秒直达Releases与折叠Assets_告别下错SourceCode源码.md)
 
 ### 🎬 专项赛道（跨领域扩展区）
 - [动漫与视听制作实战课（4 大实验室 ↔ 18 闪卡）](https://justin-hg.github.io/ai-skill-course/anime/) · [扩展区说明](./02_课程讲义_按用途阶段/06_专项赛道_扩展区/README.md)
@@ -76,7 +77,7 @@
 | [`00_AI教学与人机沟通协议.md`](./00_AI教学与人机沟通协议.md) | 🧭 独立持续演进协议（v1.7）：跨设备/跨 AI 沟通铁律、动静分治交互、动态全景总图与阶段蓝图待开课规范 |
 | `index.html` | 🏛️ 个人学习大厅（总入口，各领域卡片物理分离且按关联度与重要度动态排序） |
 | [`ai-agent/`](./ai-agent/) | 🤖 AI 协作与工具工程学院（独立大页：5 大阶段 + 22 套同屏动画 + 每课口令） |
-| [`github-guide/`](./github-guide/) | 🐙 开源宝库与 GitHub 实战学院（独立大页：动态全景总图开篇 + 2 套交互课 + 8 闪卡 + 4 口令） |
+| [`github-guide/`](./github-guide/) | 🐙 开源宝库与 GitHub 实战学院（独立大页：动态全景总图开篇 + 3 套交互课 + 10 闪卡 + 5 口令） |
 | [`anime/`](./anime/) | 🎬 动漫与视听制作学院（独立大页：4 大视听实验室 + 18 张影视闪卡） |
 | [`01_速查与口令/`](./01_速查与口令/) | ⚡ 专业词速查表 + 18 大行话激活口令手册 + 2026 标准选型 |
 | [`02_课程讲义_按用途阶段/`](./02_课程讲义_按用途阶段/) | 🎓 按 5 大阶段归档的文字讲义与新赛道扩展区 |

@@ -336,8 +336,8 @@
 
       <!-- Level 1: Tools + 3 Restrained Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 8张高频闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 4条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 10张高频闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 5条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -395,6 +395,28 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 2 Lesson 1 (v2.0 Obsidian Glass: Releases & Assets vs Source Code ZIP Trap) -->
+    <div id="panel-g3" class="card panel">
+      <h2>🔵 阶段 2 · 一秒直达 Releases 与折叠 Assets（告别误点绿按钮下源码）</h2>
+      <div class="sub">v2.0 黑曜玻璃物理动效：看窄屏怎么把右侧栏挤丢、误点绿色 Code 按钮有多坑，再亲手点传送门和弹性 Assets 抽屉！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g3-bad" type="button" class="btn">😵 新手：误点绿按钮下源码</button>
+          <button id="g3-good" type="button" class="btn primary">😎 老手：2招直达真柜台</button>
+          <button id="g3-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <span id="g3-meter" class="meter">交互模式 · 点传送按钮</span>
+      </div>
+      <div class="stage-box" id="stage-host-3" style="background:#0b1220;">
+        <canvas id="c3"></canvas>
+        <button id="fs-open-3" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Releases</strong>（发行柜台） · <strong>Assets</strong>（折叠附件抽屉） · <strong>Source Code ZIP</strong>（源码压缩坑）</span>
+        <span id="g3-hint" style="font-family:Consolas,monospace;">👆 点画布 ①② 并亲手触发开关</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -405,7 +427,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 8 张高频专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 10 张高频专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -454,17 +476,14 @@
       s1: {
         desc: '🟢 阶段 1 · 已点亮 2/2 课！全景总图开篇导航 + 门面 README 与真免费辨别',
         lessons: [
-          { id: 'g1', label: '01 · 3步全景总图 (已随第2课更新)' },
+          { id: 'g1', label: '01 · 3步全景总图 (已随第3课更新)' },
           { id: 'g2', label: '02 · 门面 README 与真免费辨别' }
         ]
       },
       s2: {
-        desc: '🔵 阶段 2 · 逐个细拆“找不到安装包”“18 个文件挑花眼”与“单平台/跨平台差异”',
+        desc: '🔵 阶段 2 · 已点亮 1/3 课！直达 Releases 展 Assets → 再拆后缀芯片与跨平台差异',
         lessons: [
-          { id: 'soon-rel', label: '01 · 待开课：Releases 与折叠 Assets', soon: true,
-            title: '🔵 阶段 2 · 细拆：Releases 藏在哪 & /releases 万能直达招',
-            sub: '下节微课：解决窄屏看不到右侧栏、满屏日志看不到折叠 Assets 两大暗坑。',
-            body: '上完后会自动入库并同步更新开篇全景总图。' },
+          { id: 'g3', label: '01 · 一秒直达 Releases 与折叠 Assets ✨' },
           { id: 'soon-ext', label: '02 · 待开课：后缀钥匙孔与 x64/arm64', soon: true,
             title: '🔵 阶段 2 · 细拆：文件名 5 块积木 & 3 刀挑 .exe / .dmg',
             sub: '下节微课：彻底搞懂 .exe / .dmg / .AppImage 与 x64 / arm64 芯片暗号。',
@@ -491,6 +510,8 @@
       { en: 'README', cn: '项目说明书（图文菜单）', desc: '仓库下方的图文介绍页。看任何项目先找顶部「简体中文」和首屏大图，30 秒懂用途。' },
       { en: 'Releases', cn: '发行版（成品安装包柜台）', desc: '作者把程序打包好放这里供普通人直接下载。找不到按钮时，在网址末尾加 /releases 直达！' },
       { en: 'Assets', cn: '发行附件（打包文件清单）', desc: '藏在每次版本更新日志最底部的折叠列表，点开后挑体积几百 MB、后缀是 .exe / .dmg 的那个。' },
+      { en: 'Source Code ZIP', cn: '源码压缩包（新手头号误区）', desc: '首页绿色 <> Code → Download ZIP 和 Assets 最底两行都是源代码，解压后没有 .exe，普通用户千万别点错！' },
+      { en: 'Latest Release Tag', cn: '最新版标签（验活指标）', desc: 'Releases 页面里标着 Latest 的版本号与发布日期（如 v0.2.18 · 2026-12-13），一眼看清项目是不是还在活跃维护。' },
       { en: 'License', cn: '开源许可证（餐厅店规）', desc: '写明能否免费使用与二次开发（如 MIT / Apache / AGPL）。分清开源免费与商业 Pro 按钮就看它。' },
       { en: 'Open Core', cn: '开源内核+商业增值（双版本）', desc: 'GitHub 最常见商业模式：核心开源版永久免费本地用，顶部大按钮的 Pro 版只是可选付费增值服务。' },
       { en: 'MIT / Apache / AGPL', cn: '三大常见开源店规', desc: 'MIT 最宽松随便用；Apache 2.0 附带专利盾；AGPL 个人当软件用 100% 免费，只有魔改对外卖服务才要开源。' },
@@ -507,11 +528,15 @@
         text: '帮我核查这个 GitHub Repository 的 README 和 License：[贴网址]。请重点排查两点：① 它是不是 Open Core 双版本模式（分清免费开源版和付费 Pro 版的功能边界）；② 它的开源协议（MIT/Apache/AGPL）对普通个人或公司内部自用有没有限制，运行时还需不需要额外自备付费 API Key？'
       },
       {
-        title: '📦 招式 3：从一堆 Assets 里锁死唯一安装包（防误点 .blockmap）',
+        title: '🚀 招式 3：一秒跳过翻找，直拿最新 Releases 成品安装包（避开 Source Code 源码）',
+        text: '帮我查一下这个 GitHub Repository 的最新 Releases：[贴网址]。不要给我 Source Code 源码包，直接检查最新 Latest 版本的发布日期和 Assets 列表，告诉我它最近还活跃吗，并把适合 Windows x64 直接双击安装的 .exe 安装包名字、体积和直链发给我。'
+      },
+      {
+        title: '📦 招式 4：从一堆 Assets 里锁死唯一安装包（防误点 .blockmap）',
         text: '这是某个项目 Releases 里的 Assets 列表（或截图）：[贴链接或截图]。我是 Windows 64位（x64）零基础用户，请直接帮我挑出唯一需要双击安装的成品安装包（排除 .blockmap / .yml / Source code 等干扰文件），并告诉我文件大概多大。'
       },
       {
-        title: '🤝 招式 4：一键转成发给非技术同事的 1 分钟速览卡',
+        title: '🤝 招式 5：一键转成发给非技术同事的 1 分钟速览卡',
         text: '请把刚才拆解的这个开源项目，改写成一段发给非技术同事的 1 分钟速览：全程用大白话、不甩代码术语，只写清 ① 它能帮团队省什么事；② 同事怎么 3 步下载试用；③ 有哪些需要注意的收费或系统限制。'
       }
     ];
@@ -519,11 +544,15 @@
     const LESSON_PROMPTS = {
       g1: {
         tip: '遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 3 步全走完：',
-        indices: [0, 2, 3]
+        indices: [0, 3, 4]
       },
       g2: {
         tip: '看到醒目的 Pro 按钮或不懂协议能不能免费用？直接复制下面口令让 AI 10 秒帮你验明真免费与隐藏成本：',
-        indices: [1, 3]
+        indices: [1, 4]
+      },
+      g3: {
+        tip: '找不到 Releases 或怕点错绿按钮下成源代码？复制下面口令，让 AI 直接查最新版本号并把真安装包直链递到你手里：',
+        indices: [2, 3]
       }
     };
 
@@ -607,6 +636,7 @@
         companion.style.display = 'none';
       }
       if (id === 'g2' && typeof syncDPR2 === 'function') { syncDPR2(); draw2(); }
+      if (id === 'g3' && typeof syncDPR3 === 'function') { syncDPR3(); draw3(); }
     }
 
     window.selectStage = function(key) {
@@ -949,8 +979,8 @@
       ctx.fillText('⚡ 万能懒人绝招', 44, 212);
       ctx.fillStyle = C.fg;
       ctx.font = '11px sans-serif';
-      ctx.fillText('窄屏找不到右侧栏？', 44, 232);
-      ctx.fillText('网址末尾直接加 /releases！', 44, 250);
+      ctx.fillText('别点绿色 Code→Download ZIP！', 44, 232);
+      ctx.fillText('网址后直接加 /releases 最稳 ✨', 44, 250);
 
       ctx.fillStyle = C.amber;
       ctx.font = 'bold 18px sans-serif';
@@ -1418,18 +1448,342 @@
     btnGood2.onclick = () => setMode2('good');
     btnReplay2.onclick = () => restartSettle2();
 
-    // ================= 6. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 6. STAGE 2 LESSON 1 (v2.0 OBSIDIAN GLASS: RELEASES & ASSETS) =================
+    const canvas3 = document.getElementById('c3');
+    const ctx3 = canvas3.getContext('2d');
+    const meter3 = document.getElementById('g3-meter');
+    const hint3 = document.getElementById('g3-hint');
+    const btnBad3 = document.getElementById('g3-bad');
+    const btnGood3 = document.getElementById('g3-good');
+    const btnReplay3 = document.getElementById('g3-replay');
+
+    let mode3 = 'good';
+    let proStep3 = 0;
+    let portalFired3 = false;
+    let portalAnim3 = 0;
+    let drawerTarget3 = 0;
+    let drawerAnim3 = 0;
+    let frame3 = 0;
+    let raf3 = null;
+    let hitBoxes3 = [];
+
+    function syncDPR3() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas3.width = W * dpr;
+      canvas3.height = H * dpr;
+      ctx3.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    syncDPR3();
+    window.addEventListener('resize', () => { syncDPR3(); draw3(); });
+
+    function rr3(x, y, w, h, r) {
+      ctx3.beginPath();
+      ctx3.moveTo(x + r, y);
+      ctx3.arcTo(x + w, y, x + w, y + h, r);
+      ctx3.arcTo(x + w, y + h, x, y + h, r);
+      ctx3.arcTo(x, y + h, x, y, r);
+      ctx3.arcTo(x, y, x + w, y, r);
+      ctx3.closePath();
+    }
+    function glow3(x, y, w, h, r, fill, stroke, glowCol, blur) {
+      ctx3.save();
+      if (glowCol) { ctx3.shadowColor = glowCol; ctx3.shadowBlur = blur || 14; }
+      rr3(x, y, w, h, r);
+      ctx3.fillStyle = fill; ctx3.fill();
+      if (stroke) { ctx3.strokeStyle = stroke; ctx3.lineWidth = 1.6; ctx3.stroke(); }
+      ctx3.restore();
+    }
+    function pill3(x, y, txt, bg, fg) {
+      ctx3.font = 'bold 10.5px sans-serif';
+      const w = ctx3.measureText(txt).width + 14;
+      rr3(x, y, w, 19, 9.5);
+      ctx3.fillStyle = bg; ctx3.fill();
+      ctx3.fillStyle = fg; ctx3.fillText(txt, x + 7, y + 13);
+      return w;
+    }
+    function addHit3(x, y, w, h, fn) { hitBoxes3.push({ x, y, w, h, fn }); }
+
+    function drawObsidian3(accentRgb) {
+      const g = ctx3.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070b14'); g.addColorStop(1, '#0f172a');
+      ctx3.fillStyle = g; ctx3.fillRect(0, 0, W, H);
+      const rg = ctx3.createRadialGradient(430, 80, 10, 430, 80, 220);
+      rg.addColorStop(0, `rgba(${accentRgb},0.20)`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx3.fillStyle = rg; ctx3.fillRect(0, 0, W, H);
+      glow3(12, 12, W - 24, H - 24, 13, 'rgba(15,23,42,0.82)', 'rgba(148,163,184,0.22)');
+      ['#ef4444', '#f59e0b', '#10b981'].forEach((d, i) => {
+        ctx3.beginPath(); ctx3.arc(28 + i * 13, 27, 4, 0, Math.PI * 2);
+        ctx3.fillStyle = d; ctx3.fill();
+      });
+    }
+    function drawUrl3(base, suffix, glowAmber) {
+      glow3(72, 17, 336, 20, 6, '#070b14', glowAmber ? '#f59e0b' : 'rgba(148,163,184,0.28)', glowAmber ? 'rgba(245,158,11,0.45)' : null, 10);
+      ctx3.font = '11px Consolas, monospace'; ctx3.fillStyle = '#cbd5e1';
+      ctx3.fillText(base, 82, 31);
+      if (suffix) {
+        const bw = ctx3.measureText(base).width;
+        ctx3.fillStyle = '#fbbf24'; ctx3.font = 'bold 11.5px Consolas, monospace';
+        ctx3.fillText(suffix, 82 + bw, 31);
+      }
+      pill3(418, 17, 'OpenChatCut 实景', 'rgba(56,189,248,0.18)', '#7dd3fc');
+    }
+
+    function drawBad3(p) {
+      drawObsidian3('239,68,68');
+      drawUrl3('github.com/0xsline/OpenChatCut', '', false);
+      const trapPct = Math.min(100, Math.round(p * 100));
+      meter3.textContent = p < 0.45 ? '视频演示 · 窄屏挤掉侧栏' : '视频演示 · 误点绿按钮下源码!';
+      meter3.style.color = C.red;
+
+      const shrink = Math.min(1, p / 0.35);
+      const sidebarSlide = shrink * 105;
+      glow3(24, 48, 316, 224, 10, 'rgba(30,41,59,0.58)', 'rgba(148,163,184,0.2)');
+      const codePulse = p > 0.38 ? Math.sin(frame3 * 0.28) * 2.5 : 0;
+      glow3(222 - codePulse / 2, 58 - codePulse / 2, 106 + codePulse, 26 + codePulse, 7, '#16a34a', '#4ade80', p > 0.38 ? 'rgba(34,197,94,0.6)' : null, 12);
+      ctx3.fillStyle = '#ffffff'; ctx3.font = 'bold 11.5px sans-serif';
+      ctx3.fillText('<> Code ▾', 244, 75);
+      ctx3.fillStyle = '#e2e8f0'; ctx3.font = 'bold 12px sans-serif';
+      ctx3.fillText('0xsline / OpenChatCut', 36, 75);
+
+      ctx3.save();
+      ctx3.beginPath(); ctx3.rect(24, 48, 316, 224); ctx3.clip();
+      const relY = 96 + sidebarSlide * 1.6;
+      ctx3.globalAlpha = Math.max(0.12, 1 - shrink * 0.9);
+      glow3(226, relY, 102, 54, 7, 'rgba(56,189,248,0.14)', '#38bdf8');
+      ctx3.fillStyle = '#7dd3fc'; ctx3.font = 'bold 10.5px sans-serif';
+      ctx3.fillText('Releases ⬇', 238, relY + 22);
+      ctx3.fillStyle = '#94a3b8'; ctx3.font = '9.5px sans-serif';
+      ctx3.fillText('窄屏被挤到底下…', 234, relY + 40);
+      ctx3.restore();
+
+      if (p > 0.42) {
+        const dropH = Math.min(82, (p - 0.42) * 320);
+        glow3(178, 88, 150, dropH, 8, '#0f172a', '#ef4444', 'rgba(239,68,68,0.45)', 12);
+        if (dropH > 55) {
+          ctx3.fillStyle = '#94a3b8'; ctx3.font = '10.5px Consolas, monospace';
+          ctx3.fillText('HTTPS  SSH  GitHub CLI', 188, 108);
+          glow3(186, 118, 134, 28, 6, 'rgba(239,68,68,0.22)', '#ef4444');
+          ctx3.fillStyle = '#fecaca'; ctx3.font = 'bold 11px sans-serif';
+          ctx3.fillText('📦 Download ZIP 👆误点!', 192, 136);
+        }
+      }
+
+      if (p > 0.72) {
+        glow3(34, 186, 296, 76, 8, 'rgba(239,68,68,0.16)', '#ef4444', 'rgba(239,68,68,0.35)', 10);
+        ctx3.fillStyle = '#fca5a5'; ctx3.font = 'bold 12px sans-serif';
+        ctx3.fillText('💥 解压傻眼：全是 .ts / .json 源代码！', 46, 210);
+        ctx3.fillStyle = '#cbd5e1'; ctx3.font = '11px sans-serif';
+        ctx3.fillText('根本没有能双击安装的 .exe 软件本体！', 46, 232);
+        ctx3.fillStyle = '#fbbf24'; ctx3.font = 'bold 10.5px sans-serif';
+        ctx3.fillText('⚠️ 记住：绿色的 <> Code → Download ZIP 是给程序员的！', 46, 252);
+      } else {
+        ctx3.fillStyle = '#64748b'; ctx3.font = '11px sans-serif';
+        ctx3.fillText('📁 src/   📁 server/   📄 package.json', 36, 114);
+        ctx3.fillText('（屏幕一窄，右侧 Releases 看不见了…）', 36, 140);
+      }
+
+      glow3(352, 48, 184, 224, 10, 'rgba(30,41,59,0.58)', 'rgba(148,163,184,0.2)');
+      ctx3.textAlign = 'center';
+      ctx3.font = '44px sans-serif';
+      ctx3.fillText(p < 0.4 ? '🧐' : (p < 0.72 ? '👆' : '🤦'), 444, 112);
+      ctx3.fillStyle = p > 0.7 ? '#f87171' : '#fbbf24'; ctx3.font = 'bold 12px sans-serif';
+      ctx3.fillText(p < 0.4 ? '右侧栏去哪了？' : (p < 0.72 ? '绿色最大，点它下！' : '白下了一堆源代码！'), 444, 144);
+      rr3(370, 166, 148, 12, 6); ctx3.fillStyle = '#070b14'; ctx3.fill();
+      rr3(370, 166, Math.max(12, 148 * trapPct / 100), 12, 6);
+      ctx3.fillStyle = p > 0.7 ? '#ef4444' : '#f59e0b'; ctx3.fill();
+      ctx3.fillStyle = '#94a3b8'; ctx3.font = 'bold 11px Consolas, monospace';
+      ctx3.fillText(p > 0.7 ? '踩坑指数 100%' : `寻找进度 ${trapPct}%`, 444, 198);
+      glow3(368, 214, 152, 46, 8, 'rgba(239,68,68,0.14)', 'rgba(239,68,68,0.4)');
+      ctx3.fillStyle = '#fecaca'; ctx3.font = 'bold 11px sans-serif';
+      ctx3.fillText('绿按钮 = 源码压缩包', 444, 233);
+      ctx3.fillText('真安装包只在 Releases！', 444, 250);
+      ctx3.textAlign = 'left';
+    }
+
+    function drawProTabs3() {
+      const tabs = ['① 传送门：网址后加 /releases', '② 拆暗箱：点开折叠 Assets 抽屉'];
+      const bw = 252;
+      tabs.forEach((t, i) => {
+        const x = 24 + i * (bw + 8), y = 44, h = 24;
+        const on = i === proStep3;
+        glow3(x, y, bw, h, 7, on ? '#2563eb' : 'rgba(30,41,59,0.75)', on ? '#60a5fa' : 'rgba(148,163,184,0.28)', on ? 'rgba(37,99,235,0.45)' : null, 10);
+        ctx3.fillStyle = on ? '#ffffff' : '#cbd5e1';
+        ctx3.font = on ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx3.textAlign = 'center';
+        ctx3.fillText(t, x + bw / 2, y + 16);
+        addHit3(x, y, bw, h, () => { proStep3 = i; draw3(); });
+      });
+      ctx3.textAlign = 'left';
+    }
+
+    function drawPro3Step1() {
+      drawObsidian3(portalFired3 ? '16,185,129' : '56,189,248');
+      const suf = portalFired3 ? '/releases'.slice(0, Math.floor(portalAnim3 * 9)) : '';
+      drawUrl3('github.com/0xsline/OpenChatCut', suf, portalFired3);
+      drawProTabs3();
+      meter3.textContent = portalFired3 ? '已直达 Releases 柜台!' : '交互模式 · 点下方传送按钮';
+      meter3.style.color = C.blue;
+
+      glow3(24, 78, 228, 194, 10, 'rgba(30,41,59,0.62)', 'rgba(148,163,184,0.22)');
+      ctx3.fillStyle = '#e2e8f0'; ctx3.font = 'bold 12px sans-serif';
+      ctx3.fillText('⚡ 不管宽屏窄屏，万能直达招：', 36, 102);
+      ctx3.fillStyle = '#94a3b8'; ctx3.font = '11px sans-serif';
+      ctx3.fillText('别再满网页找右侧栏，直接给', 36, 124);
+      ctx3.fillText('任何仓库网址末尾接上 /releases！', 36, 142);
+
+      const bx = 36, by = 162, bw = 204, bh = 42;
+      glow3(bx, by, bw, bh, 9, portalFired3 ? '#059669' : '#2563eb', portalFired3 ? '#34d399' : '#60a5fa', portalFired3 ? 'rgba(16,185,129,0.5)' : 'rgba(37,99,235,0.55)', 14);
+      ctx3.fillStyle = '#ffffff'; ctx3.font = 'bold 12px sans-serif'; ctx3.textAlign = 'center';
+      ctx3.fillText(portalFired3 ? '✅ 已追加 /releases（点我重置）' : '🚀 点我体验：网址 + /releases', bx + bw / 2, by + 26);
+      ctx3.textAlign = 'left';
+      addHit3(bx, by, bw, bh, () => { portalFired3 = !portalFired3; if (!portalFired3) portalAnim3 = 0; ensureLoop3(); });
+
+      ctx3.fillStyle = '#7dd3fc'; ctx3.font = '10.5px sans-serif';
+      ctx3.fillText('💡 同时看一眼最新日期，确认活没活着', 36, 232);
+      ctx3.fillStyle = '#64748b';
+      ctx3.fillText('（比如 2026-12-13 刚更新 = 非常活跃）', 36, 250);
+
+      ctx3.strokeStyle = portalFired3 ? '#34d399' : 'rgba(148,163,184,0.35)';
+      ctx3.lineWidth = portalFired3 ? 2.6 : 1.5;
+      ctx3.beginPath(); ctx3.moveTo(254, 183); ctx3.lineTo(286, 183); ctx3.stroke();
+      if (portalFired3 && portalAnim3 < 1) {
+        ctx3.beginPath(); ctx3.arc(252 + portalAnim3 * 34, 183, 5, 0, Math.PI * 2);
+        ctx3.fillStyle = '#6ee7b7'; ctx3.fill();
+      }
+
+      const ready = portalFired3 && portalAnim3 > 0.7;
+      glow3(288, 78, 248, 194, 10, ready ? 'rgba(6,78,59,0.32)' : 'rgba(15,23,42,0.65)', ready ? '#10b981' : 'rgba(148,163,184,0.22)', ready ? 'rgba(16,185,129,0.35)' : null, 12);
+      ctx3.fillStyle = ready ? '#6ee7b7' : '#64748b'; ctx3.font = 'bold 12.5px sans-serif';
+      ctx3.fillText(ready ? '🏷️ 已抵达 Releases 成品柜台！' : '🔒 等待传送至 Releases 页面…', 302, 104);
+
+      if (ready) {
+        glow3(302, 118, 220, 62, 8, 'rgba(15,23,42,0.85)', '#34d399');
+        ctx3.fillStyle = '#f8fafc'; ctx3.font = 'bold 13px Consolas, monospace';
+        ctx3.fillText('v0.2.18', 314, 142);
+        pill3(378, 126, 'Latest 最新版', 'rgba(16,185,129,0.24)', '#6ee7b7');
+        ctx3.fillStyle = '#94a3b8'; ctx3.font = '11px sans-serif';
+        ctx3.fillText('发布于 2026-12-13 · 持续维护中', 314, 166);
+        glow3(302, 192, 220, 64, 8, 'rgba(37,99,235,0.16)', '#60a5fa');
+        ctx3.fillStyle = '#bfdbfe'; ctx3.font = 'bold 11.5px sans-serif';
+        ctx3.fillText('👉 下一步：点上方 ② 拆暗箱', 314, 218);
+        ctx3.fillStyle = '#94a3b8'; ctx3.font = '11px sans-serif';
+        ctx3.fillText('看清安装包为什么总被折叠在最底下！', 314, 240);
+      } else {
+        ctx3.fillStyle = '#475569'; ctx3.font = '11.5px sans-serif';
+        ctx3.fillText('👆 点左侧蓝色按钮体验', 342, 175);
+        ctx3.fillText('一秒直达任何库的成品柜台', 330, 198);
+      }
+    }
+
+    function drawPro3Step2() {
+      drawObsidian3(drawerAnim3 > 0.5 ? '16,185,129' : '245,158,11');
+      drawUrl3('github.com/0xsline/OpenChatCut', '/releases', true);
+      drawProTabs3();
+      meter3.textContent = drawerAnim3 > 0.5 ? '已展开 Assets 18 附件!' : '交互模式 · 点开下方 Assets';
+      meter3.style.color = C.blue;
+
+      glow3(24, 78, 512, 36, 8, 'rgba(30,41,59,0.45)', 'rgba(148,163,184,0.2)');
+      ctx3.fillStyle = '#64748b'; ctx3.font = '11px sans-serif';
+      ctx3.fillText('v0.2.18 更新日志：修复若干问题、优化导出速度…', 36, 100);
+      pill3(410, 86, '长文字直接滚过 ⬇', 'rgba(148,163,184,0.16)', '#94a3b8');
+
+      const dx = 24, dy = 122, dw = 512, dh = 36 + drawerAnim3 * 116;
+      glow3(dx, dy, dw, dh, 10, 'rgba(15,23,42,0.88)', drawerAnim3 > 0.5 ? '#10b981' : '#f59e0b', drawerAnim3 > 0.5 ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.4)', 12);
+      ctx3.fillStyle = drawerAnim3 > 0.5 ? '#6ee7b7' : '#fde68a'; ctx3.font = 'bold 12.5px sans-serif';
+      ctx3.fillText(drawerAnim3 > 0.5 ? '▼ 资产 / Assets (18) — 已展开！（点我收起）' : '▶ 资产 / Assets (18)  👈 亲手点这里展开抽屉！', dx + 14, dy + 23);
+      addHit3(dx, dy, dw, 36, () => { drawerTarget3 = drawerTarget3 === 0 ? 1 : 0; ensureLoop3(); });
+
+      if (drawerAnim3 > 0.15) {
+        ctx3.save(); ctx3.beginPath(); ctx3.rect(dx + 6, dy + 34, dw - 12, dh - 40); ctx3.clip();
+        ctx3.globalAlpha = Math.min(1, (drawerAnim3 - 0.1) / 0.6);
+        const rows = [
+          { name: 'OpenChatCut-0.2.18-x64.exe', tag: '✅ 真正的 Windows 成品安装包', ok: true },
+          { name: 'OpenChatCut-0.2.18-arm64.dmg', tag: '🍎 苹果 M 芯片 Mac 成品包' },
+          { name: 'Source code (zip)  /  Source code (tar.gz)', tag: '❌ 底部这两行也是源码，别点！', bad: true }
+        ];
+        rows.forEach((r, i) => {
+          const ry = dy + 42 + i * 34;
+          glow3(dx + 12, ry, dw - 24, 28, 7,
+            r.ok ? 'rgba(16,185,129,0.18)' : (r.bad ? 'rgba(239,68,68,0.14)' : 'rgba(30,41,59,0.65)'),
+            r.ok ? '#10b981' : (r.bad ? '#ef4444' : 'rgba(148,163,184,0.2)'));
+          ctx3.font = r.ok ? 'bold 11.5px Consolas, monospace' : '11px Consolas, monospace';
+          ctx3.fillStyle = r.ok ? '#ecfdf5' : (r.bad ? '#fca5a5' : '#cbd5e1');
+          ctx3.fillText(r.name, dx + 22, ry + 18);
+          ctx3.font = 'bold 11px sans-serif';
+          ctx3.fillStyle = r.ok ? '#34d399' : (r.bad ? '#f87171' : '#94a3b8');
+          ctx3.fillText(r.tag, dx + 314, ry + 18);
+        });
+        ctx3.restore();
+      } else {
+        glow3(24, 174, 512, 92, 10, 'rgba(30,41,59,0.42)', 'rgba(148,163,184,0.2)');
+        ctx3.fillStyle = '#cbd5e1'; ctx3.font = 'bold 12px sans-serif';
+        ctx3.fillText('为什么很多人进了 Releases 还是找不到安装包？', 40, 204);
+        ctx3.fillStyle = '#94a3b8'; ctx3.font = '11.5px sans-serif';
+        ctx3.fillText('① 文件多于 12 个时，GitHub 默认折叠在最底下的 ▶ Assets / Show all assets；', 40, 228);
+        ctx3.fillText('② 展开后注意避开最底下两行 Source code (zip/tar.gz) 源码包！', 40, 250);
+      }
+    }
+
+    function draw3() {
+      hitBoxes3 = [];
+      ctx3.clearRect(0, 0, W, H);
+      if (mode3 === 'bad') drawBad3(Math.min(1, frame3 / 150));
+      else if (proStep3 === 0) drawPro3Step1();
+      else drawPro3Step2();
+    }
+    function tick3() {
+      let need = false;
+      if (mode3 === 'bad') { frame3++; if (frame3 < 165) need = true; }
+      else {
+        if (portalFired3 && portalAnim3 < 1) { portalAnim3 = Math.min(1, portalAnim3 + 0.06); need = true; }
+        const diff = drawerTarget3 - drawerAnim3;
+        if (Math.abs(diff) > 0.008) { drawerAnim3 += diff * 0.18; need = true; } else drawerAnim3 = drawerTarget3;
+      }
+      draw3();
+      if (need) raf3 = requestAnimationFrame(tick3); else raf3 = null;
+    }
+    function ensureLoop3() { if (!raf3) raf3 = requestAnimationFrame(tick3); }
+    function setMode3(next) {
+      if (raf3) { cancelAnimationFrame(raf3); raf3 = null; }
+      mode3 = next; frame3 = 0;
+      btnBad3.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood3.className = next === 'good' ? 'btn primary' : 'btn';
+      hint3.textContent = next === 'bad' ? '🎬 单场景物理动效演示' : '👆 点画布 ①② 并亲手触发开关';
+      if (next === 'good') { portalFired3 = false; portalAnim3 = 0; drawerTarget3 = 0; drawerAnim3 = 0; }
+      ensureLoop3();
+    }
+    function toCanvasXY3(e) {
+      const rect = canvas3.getBoundingClientRect();
+      return { x: ((e.clientX - rect.left) / rect.width) * W, y: ((e.clientY - rect.top) / rect.height) * H };
+    }
+    canvas3.addEventListener('click', (e) => {
+      const pt = toCanvasXY3(e);
+      for (const h of hitBoxes3) {
+        if (pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) { h.fn(); break; }
+      }
+    });
+    canvas3.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY3(e);
+      canvas3.style.cursor = hitBoxes3.some(h => pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) ? 'pointer' : 'default';
+    });
+    btnBad3.onclick = () => setMode3('bad');
+    btnGood3.onclick = () => setMode3('good');
+    btnReplay3.onclick = () => setMode3(mode3);
+
+    // ================= 7. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
     const fsTitle = document.getElementById('fs-title');
     const stageHost = document.getElementById('stage-host');
     const stageHost2 = document.getElementById('stage-host-2');
+    const stageHost3 = document.getElementById('stage-host-3');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
+    const fsOpen3 = document.getElementById('fs-open-3');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
-    let fsActive = null; // { canvas, host, btn, drawFn, replayFn }
+    let fsActive = null;
 
     function layoutFs() {
       if (!fsOverlay.classList.contains('open')) return;
@@ -1454,6 +1808,7 @@
     }
     fsOpen.onclick = () => openFs({ title: '开篇总图 · 3 步看懂陌生 GitHub 仓库', canvas, host: stageHost, btn: fsOpen, drawFn: draw, replayFn: restartSettle });
     fsOpen2.onclick = () => openFs({ title: '阶段 1 · 门面 README 与真免费辨别', canvas: canvas2, host: stageHost2, btn: fsOpen2, drawFn: draw2, replayFn: restartSettle2 });
+    fsOpen3.onclick = () => openFs({ title: '阶段 2 · 一秒直达 Releases 与折叠 Assets', canvas: canvas3, host: stageHost3, btn: fsOpen3, drawFn: draw3, replayFn: () => setMode3(mode3) });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -1467,6 +1822,7 @@
     selectStage('s1');
     setMode('good');
     setMode2('good');
+    setMode3('good');
   </script>
 </body>
 </html>
