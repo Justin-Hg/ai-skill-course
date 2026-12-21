@@ -349,12 +349,12 @@
   <div class="wrap">
     <div class="card">
       <div class="eyebrow">AI Agent Skill 实战入门课 · 手机自适应版</div>
-      <h1>速查卡 + 2026 大厂工具 + 10 个动画</h1>
-      <div class="sub">随时点开速查词汇、一键复制口令、看 10 个小动画彻底吃透底层原理。</div>
+      <h1>55 闪卡 + 14 大口令 + 18 课动画实战</h1>
+      <div class="sub">随时点开速查词汇、一键复制 14 条全场景口令（新领域 2 招置顶！）、看交互动画吃透底层原理。</div>
 
       <div class="tabs" id="tab-strip">
-        <button class="tab-btn highlight active" data-tab="l5">⚡ 46张专业词闪卡</button>
-        <button class="tab-btn highlight" data-tab="std">🌐 2026标准与工具</button>
+        <button class="tab-btn highlight active" data-tab="l5">⚡ 55张专业词闪卡</button>
+        <button class="tab-btn highlight" data-tab="std">📋 14大口令与标准</button>
         <button class="tab-btn" data-tab="l1">第1课 案板vs书架</button>
         <button class="tab-btn" data-tab="l2">第2课 4步接力</button>
         <button class="tab-btn" data-tab="l3">第3课 物理分身</button>
@@ -369,24 +369,27 @@
         <a class="tab-ext-link" href="./microkernel-game.html">🔌 第12课 主板微内核拆装</a>
         <a class="tab-ext-link" href="./comm-wakeup-game.html">📡 第13课 蜂巢传呼总机</a>
         <a class="tab-ext-link" href="./anti-backlog-game.html">🚦 第14课 防积压免插队</a>
-        <a class="tab-ext-link" href="./agent-lifecycle-game.html">🏢 第15课 动态入驻与封存 (NEW)</a>
+        <a class="tab-ext-link" href="./agent-lifecycle-game.html">🏢 第15课 动态入驻与封存</a>
+        <button class="tab-btn highlight" data-tab="l16">🎯 第16课 精准封面</button>
+        <button class="tab-btn highlight" data-tab="l17">💬 第17课 3句话沟通</button>
+        <button class="tab-btn highlight" data-tab="l18">🪄 第18课 新领域2招 (NEW)</button>
       </div>
       <div class="swipe-hint">👈 左右滑动上方标签切换课程</div>
     </div>
 
-    <!-- TAB 1: 24 FLASHCARDS -->
+    <!-- TAB 1: 55 FLASHCARDS -->
     <div id="panel-l5" class="card panel active">
-      <h2>⚡ 46 张高频专业词汇速查卡</h2>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–15 课全部术语）。</div>
+      <h2>⚡ 55 张高频专业词汇速查卡</h2>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–18 课全部术语）。</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>🌐 2026 国际大厂标准 &amp; 具体工具速查</h2>
-      <div class="sub">对齐全球开放规范 <code>agentskills.io</code>，附 6 条不用背书的一键复制口令。</div>
+      <h2>📋 14 大场景一键复制口令 &amp; 2026 国际标准</h2>
+      <div class="sub">全覆盖第 1–18 课，不用背任何术语——新领域 2 招与日常清晰派活放在最前面，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！6 个场景一键复制口令</h3>
+      <h3>一、不用背书！14 个高频场景一键复制口令</h3>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -633,6 +636,57 @@
       </div>
     </div>
 
+    <div id="panel-l16" class="card panel">
+      <h2>第 16 课：Skill 为啥要么叫不应、要么瞎抢答？（精准封面）</h2>
+      <div class="sub">80% 的触发翻车都在 50 字封面！好封面 = 干什么 + 大白话关键词 + “绝不用于什么”反向排除句。</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="l16-bad" class="btn danger">😵 糊涂封面（抢答/漏触发）</button>
+          <button id="l16-good" class="btn">🎯 精准封面（含反向排除）</button>
+        </div>
+        <span id="l16-meter" class="meter"></span>
+      </div>
+      <div class="stage-box"><canvas id="c16"></canvas></div>
+      <div class="legend">
+        <span><strong>False Positive</strong>（误触发） · <strong>False Negative</strong>（漏触发） · <strong>Negative Trigger</strong>（反向排除）</span>
+        <button id="l16-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
+    <div id="panel-l17" class="card panel">
+      <h2>第 17 课：对 AI 来说，平时怎么沟通最“清晰”？（3 句话+禁区）</h2>
+      <div class="sub">废话铺垫像大雾，最锋利的是极简 3 句话：要啥结果 + 绝对别动啥（禁区护栏）+ 甩 1 个样例！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="l17-vague" class="btn danger">🌫️ 模糊随口说（AI乱脑补）</button>
+          <button id="l17-clear" class="btn">🎯 3 句话清晰派活（直击靶心）</button>
+        </div>
+        <span id="l17-meter" class="meter"></span>
+      </div>
+      <div class="stage-box"><canvas id="c17"></canvas></div>
+      <div class="legend">
+        <span><strong>Scope Creep</strong>（越界脑补） · <strong>Negative Constraint</strong>（反向禁区） · <strong>Few-Shot</strong>（甩1样例）</span>
+        <button id="l17-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
+    <div id="panel-l18" class="card panel">
+      <h2>第 18 课：完全不懂的新领域说不清需求？（选择题 + 先打小样）</h2>
+      <div class="sub">陌生领域别硬憋“填空题”！反客为主让 AI 先出 3–5 道大白话选择题，再打 2 个 10% 小样让你挑！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="l18-stuck" class="btn">😰 硬憋完美指令（填空卡死）</button>
+          <button id="l18-flip" class="btn primary">🪄 反向问诊 + 先打 10% 小样</button>
+        </div>
+        <span id="l18-meter" class="meter"></span>
+      </div>
+      <div class="stage-box"><canvas id="c18"></canvas></div>
+      <div class="legend">
+        <span><strong>Unknown Unknowns</strong>（未知盲区） · <strong>Requirement Discovery</strong>（反向问诊） · <strong>Rapid Prototyping</strong>（先打小样）</span>
+        <button id="l18-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <div class="footer">AI Agent Skill 实战入门课 · 手机/电脑自适应版 · 欢迎收藏与分享</div>
   </div>
 
@@ -826,7 +880,16 @@
       { en: 'Dynamic Agent Registry', cn: '动态服务注册表（新AI即插即入）', desc: '第15课｜成员清单不写死在代码里！来新AI只需动态登记能力卡，总线立刻自动发现路由。' },
       { en: 'Graceful Drain', cn: '优雅排空退场（不半路摔活）', desc: '第15课｜封存不用的AI前，先把它在手未完的活安全交接、把文件锁与worktree干净释放，绝不留烂尾。' },
       { en: 'Tombstone Archival', cn: '墓碑冷库封存（退场不丢历史）', desc: '第15课｜不删库不硬杀！只标为archived移入冷库：@all绝不再误唤醒它，但历史发言与证据哈希100%可查。' },
-      { en: 'Zero-Zombie Lease Cleanup', cn: '零僵尸锁清理（退场即撤权）', desc: '第15课｜AI封存瞬间自动注销它的租约与路径锁，防止已下线的旧AI霸占代码目录导致新同事卡死。' }
+      { en: 'Zero-Zombie Lease Cleanup', cn: '零僵尸锁清理（退场即撤权）', desc: '第15课｜AI封存瞬间自动注销它的租约与路径锁，防止已下线的旧AI霸占代码目录导致新同事卡死。' },
+      { en: 'False Positive', cn: '误触发（爱抢答）', desc: '第16课｜Skill封面写太宽（如处理一切文件），日常闲聊也乱弹出来白占案板。' },
+      { en: 'False Negative', cn: '漏触发（叫不应）', desc: '第16课｜Skill封面全是内部黑话，用户说大白话时AI雷达听不懂导致不触发。' },
+      { en: 'Negative Trigger', cn: '反向排除句（划界限）', desc: '第16课｜在封面明写“绝对不要用于什么”，彻底杜绝Skill乱抢麦撞车。' },
+      { en: 'Scope Creep', cn: '越界脑补（好心办坏事）', desc: '第17课｜平时派活没划禁区时，AI爱顺手改文风、压原图、删备份。' },
+      { en: 'Negative Constraint', cn: '反向禁区（红线护栏）', desc: '第17课｜派活时直接说清“绝对别动什么”，一条护栏能砍掉90%乱猜。' },
+      { en: 'Few-Shot', cn: '少样本示范（甩1个样例）', desc: '第17课｜直接贴1行理想成品样子，比写100字格式形容准10倍。' },
+      { en: 'Unknown Unknowns', cn: '未知盲区（不知道自己不懂）', desc: '第18课｜进入新领域时想不到的坑，正该由AI主动列出来给你挑。' },
+      { en: 'Requirement Discovery', cn: '反向问诊（AI出选择题）', desc: '第18课｜新领域别硬憋填空题，让AI先出3–5道大白话选择题给你点选。' },
+      { en: 'Rapid Prototyping', cn: '快速打样（菜市场试吃）', desc: '第18课｜先让AI出2个10%体量小样给眼睛挑，看中方向再放大做完。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
@@ -835,14 +898,22 @@
       r(); b.onclick = () => { f = !f; r(); }; fc.appendChild(b);
     });
 
-    // ================= 6 COPY-PASTE PROMPTS =================
+    // ================= 14 COPY-PASTE PROMPTS (ALL LESSONS 1-18) =================
     const prompts = [
-      { title: '1. 做第 1 个最小 Skill（调 DazhuangSkill-Creator）', text: '请参考 01_DazhuangSkill-Creator/SKILL.md，先帮我只做 1 个最小命令型 Skill（别做大架构），解决【写你的具体痛点】。要求：脚本必须自带在 Skill 内部的 scripts/ 里，写完立刻拿真实文件跑 1 次给我看数字结果。' },
-      { title: '2. 治 AI 偷懒不用脚本（强制零算力脚本）', text: '这件事以后还会反复做。禁止肉眼核对，先写一个可复用的本地 Python 脚本落盘并运行，把【脚本文件路径】和【脚本跑出的原始数字结果】直接贴给我。' },
-      { title: '3. 治 AI 造假 / 老好人敷衍（悬赏挑刺）', text: '假设下面这个脚本/成果是个偷懒骗子写的，里面藏着 3 个写死答案或漏检的漏洞。你今天唯一的任务就是把它们全揪出来，找不出来算你输。' },
-      { title: '4. 让 AI 操作桌面软件（调 Windows-MCP）', text: '直接用 Windows-MCP 帮我操作【软件名】完成【具体点击动作】，不要教我自己点。' },
-      { title: '5. 记住教训不堆满、不串台（/learn）', text: '/learn 把刚才这条教训压缩成 1 句话记住：默认只记在当前项目里，只有我所有事都通用的才放全局；错题本超过 20 行请自动清理过时的。' },
-      { title: '6. 长对话变笨时（10 行交接单换新窗）', text: '把目前已经完成的结果、文件位置和下一步待办写成 10 行以内的交接单，我开新窗口接着干。' }
+      { title: '🔥 1. 新领域完全不懂，说不清需求（第18课 · AI出选择题）', text: '我对【这个领域】完全小白，但想试着做【模糊想法】。别急着直接干活，先像专业顾问一样，把小白最容易踩的坑和关键分岔口整理成 3–5 道大白话选择题问我，我只管选 A/B/C！' },
+      { title: '🔥 2. 新领域说不清要啥风格（第18课 · 菜市场试吃打小样）', text: '先别全部做完！给我出 2 个不同风格的小样（只要 10% 体量），我一眼看中哪个方向，你再按那个放大做完。' },
+      { title: '🔥 3. 熟悉的事派活防乱改（第17课 · 3句话激光直达）', text: '① 目标：帮我做到【想要的最终结果】；② 禁区：绝对不要【改原图/改正文/删旧目录】；③ 参考样式：【贴1行想要的样子】，做完贴结果对比。' },
+      { title: '4. 对话聊太长 AI 开始变笨（第2-3课 · 10行交接单换新窗）', text: '把目前已经完成的结果、文件位置和下一步待办写成 10 行以内的交接单，我开新窗口接着干。' },
+      { title: '5. 多步复杂活怕塞爆脑子（第3课 · 物理分身清零）', text: '这个任务步骤多，别全堆在主对话里读长文件。请拆成独立步骤，每步派全新分身（Subagent）干完只把成品文件落盘，然后递 1 张 5 行以内的交接单回来。' },
+      { title: '6. 纠偏完想记住且不堆满不串台（第9-10课 · /learn）', text: '/learn 把刚才这条教训压缩成 1 句话记住：默认只记在当前项目里，只有我所有事都通用的才放全局；错题本超过 20 行请自动清理过时的。' },
+      { title: '7. 治 AI 偷懒不用脚本（第5-6课 · 强制零算力脚本）', text: '这件事以后还会反复做。禁止肉眼核对，先写一个可复用的本地 Python 脚本落盘并运行，把【脚本文件路径】和【脚本跑出的原始数字结果】直接贴给我。' },
+      { title: '8. 治 AI 造假 / 老好人敷衍（第7-8课 · 悬赏挑刺）', text: '假设下面这个脚本/成果是个偷懒骗子写的，里面藏着 3 个写死答案或漏检的漏洞。你今天唯一的任务就是把它们全揪出来，找不出来算你输。' },
+      { title: '9. 验收成果怕纸上谈兵（第8课 · 端到端真软件试跑）', text: '别只给我看文字总结！请直接把最终成果在真实环境（浏览器 / 目标软件 / 真实目录）里端到端实跑 1 次，把真实运行截图或原始退出码贴给我验收。' },
+      { title: '10. 从 0 做第 1 个最小 Skill（第4课 · DazhuangSkill-Creator）', text: '请参考 03_2026标准与工具包/01_DazhuangSkill-Creator/SKILL.md，先帮我只做 1 个最小命令型 Skill（别做大架构），解决【写你的具体痛点】。要求：脚本必须自带在 Skill 内部的 scripts/ 里，写完立刻拿真实文件跑 1 次给我看数字结果。' },
+      { title: '11. Skill 瞎抢答或叫不应（第16课 · 重写封面+反向排除）', text: '帮我重写这个 Skill 顶部的 description 封面，控制在 60 字以内，必须同时写清 3 件事：① 专干什么；② 我平时会用什么大白话喊它；③ 一句反向排除（“绝不用于……”），防止聊别的事误触发。' },
+      { title: '12. 让 AI 直接操作桌面软件（2026标准 · Windows-MCP）', text: '直接用 Windows-MCP 帮我操作【软件名】完成【具体点击动作】，不要教我自己点。' },
+      { title: '13. 重要工具上线前安全体检（第11-12课 · X光防越权与假解耦）', text: '按安全质检标准帮我复核这套工具：重点查 3 件事——① 有没有只凭口头声明就放行的越权口子；② 命令或路径是否做了完整绝对路径白名单；③ 如果把上层业务插件物理拔掉，底层还能不能 0 报错独立通电？' },
+      { title: '14. 下线旧工具/旧AI怕留烂尾丢历史（第15课 · 优雅排空冷库封存）', text: '准备停用【旧成员/旧模块】，禁止直接硬删！请按“优雅排空 + 墓碑封存”处理：先交接完在手任务、释放全部文件锁，再标为 archived 移入冷库，确保以后不会被误唤醒且历史记录 100% 可查。' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -1367,6 +1438,182 @@
     l10nLean.onclick = () => { l10nMode = 'lean'; l10nt = 0; l10nLean.className = 'btn primary'; l10nBloat.className = 'btn'; };
     document.getElementById('l10n-replay').onclick = () => { l10nt = 0; };
 
+    // ================= LESSON 16: TRIGGER RADAR =================
+    let l16Mode = 'bad', l16t = 0;
+    const c16 = document.getElementById('c16'), l16Meter = document.getElementById('l16-meter'), l16Bad = document.getElementById('l16-bad'), l16Good = document.getElementById('l16-good');
+    function drawL16() {
+      const f = fitCanvas(c16); if (!f) return;
+      const { ctx, W, H } = f;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = l16Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l16Mode === 'bad' ? '糊涂封面：写太宽爱抢答（误触发），写黑话叫不应（漏触发）！' : '精准封面：大白话关键词 + “绝不用于…”反向排除句 = 100% 命中！', W / 2, 24);
+      const lx = 14, lw = 188, rx = 282, rw = 264;
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('① 用户发来的 3 句真实话', lx + lw / 2, 48); ctx.fillText('② AI 雷达只扫 50 字封面', rx + rw / 2, 48);
+      [{ txt: '“帮我随便聊两句天气”', sub: '日常闲聊（不该触发）' }, { txt: '“把这批图片去重改名”', sub: '素材整理（应中书①）' }, { txt: '“检查这4份文档漏图没”', sub: '质检验收（应中书②）' }].forEach((m, i) => {
+        const y = 60 + i * 72; ctx.fillStyle = '#fff'; ctx.strokeStyle = l16t >= i * 0.28 ? '#2563eb' : '#cbd5e1'; ctx.lineWidth = l16t >= i * 0.28 ? 2 : 1.4;
+        rr(ctx, lx, y, lw, 58, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText(m.txt, lx + lw / 2, y + 24);
+        ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif'; ctx.fillText(m.sub, lx + lw / 2, y + 45);
+      });
+      const skipHit = l16Mode === 'good' && l16t > 0.22;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = skipHit ? '#10b981' : '#cbd5e1'; ctx.lineWidth = skipHit ? 2.2 : 1.4;
+      ctx.setLineDash([4, 3]); rr(ctx, rx, 60, rw, 46, 10); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = skipHit ? '#10b981' : '#64748b'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('💬 直接闲聊（不拿 Skill）', rx + 12, 88);
+      if (skipHit) { ctx.textAlign = 'right'; ctx.fillText('✓ 绿灯放行', rx + rw - 10, 88); }
+      const books = l16Mode === 'bad'
+        ? [{ title: '书①：文档资料助手', desc: '“处理各种文档和文件”', note: '太宽！什么都想抢答' }, { title: '书②：V3核验引擎', desc: '“执行Schema完整性校验”', note: '太黑话！听不懂大白话' }]
+        : [{ title: '书①：图片去重重命名', desc: '用于去重/改名；绝不用于闲聊或校验', note: '含 Negative Trigger' }, { title: '书②：文档漏图与旧名质检', desc: '用于查漏图/旧名；绝不用于改写内容', note: '说人话 + 划清边界' }];
+      books.forEach((b, i) => {
+        const y = 118 + i * 78, hitBad = l16Mode === 'bad' && ((i === 0 && l16t > 0.22) || (i === 1 && l16t > 0.78)), hitGood = l16Mode === 'good' && l16t > (i === 0 ? 0.50 : 0.78);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = hitBad ? '#ef4444' : (hitGood ? '#10b981' : '#cbd5e1'); ctx.lineWidth = (hitBad || hitGood) ? 2.2 : 1.5;
+        rr(ctx, rx, y, rw, 66, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(b.title, rx + 11, y + 22);
+        ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif'; ctx.fillText(b.desc, rx + 11, y + 41);
+        ctx.fillStyle = l16Mode === 'bad' ? '#f59e0b' : '#2563eb'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(b.note, rx + 11, y + 58);
+        ctx.textAlign = 'right'; ctx.font = 'bold 11.5px sans-serif';
+        if (l16Mode === 'bad' && i === 0 && l16t > 0.22) { ctx.fillStyle = '#ef4444'; ctx.fillText(l16t > 0.50 ? '💥 闲聊也抢答!' : '💥 误触发!', rx + rw - 10, y + 22); }
+        else if (l16Mode === 'bad' && i === 1 && l16t > 0.78) { ctx.fillStyle = '#ef4444'; ctx.fillText('😴 叫不应·漏触发', rx + rw - 10, y + 22); }
+        else if (hitGood) { ctx.fillStyle = '#10b981'; ctx.fillText('✓ 精准命中', rx + rw - 10, y + 22); }
+      });
+      const routes = l16Mode === 'bad'
+        ? [{ from: 0, toY: 144, col: '#ef4444', tag: '误触发!', s: 0.05 }, { from: 1, toY: 158, col: '#f59e0b', tag: '凑巧蒙对', s: 0.33 }, { from: 2, toY: 230, col: '#ef4444', tag: '叫不应✕', s: 0.61, miss: true }]
+        : [{ from: 0, toY: 83, col: '#10b981', tag: '排除跳过', s: 0.05 }, { from: 1, toY: 151, col: '#10b981', tag: '命中书①', s: 0.33 }, { from: 2, toY: 229, col: '#10b981', tag: '命中书②', s: 0.61 }];
+      routes.forEach(rt => {
+        const p = ease((l16t - rt.s) / 0.24); if (p <= 0.01) return;
+        const sx = lx + lw, sy = 60 + rt.from * 72 + 29, ex = rt.miss ? rx - 18 : rx, ey = rt.toY;
+        const curX = sx + (ex - sx) * p, curY = sy + (ey - sy) * p;
+        ctx.save(); ctx.strokeStyle = rt.col; ctx.lineWidth = 2.2; if (rt.miss) ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo((sx + ex) / 2, sy, curX, curY); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = rt.col; ctx.beginPath(); ctx.arc(curX, curY, 4.5, 0, Math.PI * 2); ctx.fill();
+        if (p > 0.72) { ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(rt.tag, (sx + rx) / 2, (sy + ey) / 2 - 5); }
+        ctx.restore();
+      });
+      ctx.fillStyle = l16Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l16Mode === 'bad' ? '3 句错 2 句！写 Skill 80% 的翻车不是正文差，而是封面没写准！' : '3/3 全对！好封面公式 =【做什么 + 大白话关键词 + 绝不用于什么】', W / 2, H - 16);
+      l16Meter.textContent = l16Mode === 'bad' ? '触发准确率：33%（误触发+漏触发）' : '触发准确率：100%（零误伤）'; l16Meter.style.color = l16Mode === 'bad' ? '#ef4444' : '#10b981';
+    }
+    l16Bad.onclick = () => { l16Mode = 'bad'; l16t = 0; l16Bad.className = 'btn danger'; l16Good.className = 'btn'; };
+    l16Good.onclick = () => { l16Mode = 'good'; l16t = 0; l16Good.className = 'btn primary'; l16Bad.className = 'btn'; };
+    document.getElementById('l16-replay').onclick = () => { l16t = 0; };
+
+    // ================= LESSON 17: CLEAR 3-SENTENCE COMM =================
+    let l17Mode = 'vague', l17t = 0;
+    const c17 = document.getElementById('c17'), l17Meter = document.getElementById('l17-meter'), l17Vague = document.getElementById('l17-vague'), l17Clear = document.getElementById('l17-clear');
+    function drawL17() {
+      const f = fitCanvas(c17); if (!f) return;
+      const { ctx, W, H } = f;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = l17Mode === 'vague' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l17Mode === 'vague' ? 'AI 视角：指令模糊 → 脑内 100 条岔路同时发散（越界脑补！）' : 'AI 视角：反向禁区 = 两条护栏，直接封死岔路，激光直击靶心！', W / 2, 24);
+      const lx = 14, ly = 50, lw = 182, lh = 216, bx = 258, by = 158, rx = 362, rw = 184;
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l17Mode === 'vague' ? '#f59e0b' : '#2563eb'; ctx.lineWidth = 2; rr(ctx, lx, ly, lw, lh, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = l17Mode === 'vague' ? '#f59e0b' : '#2563eb'; ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillText(l17Mode === 'vague' ? '你发给 AI 的话' : '清晰 3 句话（仅 40 字）', lx + lw / 2, ly + 24);
+      if (l17Mode === 'vague') {
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('“帮我把这份资料', lx + lw / 2, ly + 78); ctx.fillText('好好整理优化一下，', lx + lw / 2, ly + 102); ctx.fillText('做得专业一点~”', lx + lw / 2, ly + 126);
+        ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('看起来很客气，但 AI', lx + lw / 2, ly + 168); ctx.fillText('根本不知“不能动啥”', lx + lw / 2, ly + 190);
+      } else {
+        [{ tag: '① 只要啥（目标）', body: '图片去重并统一命名', col: '#2563eb' }, { tag: '② 绝不动啥（禁区）', body: '留原图、别改文字内容', col: '#ef4444' }, { tag: '③ 咋算完（样例）', body: '贴前后数量 + 1 行样例', col: '#10b981' }].forEach((p, i) => {
+          const py = ly + 40 + i * 54; ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = p.col; ctx.lineWidth = 1.4; rr(ctx, lx + 10, py, lw - 20, 46, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = p.col; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText(p.tag, lx + lw / 2, py + 17);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(p.body, lx + lw / 2, py + 36);
+        });
+      }
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l17Mode === 'vague' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(bx, by, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('AI 大脑', bx, by + 4);
+      const pIn = ease(l17t / 0.28); ctx.strokeStyle = l17Mode === 'vague' ? '#f59e0b' : '#2563eb'; ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(lx + lw, by); ctx.lineTo(lx + lw + (bx - 28 - (lx + lw)) * pIn, by); ctx.stroke();
+      const outs = [{ txt: '擅自改写了你的文风', bad: true }, { txt: '顺手把原图压糊了', bad: true }, { txt: '🎯 正好是你想要的结果', bad: false }, { txt: '自作主张建 5 个文件夹', bad: true }, { txt: '写了一大堆废话解释', bad: true }];
+      outs.forEach((o, i) => {
+        const y = 50 + i * 44, hit = l17t > 0.58; ctx.save(); ctx.globalAlpha = (l17Mode === 'clear' && o.bad) ? 0.28 : 1;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = !hit ? '#cbd5e1' : (!o.bad ? '#10b981' : (l17Mode === 'vague' ? '#ef4444' : '#cbd5e1')); ctx.lineWidth = (hit && (!o.bad || l17Mode === 'vague')) ? 2 : 1.3;
+        rr(ctx, rx, y, rw, 35, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = !o.bad ? (hit ? '#10b981' : '#0f172a') : (l17Mode === 'vague' && hit ? '#ef4444' : '#64748b'); ctx.font = !o.bad ? 'bold 12px sans-serif' : '11.5px sans-serif';
+        ctx.fillText(o.txt, rx + rw / 2, y + 22); ctx.restore();
+      });
+      if (l17Mode === 'clear') {
+        const gp = ease((l17t - 0.18) / 0.25);
+        if (gp > 0.01) { ctx.save(); ctx.globalAlpha = gp; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.6; ctx.setLineDash([5, 3]); ctx.beginPath(); ctx.moveTo(bx + 24, 128); ctx.lineTo(rx - 8, 128); ctx.moveTo(bx + 24, 188); ctx.lineTo(rx - 8, 188); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('🚧 禁区护栏', (bx + 24 + rx - 8) / 2, 120); ctx.fillText('🚧 封死乱改', (bx + 24 + rx - 8) / 2, 203); ctx.restore(); }
+      }
+      const pOut = ease((l17t - 0.28) / 0.45);
+      if (pOut > 0.01) {
+        outs.forEach((o, i) => {
+          if (l17Mode === 'clear' && o.bad) return;
+          const ey = 50 + i * 44 + 17.5, sx = bx + 28, curX = sx + (rx - sx) * pOut, curY = by + (ey - by) * pOut;
+          ctx.strokeStyle = o.bad ? '#ef4444' : '#10b981'; ctx.lineWidth = o.bad ? 1.8 : 3.2; ctx.beginPath(); ctx.moveTo(sx, by); ctx.lineTo(curX, curY); ctx.stroke();
+          ctx.fillStyle = o.bad ? '#ef4444' : '#10b981'; ctx.beginPath(); ctx.arc(curX, curY, o.bad ? 3.5 : 5, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      ctx.fillStyle = l17Mode === 'vague' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(l17Mode === 'vague' ? '少说一句“绝不动啥”，AI 就容易好心办坏事，越界改坏你的东西！' : '最清晰的沟通 = 短 + 说清要啥 + 划死禁区 + 甩 1 个样例！', W / 2, H - 16);
+      l17Meter.textContent = l17Mode === 'vague' ? '脑补岔路：5 条乱飞（易翻车）' : '命中率：100%（护栏锁靶心）'; l17Meter.style.color = l17Mode === 'vague' ? '#ef4444' : '#10b981';
+    }
+    l17Vague.onclick = () => { l17Mode = 'vague'; l17t = 0; l17Vague.className = 'btn danger'; l17Clear.className = 'btn'; };
+    l17Clear.onclick = () => { l17Mode = 'clear'; l17t = 0; l17Clear.className = 'btn primary'; l17Vague.className = 'btn'; };
+    document.getElementById('l17-replay').onclick = () => { l17t = 0; };
+
+    // ================= LESSON 18: NEW DOMAIN 2 MOVES =================
+    let l18Mode = 'flip', l18t = 0;
+    const c18 = document.getElementById('c18'), l18Meter = document.getElementById('l18-meter'), l18Stuck = document.getElementById('l18-stuck'), l18Flip = document.getElementById('l18-flip');
+    function drawL18() {
+      const f = fitCanvas(c18); if (!f) return;
+      const { ctx, W, H } = f;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      if (l18Mode === 'stuck') {
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('新领域硬逼自己写“清晰 3 句话” = 拿空白填空题考小白！', W / 2, 24);
+        const bx = 24, bw = 512, by = 46, bh = 220;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; rr(ctx, bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('🌫️ 面对陌生新领域（Unknown Unknowns 未知盲区）', W / 2, by + 32);
+        [{ txt: '① 想要什么格式？ → ❓ “没做过，我哪知道行业标准长啥样…”', col: '#f59e0b' }, { txt: '② 绝对别踩啥雷？ → ❓ “连坑在哪都不知道，咋提前画红线？”', col: '#f59e0b' }, { txt: '③ 甩 1 个样例？  → ❓ “我要有现成好样例就不找 AI 了！”', col: '#ef4444' }].forEach((b, i) => {
+          const p = ease((l18t - i * 0.2) / 0.28); if (p <= 0.01) return;
+          ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = b.col; ctx.lineWidth = 1.6;
+          rr(ctx, bx + 18, by + 52 + i * 50, bw - 36, 40, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(b.txt, bx + 30, by + 77 + i * 50); ctx.restore();
+        });
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('结论：陌生领域别硬憋！把“填空题”甩给 AI 改成“选择题”！', W / 2, H - 16);
+        l18Meter.textContent = '体验：卡壳 30 分钟，越写越焦虑'; l18Meter.style.color = '#ef4444';
+      } else {
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('新领域破局 3 步：你只说模糊想法 → AI 出选择题 → 先打小样你挑！', W / 2, 24);
+        [{ x: 14, w: 162, title: '① 你只管模糊喊', sub: '不用懂任何行话', col: '#2563eb', s: 0.0 }, { x: 199, w: 162, title: '② AI 反向出选择题', sub: '把盲区摆你眼前', col: '#f59e0b', s: 0.28 }, { x: 384, w: 162, title: '③ 先打 10% 小样', sub: '看图挑款再放大', col: '#10b981', s: 0.58 }].forEach((c, idx) => {
+          const p = ease((l18t - c.s) / 0.26); ctx.save(); ctx.globalAlpha = Math.max(0.25, p);
+          ctx.fillStyle = '#fff'; ctx.strokeStyle = p > 0.5 ? c.col : '#cbd5e1'; ctx.lineWidth = p > 0.5 ? 2.2 : 1.5;
+          rr(ctx, c.x, 46, c.w, 218, 12); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = c.col; ctx.font = 'bold 13px sans-serif'; ctx.fillText(c.title, c.x + c.w / 2, 70);
+          ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif'; ctx.fillText(c.sub, c.x + c.w / 2, 88);
+          if (idx === 0) {
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.4; rr(ctx, c.x + 10, 102, c.w - 20, 92, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('“我对 XX 完全不懂，', c.x + c.w / 2, 126); ctx.fillText('但想试试做个…', c.x + c.w / 2, 146);
+            ctx.fillStyle = '#2563eb'; ctx.fillText('别急着干，先问我', c.x + c.w / 2, 166); ctx.fillText('3 道选择题！”', c.x + c.w / 2, 184);
+            ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif'; ctx.fillText('耗时：5 秒搞定', c.x + c.w / 2, 228);
+          } else if (idx === 1 && p > 0.1) {
+            ['Q1 风格：A简约 ☑B活泼', 'Q2 用途：☑A手机 B打印', 'Q3 雷区：☑A别改原图'].forEach((q, qi) => {
+              const qy = 102 + qi * 40; ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2; rr(ctx, c.x + 8, qy, c.w - 16, 31, 6); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif'; ctx.fillText(q, c.x + c.w / 2, qy + 20);
+            });
+            ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('只需点：B / A / A ✓', c.x + c.w / 2, 244);
+          } else if (idx === 2 && p > 0.1) {
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, c.x + 10, 104, 66, 64, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#64748b'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('小样 A', c.x + 43, 130); ctx.font = '11px sans-serif'; ctx.fillText('太花哨✕', c.x + 43, 152);
+            ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2; rr(ctx, c.x + 86, 104, 66, 64, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#10b981'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('小样 B ✓', c.x + 119, 130); ctx.font = '11px sans-serif'; ctx.fillText('就要这种!', c.x + 119, 152);
+            ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('“就照 B 放大做完！”', c.x + c.w / 2, 200);
+            ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('🎯 盲区全扫清 · 零门槛', c.x + c.w / 2, 232);
+          }
+          ctx.restore();
+        });
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; [[176, 199], [361, 384]].forEach(([x1, x2], ai) => { if (l18t < (ai === 0 ? 0.25 : 0.55)) return; ctx.beginPath(); ctx.moveTo(x1 + 3, 155); ctx.lineTo(x2 - 4, 155); ctx.stroke(); });
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('懂的直接给 3 句话；不懂的新领域就让 AI 出选择题 + 先打小样！', W / 2, H - 16);
+        l18Meter.textContent = '零门槛：小白也能玩明白新领域！'; l18Meter.style.color = '#10b981';
+      }
+    }
+    l18Stuck.onclick = () => { l18Mode = 'stuck'; l18t = 0; l18Stuck.className = 'btn danger'; l18Flip.className = 'btn'; };
+    l18Flip.onclick = () => { l18Mode = 'flip'; l18t = 0; l18Flip.className = 'btn primary'; l18Stuck.className = 'btn'; };
+    document.getElementById('l18-replay').onclick = () => { l18t = 0; };
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -1380,7 +1627,10 @@
       if (l8nt < 1) l8nt = Math.min(1, l8nt + 0.015);
       if (l9nt < 1) l9nt = Math.min(1, l9nt + 0.014);
       if (l10nt < 1) l10nt = Math.min(1, l10nt + 0.014);
-      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n();
+      if (l16t < 1) l16t = Math.min(1, l16t + 0.012);
+      if (l17t < 1) l17t = Math.min(1, l17t + 0.013);
+      if (l18t < 1) l18t = Math.min(1, l18t + 0.012);
+      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18();
       requestAnimationFrame(loop);
     }
     loop();
