@@ -336,8 +336,8 @@
 
       <!-- Level 1: Tools + 3 Restrained Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 14张高频闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 7条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 17张高频闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 8条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -351,25 +351,25 @@
       </div>
     </div>
 
-    <!-- PANEL: Standalone Lesson 1 (Dynamic Panorama Map — Hybrid Video + Interactive) -->
+    <!-- PANEL: Standalone Lesson 1 (Dynamic Panorama Map — Evolved to 4 Steps!) -->
     <div id="panel-g1" class="card panel active">
-      <h2>🟢 开篇总图 · 3 步看懂陌生 GitHub 仓库（动态全景图 · 随课更新）</h2>
-      <div class="sub">新手误区看连贯视频，老手 3 步动线直接点画布里的 ① / ② / ③ 交互探索（绝不自动乱跳）。</div>
+      <h2>🟢 开篇总图 · 4 步看懂陌生 GitHub 仓库（动态全景图 · 已随全院 6 课同步升级）</h2>
+      <div class="sub">新手误区看连贯视频，老手 4 步动线直接点画布里的 ① / ② / ③ / ④ 交互探索（已自动长出第 ④ 步：排雷与接 AI）。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="g1-bad" type="button" class="btn">😵 新手：误闯代码区</button>
-          <button id="g1-good" type="button" class="btn primary">😎 老手：3步全景动线</button>
+          <button id="g1-good" type="button" class="btn primary">😎 老手：4步全景动线</button>
           <button id="g1-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
         </div>
-        <span id="g1-meter" class="meter">交互模式 · 步骤 1 / 3</span>
+        <span id="g1-meter" class="meter">交互模式 · 步骤 1 / 4</span>
       </div>
       <div class="stage-box" id="stage-host">
         <canvas id="c1"></canvas>
         <button id="fs-open" type="button" class="fs-btn">⛶ 全屏看</button>
       </div>
       <div class="legend">
-        <span><strong>Repository</strong>（仓库） · <strong>README</strong>（门面菜单） · <strong>Releases / Assets</strong>（安装包柜台） · <strong>License</strong>（店规）</span>
-        <span id="g1-hint" style="font-family:Consolas,monospace;">👆 点画布 ①②③ 自由切换</span>
+        <span><strong>Repository</strong>(仓库) · <strong>README</strong>(门面) · <strong>Releases/Assets</strong>(安装包) · <strong>Issues &amp; MCP</strong>(排雷与接AI)</span>
+        <span id="g1-hint" style="font-family:Consolas,monospace;">👆 点画布 ①②③④ 自由切换</span>
       </div>
     </div>
 
@@ -461,6 +461,28 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 3 Finale (v2.0 Obsidian Glass: Issues Health Check & AI MCP/Skills Bonus) -->
+    <div id="panel-g6" class="card panel">
+      <h2>🟠 阶段 3 · Issues 避坑验货 &amp; AI 联动彩蛋（收官毕业课）</h2>
+      <div class="sub">v2.0 黑曜玻璃物理动效：识破只看高 Star 踩烂尾坑的陷阱，30 秒验项目死活，顺手认出 skills/ 和 .mcp.json 交给 AI 干活！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g6-bad" type="button" class="btn">😵 新手：只看高星踩烂尾坑</button>
+          <button id="g6-good" type="button" class="btn primary">😎 老手：30秒排雷 + 接AI彩蛋</button>
+          <button id="g6-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <span id="g6-meter" class="meter">体检结果：🟢 健康活项目</span>
+      </div>
+      <div class="stage-box" id="stage-host-6" style="background:#0b1220;">
+        <canvas id="c6"></canvas>
+        <button id="fs-open-6" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Issues</strong>（真实避坑区） · <strong>Last Commit</strong>（验活日期） · <strong>MCP / skills/</strong>（AI 直连彩蛋）</span>
+        <span id="g6-hint" style="font-family:Consolas,monospace;">👆 点画布 ①② 亲手体检和插电</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -471,7 +493,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 14 张高频专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 17 张高频专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -518,9 +540,9 @@
       flash: { directPanel: 'flash' },
       prompts: { directPanel: 'prompts' },
       s1: {
-        desc: '🟢 阶段 1 · 已点亮 2/2 课！全景总图开篇导航 + 门面 README 与真免费辨别',
+        desc: '🟢 阶段 1 · 已点亮 2/2 课！开篇 4 步动态全景总图（已同步收官全院要点）+ 门面 README 与真免费辨别',
         lessons: [
-          { id: 'g1', label: '01 · 3步全景总图 (已随第5课更新)' },
+          { id: 'g1', label: '01 · 4步全景总图 (全院同步完结版✨)' },
           { id: 'g2', label: '02 · 门面 README 与真免费辨别' }
         ]
       },
@@ -529,16 +551,13 @@
         lessons: [
           { id: 'g3', label: '01 · 一秒直达 Releases 与折叠 Assets' },
           { id: 'g4', label: '02 · 后缀钥匙孔与 x64/arm64 暗号' },
-          { id: 'g5', label: '03 · 单平台 vs 跨平台 vs 命令行 ✨' }
+          { id: 'g5', label: '03 · 单平台 vs 跨平台 vs 命令行' }
         ]
       },
       s3: {
-        desc: '🟠 阶段 3 · 下之前先看 Issues 排雷，看到 MCP / skills 直接交给 AI 接管干活',
+        desc: '🟠 阶段 3 · 已全部点亮 1/1 课！全院 3 大阶段 6 课 100% 通关毕业 🎉',
         lessons: [
-          { id: 'soon-issues', label: '01 · 待开课：Issues 避坑与 AI 联动彩蛋', soon: true,
-            title: '🟠 阶段 3 · 细拆：30 秒看 Issues 验货 + 认出 skills/ 与 MCP',
-            sub: '下节微课：一眼避开烂尾项目和闪退坑，认出能接进 Antigravity / Codex 的神器。',
-            body: '上完后会自动入库并同步更新开篇全景总图。' }
+          { id: 'g6', label: '01 · Issues 避坑验货 & AI 联动彩蛋 ✨' }
         ]
       }
     };
@@ -557,7 +576,10 @@
       { en: 'darwin', cn: '苹果 macOS 隐藏暗号', desc: '在 GitHub 发行包文件名里极其常见！只要看到 darwin 就代表它是给苹果 Mac 电脑用的，Windows 直接跳过。' },
       { en: '.blockmap / .yml', cn: '自动更新碎片（千万别点）', desc: '体积只有几百 Bytes 或几百 KB，是给软件后台增量更新和校验用的，人类下载它完全打不开！' },
       { en: 'Cross-Platform', cn: '跨平台套壳（一芯三壳）', desc: '用 Electron / Tauri 等技术写一份核心代码，分别打包出 .exe / .dmg / .AppImage 三端包（如 OpenChatCut、VS Code）。' },
-      { en: 'CLI / Docker', cn: '命令行与容器（没 .exe 也能跑）', desc: '没有双击安装包，靠 Python / Node / Docker 统一翻译官全平台通吃！遇到这类仓库直接丢给 AI 一键帮你装好。' }
+      { en: 'CLI / Docker', cn: '命令行与容器（没 .exe 也能跑）', desc: '没有双击安装包，靠 Python / Node / Docker 统一翻译官全平台通吃！遇到这类仓库直接丢给 AI 一键帮你装好。' },
+      { en: 'Issues', cn: '问题与避坑区（真实差评板）', desc: '装软件前花 30 秒点进顶部 Issues 扫前 5 条，一眼看出有没有 Windows 闪退大坑，以及作者回不回复。' },
+      { en: 'Last Commit', cn: '最近提交日期（真验活指标）', desc: '比 Stars 点赞数靠谱 10 倍！高星老库可能是三年前停更的活化石，近半年仍在更新的才是活项目。' },
+      { en: 'MCP / skills/', cn: 'AI 联动彩蛋（万能插头）', desc: '在仓库根目录看到 skills/ 或 .mcp.json，说明这软件能直接接进 Antigravity / Codex，以后开口让 AI 替你操作它！' }
     ];
 
     const PROMPTS = [
@@ -586,19 +608,23 @@
         text: '我看中了这个 GitHub Repository：[贴网址]，但它在 Releases 里没有现成的 Windows .exe 安装包。请先判断它是 Native 单平台（不支持 Windows 就帮我找平替）还是 CLI / Python / Node / Docker 跨平台项目；如果 Windows 能跑，请直接帮我把运行环境和启动入口一键配好。'
       },
       {
-        title: '🤝 招式 7：一键转成发给非技术同事的 1 分钟速览卡',
+        title: '🛡️ 招式 7：装前 10 秒排雷体检 + 查 AI 联动彩蛋（Issues + Last Commit + MCP）',
+        text: '装之前帮我给这个 GitHub Repository 做一次 10 秒体检：[贴网址]。请重点查 3 件事：① 看 Last Commit 和最新 Release 日期，判断它是不是停更烂尾项目；② 扫一眼顶部 Issues 区，最近 Windows 用户有没有高频闪退或收费坑；③ 检查它有没有带 .mcp.json 或 skills/，能不能直接接进我的 AI 助手自动操控？'
+      },
+      {
+        title: '🤝 招式 8：一键转成发给非技术同事的 1 分钟速览卡',
         text: '请把刚才拆解的这个开源项目，改写成一段发给非技术同事的 1 分钟速览：全程用大白话、不甩代码术语，只写清 ① 它能帮团队省什么事；② 同事怎么 3 步下载试用；③ 有哪些需要注意的收费或系统限制。'
       }
     ];
 
     const LESSON_PROMPTS = {
       g1: {
-        tip: '遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 3 步全走完：',
-        indices: [0, 3, 6]
+        tip: '遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 4 步全走完：',
+        indices: [0, 6, 7]
       },
       g2: {
         tip: '看到醒目的 Pro 按钮或不懂协议能不能免费用？直接复制下面口令让 AI 10 秒帮你验明真免费与隐藏成本：',
-        indices: [1, 6]
+        indices: [1, 7]
       },
       g3: {
         tip: '找不到 Releases 或怕点错绿按钮下成源代码？复制下面口令，让 AI 直接查最新版本号并把真安装包直链递到你手里：',
@@ -611,6 +637,10 @@
       g5: {
         tip: '翻遍 Releases 找不到 .exe？别以为坏了！直接复制下面口令让 AI 识别形态并帮你一键部署（或找 Windows 平替）：',
         indices: [5, 0]
+      },
+      g6: {
+        tip: '装软件前先排雷、顺手白嫖 AI 自动操控能力！复制下面口令 10 秒搞定体检和 MCP 探查：',
+        indices: [6, 7]
       }
     };
 
@@ -697,6 +727,7 @@
       if (id === 'g3' && typeof syncDPR3 === 'function') { syncDPR3(); draw3(); }
       if (id === 'g4' && typeof syncDPR4 === 'function') { syncDPR4(); draw4(); }
       if (id === 'g5' && typeof syncDPR5 === 'function') { syncDPR5(); draw5(); }
+      if (id === 'g6' && typeof syncDPR6 === 'function') { syncDPR6(); draw6(); }
     }
 
     window.selectStage = function(key) {
@@ -845,8 +876,8 @@
     }
 
     function drawClickableSteps() {
-      const steps = ['① 跳过代码看 README', '② /releases 展 Assets', '③ 3刀挑 .exe 安装包'];
-      const bw = 168;
+      const steps = ['① 门面 README', '② 展 Assets', '③ 3刀挑 .exe', '④ 排雷&接AI ✨'];
+      const bw = 124;
       steps.forEach((s, i) => {
         const x = 22 + i * (bw + 6);
         const y = 42, h = 24;
@@ -858,7 +889,7 @@
         ctx.lineWidth = active ? 1.8 : 1.2;
         ctx.stroke();
         ctx.fillStyle = active ? '#ffffff' : C.fg;
-        ctx.font = active ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx.font = active ? 'bold 11px sans-serif' : '600 10.5px sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(s, x + bw / 2, y + 16);
         addHit(x, y, bw, h, () => {
@@ -943,7 +974,7 @@
     function drawProStep1(p) {
       drawChrome('github.com/0xsline/OpenChatCut', '');
       drawClickableSteps();
-      meterEl.textContent = '交互模式 · 步骤 1 / 3';
+      meterEl.textContent = '交互模式 · 步骤 1 / 4';
       meterEl.style.color = C.blue;
 
       rr(22, 74, 516, 40, 8);
@@ -1002,7 +1033,7 @@
     function drawProStep2() {
       drawChrome('github.com/0xsline/OpenChatCut', '/releases');
       drawClickableSteps();
-      meterEl.textContent = '交互模式 · 步骤 2 / 3';
+      meterEl.textContent = '交互模式 · 步骤 2 / 4';
       meterEl.style.color = C.blue;
 
       rr(22, 74, 224, 200, 10);
@@ -1096,7 +1127,7 @@
     function drawProStep3() {
       drawChrome('github.com/0xsline/OpenChatCut', '/releases');
       drawClickableSteps();
-      meterEl.textContent = '交互模式 · 步骤 3 / 3';
+      meterEl.textContent = '交互模式 · 步骤 3 / 4';
       meterEl.style.color = C.blue;
 
       const w1 = badge(22, 74, cut1On ? '✅ 1刀：已砍 Bytes/KB 碎片' : '🔪 点我：砍掉 Bytes/KB 碎片', cut1On ? C.greenBg : C.soft, cut1On ? C.green : C.fg, cut1On ? C.green : C.border);
@@ -1151,6 +1182,47 @@
       });
     }
 
+    function drawProStep4() {
+      drawChrome('github.com/0xsline/OpenChatCut', '/issues');
+      drawClickableSteps();
+      meterEl.textContent = '交互模式 · 步骤 4 / 4';
+      meterEl.style.color = C.green;
+
+      rr(22, 74, 250, 200, 10);
+      ctx.fillStyle = C.soft; ctx.fill();
+      ctx.strokeStyle = C.amber; ctx.lineWidth = 1.8; ctx.stroke();
+      badge(34, 86, '🛡️ 排雷验货（别只看高星）', C.amberBg, C.amber);
+      ctx.fillStyle = C.fg; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('装前花 30 秒查 2 个真指标：', 34, 128);
+      ctx.fillStyle = C.muted; ctx.font = '11px sans-serif';
+      ctx.fillText('• Last Commit：近半年有更新才是活项目', 34, 152);
+      ctx.fillText('• Issues 区：看 Windows 有无高频闪退', 34, 174);
+      ctx.fillText('  以及作者回不回复、关不关 Bug。', 34, 194);
+      rr(34, 214, 226, 46, 7);
+      ctx.fillStyle = C.amberBg; ctx.fill();
+      ctx.fillStyle = C.amber; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('💡 没 .exe 的 CLI/Docker 库也别慌，', 42, 234);
+      ctx.fillText('直接丢给 AI 一键配环境跑起来！', 42, 251);
+
+      rr(288, 74, 250, 200, 10);
+      ctx.fillStyle = C.soft; ctx.fill();
+      ctx.strokeStyle = C.green; ctx.lineWidth = 2; ctx.stroke();
+      badge(300, 86, '🎁 AI 联动彩蛋（接管干活）', C.greenBg, C.green);
+      ctx.fillStyle = C.fg; ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('文件区看到这两项就是顶配：', 300, 128);
+      rr(300, 140, 226, 30, 6);
+      ctx.fillStyle = C.panel; ctx.fill(); ctx.strokeStyle = C.blue; ctx.stroke();
+      ctx.fillStyle = C.blue; ctx.font = 'bold 11.5px Consolas, monospace';
+      ctx.fillText('📁 skills/   ·   📄 .mcp.json', 316, 159);
+      ctx.fillStyle = C.muted; ctx.font = '11px sans-serif';
+      ctx.fillText('说明它天生支持接进 Antigravity / Codex，', 300, 192);
+      ctx.fillText('以后直接打字让 AI 帮你操作软件！', 300, 212);
+      rr(300, 226, 226, 34, 7);
+      ctx.fillStyle = C.greenBg; ctx.fill();
+      ctx.fillStyle = C.green; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('🎓 4 步闭环已全点亮！随时发同事共学', 308, 247);
+    }
+
     function draw() {
       hitBoxes = [];
       ctx.clearRect(0, 0, W, H);
@@ -1162,7 +1234,8 @@
         const p = Math.min(1, frame / 32);
         if (proStep === 0) drawProStep1(p);
         else if (proStep === 1) drawProStep2();
-        else drawProStep3();
+        else if (proStep === 2) drawProStep3();
+        else drawProStep4();
       }
     }
 
@@ -2409,7 +2482,272 @@
     btnGood5.onclick = () => setMode5('good');
     btnReplay5.onclick = () => setMode5(mode5);
 
-    // ================= 9. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 9. STAGE 3 FINALE (v2.0 OBSIDIAN GLASS: ISSUES & MCP BONUS) =================
+    const canvas6 = document.getElementById('c6');
+    const ctx6 = canvas6.getContext('2d');
+    const meter6 = document.getElementById('g6-meter');
+    const hint6 = document.getElementById('g6-hint');
+    const btnBad6 = document.getElementById('g6-bad');
+    const btnGood6 = document.getElementById('g6-good');
+    const btnReplay6 = document.getElementById('g6-replay');
+
+    let mode6 = 'good';
+    let proTab6 = 0;
+    let sampleRepo6 = 0;
+    let mcpLinked6 = false;
+    let frame6 = 0;
+    let raf6 = null;
+    let hitBoxes6 = [];
+
+    function syncDPR6() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas6.width = W * dpr;
+      canvas6.height = H * dpr;
+      ctx6.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    syncDPR6();
+    window.addEventListener('resize', () => { syncDPR6(); draw6(); });
+
+    function rr6(x, y, w, h, r) {
+      ctx6.beginPath();
+      ctx6.moveTo(x + r, y);
+      ctx6.arcTo(x + w, y, x + w, y + h, r);
+      ctx6.arcTo(x + w, y + h, x, y + h, r);
+      ctx6.arcTo(x, y + h, x, y, r);
+      ctx6.arcTo(x, y, x + w, y, r);
+      ctx6.closePath();
+    }
+    function glow6(x, y, w, h, r, fill, stroke, glowCol, blur) {
+      ctx6.save();
+      if (glowCol) { ctx6.shadowColor = glowCol; ctx6.shadowBlur = blur || 14; }
+      rr6(x, y, w, h, r);
+      ctx6.fillStyle = fill; ctx6.fill();
+      if (stroke) { ctx6.strokeStyle = stroke; ctx6.lineWidth = 1.6; ctx6.stroke(); }
+      ctx6.restore();
+    }
+    function wrapText6(text, x, y, maxW, lh) {
+      let line = '', cy = y;
+      for (const ch of text) {
+        const test = line + ch;
+        if (ctx6.measureText(test).width > maxW && line) { ctx6.fillText(line, x, cy); line = ch; cy += lh; }
+        else line = test;
+      }
+      if (line) { ctx6.fillText(line, x, cy); cy += lh; }
+      return cy;
+    }
+    function addHit6(x, y, w, h, fn) { hitBoxes6.push({ x, y, w, h, fn }); }
+
+    function drawBackdrop6(rgb) {
+      const g = ctx6.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070b14'); g.addColorStop(1, '#0f172a');
+      ctx6.fillStyle = g; ctx6.fillRect(0, 0, W, H);
+      const rg = ctx6.createRadialGradient(280, 90, 10, 280, 90, 230);
+      rg.addColorStop(0, `rgba(${rgb},0.22)`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx6.fillStyle = rg; ctx6.fillRect(0, 0, W, H);
+      glow6(12, 12, W - 24, H - 24, 13, 'rgba(15,23,42,0.84)', 'rgba(148,163,184,0.22)');
+    }
+
+    function drawBad6(p) {
+      drawBackdrop6('239,68,68');
+      const pct = Math.min(100, Math.round(p * 100));
+      meter6.textContent = p < 0.45 ? '视频演示 · 只看高 Star 下单' : '视频演示 · 踩进停更烂尾坑!';
+      meter6.style.color = C.red;
+
+      ctx6.fillStyle = '#fca5a5'; ctx6.font = 'bold 12px sans-serif';
+      ctx6.fillText('⚠️ 盲目迷信高 Star 点赞数，没看更新日期和 Issues 就直接安装…', 26, 36);
+
+      glow6(24, 48, 318, 224, 10, 'rgba(30,41,59,0.58)', 'rgba(148,163,184,0.2)');
+      glow6(36, 60, 294, 48, 8, 'rgba(245,158,11,0.16)', '#fbbf24', 'rgba(245,158,11,0.35)', 10);
+      ctx6.fillStyle = '#fde68a'; ctx6.font = 'bold 13px sans-serif';
+      ctx6.fillText('★ 18,200 Stars！（网红爆款老库）', 48, 82);
+      ctx6.fillStyle = '#94a3b8'; ctx6.font = '10.5px sans-serif';
+      ctx6.fillText('新手：“一万八千赞肯定稳，闭眼下载！”', 48, 100);
+
+      [
+        { t: 0.30, y: 118, txt: '💀 上次更新：2023-04（已停更 3 年活化石！）' },
+        { t: 0.52, y: 154, txt: '💥 Issues 区：386 条闪退报错，作者 0 回复！' },
+        { t: 0.74, y: 190, txt: '❌ 装完直接报错打不开，白折腾 1 小时！' }
+      ].forEach((a, i) => {
+        if (p >= a.t) {
+          const sh = (p < a.t + 0.14) ? Math.sin(frame6 * 1.4 + i) * 3 : 0;
+          glow6(36 + sh, a.y, 294, 28, 7, 'rgba(239,68,68,0.18)', '#ef4444');
+          ctx6.fillStyle = '#fecaca'; ctx6.font = 'bold 11px sans-serif';
+          ctx6.fillText(a.txt, 46 + sh, a.y + 18);
+        }
+      });
+      if (p > 0.82) {
+        ctx6.fillStyle = '#fbbf24'; ctx6.font = 'bold 11px sans-serif';
+        ctx6.fillText('💡 记住：Star 只代表曾经火过，不代表今天还能用！', 40, 248);
+      }
+
+      glow6(354, 48, 182, 224, 10, 'rgba(30,41,59,0.58)', 'rgba(148,163,184,0.2)');
+      ctx6.textAlign = 'center';
+      ctx6.font = '44px sans-serif';
+      ctx6.fillText(p < 0.3 ? '🤩' : (p < 0.7 ? '😰' : '💥'), 445, 112);
+      ctx6.fillStyle = p > 0.45 ? '#f87171' : '#fde68a'; ctx6.font = 'bold 12px sans-serif';
+      ctx6.fillText(p < 0.35 ? '1.8万赞必装！' : (p < 0.7 ? '怎么一直在报错？' : '踩进三年前活化石！'), 445, 144);
+      rr6(372, 164, 146, 12, 6); ctx6.fillStyle = '#070b14'; ctx6.fill();
+      rr6(372, 164, Math.max(12, 146 * pct / 100), 12, 6);
+      ctx6.fillStyle = p > 0.45 ? '#ef4444' : '#f59e0b'; ctx6.fill();
+      ctx6.fillStyle = '#94a3b8'; ctx6.font = 'bold 11px Consolas, monospace';
+      ctx6.fillText(`踩坑进度 ${pct}%`, 445, 196);
+      glow6(368, 212, 154, 48, 8, 'rgba(239,68,68,0.14)', 'rgba(239,68,68,0.4)');
+      ctx6.fillStyle = '#fecaca'; ctx6.font = 'bold 11px sans-serif';
+      ctx6.fillText('装前花 30 秒看 Issues', 445, 231);
+      ctx6.fillText('能省掉 90% 排错时间！', 445, 249);
+      ctx6.textAlign = 'left';
+    }
+
+    function drawProTabs6() {
+      const tabs = ['① Issues 30秒体检（辨活项目 vs 烂尾坑）', '② 认出 AI 彩蛋（skills/ 与 .mcp.json）'];
+      const bw = 252;
+      tabs.forEach((t, i) => {
+        const x = 24 + i * (bw + 8), y = 24, h = 26;
+        const on = i === proTab6;
+        glow6(x, y, bw, h, 8, on ? '#2563eb' : 'rgba(30,41,59,0.75)', on ? '#60a5fa' : 'rgba(148,163,184,0.28)', on ? 'rgba(37,99,235,0.45)' : null, 10);
+        ctx6.fillStyle = on ? '#ffffff' : '#cbd5e1';
+        ctx6.font = on ? 'bold 11px sans-serif' : '600 10.5px sans-serif';
+        ctx6.textAlign = 'center';
+        ctx6.fillText(t, x + bw / 2, y + 17);
+        addHit6(x, y, bw, h, () => { proTab6 = i; draw6(); });
+      });
+      ctx6.textAlign = 'left';
+    }
+
+    function drawPro6Health() {
+      const isGood = sampleRepo6 === 0;
+      drawBackdrop6(isGood ? '16,185,129' : '239,68,68');
+      drawProTabs6();
+      meter6.textContent = isGood ? '体检结果：🟢 健康活项目' : '体检结果：🔴 停更活化石';
+      meter6.style.color = isGood ? C.green : C.red;
+
+      [
+        { title: '🟢 样本 A：OpenChatCut（健康活项目）', col: '#10b981', bg: 'rgba(16,185,129,0.22)' },
+        { title: '🔴 样本 B：某高星老库（停更活化石）', col: '#ef4444', bg: 'rgba(239,68,68,0.22)' }
+      ].forEach((c, i) => {
+        const x = 24 + i * 260, y = 60, w = 252, h = 30;
+        const on = i === sampleRepo6;
+        glow6(x, y, w, h, 8, on ? c.bg : 'rgba(30,41,59,0.7)', on ? c.col : 'rgba(148,163,184,0.25)', on ? c.col : null, 10);
+        ctx6.fillStyle = on ? '#ffffff' : '#94a3b8';
+        ctx6.font = on ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx6.textAlign = 'center';
+        ctx6.fillText(c.title, x + w / 2, y + 19);
+        addHit6(x, y, w, h, () => { sampleRepo6 = i; draw6(); });
+      });
+      ctx6.textAlign = 'left';
+
+      const col = isGood ? '#34d399' : '#f87171';
+      glow6(24, 100, 512, 174, 10, 'rgba(15,23,42,0.9)', col, col, 10);
+      const rows = isGood ? [
+        { k: '① 最近更新 (Last Commit)', v: '✅ 本周刚更新（v0.2.18 · 2026-12-13）—— 活项目！' },
+        { k: '② 顶部 Issues 问题区', v: '✅ 作者频繁回复并迅速关闭 Bug，提问有回音。' },
+        { k: '③ 真实踩坑反馈扫描', v: '✅ 提前看到是否需填 API Key / 已知小问题，心里有底。' }
+      ] : [
+        { k: '① 最近更新 (Last Commit)', v: '❌ 上次提交在 3 年前 —— 高星只是历史虚荣！' },
+        { k: '② 顶部 Issues 问题区', v: '❌ 几百条“打不开/闪退”全标 Open，作者彻底失联。' },
+        { k: '③ 避坑决策', v: '❌ 立刻绕道！别浪费时间，让 AI 搜一个今年活跃的新平替。' }
+      ];
+      rows.forEach((r, i) => {
+        const y = 112 + i * 44;
+        glow6(38, y, 484, 36, 7, 'rgba(30,41,59,0.68)', isGood ? 'rgba(52,211,153,0.3)' : 'rgba(248,113,113,0.3)');
+        ctx6.fillStyle = '#94a3b8'; ctx6.font = 'bold 11px sans-serif';
+        ctx6.fillText(r.k, 50, y + 15);
+        ctx6.fillStyle = isGood ? '#ecfdf5' : '#fecaca'; ctx6.font = 'bold 11px sans-serif';
+        ctx6.fillText(r.v, 50, y + 31);
+      });
+      ctx6.fillStyle = '#cbd5e1'; ctx6.font = 'bold 11px sans-serif';
+      ctx6.fillText('💡 验货铁律：看「最近更新日期 + Issues 作者回不回」比光看 Star 靠谱 10 倍！', 40, 260);
+    }
+
+    function drawPro6Mcp() {
+      drawBackdrop6(mcpLinked6 ? '16,185,129' : '56,189,248');
+      drawProTabs6();
+      meter6.textContent = mcpLinked6 ? '⚡ 已接入 AI 接管干活!' : '交互彩蛋 · 点插头接通 AI';
+      meter6.style.color = mcpLinked6 ? C.green : C.blue;
+
+      glow6(24, 62, 206, 126, 10, 'rgba(30,41,59,0.68)', mcpLinked6 ? '#34d399' : '#38bdf8');
+      ctx6.fillStyle = '#e0f2fe'; ctx6.font = 'bold 12px sans-serif';
+      ctx6.fillText('🎁 扫一眼仓库里的 AI 彩蛋', 36, 84);
+      glow6(36, 94, 182, 34, 7, 'rgba(15,23,42,0.9)', '#38bdf8');
+      ctx6.fillStyle = '#7dd3fc'; ctx6.font = 'bold 11.5px Consolas, monospace';
+      ctx6.fillText('📁 skills/  ·  📄 .mcp.json', 46, 115);
+      ctx6.fillStyle = '#94a3b8'; ctx6.font = '10.5px sans-serif';
+      wrapText6('只要仓库带这两个标志，说明它天生支持交给 AI 操控！', 38, 146, 180, 15);
+
+      const bx = 240, by = 98, bw = 80, bh = 54;
+      glow6(bx, by, bw, bh, 12, mcpLinked6 ? '#059669' : '#2563eb', mcpLinked6 ? '#34d399' : '#60a5fa', mcpLinked6 ? 'rgba(16,185,129,0.6)' : 'rgba(37,99,235,0.55)', 16);
+      ctx6.textAlign = 'center';
+      ctx6.fillStyle = '#ffffff'; ctx6.font = 'bold 18px sans-serif';
+      ctx6.fillText(mcpLinked6 ? '⚡' : '🔌', bx + bw / 2, by + 25);
+      ctx6.font = 'bold 10.5px sans-serif';
+      ctx6.fillText(mcpLinked6 ? '已接通!' : '点我插电', bx + bw / 2, by + 44);
+      ctx6.textAlign = 'left';
+      addHit6(bx, by, bw, bh, () => { mcpLinked6 = !mcpLinked6; ensureLoop6(); });
+
+      if (mcpLinked6) {
+        const px = 230 + (frame6 % 36) / 36 * 100;
+        ctx6.strokeStyle = '#34d399'; ctx6.lineWidth = 2.5;
+        ctx6.beginPath(); ctx6.moveTo(230, 125); ctx6.lineTo(330, 125); ctx6.stroke();
+        ctx6.beginPath(); ctx6.arc(px, 125, 4, 0, Math.PI * 2);
+        ctx6.fillStyle = '#ecfdf5'; ctx6.fill();
+      }
+
+      glow6(330, 62, 206, 126, 10, mcpLinked6 ? 'rgba(6,78,59,0.36)' : 'rgba(30,41,59,0.58)', mcpLinked6 ? '#34d399' : 'rgba(148,163,184,0.28)', mcpLinked6 ? 'rgba(16,185,129,0.4)' : null, 12);
+      ctx6.fillStyle = mcpLinked6 ? '#6ee7b7' : '#cbd5e1'; ctx6.font = 'bold 12px sans-serif';
+      ctx6.fillText(mcpLinked6 ? '🤖 AI 助手直接接管软件！' : '🖱️ 传统手动使用模式', 342, 84);
+      ctx6.fillStyle = mcpLinked6 ? '#ecfdf5' : '#94a3b8'; ctx6.font = '11px sans-serif';
+      if (mcpLinked6) wrapText6('对 Antigravity 说：“帮我把这段视频剪掉停顿并加字幕”，AI 直接操作 OpenChatCut 时间线干活！', 342, 108, 184, 17);
+      else wrapText6('还没接上 MCP 插头，只能靠你自己手动点鼠标一点点剪辑。点中间 🔌 按钮试试接通 AI！', 342, 108, 184, 17);
+
+      glow6(24, 198, 512, 76, 10, 'rgba(15,23,42,0.92)', mcpLinked6 ? '#34d399' : '#60a5fa');
+      ctx6.fillStyle = mcpLinked6 ? '#34d399' : '#7dd3fc'; ctx6.font = 'bold 12px sans-serif';
+      ctx6.fillText('🎓 恭喜毕业！你已经彻底掌握看懂任何 GitHub 项目的完整闭环：', 40, 220);
+      ctx6.fillStyle = '#e2e8f0'; ctx6.font = '11px sans-serif';
+      wrapText6('① 跳代码看 README 辨真免费 → ② /releases 展开 Assets → ③ 积木暗号挑 .exe → ④ Issues 排雷 & 认出 MCP/skills 交给 AI！', 40, 242, 480, 17);
+    }
+
+    function draw6() {
+      hitBoxes6 = [];
+      ctx6.clearRect(0, 0, W, H);
+      if (mode6 === 'bad') drawBad6(Math.min(1, frame6 / 155));
+      else if (proTab6 === 0) drawPro6Health();
+      else drawPro6Mcp();
+    }
+    function tick6() {
+      let more = false;
+      if (mode6 === 'bad') { frame6++; if (frame6 < 170) more = true; }
+      else if (proTab6 === 1 && mcpLinked6) { frame6++; more = true; }
+      draw6();
+      if (more) raf6 = requestAnimationFrame(tick6); else raf6 = null;
+    }
+    function ensureLoop6() { if (!raf6) raf6 = requestAnimationFrame(tick6); }
+    function setMode6(next) {
+      if (raf6) { cancelAnimationFrame(raf6); raf6 = null; }
+      mode6 = next; frame6 = 0;
+      btnBad6.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood6.className = next === 'good' ? 'btn primary' : 'btn';
+      hint6.textContent = next === 'bad' ? '🎬 单场景物理动效演示' : '👆 点画布 ①② 亲手体检和插电';
+      ensureLoop6();
+    }
+    function toCanvasXY6(e) {
+      const rect = canvas6.getBoundingClientRect();
+      return { x: ((e.clientX - rect.left) / rect.width) * W, y: ((e.clientY - rect.top) / rect.height) * H };
+    }
+    canvas6.addEventListener('click', (e) => {
+      const pt = toCanvasXY6(e);
+      for (const h of hitBoxes6) {
+        if (pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) { h.fn(); break; }
+      }
+    });
+    canvas6.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY6(e);
+      canvas6.style.cursor = hitBoxes6.some(h => pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) ? 'pointer' : 'default';
+    });
+    btnBad6.onclick = () => setMode6('bad');
+    btnGood6.onclick = () => setMode6('good');
+    btnReplay6.onclick = () => setMode6(mode6);
+
+    // ================= 10. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -2419,11 +2757,13 @@
     const stageHost3 = document.getElementById('stage-host-3');
     const stageHost4 = document.getElementById('stage-host-4');
     const stageHost5 = document.getElementById('stage-host-5');
+    const stageHost6 = document.getElementById('stage-host-6');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
     const fsOpen4 = document.getElementById('fs-open-4');
     const fsOpen5 = document.getElementById('fs-open-5');
+    const fsOpen6 = document.getElementById('fs-open-6');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -2449,11 +2789,12 @@
       layoutFs();
       cfg.drawFn();
     }
-    fsOpen.onclick = () => openFs({ title: '开篇总图 · 3 步看懂陌生 GitHub 仓库', canvas, host: stageHost, btn: fsOpen, drawFn: draw, replayFn: restartSettle });
+    fsOpen.onclick = () => openFs({ title: '开篇总图 · 4 步看懂陌生 GitHub 仓库', canvas, host: stageHost, btn: fsOpen, drawFn: draw, replayFn: restartSettle });
     fsOpen2.onclick = () => openFs({ title: '阶段 1 · 门面 README 与真免费辨别', canvas: canvas2, host: stageHost2, btn: fsOpen2, drawFn: draw2, replayFn: restartSettle2 });
     fsOpen3.onclick = () => openFs({ title: '阶段 2 · 一秒直达 Releases 与折叠 Assets', canvas: canvas3, host: stageHost3, btn: fsOpen3, drawFn: draw3, replayFn: () => setMode3(mode3) });
     fsOpen4.onclick = () => openFs({ title: '阶段 2 · 后缀钥匙孔与 x64 / arm64 芯片暗号', canvas: canvas4, host: stageHost4, btn: fsOpen4, drawFn: draw4, replayFn: () => setMode4(mode4) });
     fsOpen5.onclick = () => openFs({ title: '阶段 2 · 单平台 vs 跨平台 vs 命令行', canvas: canvas5, host: stageHost5, btn: fsOpen5, drawFn: draw5, replayFn: () => setMode5(mode5) });
+    fsOpen6.onclick = () => openFs({ title: '阶段 3 · Issues 避坑验货 & AI 联动彩蛋', canvas: canvas6, host: stageHost6, btn: fsOpen6, drawFn: draw6, replayFn: () => setMode6(mode6) });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -2470,6 +2811,7 @@
     setMode3('good');
     setMode4('good');
     setMode5('good');
+    setMode6('good');
   </script>
 </body>
 </html>
