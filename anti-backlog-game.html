@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>第 14 课 · 防积压调度高速（告别手动点“插队”）</title>
+  <style>
+    :root {
+      --bg: #faf7f0; --card: #ffffff; --soft: #f3efe6; --border: #e2dacb;
+      --fg: #18181b; --muted: #57534e; --primary: #1d4ed8; --ok: #059669;
+      --err: #dc2626; --warn: #d97706; --shadow: 0 10px 28px rgba(24, 24, 27, 0.06);
+    }
+    html.dark {
+      --bg: #090e1d; --card: #111827; --soft: #1a2438; --border: #2c3a54;
+      --fg: #f8fafc; --muted: #94a3b8; --primary: #3b82f6; --ok: #10b981;
+      --err: #f87171; --warn: #fbbf24; --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.55; padding: 16px 12px 44px;
+      background-image: radial-gradient(rgba(120, 113, 108, 0.12) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700;
+      color: var(--primary); text-decoration: none; padding: 5px 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--soft);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); font-family: ui-monospace, Consolas, monospace; }
+    .icon-btn { padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--soft); color: var(--fg); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    h1 { font-size: 20px; font-weight: 800; margin-top: 8px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 11px; background: var(--soft); border: 1px solid var(--border); width: fit-content; }
+    .tab { padding: 7px 14px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .tab.active { background: var(--primary); color: #fff; }
+    .mode-pair { display: flex; gap: 6px; padding: 4px; border-radius: 11px; background: var(--soft); border: 1px solid var(--border); }
+    .mode-btn { padding: 6px 12px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .stage-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--card); margin-top: 12px; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 800 / 240; touch-action: manipulation; }
+    .steer-btn {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      padding: 8px 16px; border-radius: 999px; border: 0; color: #fff; background: var(--err);
+      font-size: 12.5px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+    }
+    .overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(9, 14, 29, 0.76); backdrop-filter: blur(4px);
+    }
+    .case-box {
+      width: 100%; max-width: 580px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); padding: 16px 18px; text-align: left;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .ctrl-btn { padding: 11px 10px; border-radius: 11px; border: 0; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .ctrl-btn.outline { background: var(--soft); color: var(--fg); border: 1px solid var(--border); }
+    .ctrl-btn:active { transform: scale(0.97); }
+    .meter-bar { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+    .flash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+    .flash-card {
+      min-height: 120px; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--soft); cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flash-card.flipped { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16); }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } h1 { font-size: 17.5px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <a class="back-link" href="./index.html">← 返回 AI Skill 实战课</a>
+        <div class="pill-row">
+          <span id="meterTop" class="pill">积压：0 条</span>
+          <button id="btnSound" class="icon-btn" type="button">🔊 音效</button>
+          <button id="btnTheme" class="icon-btn" type="button">🌙 暗色</button>
+        </div>
+      </div>
+      <h1>🚦 第 14 课：防积压调度高速（告别手动点“插队”）</h1>
+      <p class="sub">先在「🔴 旧通信」连发消息感受单车道队头阻塞如何逼人手动点插队，再切到「🟢 v1.4.0」体验三招根治：消息合并、急件快车道、外置 SQLite 状态分流。</p>
+    </div>
+
+    <div class="card">
+      <div class="topbar">
+        <div class="tabs">
+          <button id="tabGame" class="tab active" type="button">🚦 防积压调度高速</button>
+          <button id="tabFlash" class="tab" type="button">📖 4 张防堵专业词闪卡</button>
+        </div>
+        <div class="mode-pair">
+          <button id="btnOld" class="mode-btn" type="button">🔴 旧通信(易积压)</button>
+          <button id="btnNew" class="mode-btn" type="button">🟢 v1.4.0(免插队)</button>
+        </div>
+      </div>
+
+      <div id="gameView">
+        <div class="stage-wrap">
+          <canvas id="road" width="800" height="240"></canvas>
+          <button id="btnManualSteer" type="button" class="steer-btn hidden">👆 积压卡死了！点我手动“插队发送”</button>
+          <div id="caseModal" class="overlay hidden">
+            <div class="case-box">
+              <div class="topbar" style="margin-bottom:8px;">
+                <span id="cmBadge" class="pill"></span>
+                <span id="cmTerm" class="pill" style="color:var(--primary)"></span>
+              </div>
+              <div id="cmTitle" style="font-size:15px;font-weight:800;margin-bottom:6px;"></div>
+              <div id="cmBody" style="font-size:13px;line-height:1.6;color:var(--muted);"></div>
+              <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                <button id="cmClose" type="button" class="ctrl-btn" style="background:var(--primary);padding:8px 16px;">看懂了，继续体验 ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-grid">
+          <button id="btnBurst" type="button" class="ctrl-btn" style="background:var(--primary);">📦 连发 3 条普通消息</button>
+          <button id="btnUrgent" type="button" class="ctrl-btn" style="background:var(--err);">🚨 发 1 条紧急叫停</button>
+          <button id="btnExplain" type="button" class="ctrl-btn outline">💡 看根治原理卡</button>
+        </div>
+
+        <div class="meter-bar">
+          <span style="color:var(--muted);">👇 先在「🔴 旧通信」连发感受堵死，再切「🟢 v1.4.0」看三招自动疏通！</span>
+          <span id="meterText" style="font-family:ui-monospace,Consolas,monospace;font-weight:800;">积压：0 条</span>
+        </div>
+      </div>
+
+      <div id="flashView" class="hidden">
+        <p class="sub" style="margin-top:10px;">点击任意卡片翻转看大白话（1:1 绑定上方防积压演示）：</p>
+        <div id="flashGrid" class="flash-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("road"), ctx = canvas.getContext("2d");
+      const tabGame = document.getElementById("tabGame"), tabFlash = document.getElementById("tabFlash");
+      const gameView = document.getElementById("gameView"), flashView = document.getElementById("flashView");
+      const flashGrid = document.getElementById("flashGrid"), btnOld = document.getElementById("btnOld"), btnNew = document.getElementById("btnNew");
+      const btnSound = document.getElementById("btnSound"), btnTheme = document.getElementById("btnTheme");
+      const btnBurst = document.getElementById("btnBurst"), btnUrgent = document.getElementById("btnUrgent");
+      const btnExplain = document.getElementById("btnExplain"), btnManualSteer = document.getElementById("btnManualSteer");
+      const meterText = document.getElementById("meterText"), meterTop = document.getElementById("meterTop");
+      const caseModal = document.getElementById("caseModal"), cmBadge = document.getElementById("cmBadge");
+      const cmTerm = document.getElementById("cmTerm"), cmTitle = document.getElementById("cmTitle"), cmBody = document.getElementById("cmBody"), cmClose = document.getElementById("cmClose");
+
+      let soundOn = true, audioCtx = null, activeTab = "game", isV14 = false;
+      const flipped = new Set();
+      const TERMS = [
+        { en: "Head-of-Line Blocking", cn: "队头阻塞（单车道大堵车）", desc: "所有消息硬塞进同一个正在干重活的聊天框，前面 1 句没跑完，后面急件全堵死，逼着你手动点插队。" },
+        { en: "Message Coalescing", cn: "消息合并防洪（多信合 1 包）", desc: "几秒内连发 3 条零碎提醒，通信总线自动折叠合并成 1 条最新汇总，队列瞬间瘦身 70% 不积压。" },
+        { en: "Priority Preemption Lane", cn: "急件快车道（自动超车免插队）", desc: "紧急叫停/纠偏走高优独立快车道，不用排在普通进度汇报后面苦等，更不用人类手动点插队。" },
+        { en: "Externalized State Dispatch", cn: "外置状态分流（忙时派空闲分身）", desc: "上下文真源存在 LocalSwarm SQLite，主会话正忙时总线直接带状态指针唤醒空闲分身并行干活，0 积压不失忆。" }
+      ];
+
+      let T = {};
+      function readTheme() {
+        const s = getComputedStyle(document.documentElement), g = (v) => s.getPropertyValue(v).trim();
+        T = { bg: g("--card"), soft: g("--soft"), border: g("--border"), fg: g("--fg"), muted: g("--muted"), primary: g("--primary"), ok: g("--ok"), warn: g("--warn"), err: g("--err") };
+      }
+      readTheme();
+
+      function beep(kind) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const t = audioCtx.currentTime, o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+          o.connect(gn); gn.connect(audioCtx.destination);
+          if (kind === "go") { o.type = "triangle"; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(660, t + 0.08); gn.gain.setValueAtTime(0.06, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.09); o.start(t); o.stop(t + 0.09); }
+          else if (kind === "honk") { o.type = "sawtooth"; o.frequency.setValueAtTime(210, t); o.frequency.setValueAtTime(170, t + 0.09); gn.gain.setValueAtTime(0.07, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.22); o.start(t); o.stop(t + 0.22); }
+          else { o.type = "sine"; o.frequency.setValueAtTime(523, t); o.frequency.setValueAtTime(784, t + 0.09); gn.gain.setValueAtTime(0.08, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.25); o.start(t); o.stop(t + 0.25); }
+        } catch (_) {}
+      }
+
+      const sim = { t: 0, cars: [], delivered: 0, sparks: [], busyProg: 0 };
+      function resetSim() { sim.cars = []; sim.delivered = 0; sim.sparks = []; btnManualSteer.classList.add("hidden"); updateMeter(); }
+      function burst(x, y, col, n = 14) {
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2, sp = 1.3 + Math.random() * 3.0;
+          sim.sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, sz: 2.5 + Math.random() * 2.2, col });
+        }
+      }
+
+      function renderFlash() {
+        flashGrid.innerHTML = "";
+        TERMS.forEach((item, i) => {
+          const b = document.createElement("button"); b.type = "button"; const f = flipped.has(i);
+          b.className = "flash-card" + (f ? " flipped" : "");
+          b.innerHTML = !f
+            ? `<div><div style="font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:800;color:var(--primary)">${item.en}</div><div style="font-size:15px;font-weight:800;margin-top:5px;">${item.cn}</div></div><div style="font-size:12px;color:var(--muted);margin-top:8px;">点我翻转 →</div>`
+            : `<div><div style="font-size:13px;font-weight:800;color:var(--ok)">${item.cn}</div><div style="font-size:12.5px;margin-top:6px;line-height:1.55">${item.desc}</div></div><div style="font-size:12px;color:var(--muted);margin-top:8px;">再点翻回</div>`;
+          b.onclick = () => { if (flipped.has(i)) flipped.delete(i); else flipped.add(i); beep("go"); renderFlash(); };
+          flashGrid.appendChild(b);
+        });
+      }
+
+      function updateMeter() {
+        const jammed = sim.cars.filter((c) => c.jammed).length;
+        if (jammed > 0 && !isV14) {
+          meterText.textContent = `🚨 积压堵死：${jammed} 条`; meterTop.textContent = `🚨 积压 ${jammed}`;
+          meterText.style.color = T.err; meterTop.style.color = T.err; btnManualSteer.classList.remove("hidden");
+        } else {
+          meterText.textContent = isV14 ? `✅ 积压：0 条 · 已直达 ${sim.delivered}` : `积压：0 条 · 已送达 ${sim.delivered}`;
+          meterTop.textContent = isV14 ? `✅ 0积压 · 直达${sim.delivered}` : `积压：0 条`;
+          meterText.style.color = isV14 ? T.ok : T.muted; meterTop.style.color = isV14 ? T.ok : T.muted; btnManualSteer.classList.add("hidden");
+        }
+      }
+
+      function syncUI() {
+        tabGame.classList.toggle("active", activeTab === "game");
+        tabFlash.classList.toggle("active", activeTab === "flash");
+        gameView.classList.toggle("hidden", activeTab !== "game");
+        flashView.classList.toggle("hidden", activeTab === "game");
+        btnOld.style.background = !isV14 ? T.err : "transparent"; btnOld.style.color = !isV14 ? "#fff" : T.muted;
+        btnNew.style.background = isV14 ? T.ok : "transparent"; btnNew.style.color = isV14 ? "#fff" : T.muted;
+        if (activeTab === "flash") renderFlash();
+        updateMeter();
+      }
+
+      function openExplain() {
+        if (!isV14) {
+          cmBadge.textContent = "🚨 旧通信堵车真相"; cmBadge.style.color = T.err;
+          cmTerm.textContent = "Head-of-Line Blocking · 队头阻塞";
+          cmTitle.textContent = "为什么旧通信老积压、逼着你手动点“插队”？";
+          cmBody.textContent = "因为所有普通汇报和紧急叫停都被硬塞进同一个单线程聊天框里排队。只要前面 1 条长任务还在跑，后面新消息就会卡在队列里甚至触发 waitsForUser，必须你手动去点插队才能推进去！";
+        } else {
+          cmBadge.textContent = "🚀 v1.4.0 三招根治"; cmBadge.style.color = T.ok;
+          cmTerm.textContent = "Coalescing + Preempt + State Dispatch";
+          cmTitle.textContent = "独立通信总线如何实现「0 积压 + 免手动插队」？";
+          cmBody.textContent = "① 连续零碎消息自动合并成 1 包（Coalescing）；② 紧急叫停走顶部独立快车道直接超车；③ 上下文全存在 LocalSwarm SQLite 真源里，主会话忙时总线直接带状态指针唤醒空闲分身并行处理——不用死等、不用你手动点插队！";
+        }
+        caseModal.classList.remove("hidden");
+      }
+
+      btnBurst.onclick = () => {
+        if (!isV14) {
+          for (let i = 0; i < 3; i++) sim.cars.push({ x: 60 - i * 54, y: 120, ty: 120, kind: "norm", label: `消息#${i + 1}`, speed: 4.0, jammed: false });
+          beep("honk");
+        } else {
+          burst(230, 120, T.primary, 16);
+          sim.cars.push({ x: 80, y: 120, ty: 188, kind: "merged", label: "3合1合并包", speed: 6.2, jammed: false });
+          beep("go");
+        }
+      };
+      btnUrgent.onclick = () => {
+        if (!isV14) { sim.cars.push({ x: 55, y: 120, ty: 120, kind: "urgent", label: "🚨急件", speed: 4.4, jammed: false }); beep("honk"); }
+        else { burst(220, 52, T.ok, 18); sim.cars.push({ x: 75, y: 120, ty: 52, kind: "urgent", label: "🚨急件直达", speed: 7.5, jammed: false }); beep("ok"); }
+      };
+      btnManualSteer.onclick = () => {
+        const jammed = sim.cars.filter((c) => c.jammed); if (!jammed.length) return;
+        const car = jammed[0]; car.jammed = false; car.x = 610; car.speed = 8;
+        burst(560, 120, T.warn, 14); beep("go"); updateMeter();
+      };
+
+      function tick() {
+        sim.t++; sim.busyProg = (sim.busyProg + 0.004) % 1;
+        const stopLine = 525;
+        let jammedCars = sim.cars.filter((c) => c.jammed);
+        for (let i = sim.cars.length - 1; i >= 0; i--) {
+          const c = sim.cars[i]; c.y += (c.ty - c.y) * 0.16;
+          if (!isV14) {
+            const idx = jammedCars.indexOf(c);
+            const targetStop = stopLine - (idx >= 0 ? idx : jammedCars.length) * 78;
+            if (!c.jammed && c.x < targetStop) {
+              c.x += c.speed;
+              if (c.x >= targetStop && c.x < 570) { c.x = targetStop; c.jammed = true; jammedCars = sim.cars.filter((k) => k.jammed); updateMeter(); }
+            } else if (!c.jammed && c.x >= 570) c.x += c.speed;
+          } else c.x += c.speed;
+          if (c.x > 650) { sim.delivered++; burst(650, c.y, c.kind === "urgent" ? T.ok : T.primary, 12); sim.cars.splice(i, 1); updateMeter(); }
+        }
+        for (let i = sim.sparks.length - 1; i >= 0; i--) { const s = sim.sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.035; if (s.life <= 0) sim.sparks.splice(i, 1); }
+      }
+
+      function draw() {
+        ctx.save(); ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = T.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const lanes = [
+          { y: 52, title: isV14 ? "🚑 急件快车道 (Priority Preempt · 0 排队)" : "🔒 未开通急件快车道", active: isV14 },
+          { y: 120, title: "🚧 主对话车道（正在跑长任务 · 极易队头阻塞）", active: true },
+          { y: 188, title: isV14 ? "🔀 空闲分身车道 (SQLite 外置状态分流 · 不失忆)" : "🔒 未开通忙时分流车道", active: isV14 }
+        ];
+        lanes.forEach((ln) => {
+          ctx.fillStyle = ln.active ? T.soft : T.bg; ctx.strokeStyle = T.border; ctx.globalAlpha = ln.active ? 1 : 0.45;
+          ctx.fillRect(16, ln.y - 24, 595, 48); ctx.strokeRect(16, ln.y - 24, 595, 48);
+          ctx.fillStyle = T.muted; ctx.font = "700 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "left";
+          ctx.fillText(ln.title, 26, ln.y - 8); ctx.globalAlpha = 1;
+        });
+        ctx.fillStyle = T.soft; ctx.strokeStyle = isV14 ? T.ok : T.border; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(625, 28, 158, 48, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isV14 ? T.ok : T.muted; ctx.font = "700 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(isV14 ? "⚡ 急件直达处理器" : "🔒 无急件通道", 704, 56);
+
+        ctx.fillStyle = T.soft; ctx.strokeStyle = T.warn; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(625, 96, 158, 48, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.fg; ctx.fillText("⏳ 主对话(正忙…)", 704, 117);
+        ctx.fillStyle = T.border; ctx.fillRect(645, 126, 118, 6);
+        ctx.fillStyle = T.warn; ctx.fillRect(645, 126, 118 * sim.busyProg, 6);
+        if (!isV14) { ctx.fillStyle = T.err; ctx.fillRect(584, 98, 7, 44); ctx.font = "700 12px sans-serif"; ctx.fillText("堵", 588, 92); }
+
+        ctx.fillStyle = T.soft; ctx.strokeStyle = isV14 ? T.primary : T.border; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(625, 164, 158, 48, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isV14 ? T.primary : T.muted; ctx.fillText(isV14 ? "🤖 空闲分身(读SQLite)" : "🔒 无分流分身", 704, 192);
+
+        for (const c of sim.cars) {
+          ctx.fillStyle = c.kind === "urgent" ? T.err : (c.kind === "merged" ? T.ok : T.primary);
+          ctx.beginPath(); ctx.roundRect(c.x - 36, c.y - 11, 72, 24, 8); ctx.fill();
+          ctx.fillStyle = "#ffffff"; ctx.font = "700 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(c.label, c.x, c.y + 5);
+          if (c.jammed) { ctx.fillStyle = T.err; ctx.font = "700 11px sans-serif"; ctx.fillText("等待插队!", c.x, c.y - 14); }
+        }
+        for (const s of sim.sparks) { ctx.save(); ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+        ctx.restore();
+      }
+
+      function loop() { tick(); draw(); requestAnimationFrame(loop); }
+      tabGame.onclick = () => { activeTab = "game"; syncUI(); };
+      tabFlash.onclick = () => { activeTab = "flash"; syncUI(); };
+      btnOld.onclick = () => { isV14 = false; resetSim(); beep("go"); syncUI(); };
+      btnNew.onclick = () => { isV14 = true; resetSim(); beep("go"); syncUI(); };
+      btnExplain.onclick = openExplain;
+      cmClose.onclick = () => caseModal.classList.add("hidden");
+      btnSound.onclick = () => { soundOn = !soundOn; btnSound.textContent = soundOn ? "🔊 音效" : "🔇 静音"; };
+      btnTheme.onclick = () => { const dk = document.documentElement.classList.toggle("dark"); btnTheme.textContent = dk ? "☀️ 亮色" : "🌙 暗色"; readTheme(); syncUI(); };
+
+      syncUI(); loop();
+    })();
+  </script>
+</body>
+</html>

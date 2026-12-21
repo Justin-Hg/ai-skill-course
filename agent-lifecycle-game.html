@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>第 15 课 · 动态成员入驻与优雅封存（冷库不丢历史）</title>
+  <style>
+    :root {
+      --bg: #faf7f0; --card: #ffffff; --soft: #f3efe6; --border: #e2dacb;
+      --fg: #18181b; --muted: #57534e; --primary: #1d4ed8; --ok: #059669;
+      --err: #dc2626; --warn: #d97706; --shadow: 0 10px 28px rgba(24, 24, 27, 0.06);
+    }
+    html.dark {
+      --bg: #090e1d; --card: #111827; --soft: #1a2438; --border: #2c3a54;
+      --fg: #f8fafc; --muted: #94a3b8; --primary: #3b82f6; --ok: #10b981;
+      --err: #f87171; --warn: #fbbf24; --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.55; padding: 16px 12px 44px;
+      background-image: radial-gradient(rgba(120, 113, 108, 0.12) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700;
+      color: var(--primary); text-decoration: none; padding: 5px 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--soft);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); font-family: ui-monospace, Consolas, monospace; }
+    .icon-btn { padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--soft); color: var(--fg); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    h1 { font-size: 20px; font-weight: 800; margin-top: 8px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 11px; background: var(--soft); border: 1px solid var(--border); width: fit-content; }
+    .tab { padding: 7px 14px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .tab.active { background: var(--primary); color: #fff; }
+    .stage-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--card); margin-top: 12px; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 800 / 238; touch-action: manipulation; }
+    .overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(9, 14, 29, 0.76); backdrop-filter: blur(4px);
+    }
+    .case-box {
+      width: 100%; max-width: 580px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); padding: 16px 18px; text-align: left;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .ctrl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+    .ctrl-btn { padding: 10px 8px; border-radius: 11px; border: 0; color: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .ctrl-btn.outline { background: var(--soft); color: var(--fg); border: 1px solid var(--border); }
+    .ctrl-btn:active { transform: scale(0.97); }
+    .hint-bar { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+    .flash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+    .flash-card {
+      min-height: 120px; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--soft); cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flash-card.flipped { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16); }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) { .ctrl-grid { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 17.5px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <a class="back-link" href="./index.html">← 返回 AI Skill 实战课</a>
+        <div class="pill-row">
+          <span id="rosterMeter" class="pill">在岗 2 · 封存 0</span>
+          <button id="btnSound" class="icon-btn" type="button">🔊 音效</button>
+          <button id="btnTheme" class="icon-btn" type="button">🌙 暗色</button>
+        </div>
+      </div>
+      <h1>🏢 第 15 课：动态成员入驻与优雅封存（冷库不丢历史）</h1>
+      <p class="sub">亲手招募新 AI 成员、把不用的老成员优雅排空移入冷库，再用 @all 测试精准活路由——体验动态注册表如何做到零僵尸锁、零误唤醒、历史 100% 可查。</p>
+    </div>
+
+    <div class="card">
+      <div class="topbar">
+        <div class="tabs">
+          <button id="tabGame" class="tab active" type="button">🏢 动态入驻与封存</button>
+          <button id="tabFlash" class="tab" type="button">📖 4 张生命周期专业词闪卡</button>
+        </div>
+      </div>
+
+      <div id="gameView">
+        <div class="stage-wrap">
+          <canvas id="floor" width="800" height="238"></canvas>
+          <div id="caseModal" class="overlay hidden">
+            <div class="case-box">
+              <div class="topbar" style="margin-bottom:8px;">
+                <span id="cmBadge" class="pill"></span>
+                <span id="cmTerm" class="pill" style="color:var(--primary)"></span>
+              </div>
+              <div id="cmTitle" style="font-size:15px;font-weight:800;margin-bottom:6px;"></div>
+              <div id="cmBody" style="font-size:13px;line-height:1.6;color:var(--muted);"></div>
+              <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+                <button id="cmClose" type="button" class="ctrl-btn" style="background:var(--primary);padding:8px 16px;">看懂了，继续调度 ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl-grid">
+          <button id="btnRecruit" type="button" class="ctrl-btn" style="background:var(--ok);">➕ 加入新 AI 成员</button>
+          <button id="btnArchive" type="button" class="ctrl-btn" style="background:var(--warn);">📦 优雅封存最旧成员</button>
+          <button id="btnPingAll" type="button" class="ctrl-btn" style="background:var(--primary);">⚡ @all 测试活路由</button>
+          <button id="btnRestore" type="button" class="ctrl-btn outline">♻️ 唤醒冷库老将</button>
+        </div>
+
+        <div class="hint-bar" id="hintBar">
+          👇 试试点<strong>「➕ 加入新 AI」</strong>动态扩展名册，再点<strong>「📦 优雅封存」</strong>和<strong>「⚡ @all」</strong>看封存成员如何零打扰、零僵尸锁、保留历史！
+        </div>
+      </div>
+
+      <div id="flashView" class="hidden">
+        <p class="sub" style="margin-top:10px;">点击任意卡片翻转看大白话（1:1 绑定上方动态生命周期演示）：</p>
+        <div id="flashGrid" class="flash-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("floor"), ctx = canvas.getContext("2d");
+      const tabGame = document.getElementById("tabGame"), tabFlash = document.getElementById("tabFlash");
+      const gameView = document.getElementById("gameView"), flashView = document.getElementById("flashView");
+      const flashGrid = document.getElementById("flashGrid"), rosterMeter = document.getElementById("rosterMeter");
+      const btnSound = document.getElementById("btnSound"), btnTheme = document.getElementById("btnTheme");
+      const btnRecruit = document.getElementById("btnRecruit"), btnArchive = document.getElementById("btnArchive");
+      const btnPingAll = document.getElementById("btnPingAll"), btnRestore = document.getElementById("btnRestore");
+      const hintBar = document.getElementById("hintBar"), caseModal = document.getElementById("caseModal");
+      const cmBadge = document.getElementById("cmBadge"), cmTerm = document.getElementById("cmTerm");
+      const cmTitle = document.getElementById("cmTitle"), cmBody = document.getElementById("cmBody"), cmClose = document.getElementById("cmClose");
+
+      let soundOn = true, audioCtx = null, activeTab = "game";
+      const flipped = new Set();
+      let explainedJoin = false, explainedArch = false, explainedPing = false;
+
+      const TERMS = [
+        { en: "Dynamic Agent Registry", cn: "动态服务注册表（新AI即插即入）", desc: "成员清单不写死在代码里！来新 AI（如 Qwen/Kimi/Claude）只需动态登记能力卡，总线立刻自动发现路由。" },
+        { en: "Graceful Drain", cn: "优雅排空退场（不半路摔活）", desc: "封存不用的 AI 前，先把它在手未完的活安全交接、把文件锁与 worktree 干净释放，绝不留烂尾。" },
+        { en: "Tombstone Archival", cn: "墓碑冷库封存（退场不丢历史）", desc: "不删库不硬杀！只标为 archived 移入冷库：@all 绝不再误唤醒它，但历史发言、证据哈希与回放 100% 可查。" },
+        { en: "Zero-Zombie Lease Cleanup", cn: "零僵尸锁清理（退场即撤权）", desc: "AI 封存瞬间自动注销它的租约（lease）与路径锁，防止已下线的旧 AI 霸占代码目录导致新同事卡死。" }
+      ];
+
+      let T = {};
+      function readTheme() {
+        const s = getComputedStyle(document.documentElement), g = (v) => s.getPropertyValue(v).trim();
+        T = { bg: g("--card"), soft: g("--soft"), border: g("--border"), fg: g("--fg"), muted: g("--muted"), primary: g("--primary"), ok: g("--ok"), warn: g("--warn"), err: g("--err") };
+      }
+      readTheme();
+
+      function beep(kind) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const t = audioCtx.currentTime, o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+          o.connect(gn); gn.connect(audioCtx.destination);
+          if (kind === "join") { o.type = "triangle"; o.frequency.setValueAtTime(440, t); o.frequency.setValueAtTime(660, t + 0.06); gn.gain.setValueAtTime(0.07, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.16); o.start(t); o.stop(t + 0.16); }
+          else if (kind === "arch") { o.type = "sine"; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(280, t + 0.15); gn.gain.setValueAtTime(0.07, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.17); o.start(t); o.stop(t + 0.17); }
+          else { o.type = "sine"; o.frequency.setValueAtTime(587, t); o.frequency.setValueAtTime(880, t + 0.07); gn.gain.setValueAtTime(0.08, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.24); o.start(t); o.stop(t + 0.24); }
+        } catch (_) {}
+      }
+
+      const POOL = [
+        { name: "Qwen3-QA", tag: "本地显卡质检", col: "#8b5cf6" },
+        { name: "Kimi-Doc", tag: "长文架构调研", col: "#ec4899" },
+        { name: "Claude-Sec", tag: "安全红队专家", col: "#f97316" },
+        { name: "DeepSeek-R", tag: "深度代码推演", col: "#06b6d4" }
+      ];
+      let poolCursor = 0;
+      const SLOTS = [
+        { x: 105, y: 108 }, { x: 245, y: 108 }, { x: 385, y: 108 },
+        { x: 105, y: 184 }, { x: 245, y: 184 }, { x: 385, y: 184 }
+      ];
+      const sim = {
+        t: 0,
+        active: [
+          { id: 1, name: "Antigravity", tag: "主控/顶层QA", col: "#3b82f6", x: 105, y: 108, tx: 105, ty: 108, ping: 0 },
+          { id: 2, name: "Codex-Dev", tag: "隔离施工手", col: "#10b981", x: 245, y: 108, tx: 245, ty: 108, ping: 0 }
+        ],
+        archived: [], sparks: [], beams: []
+      };
+
+      function layoutActive() {
+        sim.active.forEach((a, i) => { const sl = SLOTS[i % SLOTS.length]; a.tx = sl.x; a.ty = sl.y; });
+        rosterMeter.textContent = `在岗 ${sim.active.length} · 封存 ${sim.archived.length}`;
+      }
+      function burst(x, y, col, n = 14) {
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2, sp = 1.4 + Math.random() * 3.0;
+          sim.sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, sz: 2.5 + Math.random() * 2.2, col });
+        }
+      }
+      function showModal(badge, col, term, title, body) {
+        cmBadge.textContent = badge; cmBadge.style.color = col; cmTerm.textContent = term;
+        cmTitle.textContent = title; cmBody.textContent = body; caseModal.classList.remove("hidden");
+      }
+
+      function renderFlash() {
+        flashGrid.innerHTML = "";
+        TERMS.forEach((item, i) => {
+          const b = document.createElement("button"); b.type = "button"; const f = flipped.has(i);
+          b.className = "flash-card" + (f ? " flipped" : "");
+          b.innerHTML = !f
+            ? `<div><div style="font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:800;color:var(--primary)">${item.en}</div><div style="font-size:15px;font-weight:800;margin-top:5px;">${item.cn}</div></div><div style="font-size:12px;color:var(--muted);margin-top:8px;">点我翻转 →</div>`
+            : `<div><div style="font-size:13px;font-weight:800;color:var(--ok)">${item.cn}</div><div style="font-size:12.5px;margin-top:6px;line-height:1.55">${item.desc}</div></div><div style="font-size:12px;color:var(--muted);margin-top:8px;">再点翻回</div>`;
+          b.onclick = () => { if (flipped.has(i)) flipped.delete(i); else flipped.add(i); beep("join"); renderFlash(); };
+          flashGrid.appendChild(b);
+        });
+      }
+
+      function syncUI() {
+        tabGame.classList.toggle("active", activeTab === "game");
+        tabFlash.classList.toggle("active", activeTab === "flash");
+        gameView.classList.toggle("hidden", activeTab !== "game");
+        flashView.classList.toggle("hidden", activeTab === "game");
+        layoutActive();
+        if (activeTab === "flash") renderFlash();
+      }
+
+      btnRecruit.onclick = () => {
+        if (sim.active.length >= 6) { hintBar.textContent = "在岗 6 个演示席位已满，可以先点「📦 优雅封存」腾位！"; return; }
+        const tpl = POOL[poolCursor % POOL.length]; poolCursor++;
+        const sl = SLOTS[sim.active.length];
+        const a = { id: Date.now(), name: tpl.name, tag: tpl.tag, col: tpl.col, x: 20, y: 40, tx: sl.x, ty: sl.y, ping: 1 };
+        sim.active.push(a); layoutActive(); burst(sl.x, sl.y, tpl.col, 18); beep("join");
+        hintBar.textContent = `✅ 新成员 @${a.name} 已动态注册入驻，总线自动发现，无需改一行硬编码！`;
+        if (!explainedJoin) {
+          explainedJoin = true;
+          setTimeout(() => showModal("➕ 动态加入成功", T.ok, "Dynamic Agent Registry", "新 AI 随来随加，不用改配置写死名单！", "v1.4.0 的成员名册完全是动态注册表：新 AI 带着自己的能力卡（Agent Card）一键注册即可接入总线参与 @ 路由，完全不固定死只有哪几个 AI。"), 360);
+        }
+      };
+
+      btnArchive.onclick = () => {
+        if (sim.active.length <= 1) { hintBar.textContent = "至少保留 1 位在岗成员哦！"; return; }
+        const old = sim.active.shift(); sim.archived.unshift(old); layoutActive(); burst(640, 130, T.warn, 18); beep("arch");
+        hintBar.textContent = `📦 @${old.name} 已排空任务、释放路径锁并移入右侧只读冷库（不丢历史、不再误唤醒）！`;
+        if (!explainedArch) {
+          explainedArch = true;
+          setTimeout(() => showModal("📦 优雅封存完成", T.warn, "Graceful Drain + Tombstone Archival", "不用的 AI 怎么做到「既不占坑、又不丢历史」？", "封存瞬间自动做 3 件事：① 排空在途任务并释放路径锁/租约（防僵尸锁卡死新同事）；② 从活跃路由摘除（@all 绝不再烧算力误唤醒）；③ 保留只读冷库档案，历史回放与 SHA-256 证据永不报错！"), 360);
+        }
+      };
+
+      btnRestore.onclick = () => {
+        if (!sim.archived.length) { hintBar.textContent = "冷库里暂时没有已封存的成员，先点「📦 优雅封存」试试！"; return; }
+        if (sim.active.length >= 6) { hintBar.textContent = "在岗席位已满！"; return; }
+        const back = sim.archived.shift(); back.x = 640; back.y = 130; back.ping = 1;
+        sim.active.push(back); layoutActive(); burst(back.tx, back.ty, T.ok, 16); beep("join");
+        hintBar.textContent = `♻️ 老将 @${back.name} 已从封存冷库一键复职，无缝接回历史记忆！`;
+      };
+
+      btnPingAll.onclick = () => {
+        beep("ping");
+        sim.active.forEach((a) => { a.ping = 1; sim.beams.push({ x1: 245, y1: 30, x2: a.tx, y2: a.ty, life: 1, col: T.primary }); burst(a.tx, a.ty, T.primary, 10); });
+        hintBar.textContent = `⚡ @all 精准送达 ${sim.active.length} 位在岗成员；右侧冷库 ${sim.archived.length} 位已封存成员 0 误唤醒、0 算力浪费！`;
+        if (!explainedPing && sim.archived.length > 0) {
+          explainedPing = true;
+          setTimeout(() => showModal("🎯 活路由精准隔离", T.primary, "Active Routing vs Archived Cold Store", "@all 只唤醒在岗活成员，绝不吵醒冷库老成员！", "这就是动态注册表 + 墓碑封存的威力：在岗有谁就发给谁，封存的成员彻底退出活跃队列，既省算力又保证历史记录完整可溯。"), 420);
+        }
+      };
+
+      function tick() {
+        sim.t++;
+        sim.active.forEach((a) => { a.x += (a.tx - a.x) * 0.16; a.y += (a.ty - a.y) * 0.16; if (a.ping > 0) a.ping *= 0.94; });
+        for (let i = sim.beams.length - 1; i >= 0; i--) { sim.beams[i].life -= 0.04; if (sim.beams[i].life <= 0) sim.beams.splice(i, 1); }
+        for (let i = sim.sparks.length - 1; i >= 0; i--) { const s = sim.sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.035; if (s.life <= 0) sim.sparks.splice(i, 1); }
+      }
+
+      function draw() {
+        ctx.save(); ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = T.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = T.soft; ctx.strokeStyle = T.border; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(18, 16, 464, 208, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.fg; ctx.font = "800 12.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "left";
+        ctx.fillText("🟢 活跃在岗区（Dynamic Registry · 参与路由与 @all）", 34, 38);
+
+        SLOTS.forEach((sl) => {
+          ctx.strokeStyle = T.border; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.roundRect(sl.x - 58, sl.y - 26, 116, 52, 9); ctx.stroke(); ctx.setLineDash([]);
+        });
+
+        for (const b of sim.beams) {
+          ctx.save(); ctx.strokeStyle = b.col; ctx.globalAlpha = b.life; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(b.x1, b.y1); ctx.lineTo(b.x2, b.y2); ctx.stroke(); ctx.restore();
+        }
+
+        sim.active.forEach((a) => {
+          ctx.fillStyle = T.bg; ctx.strokeStyle = a.ping > 0.1 ? T.primary : a.col; ctx.lineWidth = a.ping > 0.1 ? 3 : 1.8;
+          ctx.beginPath(); ctx.roundRect(a.x - 58, a.y - 26, 116, 52, 9); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = a.col; ctx.beginPath(); ctx.arc(a.x - 42, a.y - 8, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = T.fg; ctx.font = "800 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "left";
+          ctx.fillText(a.name, a.x - 32, a.y - 4);
+          ctx.fillStyle = T.muted; ctx.font = "600 11px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+          ctx.fillText(a.tag, a.x - 48, a.y + 15);
+        });
+
+        ctx.fillStyle = T.soft; ctx.strokeStyle = T.warn; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.roundRect(504, 16, 278, 208, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.fg; ctx.font = "800 12.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "left";
+        ctx.fillText("🗄️ 封存冷库（Tombstone Archive）", 520, 38);
+        ctx.fillStyle = T.muted; ctx.font = "600 11.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+        ctx.fillText("已释放路径锁 · @all 零打扰 · 历史可查", 520, 56);
+
+        if (sim.archived.length === 0) {
+          ctx.fillStyle = T.muted; ctx.font = "600 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("（暂无封存成员）", 643, 134);
+        } else {
+          sim.archived.slice(0, 4).forEach((ar, idx) => {
+            const ry = 72 + idx * 36;
+            ctx.fillStyle = T.bg; ctx.strokeStyle = T.border; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.roundRect(520, ry, 246, 28, 7); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = T.muted; ctx.font = "700 12px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "left";
+            ctx.fillText(`📦 ${ar.name} · 已归档 (0锁)`, 532, ry + 18);
+          });
+        }
+
+        for (const s of sim.sparks) { ctx.save(); ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+        ctx.restore();
+      }
+
+      function loop() { tick(); draw(); requestAnimationFrame(loop); }
+      tabGame.onclick = () => { activeTab = "game"; syncUI(); };
+      tabFlash.onclick = () => { activeTab = "flash"; syncUI(); };
+      cmClose.onclick = () => caseModal.classList.add("hidden");
+      btnSound.onclick = () => { soundOn = !soundOn; btnSound.textContent = soundOn ? "🔊 音效" : "🔇 静音"; };
+      btnTheme.onclick = () => { const dk = document.documentElement.classList.toggle("dark"); btnTheme.textContent = dk ? "☀️ 亮色" : "🌙 暗色"; readTheme(); syncUI(); };
+
+      syncUI(); loop();
+    })();
+  </script>
+</body>
+</html>

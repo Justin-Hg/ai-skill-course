@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>第 13 课 · 蜂巢传呼总机（跨 Agent 主动唤醒与防积压）</title>
+  <style>
+    :root {
+      --bg: #f4f7fb; --card: #ffffff; --soft: #f1f5f9; --border: #dde5f0;
+      --fg: #0f172a; --muted: #64748b; --primary: #2563eb; --ok: #10b981;
+      --err: #ef4444; --warn: #f59e0b; --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    html.dark {
+      --bg: #0b1120; --card: #111827; --soft: #1e293b; --border: #334155;
+      --fg: #f8fafc; --muted: #94a3b8; --primary: #3b82f6; --ok: #10b981;
+      --err: #f87171; --warn: #fbbf24; --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--fg); line-height: 1.55; padding: 16px 12px 40px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 700;
+      color: var(--primary); text-decoration: none; padding: 5px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--soft);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); font-family: ui-monospace, Consolas, monospace; }
+    .icon-btn { padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--soft); color: var(--fg); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    h1 { font-size: 20px; font-weight: 800; margin-top: 8px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 11px; background: var(--soft); border: 1px solid var(--border); width: fit-content; }
+    .tab { padding: 7px 14px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .tab.active { background: var(--primary); color: #fff; }
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .mode-btn { padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--soft); color: var(--muted); font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .stage-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--card); margin-top: 10px; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 800 / 240; touch-action: manipulation; }
+    .overlay {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(4px);
+    }
+    .case-box {
+      width: 100%; max-width: 580px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--card); color: var(--fg); padding: 16px 18px; text-align: left;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .call-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .call-btn { padding: 11px 10px; border-radius: 11px; border: 0; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .call-btn:active { transform: scale(0.97); }
+    .flash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 12px; }
+    .flash-card {
+      min-height: 118px; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--soft); cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flash-card.flipped { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16); }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) { .mode-grid, .call-grid { grid-template-columns: 1fr; } h1 { font-size: 17.5px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <a class="back-link" href="./index.html">← 返回 AI Skill 实战课</a>
+        <div class="pill-row">
+          <span id="hudDep" class="pill">⚠️ 仍被迫靠 agent-hud</span>
+          <button id="btnSound" class="icon-btn" type="button">🔊 音效</button>
+          <button id="btnTheme" class="icon-btn" type="button">🌙 暗色</button>
+        </div>
+      </div>
+      <h1>📡 第 13 课：蜂巢传呼总机（跨 Agent 主动唤醒与防积压）</h1>
+      <p class="sub">亲手切换 3 种通信架构给睡着的 AI 发消息，秒懂被动信箱为何叫不醒、为何会队列积压卡住，以及原生主动唤醒 + 自动插队直投怎么根治。</p>
+    </div>
+
+    <div class="card">
+      <div class="topbar">
+        <div class="tabs">
+          <button id="tabGame" class="tab active" type="button">📡 蜂巢传呼总机</button>
+          <button id="tabFlash" class="tab" type="button">📖 5 张通信专业词翻转闪卡</button>
+        </div>
+      </div>
+
+      <div id="gameView">
+        <div class="mode-grid">
+          <button data-mode="poll" class="mode-btn" type="button">🔴 现状：被动信箱(MCP)</button>
+          <button data-mode="ephemeral" class="mode-btn" type="button">🟡 现状：失忆临时工/积压排队</button>
+          <button data-mode="v14" class="mode-btn" type="button">🟢 v1.4.0：原生唤醒+自动直投</button>
+        </div>
+        <div class="stage-wrap">
+          <canvas id="stage" width="800" height="240"></canvas>
+          <div id="caseModal" class="overlay hidden">
+            <div class="case-box">
+              <div class="topbar" style="margin-bottom:8px;">
+                <span id="cmBadge" class="pill"></span>
+                <span id="cmTerm" class="pill" style="color:var(--primary)"></span>
+              </div>
+              <div id="cmTitle" style="font-size:15.5px;font-weight:800;margin-bottom:6px;"></div>
+              <div id="cmBody" style="font-size:13px;line-height:1.6;margin-bottom:12px;"></div>
+              <div style="text-align:right;">
+                <button id="cmClose" class="icon-btn" style="background:var(--primary);color:#fff;border:0;padding:7px 16px;" type="button">看懂了，继续测试 ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="call-grid">
+          <button data-target="0" class="call-btn" style="background:var(--primary)" type="button">📨 呼叫 @Antigravity</button>
+          <button data-target="1" class="call-btn" style="background:var(--primary)" type="button">📨 呼叫 @Codex</button>
+          <button data-target="all" class="call-btn" style="background:var(--ok)" type="button">⚡ @all 全员群呼</button>
+        </div>
+      </div>
+
+      <div id="flashView" class="hidden">
+        <div class="sub" style="margin-top:10px;">点击任意卡片翻转看大白话：</div>
+        <div id="flashGrid" class="flash-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("stage"), ctx = canvas.getContext("2d");
+      const tabGame = document.getElementById("tabGame"), tabFlash = document.getElementById("tabFlash");
+      const gameView = document.getElementById("gameView"), flashView = document.getElementById("flashView");
+      const flashGrid = document.getElementById("flashGrid"), hudDep = document.getElementById("hudDep");
+      const btnSound = document.getElementById("btnSound"), btnTheme = document.getElementById("btnTheme");
+      const caseModal = document.getElementById("caseModal"), cmBadge = document.getElementById("cmBadge"), cmTerm = document.getElementById("cmTerm");
+      const cmTitle = document.getElementById("cmTitle"), cmBody = document.getElementById("cmBody"), cmClose = document.getElementById("cmClose");
+
+      let soundOn = true, audioCtx = null, activeTab = "game", mode = "poll";
+      const flipped = new Set();
+
+      const TERMS = [
+        { en: "Pull vs Push Wakeup", cn: "被动信箱 vs 主动敲门", desc: "第13课｜现状 MCP 只有被动拉取（swarm_poll），睡着的 AI 根本不看信箱；必须改成主动推送叫醒。" },
+        { en: "Ephemeral vs Stateful Resume", cn: "失忆临时工 vs 原会话续接", desc: "第13课｜现状 codex exec --ephemeral 每次叫醒都失忆；改为按会话 ID 续接原对话，上下文不断片。" },
+        { en: "Transactional Outbox", cn: "事务出件箱（绝不丢信）", desc: "第13课｜发帖与待唤醒记录在同一 SQLite 事务里原子落盘，对方离线也能诚实回执重试，绝不假装送达。" },
+        { en: "Auto-Steer & Priority Preempt", cn: "防积压自动直投（免手动点插队）", desc: "第13课｜解决旧通道“消息排死队、要人手动点插队”的痛点：支持忙时自动实时直投或急件优先抢占，零人工转述。" },
+        { en: "HITL Private Config Guard", cn: "私有配置人工审批锁", desc: "第13课｜把 local-swarm MCP 写进 Antigravity/DeepSeek 私有配置文件前，必须先经你本人授权并留备份。" }
+      ];
+
+      let T = {};
+      function readTheme() {
+        const s = getComputedStyle(document.documentElement), g = (v, fb) => (s.getPropertyValue(v) || "").trim() || fb;
+        const dark = document.documentElement.classList.contains("dark");
+        T = { bg: g("--card", "#fff"), soft: g("--soft", "#f1f5f9"), border: g("--border", "#dde5f0"), fg: g("--fg", "#0f172a"), muted: g("--muted", "#64748b"), primary: g("--primary", "#2563eb"), ok: g("--ok", "#10b981"), warn: g("--warn", "#f59e0b"), err: g("--err", "#ef4444"), grid: dark ? "rgba(255,255,255,0.045)" : "rgba(15,23,42,0.045)" };
+      }
+      readTheme();
+
+      function beep(kind) {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const t = audioCtx.currentTime, o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+          o.connect(gn); gn.connect(audioCtx.destination);
+          if (kind === "send") { o.type = "triangle"; o.frequency.setValueAtTime(380, t); o.frequency.exponentialRampToValueAtTime(620, t + 0.08); gn.gain.setValueAtTime(0.06, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.09); o.start(t); o.stop(t + 0.09); }
+          else if (kind === "snore") { o.type = "sine"; o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(125, t + 0.22); gn.gain.setValueAtTime(0.07, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.24); o.start(t); o.stop(t + 0.24); }
+          else if (kind === "confused") { o.type = "square"; o.frequency.setValueAtTime(280, t); o.frequency.setValueAtTime(220, t + 0.1); gn.gain.setValueAtTime(0.05, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.22); o.start(t); o.stop(t + 0.22); }
+          else { o.type = "sine"; o.frequency.setValueAtTime(523, t); o.frequency.setValueAtTime(659, t + 0.07); o.frequency.setValueAtTime(880, t + 0.14); gn.gain.setValueAtTime(0.08, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.30); o.start(t); o.stop(t + 0.30); }
+        } catch (_) {}
+      }
+
+      const AGENTS = [
+        { name: "Antigravity", y: 52, state: "sleep", note: "Zzz 休眠中…" },
+        { name: "Codex CLI", y: 120, state: "sleep", note: "Zzz 休眠中…" },
+        { name: "DeepSeek / LLM", y: 188, state: "sleep", note: "Zzz 休眠中…" }
+      ];
+      const sim = { t: 0, mailboxCount: 0, pulses: [], sparks: [] };
+      function resetAgents() { sim.mailboxCount = 0; sim.pulses = []; AGENTS.forEach((a) => { a.state = "sleep"; a.note = "Zzz 休眠中…"; }); }
+
+      function renderFlash() {
+        flashGrid.innerHTML = "";
+        TERMS.forEach((item, i) => {
+          const b = document.createElement("button"); b.type = "button"; const f = flipped.has(i);
+          b.className = "flash-card" + (f ? " flipped" : "");
+          b.innerHTML = !f
+            ? `<div><div style="font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;color:var(--primary)">${item.en}</div><div style="font-size:14.5px;font-weight:800;margin-top:4px;color:var(--fg)">${item.cn}</div></div><div style="font-size:11.5px;color:var(--muted);margin-top:10px;">点我翻转 →</div>`
+            : `<div><div style="font-size:13.5px;font-weight:800;color:var(--ok);margin-bottom:4px;">${item.cn}</div><div style="font-size:12.5px;line-height:1.5;color:var(--fg)">${item.desc}</div></div><div style="font-size:11.5px;color:var(--muted);margin-top:8px;">再点翻回</div>`;
+          b.onclick = () => { if (flipped.has(i)) flipped.delete(i); else flipped.add(i); beep("send"); renderFlash(); };
+          flashGrid.appendChild(b);
+        });
+      }
+
+      function syncUI() {
+        const isG = activeTab === "game";
+        tabGame.classList.toggle("active", isG); tabFlash.classList.toggle("active", !isG);
+        gameView.classList.toggle("hidden", !isG); flashView.classList.toggle("hidden", isG);
+        document.querySelectorAll(".mode-btn").forEach((b) => {
+          const act = b.dataset.mode === mode;
+          const col = mode === "poll" ? "var(--err)" : (mode === "ephemeral" ? "var(--warn)" : "var(--ok)");
+          b.style.background = act ? col : "var(--soft)";
+          b.style.color = act ? "#fff" : "var(--muted)";
+          b.style.borderColor = act ? col : "var(--border)";
+        });
+        hudDep.textContent = mode === "v14" ? "🎉 0 依赖 agent-hud · 免手动插队" : "⚠️ 仍靠 agent-hud / 易积压排队";
+        hudDep.style.color = mode === "v14" ? "var(--ok)" : "var(--err)";
+        hudDep.style.borderColor = mode === "v14" ? "var(--ok)" : "var(--err)";
+        if (!isG) renderFlash();
+      }
+
+      function showModal(badge, col, term, title, body) {
+        cmBadge.textContent = badge; cmBadge.style.color = col; cmBadge.style.borderColor = col;
+        cmTerm.textContent = term; cmTitle.textContent = title; cmBody.textContent = body;
+        caseModal.classList.remove("hidden");
+      }
+      function burst(x, y, col, n = 16) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 1.4 + Math.random() * 3.2; sim.sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, sz: 2.5 + Math.random() * 2.5, col }); } }
+
+      function triggerCall(target) {
+        beep("send");
+        const idxs = target === "all" ? [0, 1, 2] : [Number(target)];
+        const col = mode === "poll" ? T.err : (mode === "ephemeral" ? T.warn : T.ok);
+        idxs.forEach((idx) => sim.pulses.push({ idx, x: 165, y: 120, tx: mode === "poll" ? 375 : 550, ty: mode === "poll" ? 120 : AGENTS[idx].y, p: 0, col }));
+      }
+
+      function onArrive(p) {
+        if (mode === "poll") {
+          sim.mailboxCount++; beep("snore"); burst(375, 120, T.err, 12);
+          showModal("💤 叫不醒！信全堆在信箱", "var(--err)", "Pull vs Push", "为什么现在只能靠 agent-hud 传话？", "现有 MCP 只有被动拉取工具（swarm_poll），睡着的 AI 根本不主动看信箱，消息全堆在队列里不动。");
+        } else if (mode === "ephemeral") {
+          const a = AGENTS[p.idx]; a.state = "confused"; a.note = p.idx === 0 ? "⏳ 积压排队，等你手动点插队…" : "❓ 失忆临时工：上次聊啥？";
+          beep("confused"); burst(550, a.y, T.warn, 14);
+          showModal("⏳ 失忆临时工 + 积压排队卡壳", "var(--warn)", "Ephemeral & Head-of-Line Blocking", "为什么旧通信既容易失忆又要手动点插队？", "一方面 CLI --ephemeral 每次叫醒都失忆；另一方面旧通道忙时消息会死排队积压，必须靠你手动去点插队才能送进去！");
+        } else {
+          const a = AGENTS[p.idx]; a.state = "awake"; a.note = p.idx === 0 ? "✅ 自动直投原会话续接！" : (p.idx === 1 ? "✅ Resume 续接免排队！" : "✅ Outbox 急件直达！");
+          beep("wake"); burst(550, a.y, T.ok, 18);
+          showModal("🚀 v1.4.0 原生主动唤醒 + 自动直投", "var(--ok)", "Push + Resume + Auto-Steer", "v1.4.0 彻底甩掉 agent-hud 与手动插队", "① Antigravity 走官方本地会话接口直推续接；② Codex 走有状态 Resume 不失忆；③ 引入事务 Outbox + 急件自动直投（Auto-Steer），不再积压排队逼你手动点插队！");
+        }
+      }
+
+      function tick() {
+        sim.t++;
+        for (let i = sim.pulses.length - 1; i >= 0; i--) {
+          const p = sim.pulses[i]; p.p += 0.045; p.x = 165 + (p.tx - 165) * p.p; p.y = 120 + (p.ty - 120) * p.p;
+          if (p.p >= 1) { sim.pulses.splice(i, 1); onArrive(p); }
+        }
+        for (let i = sim.sparks.length - 1; i >= 0; i--) { const s = sim.sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.035; if (s.life <= 0) sim.sparks.splice(i, 1); }
+      }
+
+      function draw() {
+        ctx.save(); ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = T.bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = T.grid; ctx.lineWidth = 1;
+        for (let gx = 0; gx < canvas.width; gx += 28) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke(); }
+        for (let gy = 0; gy < canvas.height; gy += 28) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke(); }
+
+        ctx.save(); ctx.strokeStyle = T.border; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
+        AGENTS.forEach((a) => { ctx.beginPath(); ctx.moveTo(165, 120); ctx.lineTo(375, 120); if (mode !== "poll") ctx.lineTo(545, a.y); ctx.stroke(); });
+        ctx.restore();
+
+        ctx.fillStyle = T.soft; ctx.strokeStyle = T.primary; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(22, 66, 144, 108, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.fg; ctx.font = "800 13px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center"; ctx.fillText("📋 LocalSwarm", 94, 98);
+        ctx.fillStyle = T.muted; ctx.font = "600 11.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.fillText("公共讨论板", 94, 118);
+        ctx.fillStyle = T.primary; ctx.font = "700 11.5px ui-monospace, Consolas, monospace"; ctx.fillText("发帖 @同事", 94, 146);
+
+        const midCol = mode === "poll" ? T.err : (mode === "ephemeral" ? T.warn : T.ok);
+        const midTitle = mode === "poll" ? "📬 被动 MCP 信箱" : (mode === "ephemeral" ? "⏳ 积压排队/失忆CLI" : "⚡ v1.4.0 唤醒+直投");
+        const midSub = mode === "poll" ? `堆积未读: ${sim.mailboxCount} 封` : (mode === "ephemeral" ? "需手动点插队 / 丢记忆" : "Outbox + 自动直投");
+        ctx.fillStyle = T.soft; ctx.strokeStyle = midCol; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(290, 82, 170, 76, 12); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = T.fg; ctx.font = "800 12.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "center"; ctx.fillText(midTitle, 375, 112);
+        ctx.fillStyle = midCol; ctx.font = "700 11.5px ui-monospace, Consolas, monospace"; ctx.fillText(midSub, 375, 136);
+
+        AGENTS.forEach((a) => {
+          const stCol = a.state === "awake" ? T.ok : (a.state === "confused" ? T.warn : T.border);
+          ctx.fillStyle = T.soft; ctx.strokeStyle = stCol; ctx.lineWidth = a.state === "sleep" ? 1.5 : 2.4;
+          ctx.beginPath(); ctx.roundRect(545, a.y - 28, 232, 56, 11); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = T.fg; ctx.font = "800 12.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.textAlign = "left";
+          ctx.fillText((a.state === "awake" ? "🟢 " : (a.state === "confused" ? "🟡 " : "💤 ")) + a.name, 560, a.y - 6);
+          ctx.fillStyle = a.state === "awake" ? T.ok : (a.state === "confused" ? T.warn : T.muted);
+          ctx.font = "600 11.5px system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif"; ctx.fillText(a.note, 560, a.y + 16);
+        });
+
+        for (const p of sim.pulses) { ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "700 10px sans-serif"; ctx.textAlign = "center"; ctx.fillText("✉", p.x, p.y + 3.5); }
+        for (const s of sim.sparks) { ctx.save(); ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+        ctx.restore();
+      }
+
+      function loop() { tick(); draw(); requestAnimationFrame(loop); }
+      tabGame.onclick = () => { activeTab = "game"; syncUI(); };
+      tabFlash.onclick = () => { activeTab = "flash"; syncUI(); };
+      document.querySelectorAll(".mode-btn").forEach((b) => { b.onclick = () => { mode = b.dataset.mode; resetAgents(); beep("send"); syncUI(); }; });
+      document.querySelectorAll(".call-btn").forEach((b) => { b.onclick = () => triggerCall(b.dataset.target); });
+      cmClose.onclick = () => caseModal.classList.add("hidden");
+      btnSound.onclick = () => { soundOn = !soundOn; btnSound.textContent = soundOn ? "🔊 音效" : "🔇 静音"; };
+      btnTheme.onclick = () => { const dark = document.documentElement.classList.toggle("dark"); btnTheme.textContent = dark ? "☀️ 亮色" : "🌙 暗色"; readTheme(); };
+
+      syncUI(); loop();
+    })();
+  </script>
+</body>
+</html>
