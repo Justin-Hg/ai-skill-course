@@ -1845,6 +1845,16 @@
       ctx4.restore();
     }
     function addHit4(x, y, w, h, fn) { hitBoxes4.push({ x, y, w, h, fn }); }
+    function wrapText4(text, x, y, maxW, lh) {
+      let line = '', cy = y;
+      for (const ch of text) {
+        const test = line + ch;
+        if (ctx4.measureText(test).width > maxW && line) { ctx4.fillText(line, x, cy); line = ch; cy += lh; }
+        else line = test;
+      }
+      if (line) { ctx4.fillText(line, x, cy); cy += lh; }
+      return cy;
+    }
 
     function drawBackdrop4(rgb) {
       const g = ctx4.createLinearGradient(0, 0, W, H);
@@ -1942,34 +1952,34 @@
       const blocks = [
         { txt: 'OpenChatCut', role: '① 软件名', col: '#94a3b8', bg: 'rgba(148,163,184,0.16)',
           title: '① 软件名称（确认没下错软件）',
-          l1: '通常排在最前面，告诉你这是哪款工具的成品安装包。',
-          l2: '💡 如果看到 latest-x64.yml / SHA256SUMS.txt 这种不带软件名的小文件，直接跳过！' },
+          l1: '• 通常排在最前面，标明这是哪款工具的正式成品安装包。',
+          l2: '• 遇到不带软件名的小文件（如 latest-x64.yml / SHA256SUMS.txt）直接跳过。' },
         { txt: '0.2.18', role: '② 版本号', col: '#38bdf8', bg: 'rgba(56,189,248,0.18)',
           title: '② 版本号（数字越大越新）',
-          l1: '格式通常是「大版本.功能版.修复版」，比如 v0.2.18 比 v0.2.17 更新。',
-          l2: '💡 偶尔看到 beta / alpha / rc 字样表示“测试版”，小白优先选正式 Latest 版。' },
+          l1: '• 格式为「大版本.功能版.修复版」，如 v0.2.18 比 v0.2.17 更新。',
+          l2: '• 若后缀带 beta / alpha / rc 属于测试版，小白优先选正式 Latest 版。' },
         { txt: 'win', role: '③ 系统暗号', col: '#fbbf24', bg: 'rgba(245,158,11,0.18)',
           title: '③ 系统暗号（常见 3 大代号，记住 darwin！）',
-          l1: '• win / windows → Windows 电脑   • linux → Linux 电脑',
-          l2: '• mac / macos / darwin → 苹果 Mac（冷知识：darwin 是苹果系统的底层暗号！）' },
+          l1: '• win / windows → Windows 电脑   ·   linux → Linux 电脑',
+          l2: '• mac / macos / darwin → 苹果 Mac（冷知识：darwin 是 Mac 的隐藏暗号！）' },
         { txt: 'x64', role: '④ 芯片架构', col: '#a78bfa', bg: 'rgba(167,139,250,0.20)',
           title: '④ CPU 芯片代号（选错打不开或极卡）',
-          l1: '• x64 / amd64 / x86_64 → 99% 普通 Windows 电脑 + 老款 Intel Mac（Intel CPU 也选 amd64！）',
-          l2: '• arm64 / aarch64 → 苹果 M1/M2/M3/M4 芯片 Mac（universal 表示苹果通吃版）' },
+          l1: '• x64 / amd64 / x86_64 → 99% 普通 Windows 电脑与老款 Intel Mac（Intel CPU 也选 amd64）',
+          l2: '• arm64 / aarch64 → 苹果 M1~M4 芯片 Mac（universal 表示苹果通吃版）' },
         { txt: '.exe', role: '⑤ 门禁后缀', col: '#34d399', bg: 'rgba(16,185,129,0.22)',
           title: '⑤ 文件后缀 = 电脑门禁钥匙孔（最关键！）',
-          l1: '• 🪟 Windows 认 .exe / .msi（便携绿色版是带 win 的 .zip）   • 🍎 Mac 认 .dmg / .pkg',
-          l2: '• 📱 安卓/鸿蒙认 .apk   • 🗑️ .blockmap / .yml / .sig / .sha256 全是碎片直接无视！' }
+          l1: '• 🪟 Windows 认 .exe / .msi   ·   🍎 Mac 认 .dmg   ·   📱 手机认 .apk',
+          l2: '• 🗑️ .blockmap / .yml / .sig / .sha256 全是后台更新碎片，直接无视！' }
       ];
 
       ctx4.fillStyle = '#94a3b8'; ctx4.font = 'bold 11.5px sans-serif';
-      ctx4.fillText('👇 任意 GitHub 安装包都是这 5 块积木拼的——点每一块看暗号字典：', 28, 72);
+      ctx4.fillText('👇 任意 GitHub 安装包都是这 5 块积木拼的——点每一块看暗号：', 24, 70);
 
-      const widths = [118, 72, 68, 72, 74];
-      const gaps = 18;
-      let cx = 28;
+      const widths = [128, 80, 76, 80, 84];
+      const gap = 16;
+      let cx = 24;
       blocks.forEach((b, i) => {
-        const bw = widths[i], by = 84, bh = 54;
+        const bw = widths[i], by = 80, bh = 54;
         const on = i === selBlock4;
         glow4(cx, by, bw, bh, 10, on ? b.bg : 'rgba(30,41,59,0.68)', on ? b.col : 'rgba(148,163,184,0.25)', on ? b.col : null, on ? 14 : 0);
         ctx4.textAlign = 'center';
@@ -1979,23 +1989,23 @@
         ctx4.fillText(b.role, cx + bw / 2, by + 44);
         ctx4.textAlign = 'left';
         addHit4(cx, by, bw, bh, () => { selBlock4 = i; draw4(); });
-        if (i < blocks.length - 1) {
-          ctx4.fillStyle = '#475569'; ctx4.font = 'bold 14px Consolas, monospace';
-          ctx4.fillText(i === 3 ? '' : '-', cx + bw + 5, by + 26);
+        if (i < blocks.length - 1 && i !== 3) {
+          ctx4.fillStyle = '#64748b'; ctx4.font = 'bold 13px Consolas, monospace';
+          ctx4.fillText('-', cx + bw + 4, by + 26);
         }
-        cx += bw + gaps;
+        cx += bw + gap;
       });
 
       const cur = blocks[selBlock4];
-      glow4(28, 152, 504, 118, 11, 'rgba(15,23,42,0.9)', cur.col, cur.col, 10);
-      ctx4.fillStyle = cur.col; ctx4.font = 'bold 13px sans-serif';
-      ctx4.fillText(cur.title, 42, 178);
-      ctx4.fillStyle = '#f1f5f9'; ctx4.font = '11.5px sans-serif';
-      ctx4.fillText(cur.l1, 42, 208);
-      ctx4.fillStyle = '#cbd5e1'; ctx4.font = '11.5px sans-serif';
-      ctx4.fillText(cur.l2, 42, 236);
+      glow4(24, 146, 512, 126, 11, 'rgba(15,23,42,0.92)', cur.col, cur.col, 10);
+      ctx4.fillStyle = cur.col; ctx4.font = 'bold 12.5px sans-serif';
+      ctx4.fillText(cur.title, 40, 170);
+      ctx4.fillStyle = '#f1f5f9'; ctx4.font = '11px sans-serif';
+      const nextY = wrapText4(cur.l1, 40, 194, 480, 17);
+      ctx4.fillStyle = '#cbd5e1';
+      wrapText4(cur.l2, 40, nextY + 5, 480, 17);
       ctx4.fillStyle = '#64748b'; ctx4.font = '10.5px sans-serif';
-      ctx4.fillText('👉 看懂积木后，点上方「② 选你的设备，磁吸锁唯一安装包」实战试一下！', 42, 260);
+      ctx4.fillText('👉 看懂积木后，点上方「② 选你的设备，磁吸锁唯一安装包」实战试一下！', 40, 260);
     }
 
     function drawPro4Magnet() {
@@ -2037,22 +2047,23 @@
       files.forEach((f, i) => {
         const isHit = i === targetIdx;
         const y = 108 + i * 32;
-        const slideX = isHit ? (1 - ease) * -10 : ease * 6;
-        const rx = 36 + slideX;
+        const rx = 36, rw = 488;
         ctx4.save();
         ctx4.globalAlpha = isHit ? 1 : (1 - ease * 0.62);
-        glow4(rx, y, 488 - (isHit ? 0 : ease * 12), 26, 6,
+        glow4(rx, y, rw, 26, 6,
           isHit ? 'rgba(16,185,129,0.22)' : 'rgba(30,41,59,0.55)',
           isHit ? '#34d399' : 'rgba(148,163,184,0.15)',
           isHit ? 'rgba(16,185,129,0.45)' : null, isHit ? 12 : 0);
-        ctx4.font = isHit ? 'bold 11.5px Consolas, monospace' : '11px Consolas, monospace';
+        ctx4.font = isHit ? 'bold 11px Consolas, monospace' : '10.5px Consolas, monospace';
         ctx4.fillStyle = isHit ? '#ecfdf5' : '#94a3b8';
         ctx4.fillText(f.name, rx + 10, y + 17);
         ctx4.fillStyle = isHit ? '#6ee7b7' : '#64748b';
-        ctx4.fillText(f.size, rx + 278, y + 17);
+        ctx4.fillText(f.size, rx + 276, y + 17);
         ctx4.font = 'bold 11px sans-serif';
-        if (isHit) { ctx4.fillStyle = '#34d399'; ctx4.fillText('🧲 磁吸锁定 · 点它装！', rx + 354, y + 17); }
-        else { ctx4.fillStyle = '#f87171'; ctx4.fillText('✕ ' + f.reject, rx + 362, y + 17); }
+        ctx4.textAlign = 'right';
+        if (isHit) { ctx4.fillStyle = '#34d399'; ctx4.fillText('🧲 磁吸锁定 · 点它装！', rx + rw - 10, y + 17); }
+        else { ctx4.fillStyle = '#f87171'; ctx4.fillText('✕ ' + f.reject, rx + rw - 10, y + 17); }
+        ctx4.textAlign = 'left';
         ctx4.restore();
       });
     }
