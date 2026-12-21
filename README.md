@@ -3,10 +3,10 @@
 > 零基础小白也能彻底吃透 **AI Skill / MCP / Subagent / Hook / 2026 国际大厂标准** 的持续学习库。  
 > 后续每上一节新课，都会按「模块 + 课次」自动归档并同步到本仓库与手机在线网页。
 
-## 📱 手机 / 电脑直接在线看（含 24 张闪卡 + 6 大口令 + 10 个交互动画）
+## 📱 手机 / 电脑直接在线看（46 张闪卡 + 6 大口令 + 15 课动画/实战 + 视听专题课）
 
-👉 **在线互动课程主页（支持手机 16:9 自适应与一键横屏全屏）**：  
-https://justin-hg.github.io/ai-skill-course/
+- 👉 **主课在线主页（AI Agent Skill 第 1–15 课）**：https://justin-hg.github.io/ai-skill-course/
+- 👉 **专题子课（动漫与视听制作实战课 · 4 大实验室 ↔ 18 闪卡）**：https://justin-hg.github.io/ai-skill-course/anime/
 
 ---
 
@@ -14,9 +14,11 @@ https://justin-hg.github.io/ai-skill-course/
 
 | 目录 / 文件 | 分类定位 | 里面有什么 |
 | --- | --- | --- |
-| `index.html` | 🌐 在线互动主页 | 手机/电脑自适应网页（24 闪卡 + 6 口令 + 10 课动画 + 全屏横屏模式） |
-| [`01_速查与口令/`](./01_速查与口令/) | ⚡ 高频速查区 | 24 个专业词速查表、6 个直接复制口令手册、2026 国际标准与选型指南 |
-| [`02_课程讲义_按模块分类/`](./02_课程讲义_按模块分类/) | 🎓 课程学习区 | 按模块与课次拆分的独立讲义（已更至第 10 课，后续新课持续追加） |
+| `index.html` | 🌐 主课在线入口 | 手机/电脑自适应主页（46 闪卡 + 6 口令 + 第 1–10 课动画 + 第 11–15 课入口） |
+| `*-game.html` | 🎮 进阶互动实战页 | 第 11–15 课独立互动实验室（直接兼容主页与手机在线跳转） |
+| [`anime/`](./anime/) | 🎬 视听专题子课 | 动漫与视听制作实战课（4 大视听实验室 ↔ 18 张翻转闪卡） |
+| [`01_速查与口令/`](./01_速查与口令/) | ⚡ 高频速查区 | 专业词速查表、6 个直接复制口令手册、2026 国际标准与选型指南 |
+| [`02_课程讲义_按模块分类/`](./02_课程讲义_按模块分类/) | 🎓 课程学习区 | 按模块与课次拆分的独立讲义（模块化归档，后续新课持续追加） |
 | [`03_2026标准与工具包/`](./03_2026标准与工具包/) | 🧰 开源工具区 | DazhuangSkill-Creator、Anthropic 官方 Skills 范例库、AgentSkills 国际开放标准 |
 | [`04_完整精华合集/`](./04_完整精华合集/) | 📦 一页纸合集 | 完整纯文字精华复习与分享版（适合整篇发朋友或离线通读） |
 
@@ -42,8 +44,16 @@ https://justin-hg.github.io/ai-skill-course/
 - [第 09 课：错题本与自动铁闸机 —— 昨天教的规矩今天新窗口又忘了？](./02_课程讲义_按模块分类/模块04_长期记忆与零囤积/第09课_错题本与自动铁闸机.md)
 - [第 10 课：零囤积瘦身与项目作用域隔离 —— 规则会不会堆满、会不会串台？](./02_课程讲义_按模块分类/模块04_长期记忆与零囤积/第10课_零囤积瘦身与项目作用域隔离.md)
 
-### 模块 05：进阶实战（待开课 🔜）
-- [后续新课规划与归档区](./02_课程讲义_按模块分类/模块05_进阶实战_后续课程/README.md)（计划：动手造第 1 个命令型 Skill、流程型接力实战、MCP 操控真实桌面软件与浏览器、个人多项目工作台搭法等）
+### 模块 05：多智能体工程与系统架构进阶（第 11–15 课互动实战 ✅）
+- [第 11 课：🛡️ X 光安检大作战（安全质检与专业词解码）](https://justin-hg.github.io/ai-skill-course/qa-gate-game.html)（本地：`qa-gate-game.html`）
+- [第 12 课：🔌 主板热插拔拆装台（真微内核解耦实战）](https://justin-hg.github.io/ai-skill-course/microkernel-game.html)（本地：`microkernel-game.html`）
+- [第 13 课：📡 蜂巢传呼总机（跨 Agent 主动唤醒与防积压）](https://justin-hg.github.io/ai-skill-course/comm-wakeup-game.html)（本地：`comm-wakeup-game.html`）
+- [第 14 课：🚦 防积压调度高速（告别手动点“插队”）](https://justin-hg.github.io/ai-skill-course/anti-backlog-game.html)（本地：`anti-backlog-game.html`）
+- [第 15 课：🏢 动态成员入驻与优雅封存（冷库不丢历史）](https://justin-hg.github.io/ai-skill-course/agent-lifecycle-game.html)（本地：`agent-lifecycle-game.html`）
+- [模块 05 导航与第 16 课+ 后续预留区](./02_课程讲义_按模块分类/模块05_进阶实战_后续课程/README.md)
+
+### 专题子课：动漫与视听制作实战课（已上线 ✅）
+- [🎬 4 大视听互动实验室 ↔ 18 张一一对应大白话闪卡](https://justin-hg.github.io/ai-skill-course/anime/)（本地：`anime/index.html`）
 
 ---
 
