@@ -51,8 +51,8 @@
     h3 { font-size: 15px; font-weight: 800; margin: 16px 0 8px; color: var(--fg); }
     .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
-    /* Tabs: desktop wraps nicely, mobile is a single clean horizontal swipe strip! */
-    .tabs {
+    /* Stage selector + Sub-lesson strip */
+    .stage-nav {
       display: flex;
       gap: 7px;
       flex-wrap: wrap;
@@ -60,7 +60,7 @@
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
-    .tab-btn {
+    .stage-btn {
       flex-shrink: 0;
       padding: 7px 12px;
       border-radius: 10px;
@@ -68,15 +68,45 @@
       background: var(--soft);
       color: var(--fg);
       font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.15s;
+    }
+    .stage-btn.highlight { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
+    .stage-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .stage-subbar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+    }
+    .stage-subbar.open { display: block; }
+    .stage-desc { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+    .tabs {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       transition: all 0.15s;
     }
-    .tab-btn.highlight { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .tab-ext-link { flex-shrink: 0; padding: 7px 12px; border-radius: 10px; border: 1px solid #f59e0b; background: #fffbeb; color: #b45309; font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; transition: all 0.15s; }
-    .tab-ext-link:hover { background: #fef3c7; }
     .swipe-hint { display: none; font-size: 11px; color: var(--muted); margin-top: 6px; }
 
     .panel { display: none; min-width: 0; }
@@ -344,14 +374,14 @@
       h1 { font-size: 18px; }
       h2 { font-size: 15.5px; }
       .sub { font-size: 12.5px; }
-      .tabs {
+      .stage-nav, .tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         padding-bottom: 4px;
         scrollbar-width: none;
       }
-      .tabs::-webkit-scrollbar { display: none; }
+      .stage-nav::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
       .swipe-hint { display: block; }
       .grid-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .mini-card { padding: 10px; min-height: 104px; }
@@ -365,40 +395,35 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="eyebrow">AI Agent Skill 实战入门课 · 手机自适应版</div>
-      <h1>55 闪卡 + 14 大口令 + 18 课动画实战</h1>
-      <div class="sub">随时点开速查词汇、一键复制 14 条全场景口令（新领域 2 招置顶！）、看交互动画吃透底层原理。</div>
+      <div class="eyebrow">AI 实战成长地图 · 按用途与阶段排布</div>
+      <h1>5 大成长阶段 + 55 闪卡 + 14 行话口令</h1>
+      <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
 
-      <div class="tabs" id="tab-strip">
-        <button class="tab-btn highlight active" data-tab="l5">⚡ 55张专业词闪卡</button>
-        <button class="tab-btn highlight" data-tab="std">📋 14大口令与标准</button>
-        <button class="tab-btn" data-tab="l1">第1课 案板vs书架</button>
-        <button class="tab-btn" data-tab="l2">第2课 4步接力</button>
-        <button class="tab-btn" data-tab="l3">第3课 物理分身</button>
-        <button class="tab-btn" data-tab="l4new">第4课 大脑vs机器</button>
-        <button class="tab-btn" data-tab="l5new">第5课 现成扫码枪</button>
-        <button class="tab-btn" data-tab="l6new">第6课 老板治懒</button>
-        <button class="tab-btn" data-tab="l7new">第7课 埋雷验真</button>
-        <button class="tab-btn" data-tab="l8new">第8课 防敷衍试跑</button>
-        <button class="tab-btn" data-tab="l9new">第9课 错题本+闸机</button>
-        <button class="tab-btn" data-tab="l10new">第10课 零囤积</button>
-        <button class="tab-btn" data-tab="l11">第11课 X光安检</button>
-        <button class="tab-btn" data-tab="l12">第12课 主板微内核</button>
-        <button class="tab-btn" data-tab="l13">第13课 主动敲门唤醒</button>
-        <button class="tab-btn" data-tab="l14">第14课 防积压高速</button>
-        <button class="tab-btn" data-tab="l15">第15课 动态入驻封存</button>
-        <button class="tab-btn highlight" data-tab="l16">🎯 第16课 精准封面</button>
-        <button class="tab-btn highlight" data-tab="l17">💬 第17课 3句话沟通</button>
-        <button class="tab-btn highlight" data-tab="l18">🚀 第18课 新领域2招 (NEW)</button>
+      <!-- Level 1: Tools + 5 Purpose Stages + Special Track -->
+      <div class="stage-nav" id="stage-nav">
+        <button class="stage-btn highlight active" data-stage="flash">⚡ 55张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 14大行话口令</button>
+        <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
+        <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
+        <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
+        <button class="stage-btn" data-stage="s4">🟣 阶段4·记忆防爆</button>
+        <button class="stage-btn" data-stage="s5">🔴 阶段5·多AI架构</button>
+        <a class="stage-btn" style="border-color:#f59e0b;background:#fffbeb;color:#b45309;" href="./anime/index.html">🎬 视听专题 ↗</a>
       </div>
-      <div class="swipe-hint">👈 左右滑动上方标签切换课程</div>
+      <div class="swipe-hint">👈 左右滑动切换阶段，选定阶段后下方展开该阶段课程</div>
+
+      <!-- Level 2: Dynamic sub-lessons for the selected stage -->
+      <div id="stage-subbar" class="stage-subbar">
+        <div id="stage-desc" class="stage-desc"></div>
+        <div id="tab-strip" class="tabs"></div>
+      </div>
     </div>
 
     <!-- TAB 1: 55 FLASHCARDS -->
     <div id="panel-l5" class="card panel active">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
         <h2 style="margin:0">⚡ 55 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="document.querySelector('[data-tab=std]').click()">🔥 直达 14 条「大白话+行话双杀」口令 →</button>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 14 条「大白话+行话双杀」口令 →</button>
       </div>
       <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–18 课全部术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div id="flashcards" class="grid-cards"></div>
@@ -488,7 +513,7 @@
 
     <!-- LESSONS 1-10 -->
     <div id="panel-l1" class="card panel">
-      <h2>第 1 课：为什么需要 Skill？（案板 vs 书架）</h2>
+      <h2>🟢 阶段 1 · 案板 vs 书架（为什么需要 Skill？）</h2>
       <div class="sub">全塞聊天会让 AI 案板挤爆犯晕；Skill 让资料放书架，按需只拿 1 本上案板。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -505,7 +530,7 @@
     </div>
 
     <div id="panel-l2" class="card panel">
-      <h2>第 2 课：其他资料不用读吗？（4 步接力）</h2>
+      <h2>🟢 阶段 1 · 4 步接力与固定交接单（大活怎么拆分？）</h2>
       <div class="sub">轮流上案板、用完放回书架，只留 1 张交接成品单给下一步！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -522,7 +547,7 @@
     </div>
 
     <div id="panel-l3" class="card panel">
-      <h2>第 3 课：嘴上说“按需读”为啥还全读了？（物理分身）</h2>
+      <h2>🟢 阶段 1 · 物理分身清零（聊太长变笨怎么办？）</h2>
       <div class="sub">单对话只进不出！真正清空案板的办法，是派分身进空房干完即毁。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -539,7 +564,7 @@
     </div>
 
     <div id="panel-l4new" class="card panel">
-      <h2>第 4 课：大脑 vs 小机器（什么时候别写 Skill）</h2>
+      <h2>🔵 阶段 2 · 大脑 vs 小机器（4 把武器精准分工）</h2>
       <div class="sub">创意给大脑、100% 精准活给脚本、外设给 MCP、红线给门禁。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -556,7 +581,7 @@
     </div>
 
     <div id="panel-l5new" class="card panel">
-      <h2>第 5 课：天天嘱咐用脚本，AI 为啥还肉眼硬算？</h2>
+      <h2>🔵 阶段 2 · 现成扫码枪（为啥提醒用脚本 AI 还肉眼硬算？）</h2>
       <div class="sub">把现成扫码枪（scripts/）直接塞进 Skill，验收只认机器 JSON 考卷！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -573,7 +598,7 @@
     </div>
 
     <div id="panel-l6new" class="card panel">
-      <h2>第 6 课：不会写代码的老板，怎么治服偷懒 AI？</h2>
+      <h2>🔵 阶段 2 · 零代码老板治懒法（要落盘脚本 + 看机器数字）</h2>
       <div class="sub">不用学一行代码！下单要“存成现成脚本”，验收只看“脚本路径 + 机器数字”。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -589,7 +614,7 @@
     </div>
 
     <div id="panel-l7new" class="card panel">
-      <h2>第 7 课：看不懂代码，怎么 3 秒识破 AI 造假？</h2>
+      <h2>🟠 阶段 3 · 埋雷测试验真假（看不懂代码 3 秒识破造假）</h2>
       <div class="sub">偷偷改错 1 处（埋雷）再让脚本扫——能抓红、撤雷变绿才是真脚本！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -606,7 +631,7 @@
     </div>
 
     <div id="panel-l8new" class="card panel">
-      <h2>第 8 课：怕新 AI 敷衍、想不出埋雷题怎么办？</h2>
+      <h2>🟠 阶段 3 · 防老好人敷衍 + 真软件试跑（悬赏挑刺）</h2>
       <div class="sub">换掉客气问法改成悬赏挑刺 + 把成果扔进真实软件试跑一次，彻底零漏洞！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -623,7 +648,7 @@
     </div>
 
     <div id="panel-l9new" class="card panel">
-      <h2>第 9 课：昨天教的规矩，今天新窗口又忘了？</h2>
+      <h2>🟣 阶段 4 · 错题本 + 自动铁闸机（开新窗不健忘）</h2>
       <div class="sub">习惯记进极简错题本（Memory）+ 死红线锁进自动铁闸机（Hook），清爽又不健忘！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -640,7 +665,7 @@
     </div>
 
     <div id="panel-l10new" class="card panel">
-      <h2>第 10 课：规则会不会堆满？需要我自己分吗？</h2>
+      <h2>🟣 阶段 4 · 零囤积瘦身与项目隔离（不堆满、不串台）</h2>
       <div class="sub">Hook 占 0%、错题本限 20 行占 2%，按项目隔离不串台，一句 /learn 让 AI 自动分！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -657,9 +682,9 @@
     </div>
 
     <div id="panel-l11" class="card panel">
-      <h2>第 11 课：防越权与假命令（X 光真安检）</h2>
+      <h2>🟠 阶段 3 · 安全 X 光安检（防越权、防改考规、路径白名单）</h2>
       <div class="sub">绝不能只信 AI 嘴上说“我是老板”或看文件名！必须验真凭证、防偷改考规、锁死绝对路径白名单。</div>
-      <div class="embed-box"><iframe id="ef-l11" class="embed-frame" data-src="./qa-gate-game.html?embed=1" title="第11课 X光安检动画" scrolling="no"></iframe></div>
+      <div class="embed-box"><iframe id="ef-l11" class="embed-frame" data-src="./qa-gate-game.html?embed=1#embed" title="安全 X 光安检动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>OWASP API5 (BFLA)</strong>（越权） · <strong>Policy Downgrade</strong>（改考规） · <strong>CWE-78</strong>（路径白名单）</span>
         <button id="l11-replay" class="link-btn">↻ 重播</button>
@@ -667,9 +692,9 @@
     </div>
 
     <div id="panel-l12" class="card panel">
-      <h2>第 12 课：真微内核 vs 改名换壳（物理拔卡通电）</h2>
+      <h2>🔴 阶段 5 · 主板热插拔微内核（真解耦 vs 改名换壳）</h2>
       <div class="sub">真解耦不是把旧名字改一改，而是把上层插件全部物理拔掉后，裸主板依然能 0 报错通电！</div>
-      <div class="embed-box"><iframe id="ef-l12" class="embed-frame" data-src="./microkernel-game.html?embed=1" title="第12课 主板微内核动画" scrolling="no"></iframe></div>
+      <div class="embed-box"><iframe id="ef-l12" class="embed-frame" data-src="./microkernel-game.html?embed=1#embed" title="主板热插拔微内核动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>Microkernel</strong>（裸主板+插槽） · <strong>Rename Laundering</strong>（假解耦） · <strong>Physical Strip Test</strong>（拔卡冷测）</span>
         <button id="l12-replay" class="link-btn">↻ 重播</button>
@@ -677,9 +702,9 @@
     </div>
 
     <div id="panel-l13" class="card panel">
-      <h2>第 13 课：多 AI 通信防失联（主动敲门 + 原会话续聊）</h2>
+      <h2>🔴 阶段 5 · 主动敲门唤醒与原会话续聊（告别失联与失忆）</h2>
       <div class="sub">睡着的 AI 不会自己去翻信箱！必须用主动敲门唤醒 + 事务出件箱防丢信 + 按原会话续聊不失忆。</div>
-      <div class="embed-box"><iframe id="ef-l13" class="embed-frame" data-src="./comm-wakeup-game.html?embed=1" title="第13课 主动敲门唤醒动画" scrolling="no"></iframe></div>
+      <div class="embed-box"><iframe id="ef-l13" class="embed-frame" data-src="./comm-wakeup-game.html?embed=1#embed" title="主动敲门唤醒动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>Pull vs Push Wakeup</strong>（主动敲门） · <strong>Stateful Resume</strong>（不断片） · <strong>Transactional Outbox</strong>（不丢信）</span>
         <button id="l13-replay" class="link-btn">↻ 重播</button>
@@ -687,9 +712,9 @@
     </div>
 
     <div id="panel-l14" class="card panel">
-      <h2>第 14 课：多 AI 告别“手动点插队”（防积压高速）</h2>
+      <h2>🔴 阶段 5 · 防积压调度高速（告别手动点“插队”）</h2>
       <div class="sub">别把所有消息全挤在 1 条正在干重活的单车道！合并零碎通知 + 急件走独立快车道 + 忙时派空闲分身。</div>
-      <div class="embed-box"><iframe id="ef-l14" class="embed-frame" data-src="./anti-backlog-game.html?embed=1" title="第14课 防积压高速动画" scrolling="no"></iframe></div>
+      <div class="embed-box"><iframe id="ef-l14" class="embed-frame" data-src="./anti-backlog-game.html?embed=1#embed" title="防积压高速动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>Head-of-Line Blocking</strong>（队头阻塞） · <strong>Message Coalescing</strong>（合并） · <strong>Priority Preemption</strong>（急件超车）</span>
         <button id="l14-replay" class="link-btn">↻ 重播</button>
@@ -697,9 +722,9 @@
     </div>
 
     <div id="panel-l15" class="card panel">
-      <h2>第 15 课：加新 AI 与退旧 AI（动态入驻 + 优雅封存）</h2>
+      <h2>🔴 阶段 5 · 动态成员入驻与墓碑冷库封存（零僵尸锁）</h2>
       <div class="sub">加新 AI 不改代码即插即用；退旧 AI 绝不硬删！先交接释放文件锁再进墓碑冷库，历史 100% 可查。</div>
-      <div class="embed-box"><iframe id="ef-l15" class="embed-frame" data-src="./agent-lifecycle-game.html?embed=1" title="第15课 动态入驻与封存动画" scrolling="no"></iframe></div>
+      <div class="embed-box"><iframe id="ef-l15" class="embed-frame" data-src="./agent-lifecycle-game.html?embed=1#embed" title="动态入驻与封存动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>Dynamic Registry</strong>（动态入驻） · <strong>Graceful Drain</strong>（优雅排空） · <strong>Tombstone Archival</strong>（冷库不丢史）</span>
         <button id="l15-replay" class="link-btn">↻ 重播</button>
@@ -707,7 +732,7 @@
     </div>
 
     <div id="panel-l16" class="card panel">
-      <h2>第 16 课：Skill 为啥要么叫不应、要么瞎抢答？（精准封面）</h2>
+      <h2>🔵 阶段 2 · Skill 精准 50 字封面（治瞎抢答与叫不应）</h2>
       <div class="sub">80% 的触发翻车都在 50 字封面！好封面 = 干什么 + 大白话关键词 + “绝不用于什么”反向排除句。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -724,7 +749,7 @@
     </div>
 
     <div id="panel-l17" class="card panel">
-      <h2>第 17 课：对 AI 来说，平时怎么沟通最“清晰”？（3 句话+禁区）</h2>
+      <h2>🟢 阶段 1 · AI 视角最清晰沟通法（3 句话 + 反向禁区）</h2>
       <div class="sub">废话铺垫像大雾，最锋利的是极简 3 句话：要啥结果 + 绝对别动啥（禁区护栏）+ 甩 1 个样例！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -741,7 +766,7 @@
     </div>
 
     <div id="panel-l18" class="card panel">
-      <h2>第 18 课：完全不懂的新领域说不清需求？（选择题 + 先打小样）</h2>
+      <h2>🟢 阶段 1 · 新领域零门槛 2 招（AI 出选择题 + 先打小样）</h2>
       <div class="sub">陌生领域别硬憋“填空题”！反客为主让 AI 先出 3–5 道大白话选择题，再打 2 个 10% 小样让你挑！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -942,14 +967,100 @@
       });
     });
 
-    const tabBtns = document.querySelectorAll('.tab-btn');
+    // ================= 5-STAGE PURPOSE LEARNING MAP (NO CHAOTIC LESSON NUMBERS) =================
+    const STAGES = {
+      flash: { directTab: 'l5' },
+      prompts: { directTab: 'std' },
+      s1: {
+        desc: '🟢 阶段 1 · 上手与高效沟通：每天都要用的核心基本功——新领域怎么问、平时怎么说最清晰、怎么保护 AI 脑容量',
+        lessons: [
+          { tab: 'l18', label: '🚀 新领域零门槛2招' },
+          { tab: 'l17', label: '💬 3句话清晰沟通' },
+          { tab: 'l1', label: '案板 vs 书架' },
+          { tab: 'l2', label: '4步接力交接单' },
+          { tab: 'l3', label: '物理分身清零' }
+        ]
+      },
+      s2: {
+        desc: '🔵 阶段 2 · 治偷懒与造工具：什么活该给本地脚本、零代码怎么逼 AI 交脚本、怎么写准 Skill 封面不瞎抢答',
+        lessons: [
+          { tab: 'l4new', label: '大脑 vs 小机器' },
+          { tab: 'l5new', label: '现成扫码枪' },
+          { tab: 'l6new', label: '零代码老板治懒' },
+          { tab: 'l16', label: '🎯 Skill精准封面' }
+        ]
+      },
+      s3: {
+        desc: '🟠 阶段 3 · 验真假与安全安检：看不懂代码也能 3 秒识破假脚本、破老好人敷衍、X 光拦住越权与假命令',
+        lessons: [
+          { tab: 'l7new', label: '埋雷验真假' },
+          { tab: 'l8new', label: '防敷衍+真试跑' },
+          { tab: 'l11', label: '🛡️ 安全X光安检' }
+        ]
+      },
+      s4: {
+        desc: '🟣 阶段 4 · 长期记忆与零囤积：开新窗口不健忘，同时把规矩限 20 行、按项目自动隔离绝不串台',
+        lessons: [
+          { tab: 'l9new', label: '错题本+铁闸机' },
+          { tab: 'l10new', label: '零囤积与项目隔离' }
+        ]
+      },
+      s5: {
+        desc: '🔴 阶段 5 · 多 AI 协作与系统架构：进阶搭多 AI 团队——真微内核热插拔、主动敲门唤醒、防堵车高速、优雅封存',
+        lessons: [
+          { tab: 'l12', label: '🔌 主板微内核' },
+          { tab: 'l13', label: '📡 主动敲门唤醒' },
+          { tab: 'l14', label: '🚦 防积压高速' },
+          { tab: 'l15', label: '🏢 动态入驻封存' }
+        ]
+      }
+    };
+
+    const stageNavBtns = document.querySelectorAll('.stage-btn[data-stage]');
+    const stageSubbar = document.getElementById('stage-subbar');
+    const stageDescEl = document.getElementById('stage-desc');
+    const tabStripEl = document.getElementById('tab-strip');
     const panels = document.querySelectorAll('.panel');
-    tabBtns.forEach(b => b.addEventListener('click', () => {
-      tabBtns.forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.tab));
-      activateEmbedIfAny(b.dataset.tab);
-      renderCompanion(b.dataset.tab);
+
+    function showPanel(tabId) {
+      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
+      activateEmbedIfAny(tabId);
+      renderCompanion(tabId);
+      tabStripEl.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+    }
+
+    function selectStage(stageKey, preferredTab) {
+      const cfg = STAGES[stageKey];
+      if (!cfg) return;
+      stageNavBtns.forEach(b => b.classList.toggle('active', b.dataset.stage === stageKey));
+      if (cfg.directTab) {
+        stageSubbar.classList.remove('open');
+        showPanel(cfg.directTab);
+        return;
+      }
+      stageDescEl.textContent = cfg.desc;
+      tabStripEl.innerHTML = '';
+      cfg.lessons.forEach((ls) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tab-btn';
+        b.dataset.tab = ls.tab;
+        b.textContent = ls.label;
+        b.onclick = () => {
+          showPanel(ls.tab);
+          b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        };
+        tabStripEl.appendChild(b);
+      });
+      stageSubbar.classList.add('open');
+      const targetTab = preferredTab || cfg.lessons[0].tab;
+      showPanel(targetTab);
+    }
+
+    stageNavBtns.forEach(b => b.addEventListener('click', () => {
+      selectStage(b.dataset.stage);
       b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }));
 
@@ -1681,7 +1792,10 @@
       const btn = document.getElementById(id + '-replay');
       const fr = document.getElementById('ef-' + id);
       if (btn && fr) {
-        btn.onclick = () => { fr.setAttribute('src', fr.getAttribute('data-src') + '&r=' + Date.now()); };
+        btn.onclick = () => {
+          const base = fr.getAttribute('data-src').split('#')[0];
+          fr.setAttribute('src', base + '&r=' + Date.now() + '#embed');
+        };
       }
     });
 
