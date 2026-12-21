@@ -1224,6 +1224,7 @@
     }));
 
     function rr(ctx, x, y, w, h, r) {
+      r = Math.min(r, w / 2, h / 2);
       ctx.beginPath();
       ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y);
       ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r);
