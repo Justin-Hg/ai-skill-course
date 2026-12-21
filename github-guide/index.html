@@ -73,7 +73,8 @@
       transition: all 0.15s;
     }
     .stage-btn.highlight { border-color: #99f6e4; background: #f0fdfa; color: #0f766e; }
-    .stage-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .stage-btn.dashed { border-style: dashed; opacity: 0.85; }
+    .stage-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); opacity: 1; }
     .stage-subbar {
       display: none;
       margin-top: 10px;
@@ -331,16 +332,17 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>动态全景总图开篇 · 零基础与同事共学</h1>
-      <div class="sub">先用交互全景总图建立全局地图（随后续新课持续更新节点），再逐个拆透安装包挑法、跨平台区别与 AI 联动；零 CDN 离线双击即可看。</div>
+      <h1>3 大实战阶段 + 17 闪卡 + 8 行话口令</h1>
+      <div class="sub">从看懂仓库门面、挑准安装包，到排雷避坑与 AI 联动；后续想深入 Git 协作或建站可随时按需拓展新阶段。</div>
 
-      <!-- Level 1: Tools + 3 Restrained Purpose Stages -->
+      <!-- Level 1: Tools + 3 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 17张高频闪卡</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 17张专业闪卡</button>
         <button class="stage-btn highlight" data-stage="prompts">📋 8条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
+        <button class="stage-btn dashed" data-stage="s4">➕ 深入进阶方向</button>
       </div>
       <div class="swipe-hint">👈 左右滑动切换阶段，选定阶段后下方展开该阶段微课</div>
 
@@ -353,8 +355,8 @@
 
     <!-- PANEL: Standalone Lesson 1 (Dynamic Panorama Map — Evolved to 4 Steps!) -->
     <div id="panel-g1" class="card panel active">
-      <h2>🟢 开篇总图 · 4 步看懂陌生 GitHub 仓库（动态全景图 · 已随全院 6 课同步升级）</h2>
-      <div class="sub">新手误区看连贯视频，老手 4 步动线直接点画布里的 ① / ② / ③ / ④ 交互探索（已自动长出第 ④ 步：排雷与接 AI）。</div>
+      <h2>🟢 开篇总图 · 4 步看懂陌生 GitHub 仓库</h2>
+      <div class="sub">新手误区看连贯演示，老手 4 步动线直接点画布里的 ① / ② / ③ / ④ 交互探索。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="g1-bad" type="button" class="btn">😵 新手：误闯代码区</button>
@@ -398,7 +400,7 @@
     <!-- PANEL: Stage 2 Lesson 1 (v2.0 Obsidian Glass: Releases & Assets vs Source Code ZIP Trap) -->
     <div id="panel-g3" class="card panel">
       <h2>🔵 阶段 2 · 一秒直达 Releases 与折叠 Assets（告别误点绿按钮下源码）</h2>
-      <div class="sub">v2.0 黑曜玻璃物理动效：看窄屏怎么把右侧栏挤丢、误点绿色 Code 按钮有多坑，再亲手点传送门和弹性 Assets 抽屉！</div>
+      <div class="sub">看窄屏怎么把右侧栏挤丢、误点绿色 Code 按钮有多坑，再亲手点传送门和弹性 Assets 抽屉！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="g3-bad" type="button" class="btn">😵 新手：误点绿按钮下源码</button>
@@ -420,7 +422,7 @@
     <!-- PANEL: Stage 2 Lesson 2 (v2.0 Obsidian Glass: Suffix & Chip Architecture) -->
     <div id="panel-g4" class="card panel">
       <h2>🔵 阶段 2 · 后缀钥匙孔与 x64 / arm64 芯片暗号（5 块积木秒挑包）</h2>
-      <div class="sub">v2.0 黑曜玻璃物理动效：看错钥匙撞向 Windows 门禁被弹飞，再亲手点 5 块积木和设备磁吸锁定唯一安装包！</div>
+      <div class="sub">看错钥匙撞向 Windows 门禁被弹飞，再亲手点 5 块积木和设备磁吸锁定唯一安装包！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="g4-bad" type="button" class="btn">😵 新手：乱挑钥匙全弹飞</button>
@@ -442,7 +444,7 @@
     <!-- PANEL: Stage 2 Lesson 3 (v2.0 Obsidian Glass: Native vs Cross-Platform vs CLI) -->
     <div id="panel-g5" class="card panel">
       <h2>🔵 阶段 2 · 单平台 vs 跨平台 vs 命令行（为啥有的库连 .exe 都没有？）</h2>
-      <div class="sub">v2.0 黑曜玻璃物理动效：看清为什么有的软件挑系统、有的三端同发、有的没安装包却全平台通吃！</div>
+      <div class="sub">看清为什么有的软件挑系统、有的三端同发、有的没安装包却全平台通吃！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="g5-bad" type="button" class="btn">😵 新手：没见 .exe 以为坏了</button>
@@ -463,8 +465,8 @@
 
     <!-- PANEL: Stage 3 Finale (v2.0 Obsidian Glass: Issues Health Check & AI MCP/Skills Bonus) -->
     <div id="panel-g6" class="card panel">
-      <h2>🟠 阶段 3 · Issues 避坑验货 &amp; AI 联动彩蛋（收官毕业课）</h2>
-      <div class="sub">v2.0 黑曜玻璃物理动效：识破只看高 Star 踩烂尾坑的陷阱，30 秒验项目死活，顺手认出 skills/ 和 .mcp.json 交给 AI 干活！</div>
+      <h2>🟠 阶段 3 · Issues 避坑验货 &amp; AI 联动彩蛋</h2>
+      <div class="sub">识破只看高 Star 踩烂尾坑的陷阱，30 秒验项目死活，顺手认出 skills/ 和 .mcp.json 交给 AI 干活！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button id="g6-bad" type="button" class="btn">😵 新手：只看高星踩烂尾坑</button>
@@ -513,7 +515,7 @@
         <h2 style="margin:0;color:#1d4ed8;">💬 本课实战口令（大白话 + 高阶行话双杀）</h2>
         <span class="eyebrow" style="margin:0;background:#dbeafe;color:#1d4ed8;">看完直接复制用</span>
       </div>
-      <div id="lc-tip" class="sub" style="margin-bottom:8px;">遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 3 步全走完：</div>
+      <div id="lc-tip" class="sub" style="margin-bottom:8px;">遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 4 步全走完：</div>
       <div id="lc-list"></div>
     </div>
 
@@ -524,7 +526,7 @@
   <div id="fs-overlay" class="fs-overlay" aria-hidden="true">
     <div id="fs-stage" class="fs-stage">
       <div class="fs-bar">
-        <span id="fs-title">开篇总图 · 3 步看懂陌生 GitHub 仓库</span>
+        <span id="fs-title">开篇总图 · 4 步看懂陌生 GitHub 仓库</span>
         <div class="fs-bar-actions">
           <button id="fs-replay" type="button" class="fs-act">↻ 重播</button>
           <button id="fs-close" type="button" class="fs-act exit">✕ 退出全屏</button>
@@ -540,14 +542,14 @@
       flash: { directPanel: 'flash' },
       prompts: { directPanel: 'prompts' },
       s1: {
-        desc: '🟢 阶段 1 · 已点亮 2/2 课！开篇 4 步动态全景总图（已同步收官全院要点）+ 门面 README 与真免费辨别',
+        desc: '🟢 阶段 1 · 开篇全景总图与门面 README：4 步看懂仓库结构，辨别真免费与开源协议',
         lessons: [
-          { id: 'g1', label: '01 · 4步全景总图 (全院同步完结版✨)' },
+          { id: 'g1', label: '01 · 4步全景总图' },
           { id: 'g2', label: '02 · 门面 README 与真免费辨别' }
         ]
       },
       s2: {
-        desc: '🔵 阶段 2 · 已全部点亮 3/3 课！Releases 展抽屉 + 后缀芯片暗号 + 3 类软件形态全通关',
+        desc: '🔵 阶段 2 · 下载与挑包：直达 Releases 展开 Assets，看懂后缀芯片暗号与三类软件形态',
         lessons: [
           { id: 'g3', label: '01 · 一秒直达 Releases 与折叠 Assets' },
           { id: 'g4', label: '02 · 后缀钥匙孔与 x64/arm64 暗号' },
@@ -555,9 +557,32 @@
         ]
       },
       s3: {
-        desc: '🟠 阶段 3 · 已全部点亮 1/1 课！全院 3 大阶段 6 课 100% 通关毕业 🎉',
+        desc: '🟠 阶段 3 · 避坑验货与 AI 联动：30 秒看 Issues 验项目死活，认出 skills/ 与 MCP 交给 AI',
         lessons: [
-          { id: 'g6', label: '01 · Issues 避坑验货 & AI 联动彩蛋 ✨' }
+          { id: 'g6', label: '01 · Issues 避坑验货 & AI 联动彩蛋' }
+        ]
+      },
+      s4: {
+        desc: '➕ 深入进阶方向 · 想从“会用”进阶到“自己管理仓库与协作”，随时点亮下面任意方向开新阶段',
+        lessons: [
+          {
+            id: 'soon-fork', soon: true, label: '方向A · 待开课：Fork 收藏与同步更新',
+            title: '➕ 进阶方向 A · Fork 收藏、Clone 落地与同步上游更新',
+            sub: '怕喜欢的开源项目哪天被删库、或想在自己电脑本地留一份随时同步最新版：',
+            body: '本方向将拆解：Star 收藏 vs Fork 个人备份的区别、怎么把仓库同步回自己电脑、上游作者发新版后如何一键 Sync Fork 不丢失自己的改动。需要深入时直接说一声即可开讲点亮！'
+          },
+          {
+            id: 'soon-git', soon: true, label: '方向B · 待开课：分支、提交与多人协作（PR）',
+            title: '➕ 进阶方向 B · Branch 分支、Commit 存档与 Pull Request 协作',
+            sub: '想自己改点文案/配置、不怕改崩随时回滚，甚至给开源项目提建议或修 Bug：',
+            body: '本方向将拆解：为什么严禁直推 main、用分支当平行宇宙试错、Commit 怎么像游戏存档一样随时回退、以及怎么提规范 Issue 和 Pull Request（PR）参与开源协作。'
+          },
+          {
+            id: 'soon-pages', soon: true, label: '方向C · 待开课：Pages 免费建站与 Actions 自动化',
+            title: '➕ 进阶方向 C · GitHub Pages 免费建站与 Actions 自动打包',
+            sub: '想把自己的个人主页、知识库或小工具免费挂到公网，手机电脑随时直开：',
+            body: '本方向将拆解：0 成本开启 GitHub Pages 永久网址（就像你现在看的这个学院）、防缓存更新技巧，以及用 GitHub Actions 让云端机器自动检查和打包发布。'
+          }
         ]
       }
     };
@@ -876,7 +901,7 @@
     }
 
     function drawClickableSteps() {
-      const steps = ['① 门面 README', '② 展 Assets', '③ 3刀挑 .exe', '④ 排雷&接AI ✨'];
+      const steps = ['① 门面 README', '② 展 Assets', '③ 3刀挑 .exe', '④ 排雷与接AI'];
       const bw = 124;
       steps.forEach((s, i) => {
         const x = 22 + i * (bw + 6);
@@ -1007,7 +1032,7 @@
       const cards = [
         { x: 34, t: '1. 找「简体中文」', d1: '顶部一秒切全中文', d2: '不用硬啃英文', show: p > 0.05, col: C.blue },
         { x: 204, t: '2. 看首屏大截图', d1: 'AI 剪真实多轨时间线', d2: '3秒懂它干嘛的', show: p > 0.25, col: C.green },
-        { x: 374, t: '3. 辨开源 vs Pro ✨', d1: '识破 Open Core 双版本', d2: 'MIT/Apache/AGPL 自用免费', show: p > 0.45, col: C.amber }
+        { x: 374, t: '3. 辨开源 vs Pro', d1: '识破 Open Core 双版本', d2: 'MIT/Apache/AGPL 自用免费', show: p > 0.45, col: C.amber }
       ];
       cards.forEach(cd => {
         ctx.save();
@@ -1071,7 +1096,7 @@
       ctx.fillStyle = C.fg;
       ctx.font = '11px sans-serif';
       ctx.fillText('别点绿色 Code→Download ZIP！', 44, 232);
-      ctx.fillText('网址后直接加 /releases 最稳 ✨', 44, 250);
+      ctx.fillText('网址后直接加 /releases 最稳', 44, 250);
 
       ctx.fillStyle = C.amber;
       ctx.font = 'bold 18px sans-serif';
@@ -1137,7 +1162,7 @@
       const w2 = badge(x2, 74, cut2On ? '✅ 2刀：已砍 Mac/Linux' : '🔪 点我：只留 Windows .exe', cut2On ? C.greenBg : C.soft, cut2On ? C.green : C.fg, cut2On ? C.green : C.border);
       addHit(x2, 74, w2, 20, () => { cut2On = !cut2On; draw(); });
 
-      badge(x2 + w2 + 8, 74, (cut1On && cut2On) ? '🎯 已锁 x64.exe (已细拆✨)' : '👆 点左侧按钮开关过滤', (cut1On && cut2On) ? C.blueBg : C.soft, (cut1On && cut2On) ? C.blue : C.muted);
+      badge(x2 + w2 + 8, 74, (cut1On && cut2On) ? '🎯 已锁 x64.exe' : '👆 点左侧按钮开关过滤', (cut1On && cut2On) ? C.blueBg : C.soft, (cut1On && cut2On) ? C.blue : C.muted);
 
       rr(22, 102, 516, 172, 10);
       ctx.fillStyle = C.soft;
@@ -1220,7 +1245,7 @@
       rr(300, 226, 226, 34, 7);
       ctx.fillStyle = C.greenBg; ctx.fill();
       ctx.fillStyle = C.green; ctx.font = 'bold 11px sans-serif';
-      ctx.fillText('🎓 4 步闭环已全点亮！随时发同事共学', 308, 247);
+      ctx.fillText('✅ 4 步实战闭环，想深入可随时开新阶段', 308, 247);
     }
 
     function draw() {
@@ -2701,7 +2726,7 @@
 
       glow6(24, 198, 512, 76, 10, 'rgba(15,23,42,0.92)', mcpLinked6 ? '#34d399' : '#60a5fa');
       ctx6.fillStyle = mcpLinked6 ? '#34d399' : '#7dd3fc'; ctx6.font = 'bold 12px sans-serif';
-      ctx6.fillText('🎓 恭喜毕业！你已经彻底掌握看懂任何 GitHub 项目的完整闭环：', 40, 220);
+      ctx6.fillText('✅ 到这一步，你已掌握看懂任何 GitHub 项目的完整闭环：', 40, 220);
       ctx6.fillStyle = '#e2e8f0'; ctx6.font = '11px sans-serif';
       wrapText6('① 跳代码看 README 辨真免费 → ② /releases 展开 Assets → ③ 积木暗号挑 .exe → ④ Issues 排雷 & 认出 MCP/skills 交给 AI！', 40, 242, 480, 17);
     }
