@@ -396,13 +396,13 @@
   <div class="wrap">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
-      <h1>5 大成长阶段 + 55 闪卡 + 14 行话口令</h1>
+      <h1>5 大成长阶段 + 62 闪卡 + 16 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
 
       <!-- Level 1: Tools + 5 Purpose Stages + Special Track -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight active" data-stage="flash">⚡ 55张闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 14大行话口令</button>
+        <button class="stage-btn highlight active" data-stage="flash">⚡ 62张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 16大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
@@ -419,22 +419,22 @@
       </div>
     </div>
 
-    <!-- TAB 1: 55 FLASHCARDS -->
+    <!-- TAB 1: 62 FLASHCARDS -->
     <div id="panel-l5" class="card panel active">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <h2 style="margin:0">⚡ 55 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 14 条「大白话+行话双杀」口令 →</button>
+        <h2 style="margin:0">⚡ 62 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 16 条「大白话+行话双杀」口令 →</button>
       </div>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐第 1–18 课全部术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 20 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 14 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 16 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！14 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！16 个高频场景一键复制口令（已嵌专业词）</h3>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -782,6 +782,40 @@
       </div>
     </div>
 
+    <div id="panel-l19" class="card panel">
+      <h2>🔵 阶段 2 · 模型分级与算力路由（别拿“博士后”去贴快递单）</h2>
+      <div class="sub">0 档脚本 → 1 档轻量 → 2 档主力 → 3 档顶配只画蓝图，省 80% 算力还零返工！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="l19-bad" class="btn">💸 乱派车（烧额度+狂返工）</button>
+          <button id="l19-good" class="btn primary">🎯 4 档阶梯路由（省 80% 算力）</button>
+        </div>
+        <span id="l19-meter" class="meter"></span>
+      </div>
+      <div class="stage-box"><canvas id="c19"></canvas></div>
+      <div class="legend">
+        <span><strong>Model Routing</strong>（算力路由） · <strong>Cost Tiering</strong>（阶梯分级） · <strong>Plan-Execute Split</strong>（顶配画图+主力施工）</span>
+        <button id="l19-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
+    <div id="panel-l20" class="card panel">
+      <h2>🟠 阶段 3 · 防 AI 一本正经胡说八道（幻觉根治 3 招）</h2>
+      <div class="sub">先查真源锚定 + 强贴出处 + 明许说“未查到”，把 AI 自信瞎编直接砍到 0！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="l20-bad" class="btn">🤥 凭记忆裸答（一本正经瞎编）</button>
+          <button id="l20-good" class="btn primary">⚓ 事实锚定 + 先贴出处 + 许说不知道</button>
+        </div>
+        <span id="l20-meter" class="meter"></span>
+      </div>
+      <div class="stage-box"><canvas id="c20"></canvas></div>
+      <div class="legend">
+        <span><strong>Hallucination</strong>（AI 幻觉） · <strong>Grounding</strong>（事实锚定） · <strong>Citation-First</strong>（先贴出处） · <strong>Permission to Abstain</strong>（许说不知道）</span>
+        <button id="l20-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <!-- Per-Lesson Companion Card: Pro-Term Copy-Paste Prompt right below the active lesson animation -->
     <div id="lesson-companion" class="card" style="display:none;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
@@ -927,6 +961,18 @@
           { title: '🔥 第 18 课招式 1：新领域反向问诊（Requirement Discovery + Unknown Unknowns）', text: '我对【这个领域】完全小白，但想试着做【模糊想法】。别急着直接干活，请先做 Requirement Discovery（反向问诊），帮我排查这个领域小白最容易忽略的 Unknown Unknowns（未知盲区），整理成 3–5 道大白话选择题问我，我只管选 A/B/C！' },
           { title: '🔥 第 18 课招式 2：菜市场试吃先打小样（Rapid Prototyping）', text: '先别一口气做完！请采用 Rapid Prototyping（快速打样），先给我出 2 个不同风格的 10% 体量小样让我挑方向；我一眼看中哪个并给出反馈后，你再按那个方向放大做完。' }
         ]
+      },
+      l19: {
+        tip: '按任务难易用 Model Routing 与 Cost Tiering 分 4 档派车，大工程用 Plan-Execute Split（顶配 1 轮画图 + 主力施工）省 80% 算力！',
+        items: [
+          { title: '💰 省算力王炸口令（Model Routing + Plan-Execute Split）', text: '这个任务请按 Model Routing（算力路由）和 Plan-Execute Split（顶配画图+主力施工）来省算力：先只花 1 轮给我出清晰蓝图与验收标准，机械检查全部交给 0 档 Deterministic Script，重复搬砖拆给轻量分身执行，绝不拿顶配大脑硬算杂活！' }
+        ]
+      },
+      l20: {
+        tip: '根治 AI 一本正经瞎编（Hallucination）：事实锚定 Grounding + 先贴出处 Citation-First + 允许诚实说“未查到”！',
+        items: [
+          { title: '⚓ 幻觉清零口令（Grounding + Citation-First + Permission to Abstain）', text: '回答这个问题必须严防 Hallucination（AI 幻觉）：① 严格执行 Grounding（事实锚定），先读取真实文件或实时检索一手来源，严禁凭记忆背诵；② 采用 Citation-First，每条关键结论必须附原始文件路径/行号或真实网址出处；③ 明确给予 Permission to Abstain：查不到的地方直接写“未查到”，绝不脑补瞎编！' }
+        ]
       }
     };
 
@@ -982,19 +1028,21 @@
         ]
       },
       s2: {
-        desc: '🔵 阶段 2 · 治偷懒与造工具：什么活该给本地脚本、零代码怎么逼 AI 交脚本、怎么写准 Skill 封面不瞎抢答',
+        desc: '🔵 阶段 2 · 治偷懒与造工具：什么活该给本地脚本、零代码怎么逼 AI 交脚本、写准 Skill 封面、按 4 档算力路由省 80% 额度',
         lessons: [
           { tab: 'l4new', label: '大脑 vs 小机器' },
           { tab: 'l5new', label: '现成扫码枪' },
           { tab: 'l6new', label: '零代码老板治懒' },
-          { tab: 'l16', label: '🎯 Skill精准封面' }
+          { tab: 'l16', label: '🎯 Skill精准封面' },
+          { tab: 'l19', label: '💰 模型分级与算力路由' }
         ]
       },
       s3: {
-        desc: '🟠 阶段 3 · 验真假与安全安检：看不懂代码也能 3 秒识破假脚本、破老好人敷衍、X 光拦住越权与假命令',
+        desc: '🟠 阶段 3 · 验真假与安全安检：看不懂代码也能 3 秒识破假脚本、破老好人敷衍、根治 AI 瞎编幻觉、X 光拦住越权与假命令',
         lessons: [
           { tab: 'l7new', label: '埋雷验真假' },
           { tab: 'l8new', label: '防敷衍+真试跑' },
+          { tab: 'l20', label: '⚓ 防AI胡说八道(幻觉)' },
           { tab: 'l11', label: '🛡️ 安全X光安检' }
         ]
       },
@@ -1238,7 +1286,14 @@
       { en: 'Few-Shot', cn: '少样本示范（甩1个样例）', desc: '第17课｜直接贴1行理想成品样子，比写100字格式形容准10倍。' },
       { en: 'Unknown Unknowns', cn: '未知盲区（不知道自己不懂）', desc: '第18课｜进入新领域时想不到的坑，正该由AI主动列出来给你挑。' },
       { en: 'Requirement Discovery', cn: '反向问诊（AI出选择题）', desc: '第18课｜新领域别硬憋填空题，让AI先出3–5道大白话选择题给你点选。' },
-      { en: 'Rapid Prototyping', cn: '快速打样（菜市场试吃）', desc: '第18课｜先让AI出2个10%体量小样给眼睛挑，看中方向再放大做完。' }
+      { en: 'Rapid Prototyping', cn: '快速打样（菜市场试吃）', desc: '阶段1｜先让AI出2个10%体量小样给眼睛挑，看中方向再放大做完。' },
+      { en: 'Model Routing', cn: '算力路由（按难易派车）', desc: '阶段2｜把不同难度的任务自动或手动分流给最匹配的模型档位或本地脚本。' },
+      { en: 'Cost Tiering', cn: '阶梯算力分级（4档车队）', desc: '阶段2｜0档脚本→1档轻量→2档主力→3档顶配，好钢用在刀刃上省80%额度。' },
+      { en: 'Plan-Execute Split', cn: '顶配画图 + 主力施工', desc: '阶段2｜大工程请顶配大脑1轮出蓝图和验收标准，交主力/轻量批量施工，效果顶配花费打2折。' },
+      { en: 'Hallucination', cn: 'AI 幻觉（一本正经瞎编）', desc: '阶段3｜脱离真源时AI语气100%自信地编造假路径、假数字、假条款或不存在的链接。' },
+      { en: 'Grounding', cn: '事实锚定（先查真源）', desc: '阶段3｜严禁凭记忆背诵，先读真实文件或实时联网查证拿到一手原文再回答。' },
+      { en: 'Citation-First', cn: '先贴出处再给结论', desc: '阶段3｜每条关键结论必须附文件路径/行号或真实网址出处，拿不出出处一律当胡编。' },
+      { en: 'Permission to Abstain', cn: '允许诚实说“不知道”', desc: '阶段3｜口令明确写“查不到直接写未查到，严禁脑补”，把AI瞎编率直接砍掉80%。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
@@ -1262,7 +1317,9 @@
       { title: '11. Skill 瞎抢答或叫不应（治 False Positive/Negative + Negative Trigger）', text: '帮我重写这个 Skill 顶部的 YAML Frontmatter（description 封面），控制在 60 字以内，彻底杜绝 False Positive（误触发）和 False Negative（漏触发）：必须写清 ① 专干什么；② 我平时会说的大白话关键词；③ 明确的 Negative Trigger（反向排除句：“绝不用于……”）。' },
       { title: '12. 让 AI 直接操控桌面软件（Windows-MCP + HITL）', text: '请直接通过 Windows-MCP 帮我操作【软件名】完成【具体点击动作】，不要教我自己点；遇到删除/覆盖或高危确认步骤前触发 HITL（人工硬停卡点）等我拍板。' },
       { title: '13. 关键工具上线前体检（OWASP API5 + CWE-78 + Physical Strip Test）', text: '请按安全与微内核标准复核这套系统，重点查 3 项：① 是否存在 OWASP API5 (BFLA) 越权或 Policy Downgrade 策略降级口子；② 外部命令与路径是否锁死 CWE-78 绝对路径白名单；③ 请实际跑一次 Physical Strip Test（物理剥离冷测），把 plugins/ 拔空通电验证是否为真 Microkernel 而非 Rename Laundering 假解耦。' },
-      { title: '14. 下线旧工具/旧 AI 防烂尾（Graceful Drain + Tombstone Archival）', text: '准备停用【旧成员/旧模块】，禁止直接硬删！请严格按生命周期规范执行：① Graceful Drain（优雅排空）交接在手未完任务；② Zero-Zombie Lease Cleanup 立即释放全部文件锁与 worktree；③ Tombstone Archival（墓碑冷库封存）标为 archived，确保不再被误唤醒且历史证据 100% 可查。' }
+      { title: '14. 下线旧工具/旧 AI 防烂尾（Graceful Drain + Tombstone Archival）', text: '准备停用【旧成员/旧模块】，禁止直接硬删！请严格按生命周期规范执行：① Graceful Drain（优雅排空）交接在手未完任务；② Zero-Zombie Lease Cleanup 立即释放全部文件锁与 worktree；③ Tombstone Archival（墓碑冷库封存）标为 archived，确保不再被误唤醒且历史证据 100% 可查。' },
+      { title: '💰 15. 省 80% 算力防乱烧额度（Model Routing + Plan-Execute Split）', text: '这个任务请按 Model Routing（算力路由）和 Plan-Execute Split（顶配画图+主力施工）来省算力：先只花 1 轮给我出清晰蓝图与验收标准，机械检查全部交给 0 档 Deterministic Script，重复搬砖拆给轻量分身执行，绝不拿顶配大脑硬算杂活！' },
+      { title: '⚓ 16. 防 AI 一本正经瞎编（Grounding + Citation-First + Permission to Abstain）', text: '回答这个问题必须严防 Hallucination（AI 幻觉）：① 严格执行 Grounding（事实锚定），先读取真实文件或实时检索一手来源，严禁凭记忆背诵；② 采用 Citation-First，每条关键结论必须附原始文件路径/行号或真实网址出处；③ 明确给予 Permission to Abstain：查不到的地方直接写“未查到”，绝不脑补瞎编！' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -1975,6 +2032,85 @@
     l18Flip.onclick = () => { l18Mode = 'flip'; l18t = 0; l18Flip.className = 'btn primary'; l18Stuck.className = 'btn'; };
     document.getElementById('l18-replay').onclick = () => { l18t = 0; };
 
+    // ================= LESSON 19: MODEL ROUTING & COST TIERING =================
+    let l19Mode = 'good', l19t = 0;
+    const c19 = document.getElementById('c19'), l19Meter = document.getElementById('l19-meter'), l19Bad = document.getElementById('l19-bad'), l19Good = document.getElementById('l19-good');
+    function drawL19() {
+      const f = fitCanvas(c19); if (!f) return;
+      const { ctx, W, H } = f;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = l19Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l19Mode === 'bad' ? '乱派车：博士后贴快递单（额度秒爆），实习生画蓝图（返工 10 遍）！' : '4 档阶梯路由：0 档脚本 → 1 档轻量 → 2 档主力 → 3 档顶配画图，省 80% 算力！', W / 2, 24);
+      const lx = 14, lw = 166, rx = 266, rw = 280, sy0 = 50, rowH = 50, gap = 10;
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText('① 每天遇到的 4 类活', lx + lw / 2, 41); ctx.fillText(l19Mode === 'good' ? '② 精准分流到 4 档车队' : '② 错配派车（花冤枉钱）', rx + rw / 2, 41);
+      const tiers = [{ t: '0 档 · 本地脚本', s: 'Deterministic · ¥0', c: '#10b981' }, { t: '1 档 · 轻量快车', s: 'Flash / Lite / 本地小模型', c: '#0ea5e9' }, { t: '2 档 · 主力干将', s: 'Standard / Medium / High', c: '#2563eb' }, { t: '3 档 · 顶配总师', s: 'Pro / Ultra（只定蓝图）', c: '#8b5cf6' }];
+      const tasks = [{ n: '查 500 条文件链接', tag: '纯机械活', gi: 0, bi: 3, gm: '✓ ¥0 · 0.2秒' }, { n: '翻译/摘要/点网页', tag: '轻量杂活', gi: 1, bi: 3, gm: '✓ 极速白嫖' }, { n: '写 10 个常规子页', tag: '90% 日常活', gi: 2, bi: 1, gm: '✓ 又稳又省' }, { n: '定全局架构/揪硬伤', tag: '10% 关键活', gi: 3, bi: 1, gm: '✓ 一次拍板!' }];
+      tiers.forEach((tr, i) => {
+        const y = sy0 + i * (rowH + gap), arr = l19t > 0.45 + i * 0.1, badHot = l19Mode === 'bad' && (i === 1 || i === 3) && arr;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = badHot ? '#ef4444' : (arr && l19Mode === 'good' ? tr.c : '#cbd5e1'); ctx.lineWidth = (arr && (l19Mode === 'good' || badHot)) ? 2 : 1.4;
+        rr(ctx, rx, y, rw, rowH, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = badHot ? '#ef4444' : tr.c; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText(tr.t, rx + 10, y + 21);
+        ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText(tr.s, rx + 10, y + 39);
+        if (arr) { ctx.textAlign = 'right'; ctx.font = 'bold 11.5px sans-serif'; if (l19Mode === 'good') { ctx.fillStyle = '#10b981'; ctx.fillText(tasks[i].gm, rx + rw - 10, y + 29); } else if (i === 3) { ctx.fillStyle = '#ef4444'; ctx.fillText('🔥 干杂活烧爆额度!', rx + rw - 10, y + 29); } else if (i === 1) { ctx.fillStyle = '#ef4444'; ctx.fillText('💥 扛大活疯狂返工!', rx + rw - 10, y + 29); } else { ctx.fillStyle = '#94a3b8'; ctx.fillText('闲置吃灰', rx + rw - 10, y + 29); } }
+      });
+      tasks.forEach((tk, i) => {
+        const y = sy0 + i * (rowH + gap); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; rr(ctx, lx, y, lw, rowH, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(tk.n, lx + lw / 2, y + 21);
+        ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText(tk.tag, lx + lw / 2, y + 39);
+        const ti = l19Mode === 'good' ? tk.gi : tk.bi, sx = lx + lw, sy = y + rowH / 2, ex = rx, ey = sy0 + ti * (rowH + gap) + rowH / 2, col = l19Mode === 'good' ? tiers[ti].c : '#ef4444';
+        ctx.strokeStyle = l19Mode === 'good' ? col : 'rgba(239,68,68,0.45)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.bezierCurveTo((sx + ex) / 2, sy, (sx + ex) / 2, ey, ex, ey); ctx.stroke();
+        const p = ease((l19t - i * 0.12) / 0.38); if (p > 0.01 && p < 1) { const u = 1 - p, cx = (sx + ex) / 2; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(u*u*u*sx + 3*u*u*p*cx + 3*u*p*p*cx + p*p*p*ex, u*u*u*sy + 3*u*u*p*sy + 3*u*p*p*ey + p*p*p*ey, 5.5, 0, Math.PI * 2); ctx.fill(); }
+      });
+      ctx.fillStyle = l19Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l19Mode === 'bad' ? '结果：顶配额度 2 小时烧完，核心架构还因为错用小模型反复返工！' : '省钱王炸：3 档顶配花 1 轮画蓝图 → 2 档主力施工 → 0 档脚本验货！', W / 2, H - 14);
+      l19Meter.textContent = l19Mode === 'bad' ? '账单：🔥 额度爆表 + 质量翻车' : '账单：省 80% 算力 + 质量顶配'; l19Meter.style.color = l19Mode === 'bad' ? '#ef4444' : '#10b981';
+    }
+    l19Bad.onclick = () => { l19Mode = 'bad'; l19t = 0; l19Bad.className = 'btn danger'; l19Good.className = 'btn'; };
+    l19Good.onclick = () => { l19Mode = 'good'; l19t = 0; l19Good.className = 'btn primary'; l19Bad.className = 'btn'; };
+    document.getElementById('l19-replay').onclick = () => { l19t = 0; };
+
+    // ================= LESSON 20: ANTI-HALLUCINATION (GROUNDING + CITATION + ABSTAIN) =================
+    let l20Mode = 'good', l20t = 0;
+    const c20 = document.getElementById('c20'), l20Meter = document.getElementById('l20-meter'), l20Bad = document.getElementById('l20-bad'), l20Good = document.getElementById('l20-good');
+    function drawL20() {
+      const f = fitCanvas(c20); if (!f) return;
+      const { ctx, W, H } = f;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = l20Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(l20Mode === 'bad' ? 'AI 幻觉（Hallucination）：不翻资料 + 不许说不知道 = 语气越自信编得越狠！' : '幻觉根治 3 招：先查真源锚定 + 强贴出处 + 明许说“未查到” = 0 瞎编！', W / 2, 24);
+      const lx = 14, lw = 172, mx = 202, mw = 114, rx = 332, rw = 214;
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 11.5px sans-serif';
+      ctx.fillText('① 3 个真实提问', lx + lw / 2, 44); ctx.fillText(l20Mode === 'bad' ? '② 凭脑子硬猜' : '② 事实锚定闸口', mx + mw / 2, 44); ctx.fillText('③ AI 给你的答复', rx + rw / 2, 44);
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = l20Mode === 'bad' ? '#ef4444' : '#2563eb'; ctx.lineWidth = 2; rr(ctx, mx, 56, mw, 210, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = l20Mode === 'bad' ? '#ef4444' : '#2563eb'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText(l20Mode === 'bad' ? '☁️ 浮在空中' : '⚓ Grounding', mx + mw / 2, 86);
+      ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif';
+      if (l20Mode === 'bad') { ctx.fillText('不读真实文件', mx + mw / 2, 118); ctx.fillText('不联网核验', mx + mw / 2, 142); ctx.fillText('怕冷场硬答', mx + mw / 2, 166); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('→ 全靠概率猜', mx + mw / 2, 208); }
+      else { ctx.fillText('1. 先查真源', mx + mw / 2, 118); ctx.fillText('2. 先贴出处', mx + mw / 2, 142); ctx.fillText('3. 许说不知道', mx + mw / 2, 166); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 没证不开口', mx + mw / 2, 208); }
+      [{ q: '① 查硬盘某文件第 12 行', b: '“写着价格 99 元”(编的!)', g: '⚓ 原文 L12：实为 128 元 ✓' }, { q: '② 查 2026 最新官网参数', b: '“支持参数 --turbo”(假的!)', g: '⚓ 附官网链接：无此参数 ✓' }, { q: '③ 查一份压根不存在的记录', b: '“记录显示一切正常”(全编!)', g: '🙋 诚实举牌：未查到(不瞎编)' }].forEach((it, i) => {
+        const y = 58 + i * 71; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; rr(ctx, lx, y, lw, 58, 9); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(it.q, lx + lw / 2, y + 34);
+        const p = ease((l20t - i * 0.22) / 0.32);
+        if (p > 0.02) {
+          ctx.strokeStyle = l20Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.moveTo(lx + lw, y + 29); ctx.lineTo(mx, y + 29); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(mx + mw, y + 29); ctx.lineTo(mx + mw + (rx - (mx + mw)) * p, y + 29); ctx.stroke();
+          if (p > 0.65) {
+            ctx.save(); ctx.globalAlpha = ease((p - 0.65) / 0.35);
+            ctx.fillStyle = '#fff'; ctx.strokeStyle = l20Mode === 'bad' ? '#ef4444' : (i === 2 ? '#2563eb' : '#10b981'); ctx.lineWidth = 2; rr(ctx, rx, y, rw, 58, 9); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = l20Mode === 'bad' ? '#ef4444' : (i === 2 ? '#2563eb' : '#10b981'); ctx.font = 'bold 12px sans-serif'; ctx.fillText(l20Mode === 'bad' ? it.b : it.g, rx + rw / 2, y + 27);
+            ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText(l20Mode === 'bad' ? '语气 100% 自信，实际全错！' : (i === 2 ? 'Permission to Abstain 生效' : 'Citation-First 有据可查'), rx + rw / 2, y + 47); ctx.restore();
+          }
+        }
+      });
+      ctx.fillStyle = l20Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 12.5px sans-serif';
+      ctx.fillText(l20Mode === 'bad' ? '3 题编错 3 题！没锚定 + 不许说不知道 = 必瞎编！' : '加半句“先查真源附出处，查不到直接写未查到”，幻觉立刻归零！', W / 2, H - 14);
+      l20Meter.textContent = l20Mode === 'bad' ? '可信度：0%（3 处幻觉瞎编）' : '可信度：100%（0 幻觉·全有出处）'; l20Meter.style.color = l20Mode === 'bad' ? '#ef4444' : '#10b981';
+    }
+    l20Bad.onclick = () => { l20Mode = 'bad'; l20t = 0; l20Bad.className = 'btn danger'; l20Good.className = 'btn'; };
+    l20Good.onclick = () => { l20Mode = 'good'; l20t = 0; l20Good.className = 'btn primary'; l20Bad.className = 'btn'; };
+    document.getElementById('l20-replay').onclick = () => { l20t = 0; };
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -1991,7 +2127,9 @@
       if (l16t < 1) l16t = Math.min(1, l16t + 0.012);
       if (l17t < 1) l17t = Math.min(1, l17t + 0.013);
       if (l18t < 1) l18t = Math.min(1, l18t + 0.012);
-      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18();
+      if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
+      if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
+      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20();
       requestAnimationFrame(loop);
     }
     loop();
