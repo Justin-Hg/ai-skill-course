@@ -336,8 +336,8 @@
 
       <!-- Level 1: Tools + 3 Restrained Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 6张高频闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 3条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 8张高频闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 4条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -373,6 +373,28 @@
       </div>
     </div>
 
+    <!-- PANEL: Lesson 2 (README & License Free vs Pro Check) -->
+    <div id="panel-g2" class="card panel">
+      <h2>🟢 阶段 1 · 门面 README 与真免费辨别（识破 Pro 按钮 + 看懂 License）</h2>
+      <div class="sub">见大橙色 Pro 试用按钮别急着关页面！先看新手误判视频，再点画布 ① / ② / ③ 和 3 张开源协议卡验明真免费。</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g2-bad" type="button" class="btn">😵 新手：见 Pro 就退场</button>
+          <button id="g2-good" type="button" class="btn primary">😎 老手：10秒验真免费</button>
+          <button id="g2-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <span id="g2-meter" class="meter">交互模式 · 步骤 1 / 3</span>
+      </div>
+      <div class="stage-box" id="stage-host-2">
+        <canvas id="c2"></canvas>
+        <button id="fs-open-2" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>README</strong>（门面） · <strong>Open Core</strong>（开源+商业双版本） · <strong>License</strong>（MIT / Apache / AGPL）</span>
+        <span id="g2-hint" style="font-family:Consolas,monospace;">👆 点画布 ①②③ 与协议卡自由切换</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -383,7 +405,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 6 张高频专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 8 张高频专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -403,7 +425,7 @@
         <h2 style="margin:0;color:#1d4ed8;">💬 本课实战口令（大白话 + 高阶行话双杀）</h2>
         <span class="eyebrow" style="margin:0;background:#dbeafe;color:#1d4ed8;">看完直接复制用</span>
       </div>
-      <div class="sub" style="margin-bottom:8px;">遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 3 步全走完：</div>
+      <div id="lc-tip" class="sub" style="margin-bottom:8px;">遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 3 步全走完：</div>
       <div id="lc-list"></div>
     </div>
 
@@ -414,7 +436,7 @@
   <div id="fs-overlay" class="fs-overlay" aria-hidden="true">
     <div id="fs-stage" class="fs-stage">
       <div class="fs-bar">
-        <span>开篇总图 · 3 步看懂陌生 GitHub 仓库</span>
+        <span id="fs-title">开篇总图 · 3 步看懂陌生 GitHub 仓库</span>
         <div class="fs-bar-actions">
           <button id="fs-replay" type="button" class="fs-act">↻ 重播</button>
           <button id="fs-close" type="button" class="fs-act exit">✕ 退出全屏</button>
@@ -430,13 +452,10 @@
       flash: { directPanel: 'flash' },
       prompts: { directPanel: 'prompts' },
       s1: {
-        desc: '🟢 阶段 1 · 全景总图独立作开篇第 1 课（随课持续更新节点），再细拆门面 README 与真免费辨别',
+        desc: '🟢 阶段 1 · 已点亮 2/2 课！全景总图开篇导航 + 门面 README 与真免费辨别',
         lessons: [
-          { id: 'g1', label: '01 · 3步全景总图 (动态更新)' },
-          { id: 'soon-readme', label: '02 · 待开课：门面 README 与真免费辨别', soon: true,
-            title: '🟢 阶段 1 · 细拆：门面 README 与 License 真免费辨别',
-            sub: '下节微课：专讲怎么 10 秒看清“商业 Pro 试用按钮”和“本地开源永久免费”的边界。',
-            body: '本课上完后会自动归位到此，并同步把新要点更新进开篇「动态全景总图」。' }
+          { id: 'g1', label: '01 · 3步全景总图 (已随第2课更新)' },
+          { id: 'g2', label: '02 · 门面 README 与真免费辨别' }
         ]
       },
       s2: {
@@ -473,6 +492,8 @@
       { en: 'Releases', cn: '发行版（成品安装包柜台）', desc: '作者把程序打包好放这里供普通人直接下载。找不到按钮时，在网址末尾加 /releases 直达！' },
       { en: 'Assets', cn: '发行附件（打包文件清单）', desc: '藏在每次版本更新日志最底部的折叠列表，点开后挑体积几百 MB、后缀是 .exe / .dmg 的那个。' },
       { en: 'License', cn: '开源许可证（餐厅店规）', desc: '写明能否免费使用与二次开发（如 MIT / Apache / AGPL）。分清开源免费与商业 Pro 按钮就看它。' },
+      { en: 'Open Core', cn: '开源内核+商业增值（双版本）', desc: 'GitHub 最常见商业模式：核心开源版永久免费本地用，顶部大按钮的 Pro 版只是可选付费增值服务。' },
+      { en: 'MIT / Apache / AGPL', cn: '三大常见开源店规', desc: 'MIT 最宽松随便用；Apache 2.0 附带专利盾；AGPL 个人当软件用 100% 免费，只有魔改对外卖服务才要开源。' },
       { en: 'x64 / arm64', cn: '芯片代号（架构匹配）', desc: '99% Windows 电脑和老款 Intel Mac 选 x64 (amd64)；苹果 M1/M2/M3/M4 芯片 Mac 选 arm64。' }
     ];
 
@@ -482,14 +503,29 @@
         text: '帮我拆解这个 GitHub Repository：[贴网址]。请跳过源码，直接查它的 README、License 和最新 Releases 里的 Assets，用大白话告诉我：① 它干嘛用；② 开源版是不是真免费、有没有 Pro 收费坑；③ 我是 Windows x64 电脑，直接给我唯一要下的 .exe 安装包直链。'
       },
       {
-        title: '📦 招式 2：从一堆 Assets 里锁死唯一安装包（防误点 .blockmap）',
+        title: '🔍 招式 2：10 秒验明真免费与隐藏成本（Open Core + License 专项排查）',
+        text: '帮我核查这个 GitHub Repository 的 README 和 License：[贴网址]。请重点排查两点：① 它是不是 Open Core 双版本模式（分清免费开源版和付费 Pro 版的功能边界）；② 它的开源协议（MIT/Apache/AGPL）对普通个人或公司内部自用有没有限制，运行时还需不需要额外自备付费 API Key？'
+      },
+      {
+        title: '📦 招式 3：从一堆 Assets 里锁死唯一安装包（防误点 .blockmap）',
         text: '这是某个项目 Releases 里的 Assets 列表（或截图）：[贴链接或截图]。我是 Windows 64位（x64）零基础用户，请直接帮我挑出唯一需要双击安装的成品安装包（排除 .blockmap / .yml / Source code 等干扰文件），并告诉我文件大概多大。'
       },
       {
-        title: '🤝 招式 3：一键转成发给非技术同事的 1 分钟速览卡',
+        title: '🤝 招式 4：一键转成发给非技术同事的 1 分钟速览卡',
         text: '请把刚才拆解的这个开源项目，改写成一段发给非技术同事的 1 分钟速览：全程用大白话、不甩代码术语，只写清 ① 它能帮团队省什么事；② 同事怎么 3 步下载试用；③ 有哪些需要注意的收费或系统限制。'
       }
     ];
+
+    const LESSON_PROMPTS = {
+      g1: {
+        tip: '遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 3 步全走完：',
+        indices: [0, 2, 3]
+      },
+      g2: {
+        tip: '看到醒目的 Pro 按钮或不懂协议能不能免费用？直接复制下面口令让 AI 10 秒帮你验明真免费与隐藏成本：',
+        indices: [1, 3]
+      }
+    };
 
     // ================= 2. COPY + RENDER FLASHCARDS & PROMPTS =================
     function fallbackCopy(t, cb) {
@@ -518,10 +554,11 @@
       }
     }
 
-    function renderPromptList(id) {
+    function renderPromptList(id, subset) {
       const box = document.getElementById(id);
       box.innerHTML = '';
-      PROMPTS.forEach(p => {
+      const list = subset ? subset.map(i => PROMPTS[i]) : PROMPTS;
+      list.forEach(p => {
         const d = document.createElement('div');
         d.className = 'copy-card';
         d.innerHTML = `<div class="copy-head"><span class="copy-title">${p.title}</span><button type="button" class="copy-btn">📋 一键复制</button></div><div class="copy-txt">${p.text}</div>`;
@@ -529,7 +566,6 @@
         box.appendChild(d);
       });
     }
-    renderPromptList('lc-list');
     renderPromptList('all-prompts');
 
     const fcBox = document.getElementById('flashcards');
@@ -562,7 +598,15 @@
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       const target = document.getElementById('panel-' + id);
       if (target) target.classList.add('active');
-      companion.style.display = (id === 'g1') ? 'block' : 'none';
+      const lp = LESSON_PROMPTS[id];
+      if (lp) {
+        document.getElementById('lc-tip').textContent = lp.tip;
+        renderPromptList('lc-list', lp.indices);
+        companion.style.display = 'block';
+      } else {
+        companion.style.display = 'none';
+      }
+      if (id === 'g2' && typeof syncDPR2 === 'function') { syncDPR2(); draw2(); }
     }
 
     window.selectStage = function(key) {
@@ -842,7 +886,7 @@
       const cards = [
         { x: 34, t: '1. 找「简体中文」', d1: '顶部一秒切全中文', d2: '不用硬啃英文', show: p > 0.05, col: C.blue },
         { x: 204, t: '2. 看首屏大截图', d1: 'AI 剪真实多轨时间线', d2: '3秒懂它干嘛的', show: p > 0.25, col: C.green },
-        { x: 374, t: '3. 辨开源 vs Pro', d1: '橙按钮=Pro 7天试用', d2: 'License=开源永久免费', show: p > 0.45, col: C.amber }
+        { x: 374, t: '3. 辨开源 vs Pro ✨', d1: '识破 Open Core 双版本', d2: 'MIT/Apache/AGPL 自用免费', show: p > 0.45, col: C.amber }
       ];
       cards.forEach(cd => {
         ctx.save();
@@ -1079,14 +1123,313 @@
     btnGood.onclick = () => setMode('good');
     btnReplay.onclick = () => restartSettle();
 
-    // ================= 5. FULLSCREEN THEATER =================
+    // ================= 5. LESSON 2 HYBRID CANVAS (README & LICENSE) =================
+    const canvas2 = document.getElementById('c2');
+    const ctx2 = canvas2.getContext('2d');
+    const meter2 = document.getElementById('g2-meter');
+    const hint2 = document.getElementById('g2-hint');
+    const btnBad2 = document.getElementById('g2-bad');
+    const btnGood2 = document.getElementById('g2-good');
+    const btnReplay2 = document.getElementById('g2-replay');
+
+    let mode2 = 'good';
+    let proStep2 = 0;
+    let activeLic2 = 0;
+    let frame2 = 0;
+    let raf2 = null;
+    let hitBoxes2 = [];
+
+    function syncDPR2() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas2.width = W * dpr;
+      canvas2.height = H * dpr;
+      ctx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    syncDPR2();
+    window.addEventListener('resize', () => { syncDPR2(); draw2(); });
+
+    function rr2(x, y, w, h, r) {
+      ctx2.beginPath();
+      ctx2.moveTo(x + r, y);
+      ctx2.arcTo(x + w, y, x + w, y + h, r);
+      ctx2.arcTo(x + w, y + h, x, y + h, r);
+      ctx2.arcTo(x, y + h, x, y, r);
+      ctx2.arcTo(x, y, x + w, y, r);
+      ctx2.closePath();
+    }
+    function badge2(x, y, txt, bg, fg) {
+      ctx2.font = 'bold 11px sans-serif';
+      const w = ctx2.measureText(txt).width + 14;
+      rr2(x, y, w, 20, 10);
+      ctx2.fillStyle = bg; ctx2.fill();
+      ctx2.fillStyle = fg; ctx2.fillText(txt, x + 7, y + 14);
+      return w;
+    }
+    function addHit2(x, y, w, h, fn) { hitBoxes2.push({ x, y, w, h, fn }); }
+
+    function drawChrome2(tagText) {
+      rr2(10, 10, W - 20, H - 20, 12);
+      ctx2.fillStyle = C.panel; ctx2.fill();
+      ctx2.strokeStyle = C.border; ctx2.lineWidth = 1.5; ctx2.stroke();
+      ['#ef4444', '#f59e0b', '#10b981'].forEach((d, i) => {
+        ctx2.beginPath(); ctx2.arc(26 + i * 13, 25, 4, 0, Math.PI * 2);
+        ctx2.fillStyle = d; ctx2.fill();
+      });
+      rr2(70, 15, 326, 20, 6);
+      ctx2.fillStyle = C.soft; ctx2.fill();
+      ctx2.strokeStyle = C.border; ctx2.lineWidth = 1; ctx2.stroke();
+      ctx2.font = '11.5px Consolas, monospace'; ctx2.fillStyle = C.fg;
+      ctx2.fillText('github.com/0xsline/OpenChatCut#readme', 80, 29);
+      badge2(406, 15, tagText, C.blueBg, C.blue);
+    }
+
+    function drawSteps2() {
+      const steps = ['① 切中文看定位', '② 识破 Pro 引流壳', '③ 查 License 店规'];
+      const bw = 168;
+      steps.forEach((s, i) => {
+        const x = 22 + i * (bw + 6), y = 42, h = 24;
+        const on = i === proStep2;
+        rr2(x, y, bw, h, 7);
+        ctx2.fillStyle = on ? C.blue : C.soft; ctx2.fill();
+        ctx2.strokeStyle = on ? C.blue : C.border; ctx2.lineWidth = on ? 1.8 : 1.2; ctx2.stroke();
+        ctx2.fillStyle = on ? '#ffffff' : C.fg;
+        ctx2.font = on ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx2.textAlign = 'center';
+        ctx2.fillText(s, x + bw / 2, y + 16);
+        addHit2(x, y, bw, h, () => { proStep2 = i; restartSettle2(); });
+      });
+      ctx2.textAlign = 'left';
+    }
+
+    function drawBad2(p) {
+      drawChrome2('新手误判现场');
+      const regret = Math.min(92, Math.round(15 + p * 77));
+      meter2.textContent = `视频演示 · 误判退场 ${regret}%`;
+      meter2.style.color = C.red;
+
+      rr2(22, 46, 322, 228, 10);
+      ctx2.fillStyle = C.soft; ctx2.fill();
+      ctx2.strokeStyle = C.amber; ctx2.lineWidth = 1.8; ctx2.stroke();
+      ctx2.fillStyle = C.fg; ctx2.font = 'bold 14px sans-serif';
+      ctx2.fillText('OpenChatCut', 36, 72);
+      ctx2.fillStyle = C.muted; ctx2.font = '11px sans-serif';
+      ctx2.fillText('简体中文 · English', 142, 72);
+
+      const pulse = p > 0.2 ? Math.sin(frame2 * 0.28) * 2 : 0;
+      rr2(36 - pulse, 86 - pulse / 2, 294 + pulse * 2, 48 + pulse, 10);
+      ctx2.fillStyle = '#ea580c'; ctx2.fill();
+      ctx2.fillStyle = '#ffffff'; ctx2.font = 'bold 13px sans-serif';
+      ctx2.textAlign = 'center';
+      ctx2.fillText('🟠 Download OpenChatCut Pro', 183, 108);
+      ctx2.font = '11px sans-serif';
+      ctx2.fillText('One-click desktop · 7-day free trial (7天试用)', 183, 125);
+      ctx2.textAlign = 'left';
+
+      rr2(36, 152, 294, 46, 8);
+      ctx2.fillStyle = C.panel; ctx2.fill();
+      ctx2.strokeStyle = C.border; ctx2.stroke();
+      ctx2.fillStyle = C.dim; ctx2.font = '11px sans-serif';
+      ctx2.fillText('小字：The open-source edition stays free and local.', 46, 172);
+      ctx2.fillText('（新手根本没往下看这行小字…）', 46, 189);
+
+      rr2(36, 212, 294, 48, 8);
+      ctx2.fillStyle = C.redBg; ctx2.fill();
+      ctx2.fillStyle = C.red; ctx2.font = 'bold 11.5px sans-serif';
+      ctx2.fillText('❌ 误把「商业 Pro 按钮」当成了唯一版本！', 46, 240);
+
+      rr2(356, 46, 182, 228, 10);
+      ctx2.fillStyle = C.soft; ctx2.fill();
+      ctx2.strokeStyle = C.border; ctx2.stroke();
+      ctx2.textAlign = 'center';
+      ctx2.font = '46px sans-serif';
+      ctx2.fillText(p < 0.35 ? '👀' : (p < 0.7 ? '😟' : '👋'), 447, 114);
+      ctx2.fillStyle = C.red; ctx2.font = 'bold 12px sans-serif';
+      ctx2.fillText(p < 0.4 ? '哇，7天试用要收费？' : (p < 0.75 ? '原来不是免费开源的…' : '白白关掉宝藏软件！'), 447, 146);
+
+      rr2(375, 166, 144, 14, 7);
+      ctx2.fillStyle = C.panel; ctx2.fill();
+      rr2(375, 166, Math.max(12, 144 * regret / 100), 14, 7);
+      ctx2.fillStyle = C.amber; ctx2.fill();
+      ctx2.fillStyle = C.amber; ctx2.font = 'bold 12px Consolas, monospace';
+      ctx2.fillText(`白错过概率 ${regret}%`, 447, 200);
+
+      rr2(373, 216, 148, 44, 8);
+      ctx2.fillStyle = C.amberBg; ctx2.fill();
+      ctx2.fillStyle = C.amber; ctx2.font = 'bold 11px sans-serif';
+      ctx2.fillText('真相：开源库常见双版本', 447, 235);
+      ctx2.fillText('别被顶部橙色大按钮唬住！', 447, 251);
+      ctx2.textAlign = 'left';
+    }
+
+    function drawPro2Step1(p) {
+      drawChrome2('README 门面速查');
+      drawSteps2();
+      meter2.textContent = '交互模式 · 步骤 1 / 3';
+      meter2.style.color = C.blue;
+
+      rr2(22, 74, 516, 200, 10);
+      ctx2.fillStyle = C.soft; ctx2.fill();
+      ctx2.strokeStyle = C.green; ctx2.lineWidth = 1.8; ctx2.stroke();
+      ctx2.fillStyle = C.green; ctx2.font = 'bold 12.5px sans-serif';
+      ctx2.fillText('📖 打开 README 只抓这 3 个黄金信号（其余长文全跳过）：', 34, 96);
+
+      const items = [
+        { y: 110, col: C.blue, bg: C.blueBg, tag: '信号 1', title: '顶部找「简体中文 / README_ZH.md」', desc: '国产或热门开源库 70% 自带中文说明，点一下直接变母语。', show: p > 0.05 },
+        { y: 162, col: C.green, bg: C.greenBg, tag: '信号 2', title: '看第一张界面实拍大图 / GIF 动图', desc: '有真实软件截图 = 成品能用；通篇纯黑字没图 = 多半是纯代码库。', show: p > 0.25 },
+        { y: 214, col: C.amber, bg: C.amberBg, tag: '信号 3', title: '扫一眼「需要配什么」（API Key / 显卡 / 系统）', desc: '看清它跑本地免费模型，还是要自己填付费 API Key，提前算好成本。', show: p > 0.45 }
+      ];
+      items.forEach(it => {
+        ctx2.save(); ctx2.globalAlpha = it.show ? 1 : 0.3;
+        rr2(34, it.y, 492, 44, 8);
+        ctx2.fillStyle = C.panel; ctx2.fill();
+        ctx2.strokeStyle = it.show ? it.col : C.border; ctx2.lineWidth = 1.4; ctx2.stroke();
+        badge2(44, it.y + 12, it.tag, it.bg, it.col);
+        ctx2.fillStyle = C.fg; ctx2.font = 'bold 12px sans-serif';
+        ctx2.fillText(it.title, 108, it.y + 20);
+        ctx2.fillStyle = C.muted; ctx2.font = '11px sans-serif';
+        ctx2.fillText(it.desc, 108, it.y + 36);
+        ctx2.restore();
+      });
+    }
+
+    function drawPro2Step2() {
+      drawChrome2('Open Core 双版本透视');
+      drawSteps2();
+      meter2.textContent = '交互模式 · 步骤 2 / 3';
+      meter2.style.color = C.blue;
+
+      ctx2.fillStyle = C.fg; ctx2.font = 'bold 12px sans-serif';
+      ctx2.fillText('🔍 很多开源作者采用「Open Core（开源底座 + 商业 Pro 增值）」模式，一眼分清：', 24, 88);
+
+      rr2(22, 100, 250, 174, 10);
+      ctx2.fillStyle = C.soft; ctx2.fill();
+      ctx2.strokeStyle = C.amber; ctx2.lineWidth = 1.8; ctx2.stroke();
+      badge2(34, 112, '🟠 商业 Pro / Cloud 版（可选付费）', C.amberBg, C.amber);
+      ctx2.fillStyle = C.fg; ctx2.font = 'bold 12px sans-serif';
+      ctx2.fillText('特征：大橙按钮 / 官网下载 / 7天试用', 34, 152);
+      ctx2.fillStyle = C.muted; ctx2.font = '11px sans-serif';
+      ctx2.fillText('• 通常卖“省心服务”：云同步、硬件加速、', 34, 176);
+      ctx2.fillText('  一键装好内置模型、专属客服。', 34, 194);
+      ctx2.fillText('• 适合：不想折腾、愿意花小钱买省事。', 34, 218);
+      rr2(34, 232, 226, 30, 6);
+      ctx2.fillStyle = C.amberBg; ctx2.fill();
+      ctx2.fillStyle = C.amber; ctx2.font = 'bold 11px sans-serif';
+      ctx2.fillText('💡 只是作者养活项目的增值版，非强制！', 42, 251);
+
+      rr2(288, 100, 250, 174, 10);
+      ctx2.fillStyle = C.soft; ctx2.fill();
+      ctx2.strokeStyle = C.green; ctx2.lineWidth = 2; ctx2.stroke();
+      badge2(300, 112, '🟢 开源免费本地版（永久免费）', C.greenBg, C.green);
+      ctx2.fillStyle = C.fg; ctx2.font = 'bold 12px sans-serif';
+      ctx2.fillText('特征：仓库源码 + Releases 里的 .exe', 300, 152);
+      ctx2.fillStyle = C.muted; ctx2.font = '11px sans-serif';
+      ctx2.fillText('• 核心功能全部免费、数据留自己电脑；', 300, 176);
+      ctx2.fillText('• 只需去右侧 Releases 下现成安装包，', 300, 194);
+      ctx2.fillText('  或按需填自己的免费/低价 API Key。', 300, 218);
+      rr2(300, 232, 226, 30, 6);
+      ctx2.fillStyle = C.greenBg; ctx2.fill();
+      ctx2.fillStyle = C.green; ctx2.font = 'bold 11px sans-serif';
+      ctx2.fillText('✅ 小白尝鲜首选：先用免费开源版！', 310, 251);
+    }
+
+    function drawPro2Step3() {
+      drawChrome2('3 大开源店规速查');
+      drawSteps2();
+      meter2.textContent = '交互模式 · 步骤 3 / 3';
+      meter2.style.color = C.blue;
+
+      const lics = [
+        { name: 'MIT 协议', tag: '🟢 最宽松', short: '几乎随便用', selfUse: '✅ 个人/公司日常使用：100% 免费', modUse: '✅ 拿代码二次开发卖钱：允许（留个原作者署名即可）', tip: '看到 MIT 闭眼放心用，没有任何隐藏商业陷阱！' },
+        { name: 'Apache 2.0', tag: '🟢 大厂最爱', short: '免费 + 防专利碰瓷', selfUse: '✅ 个人/公司日常使用：100% 免费', modUse: '✅ 商用改代码：允许，还额外赠送“专利保护盾”', tip: '大厂开源标配（如安卓、众多 AI 工具），极度靠谱安全！' },
+        { name: 'GPL / AGPL', tag: '🟡 互惠开源', short: '自用免费 · 改了要共享', selfUse: '✅ 个人下载当软件用：100% 免费（如 OpenChatCut）', modUse: '⚠️ 若拿源码魔改并上线卖服务：必须把你改的代码也开源', tip: '普通人只下载软件自己用，完全免费无风险；程序员拿去套壳卖钱才受限。' }
+      ];
+
+      ctx2.fillStyle = C.muted; ctx2.font = 'bold 11.5px sans-serif';
+      ctx2.fillText('👆 点击下面 3 张常见 License 卡片，一眼看清“能不能免费用”：', 24, 86);
+
+      const cw = 166;
+      lics.forEach((l, i) => {
+        const x = 22 + i * (cw + 9), y = 96, h = 62;
+        const on = i === activeLic2;
+        rr2(x, y, cw, h, 9);
+        ctx2.fillStyle = on ? C.blueBg : C.soft; ctx2.fill();
+        ctx2.strokeStyle = on ? C.blue : C.border; ctx2.lineWidth = on ? 2 : 1.2; ctx2.stroke();
+        ctx2.fillStyle = on ? C.blue : C.fg; ctx2.font = 'bold 13px sans-serif';
+        ctx2.fillText(l.name, x + 12, y + 24);
+        ctx2.fillStyle = C.muted; ctx2.font = '11px sans-serif';
+        ctx2.fillText(l.tag + ' · ' + l.short, x + 12, y + 46);
+        addHit2(x, y, cw, h, () => { activeLic2 = i; draw2(); });
+      });
+
+      const cur = lics[activeLic2];
+      rr2(22, 168, 516, 106, 10);
+      ctx2.fillStyle = C.soft; ctx2.fill();
+      ctx2.strokeStyle = C.blue; ctx2.lineWidth = 1.8; ctx2.stroke();
+      ctx2.fillStyle = C.blue; ctx2.font = 'bold 13px sans-serif';
+      ctx2.fillText(`📜 ${cur.name} 真实含义（人话翻译）：`, 34, 191);
+      ctx2.fillStyle = C.fg; ctx2.font = '11.5px sans-serif';
+      ctx2.fillText(cur.selfUse, 34, 215);
+      ctx2.fillText(cur.modUse, 34, 236);
+      ctx2.fillStyle = C.green; ctx2.font = 'bold 11.5px sans-serif';
+      ctx2.fillText('💡 结论：' + cur.tip, 34, 260);
+    }
+
+    function draw2() {
+      hitBoxes2 = [];
+      ctx2.clearRect(0, 0, W, H);
+      ctx2.fillStyle = C.bg; ctx2.fillRect(0, 0, W, H);
+      if (mode2 === 'bad') {
+        drawBad2(Math.min(1, frame2 / 130));
+      } else {
+        const p = Math.min(1, frame2 / 32);
+        if (proStep2 === 0) drawPro2Step1(p);
+        else if (proStep2 === 1) drawPro2Step2();
+        else drawPro2Step3();
+      }
+    }
+    function tick2() {
+      frame2++; draw2();
+      const maxF = mode2 === 'bad' ? 140 : 36;
+      if (frame2 < maxF) raf2 = requestAnimationFrame(tick2);
+    }
+    function restartSettle2() { if (raf2) cancelAnimationFrame(raf2); frame2 = 0; tick2(); }
+    function setMode2(next) {
+      mode2 = next;
+      btnBad2.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood2.className = next === 'good' ? 'btn primary' : 'btn';
+      hint2.textContent = next === 'bad' ? '🎬 单场景连贯视频演示' : '👆 点画布 ①②③ 与协议卡自由切换';
+      restartSettle2();
+    }
+    function toCanvasXY2(e) {
+      const rect = canvas2.getBoundingClientRect();
+      return { x: ((e.clientX - rect.left) / rect.width) * W, y: ((e.clientY - rect.top) / rect.height) * H };
+    }
+    canvas2.addEventListener('click', (e) => {
+      const pt = toCanvasXY2(e);
+      for (const h of hitBoxes2) {
+        if (pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) { h.fn(); break; }
+      }
+    });
+    canvas2.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY2(e);
+      canvas2.style.cursor = hitBoxes2.some(h => pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) ? 'pointer' : 'default';
+    });
+    btnBad2.onclick = () => setMode2('bad');
+    btnGood2.onclick = () => setMode2('good');
+    btnReplay2.onclick = () => restartSettle2();
+
+    // ================= 6. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
+    const fsTitle = document.getElementById('fs-title');
     const stageHost = document.getElementById('stage-host');
+    const stageHost2 = document.getElementById('stage-host-2');
     const fsOpen = document.getElementById('fs-open');
+    const fsOpen2 = document.getElementById('fs-open-2');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
+    let fsActive = null; // { canvas, host, btn, drawFn, replayFn }
 
     function layoutFs() {
       if (!fsOverlay.classList.contains('open')) return;
@@ -1101,13 +1444,29 @@
         fsStage.style.transform = 'none';
       }
     }
-    fsOpen.onclick = () => { fsSlot.appendChild(canvas); fsOverlay.classList.add('open'); layoutFs(); draw(); };
-    fsClose.onclick = () => { stageHost.insertBefore(canvas, fsOpen); fsOverlay.classList.remove('open'); draw(); };
-    fsReplay.onclick = () => restartSettle();
+    function openFs(cfg) {
+      fsActive = cfg;
+      fsTitle.textContent = cfg.title;
+      fsSlot.appendChild(cfg.canvas);
+      fsOverlay.classList.add('open');
+      layoutFs();
+      cfg.drawFn();
+    }
+    fsOpen.onclick = () => openFs({ title: '开篇总图 · 3 步看懂陌生 GitHub 仓库', canvas, host: stageHost, btn: fsOpen, drawFn: draw, replayFn: restartSettle });
+    fsOpen2.onclick = () => openFs({ title: '阶段 1 · 门面 README 与真免费辨别', canvas: canvas2, host: stageHost2, btn: fsOpen2, drawFn: draw2, replayFn: restartSettle2 });
+    fsClose.onclick = () => {
+      if (!fsActive) return;
+      fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
+      fsOverlay.classList.remove('open');
+      fsActive.drawFn();
+      fsActive = null;
+    };
+    fsReplay.onclick = () => { if (fsActive) fsActive.replayFn(); };
     window.addEventListener('resize', layoutFs);
 
     selectStage('s1');
     setMode('good');
+    setMode2('good');
   </script>
 </body>
 </html>
