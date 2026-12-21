@@ -336,8 +336,8 @@
 
       <!-- Level 1: Tools + 3 Restrained Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 12张高频闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 6条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 14张高频闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 7条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -439,6 +439,28 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 2 Lesson 3 (v2.0 Obsidian Glass: Native vs Cross-Platform vs CLI) -->
+    <div id="panel-g5" class="card panel">
+      <h2>🔵 阶段 2 · 单平台 vs 跨平台 vs 命令行（为啥有的库连 .exe 都没有？）</h2>
+      <div class="sub">v2.0 黑曜玻璃物理动效：看清为什么有的软件挑系统、有的三端同发、有的没安装包却全平台通吃！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g5-bad" type="button" class="btn">😵 新手：没见 .exe 以为坏了</button>
+          <button id="g5-good" type="button" class="btn primary">😎 老手：3 种形态一眼透视</button>
+          <button id="g5-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <span id="g5-meter" class="meter">交互透视 · 形态 2 / 3</span>
+      </div>
+      <div class="stage-box" id="stage-host-5" style="background:#0b1220;">
+        <canvas id="c5"></canvas>
+        <button id="fs-open-5" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Native</strong>（单系统原生） · <strong>Cross-Platform</strong>（一芯三壳） · <strong>Web / CLI / Docker</strong>（全平台通吃）</span>
+        <span id="g5-hint" style="font-family:Consolas,monospace;">👆 点画布 ①②③ 看三类形态</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -449,7 +471,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 12 张高频专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 14 张高频专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -498,19 +520,16 @@
       s1: {
         desc: '🟢 阶段 1 · 已点亮 2/2 课！全景总图开篇导航 + 门面 README 与真免费辨别',
         lessons: [
-          { id: 'g1', label: '01 · 3步全景总图 (已随第4课更新)' },
+          { id: 'g1', label: '01 · 3步全景总图 (已随第5课更新)' },
           { id: 'g2', label: '02 · 门面 README 与真免费辨别' }
         ]
       },
       s2: {
-        desc: '🔵 阶段 2 · 已点亮 2/3 课！Releases 展抽屉 + 5 块积木秒挑后缀与芯片 → 剩 1 课跨平台差异',
+        desc: '🔵 阶段 2 · 已全部点亮 3/3 课！Releases 展抽屉 + 后缀芯片暗号 + 3 类软件形态全通关',
         lessons: [
           { id: 'g3', label: '01 · 一秒直达 Releases 与折叠 Assets' },
-          { id: 'g4', label: '02 · 后缀钥匙孔与 x64/arm64 暗号 ✨' },
-          { id: 'soon-plat', label: '03 · 待开课：单平台 vs 跨平台 vs 命令行', soon: true,
-            title: '🔵 阶段 2 · 细拆：为什么有的软件挑系统，有的连 .exe 都没有？',
-            sub: '下节微课：用大白话讲透原生软件、跨平台套壳、网页与命令行脚本三类形态。',
-            body: '上完后会自动入库并同步更新开篇全景总图。' }
+          { id: 'g4', label: '02 · 后缀钥匙孔与 x64/arm64 暗号' },
+          { id: 'g5', label: '03 · 单平台 vs 跨平台 vs 命令行 ✨' }
         ]
       },
       s3: {
@@ -536,7 +555,9 @@
       { en: 'MIT / Apache / AGPL', cn: '三大常见开源店规', desc: 'MIT 最宽松随便用；Apache 2.0 附带专利盾；AGPL 个人当软件用 100% 免费，只有魔改对外卖服务才要开源。' },
       { en: 'x64 / arm64', cn: '芯片代号（架构匹配）', desc: '99% Windows 电脑和老款 Intel Mac 选 x64 / amd64 / x86_64；苹果 M1~M4 芯片 Mac 选 arm64 / aarch64。' },
       { en: 'darwin', cn: '苹果 macOS 隐藏暗号', desc: '在 GitHub 发行包文件名里极其常见！只要看到 darwin 就代表它是给苹果 Mac 电脑用的，Windows 直接跳过。' },
-      { en: '.blockmap / .yml', cn: '自动更新碎片（千万别点）', desc: '体积只有几百 Bytes 或几百 KB，是给软件后台增量更新和校验用的，人类下载它完全打不开！' }
+      { en: '.blockmap / .yml', cn: '自动更新碎片（千万别点）', desc: '体积只有几百 Bytes 或几百 KB，是给软件后台增量更新和校验用的，人类下载它完全打不开！' },
+      { en: 'Cross-Platform', cn: '跨平台套壳（一芯三壳）', desc: '用 Electron / Tauri 等技术写一份核心代码，分别打包出 .exe / .dmg / .AppImage 三端包（如 OpenChatCut、VS Code）。' },
+      { en: 'CLI / Docker', cn: '命令行与容器（没 .exe 也能跑）', desc: '没有双击安装包，靠 Python / Node / Docker 统一翻译官全平台通吃！遇到这类仓库直接丢给 AI 一键帮你装好。' }
     ];
 
     const PROMPTS = [
@@ -561,7 +582,11 @@
         text: '我和同事分别用 Windows x64 电脑和苹果 M 芯片（arm64）Mac，请看这批发行附件：[贴列表或链接]。按「后缀 + 芯片架构」剔除 .blockmap/.yml/darwin 干扰项后，分别给出我们俩各自唯一该点的那 1 个安装包文件名。'
       },
       {
-        title: '🤝 招式 6：一键转成发给非技术同事的 1 分钟速览卡',
+        title: '🐳 招式 6：遇到没 .exe 的 CLI / Python / Docker 库，一键交 AI 部署或找平替',
+        text: '我看中了这个 GitHub Repository：[贴网址]，但它在 Releases 里没有现成的 Windows .exe 安装包。请先判断它是 Native 单平台（不支持 Windows 就帮我找平替）还是 CLI / Python / Node / Docker 跨平台项目；如果 Windows 能跑，请直接帮我把运行环境和启动入口一键配好。'
+      },
+      {
+        title: '🤝 招式 7：一键转成发给非技术同事的 1 分钟速览卡',
         text: '请把刚才拆解的这个开源项目，改写成一段发给非技术同事的 1 分钟速览：全程用大白话、不甩代码术语，只写清 ① 它能帮团队省什么事；② 同事怎么 3 步下载试用；③ 有哪些需要注意的收费或系统限制。'
       }
     ];
@@ -569,11 +594,11 @@
     const LESSON_PROMPTS = {
       g1: {
         tip: '遇到任何陌生 GitHub 链接，直接复制下面任意一句发给 AI，10 秒帮你把 3 步全走完：',
-        indices: [0, 3, 5]
+        indices: [0, 3, 6]
       },
       g2: {
         tip: '看到醒目的 Pro 按钮或不懂协议能不能免费用？直接复制下面口令让 AI 10 秒帮你验明真免费与隐藏成本：',
-        indices: [1, 5]
+        indices: [1, 6]
       },
       g3: {
         tip: '找不到 Releases 或怕点错绿按钮下成源代码？复制下面口令，让 AI 直接查最新版本号并把真安装包直链递到你手里：',
@@ -582,6 +607,10 @@
       g4: {
         tip: '碰到十几二十个带 amd64 / arm64 / darwin / blockmap 的文件名挑花眼？直接复制这句让 AI 按设备秒锁唯一包：',
         indices: [4, 3]
+      },
+      g5: {
+        tip: '翻遍 Releases 找不到 .exe？别以为坏了！直接复制下面口令让 AI 识别形态并帮你一键部署（或找 Windows 平替）：',
+        indices: [5, 0]
       }
     };
 
@@ -667,6 +696,7 @@
       if (id === 'g2' && typeof syncDPR2 === 'function') { syncDPR2(); draw2(); }
       if (id === 'g3' && typeof syncDPR3 === 'function') { syncDPR3(); draw3(); }
       if (id === 'g4' && typeof syncDPR4 === 'function') { syncDPR4(); draw4(); }
+      if (id === 'g5' && typeof syncDPR5 === 'function') { syncDPR5(); draw5(); }
     }
 
     window.selectStage = function(key) {
@@ -2109,7 +2139,277 @@
     btnGood4.onclick = () => setMode4('good');
     btnReplay4.onclick = () => setMode4(mode4);
 
-    // ================= 8. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 8. STAGE 2 LESSON 3 (v2.0 OBSIDIAN GLASS: NATIVE VS CROSS-PLATFORM VS CLI) =================
+    const canvas5 = document.getElementById('c5');
+    const ctx5 = canvas5.getContext('2d');
+    const meter5 = document.getElementById('g5-meter');
+    const hint5 = document.getElementById('g5-hint');
+    const btnBad5 = document.getElementById('g5-bad');
+    const btnGood5 = document.getElementById('g5-good');
+    const btnReplay5 = document.getElementById('g5-replay');
+
+    let mode5 = 'good';
+    let proForm5 = 1;
+    let anim5 = 0;
+    let frame5 = 0;
+    let raf5 = null;
+    let hitBoxes5 = [];
+
+    function syncDPR5() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas5.width = W * dpr;
+      canvas5.height = H * dpr;
+      ctx5.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    syncDPR5();
+    window.addEventListener('resize', () => { syncDPR5(); draw5(); });
+
+    function rr5(x, y, w, h, r) {
+      ctx5.beginPath();
+      ctx5.moveTo(x + r, y);
+      ctx5.arcTo(x + w, y, x + w, y + h, r);
+      ctx5.arcTo(x + w, y + h, x, y + h, r);
+      ctx5.arcTo(x, y + h, x, y, r);
+      ctx5.arcTo(x, y, x + w, y, r);
+      ctx5.closePath();
+    }
+    function glow5(x, y, w, h, r, fill, stroke, glowCol, blur) {
+      ctx5.save();
+      if (glowCol) { ctx5.shadowColor = glowCol; ctx5.shadowBlur = blur || 14; }
+      rr5(x, y, w, h, r);
+      ctx5.fillStyle = fill; ctx5.fill();
+      if (stroke) { ctx5.strokeStyle = stroke; ctx5.lineWidth = 1.6; ctx5.stroke(); }
+      ctx5.restore();
+    }
+    function wrapText5(text, x, y, maxW, lh) {
+      let line = '', cy = y;
+      for (const ch of text) {
+        const test = line + ch;
+        if (ctx5.measureText(test).width > maxW && line) { ctx5.fillText(line, x, cy); line = ch; cy += lh; }
+        else line = test;
+      }
+      if (line) { ctx5.fillText(line, x, cy); cy += lh; }
+      return cy;
+    }
+    function addHit5(x, y, w, h, fn) { hitBoxes5.push({ x, y, w, h, fn }); }
+
+    function drawBackdrop5(rgb) {
+      const g = ctx5.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070b14'); g.addColorStop(1, '#0f172a');
+      ctx5.fillStyle = g; ctx5.fillRect(0, 0, W, H);
+      const rg = ctx5.createRadialGradient(280, 95, 10, 280, 95, 240);
+      rg.addColorStop(0, `rgba(${rgb},0.22)`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx5.fillStyle = rg; ctx5.fillRect(0, 0, W, H);
+      glow5(12, 12, W - 24, H - 24, 13, 'rgba(15,23,42,0.84)', 'rgba(148,163,184,0.22)');
+    }
+
+    function drawBad5(p) {
+      drawBackdrop5('239,68,68');
+      meter5.textContent = p < 0.5 ? '视频演示 · 翻遍找不到 .exe' : '视频演示 · 误判半成品关网页!';
+      meter5.style.color = C.red;
+
+      ctx5.fillStyle = '#fca5a5'; ctx5.font = 'bold 12.5px sans-serif';
+      ctx5.fillText('🔍 新手打开一个超火的 AI 工具仓库，却发现 Releases 里空空如也…', 26, 36);
+
+      glow5(24, 48, 318, 224, 10, 'rgba(30,41,59,0.58)', 'rgba(148,163,184,0.2)');
+      glow5(36, 60, 294, 58, 8, 'rgba(15,23,42,0.88)', p > 0.25 ? '#ef4444' : '#475569');
+      ctx5.fillStyle = '#e2e8f0'; ctx5.font = 'bold 11.5px sans-serif';
+      ctx5.fillText('🏷️ Releases 发行版页面', 48, 80);
+      ctx5.fillStyle = p > 0.25 ? '#f87171' : '#94a3b8'; ctx5.font = 'bold 11px Consolas, monospace';
+      ctx5.fillText(p > 0.25 ? '❌ 0 个 .exe / 0 个 .dmg（只有源码！）' : '正在翻找 Windows .exe 安装包…', 48, 102);
+
+      if (p < 0.48) {
+        ctx5.font = '24px sans-serif';
+        ctx5.fillText('🔎', 110 + Math.sin(frame5 * 0.22) * 75, 96);
+      }
+
+      glow5(36, 128, 294, 72, 8, '#070b14', p > 0.5 ? '#f59e0b' : '#334155');
+      ctx5.fillStyle = '#fbbf24'; ctx5.font = 'bold 11px sans-serif';
+      ctx5.fillText('📖 README 里的启动方式（只有黑框命令）：', 48, 148);
+      ctx5.fillStyle = '#34d399'; ctx5.font = '11px Consolas, monospace';
+      ctx5.fillText('$ pip install super-ai-tool', 48, 170);
+      ctx5.fillText('$ docker compose up -d', 48, 188);
+
+      if (p > 0.65) {
+        glow5(36, 208, 294, 54, 8, 'rgba(239,68,68,0.16)', '#ef4444');
+        ctx5.fillStyle = '#fecaca'; ctx5.font = 'bold 11.5px sans-serif';
+        wrapText5('❌ 误判：“连安装包都没有，肯定坏了或太难！”', 46, 228, 274, 16);
+      }
+
+      glow5(354, 48, 182, 224, 10, 'rgba(30,41,59,0.58)', 'rgba(148,163,184,0.2)');
+      ctx5.textAlign = 'center';
+      ctx5.font = '44px sans-serif';
+      ctx5.fillText(p < 0.35 ? '🤨' : (p < 0.7 ? '😵‍💫' : '🏃'), 445, 112);
+      ctx5.fillStyle = p > 0.65 ? '#f87171' : '#fbbf24'; ctx5.font = 'bold 12px sans-serif';
+      ctx5.fillText(p < 0.4 ? '.exe 藏哪去了？' : (p < 0.7 ? 'pip / docker 是啥？' : '吓跑错过顶级神器！'), 445, 144);
+
+      glow5(368, 168, 154, 90, 9, 'rgba(16,185,129,0.12)', 'rgba(52,211,153,0.4)');
+      ctx5.fillStyle = '#6ee7b7'; ctx5.font = 'bold 11.5px sans-serif';
+      ctx5.fillText('💡 真相其实是：', 445, 190);
+      ctx5.fillStyle = '#e2e8f0'; ctx5.font = '11px sans-serif';
+      ctx5.fillText('它不是坏了，而是', 445, 212);
+      ctx5.fillText('「全平台命令行/容器」形态！', 445, 230);
+      ctx5.fillStyle = '#34d399'; ctx5.font = 'bold 10.5px sans-serif';
+      ctx5.fillText('链接丢给 AI 就能一键跑！', 445, 248);
+      ctx5.textAlign = 'left';
+    }
+
+    function drawFormTabs5() {
+      const tabs = ['① 单系统原生 (挑食)', '② 跨平台套壳 (一芯三壳)', '③ 网页/命令行 (全通吃)'];
+      const bw = 166;
+      tabs.forEach((t, i) => {
+        const x = 24 + i * (bw + 7), y = 24, h = 26;
+        const on = i === proForm5;
+        glow5(x, y, bw, h, 8, on ? '#2563eb' : 'rgba(30,41,59,0.75)', on ? '#60a5fa' : 'rgba(148,163,184,0.28)', on ? 'rgba(37,99,235,0.45)' : null, 10);
+        ctx5.fillStyle = on ? '#ffffff' : '#cbd5e1';
+        ctx5.font = on ? 'bold 11px sans-serif' : '600 10.5px sans-serif';
+        ctx5.textAlign = 'center';
+        ctx5.fillText(t, x + bw / 2, y + 17);
+        addHit5(x, y, bw, h, () => { proForm5 = i; anim5 = 0; ensureLoop5(); });
+      });
+      ctx5.textAlign = 'left';
+    }
+
+    function drawProForm5() {
+      const ease = 1 - Math.pow(1 - anim5, 3);
+      const colors = ['245,158,11', '56,189,248', '16,185,129'];
+      drawBackdrop5(colors[proForm5]);
+      drawFormTabs5();
+      meter5.textContent = `交互透视 · 形态 ${proForm5 + 1} / 3`;
+      meter5.style.color = C.blue;
+
+      glow5(24, 60, 512, 110, 10, 'rgba(7,11,20,0.72)', 'rgba(148,163,184,0.22)');
+
+      if (proForm5 === 0) {
+        glow5(42, 82, 118, 66, 10, 'rgba(245,158,11,0.2)', '#fbbf24', 'rgba(245,158,11,0.4)', 12);
+        ctx5.textAlign = 'center';
+        ctx5.fillStyle = '#fde68a'; ctx5.font = 'bold 12px sans-serif';
+        ctx5.fillText('单一系统母语', 101, 108);
+        ctx5.fillStyle = '#cbd5e1'; ctx5.font = '10.5px sans-serif';
+        ctx5.fillText('Swift(仅Mac) / C#(仅Win)', 101, 130);
+        ctx5.strokeStyle = '#fbbf24'; ctx5.lineWidth = 2.4;
+        ctx5.beginPath(); ctx5.moveTo(162, 115); ctx5.lineTo(162 + ease * 88, 115); ctx5.stroke();
+        [
+          { y: 70, txt: '🍎 苹果 Mac (.dmg)', ok: true },
+          { y: 102, txt: '🪟 Windows 电脑', ok: false },
+          { y: 134, txt: '🐧 Linux 电脑', ok: false }
+        ].forEach(tg => {
+          glow5(256, tg.y, 260, 26, 7, tg.ok ? 'rgba(245,158,11,0.2)' : 'rgba(30,41,59,0.4)', tg.ok ? '#fbbf24' : 'rgba(148,163,184,0.18)');
+          ctx5.textAlign = 'left';
+          ctx5.fillStyle = tg.ok ? '#fef3c7' : '#64748b';
+          ctx5.font = tg.ok ? 'bold 11.5px sans-serif' : '11px sans-serif';
+          ctx5.fillText(tg.txt, 268, tg.y + 17);
+          ctx5.textAlign = 'right';
+          ctx5.fillStyle = tg.ok ? '#34d399' : '#ef4444';
+          ctx5.fillText(tg.ok ? '✅ 极速省电' : '✕ 打不开', 504, tg.y + 17);
+        });
+        ctx5.textAlign = 'left';
+      } else if (proForm5 === 1) {
+        glow5(42, 82, 122, 66, 10, 'rgba(56,189,248,0.2)', '#38bdf8', 'rgba(56,189,248,0.45)', 14);
+        ctx5.textAlign = 'center';
+        ctx5.fillStyle = '#e0f2fe'; ctx5.font = 'bold 12px sans-serif';
+        ctx5.fillText('同一份核心代码', 103, 108);
+        ctx5.fillStyle = '#7dd3fc'; ctx5.font = '10.5px Consolas, monospace';
+        ctx5.fillText('Electron / Tauri', 103, 130);
+        [
+          { y: 70, txt: '🪟 Windows 外壳 → .exe', col: '#38bdf8' },
+          { y: 102, txt: '🍎 Mac 外壳 → .dmg', col: '#a78bfa' },
+          { y: 134, txt: '🐧 Linux 外壳 → .AppImage', col: '#34d399' }
+        ].forEach(sh => {
+          ctx5.strokeStyle = sh.col; ctx5.lineWidth = 2;
+          ctx5.beginPath(); ctx5.moveTo(166, 115); ctx5.lineTo(166 + ease * 88, sh.y + 13); ctx5.stroke();
+          const sx = 256 + (1 - ease) * 14;
+          glow5(sx, sh.y, 260, 26, 7, 'rgba(30,41,59,0.75)', sh.col);
+          ctx5.textAlign = 'left';
+          ctx5.fillStyle = '#f8fafc'; ctx5.font = 'bold 11px sans-serif';
+          ctx5.fillText(sh.txt, sx + 12, sh.y + 17);
+          ctx5.textAlign = 'right';
+          ctx5.fillStyle = sh.col;
+          ctx5.fillText('各下各的包', sx + 248, sh.y + 17);
+        });
+        ctx5.textAlign = 'left';
+      } else {
+        glow5(42, 76, 146, 78, 10, 'rgba(16,185,129,0.2)', '#34d399', 'rgba(16,185,129,0.45)', 14);
+        ctx5.textAlign = 'center';
+        ctx5.fillStyle = '#ecfdf5'; ctx5.font = 'bold 12px sans-serif';
+        ctx5.fillText('🌐 浏览器 / 翻译官', 115, 102);
+        ctx5.fillStyle = '#6ee7b7'; ctx5.font = '10.5px Consolas, monospace';
+        ctx5.fillText('Web / Python / Node', 115, 122);
+        ctx5.fillText('/ Docker', 115, 140);
+        ctx5.strokeStyle = '#34d399'; ctx5.lineWidth = 2.6;
+        ctx5.beginPath(); ctx5.moveTo(190, 115); ctx5.lineTo(190 + ease * 62, 115); ctx5.stroke();
+        glow5(256, 74, 260, 82, 10, 'rgba(6,78,59,0.34)', '#34d399', 'rgba(16,185,129,0.35)', 12);
+        ctx5.textAlign = 'left';
+        ctx5.fillStyle = '#6ee7b7'; ctx5.font = 'bold 12px sans-serif';
+        ctx5.fillText('✨ 无需挑 .exe / .dmg！全平台通吃', 270, 98);
+        ctx5.fillStyle = '#e2e8f0'; ctx5.font = '11px sans-serif';
+        ctx5.fillText('🪟 Win · 🍎 Mac · 🐧 Linux · 📱 手机', 270, 121);
+        ctx5.fillStyle = '#fbbf24'; ctx5.font = 'bold 11px sans-serif';
+        ctx5.fillText('🤖 命令行不会敲？链接直接丢 AI 一键装！', 270, 143);
+      }
+
+      const info = [
+        { col: '#fbbf24', title: '① 单系统原生（Native）— 只给一家系统写，最轻快但挑食',
+          l1: '• 特征：Releases 里往往只有 .dmg（仅 Mac）或只有 .exe（仅 Windows）。',
+          l2: '• 建议：如果它只支持苹果而你是 Windows，别硬折腾，让 AI 帮你找平替！' },
+        { col: '#38bdf8', title: '② 跨平台套壳（Cross-Platform）— 一份核心代码，分别打包三端外壳',
+          l1: '• 代表：OpenChatCut、Antigravity、VS Code、Obsidian 全是这类！',
+          l2: '• 特征：Releases 里同时躺着 .exe + .dmg + .AppImage，按自己电脑挑对应包。' },
+        { col: '#34d399', title: '③ 全平台通吃（Web / CLI / Docker）— 压根不用挑安装包！',
+          l1: '• 网页版打开浏览器直接用；Python / Node / Docker 脚本装好统一环境哪里都能跑。',
+          l2: '• 小白偷懒终极招：遇到没 .exe 的命令行库，直接把网址发给 AI 帮你自动配好启动！' }
+      ][proForm5];
+
+      glow5(24, 178, 512, 96, 10, 'rgba(15,23,42,0.92)', info.col, info.col, 10);
+      ctx5.fillStyle = info.col; ctx5.font = 'bold 12px sans-serif';
+      ctx5.fillText(info.title, 40, 200);
+      ctx5.fillStyle = '#f1f5f9'; ctx5.font = '11px sans-serif';
+      const y2 = wrapText5(info.l1, 40, 222, 480, 16);
+      ctx5.fillStyle = '#cbd5e1';
+      wrapText5(info.l2, 40, y2 + 4, 480, 16);
+    }
+
+    function draw5() {
+      hitBoxes5 = [];
+      ctx5.clearRect(0, 0, W, H);
+      if (mode5 === 'bad') drawBad5(Math.min(1, frame5 / 150));
+      else drawProForm5();
+    }
+    function tick5() {
+      let more = false;
+      if (mode5 === 'bad') { frame5++; if (frame5 < 165) more = true; }
+      else if (anim5 < 1) { anim5 = Math.min(1, anim5 + 0.08); more = true; }
+      draw5();
+      if (more) raf5 = requestAnimationFrame(tick5); else raf5 = null;
+    }
+    function ensureLoop5() { if (!raf5) raf5 = requestAnimationFrame(tick5); }
+    function setMode5(next) {
+      if (raf5) { cancelAnimationFrame(raf5); raf5 = null; }
+      mode5 = next; frame5 = 0; anim5 = 0;
+      btnBad5.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood5.className = next === 'good' ? 'btn primary' : 'btn';
+      hint5.textContent = next === 'bad' ? '🎬 单场景物理动效演示' : '👆 点画布 ①②③ 看三类形态';
+      ensureLoop5();
+    }
+    function toCanvasXY5(e) {
+      const rect = canvas5.getBoundingClientRect();
+      return { x: ((e.clientX - rect.left) / rect.width) * W, y: ((e.clientY - rect.top) / rect.height) * H };
+    }
+    canvas5.addEventListener('click', (e) => {
+      const pt = toCanvasXY5(e);
+      for (const h of hitBoxes5) {
+        if (pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) { h.fn(); break; }
+      }
+    });
+    canvas5.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY5(e);
+      canvas5.style.cursor = hitBoxes5.some(h => pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) ? 'pointer' : 'default';
+    });
+    btnBad5.onclick = () => setMode5('bad');
+    btnGood5.onclick = () => setMode5('good');
+    btnReplay5.onclick = () => setMode5(mode5);
+
+    // ================= 9. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -2118,10 +2418,12 @@
     const stageHost2 = document.getElementById('stage-host-2');
     const stageHost3 = document.getElementById('stage-host-3');
     const stageHost4 = document.getElementById('stage-host-4');
+    const stageHost5 = document.getElementById('stage-host-5');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
     const fsOpen4 = document.getElementById('fs-open-4');
+    const fsOpen5 = document.getElementById('fs-open-5');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -2151,6 +2453,7 @@
     fsOpen2.onclick = () => openFs({ title: '阶段 1 · 门面 README 与真免费辨别', canvas: canvas2, host: stageHost2, btn: fsOpen2, drawFn: draw2, replayFn: restartSettle2 });
     fsOpen3.onclick = () => openFs({ title: '阶段 2 · 一秒直达 Releases 与折叠 Assets', canvas: canvas3, host: stageHost3, btn: fsOpen3, drawFn: draw3, replayFn: () => setMode3(mode3) });
     fsOpen4.onclick = () => openFs({ title: '阶段 2 · 后缀钥匙孔与 x64 / arm64 芯片暗号', canvas: canvas4, host: stageHost4, btn: fsOpen4, drawFn: draw4, replayFn: () => setMode4(mode4) });
+    fsOpen5.onclick = () => openFs({ title: '阶段 2 · 单平台 vs 跨平台 vs 命令行', canvas: canvas5, host: stageHost5, btn: fsOpen5, drawFn: draw5, replayFn: () => setMode5(mode5) });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -2166,6 +2469,7 @@
     setMode2('good');
     setMode3('good');
     setMode4('good');
+    setMode5('good');
   </script>
 </body>
 </html>
