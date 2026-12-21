@@ -396,13 +396,13 @@
   <div class="wrap">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
-      <h1>5 大成长阶段 + 65 闪卡 + 17 行话口令</h1>
+      <h1>5 大成长阶段 + 68 闪卡 + 18 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
 
       <!-- Level 1: Tools + 5 Purpose Stages + Special Track -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight active" data-stage="flash">⚡ 65张闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 17大行话口令</button>
+        <button class="stage-btn highlight active" data-stage="flash">⚡ 68张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 18大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
@@ -419,22 +419,22 @@
       </div>
     </div>
 
-    <!-- TAB 1: 65 FLASHCARDS -->
+    <!-- TAB 1: 68 FLASHCARDS -->
     <div id="panel-l5" class="card panel active">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <h2 style="margin:0">⚡ 65 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 17 条「大白话+行话双杀」口令 →</button>
+        <h2 style="margin:0">⚡ 68 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 18 条「大白话+行话双杀」口令 →</button>
       </div>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 21 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 22 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 17 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 18 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！17 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！18 个高频场景一键复制口令（已嵌专业词）</h3>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -833,6 +833,23 @@
       </div>
     </div>
 
+    <div id="panel-l22" class="card panel">
+      <h2>🔵 阶段 2 · MCP 装太多会变笨？（治 Tool Bloat 与 CLI 优先）</h2>
+      <div class="sub">没装 MCP 别硬装！优先走 0 占用的脚本/CLI，真刚需只留 1–3 个并开懒加载，案板保持 95% 满血！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="l22-bad" class="btn danger">🤯 乱装 10 个常驻 MCP（工具塞爆）</button>
+          <button id="l22-good" class="btn">✂️ CLI 优先 + 懒加载（清爽省脑）</button>
+        </div>
+        <span id="l22-meter" class="meter"></span>
+      </div>
+      <div class="stage-box"><canvas id="c22"></canvas></div>
+      <div class="legend">
+        <span><strong>Tool Bloat</strong>（工具臃肿） · <strong>Lazy Tool Loading</strong>（工具懒加载） · <strong>CLI-First</strong>（脚本优先）</span>
+        <button id="l22-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <!-- Per-Lesson Companion Card: Pro-Term Copy-Paste Prompt right below the active lesson animation -->
     <div id="lesson-companion" class="card" style="display:none;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
@@ -996,6 +1013,12 @@
         items: [
           { title: '🔌 让 AI 用 MCP 自动干活 + 守最小权限（MCP + Tool Discovery + Least Privilege）', text: '这件事不要让我手动复制粘贴！请先做 Tool Discovery 检查当前已连接的 MCP Server（如浏览器/桌面/飞书），直接通过 MCP 帮我读取并整理；同时严格遵守 Least Privilege（最小权限）：只读查询自动完成，涉及删除、覆盖或对外发送前必须触发 HITL 等我拍板！' }
         ]
+      },
+      l22: {
+        tip: '防 Tool Bloat（工具塞爆案板）：优先走 CLI-First（脚本/命令行 0 占用），只留 1–3 个刚需 MCP 并开 Lazy Tool Loading 懒加载！',
+        items: [
+          { title: '✂️ 防 MCP 工具臃肿口令（CLI-First + Tool Bloat + Lazy Tool Loading）', text: '这件事请遵循 CLI-First 原则并严防 Tool Bloat（工具臃肿）：不要让我额外装一堆重型 MCP！能直接用本机现成 CLI 或本地 Python 脚本解决的直接跑脚本（0 案板占用）；确实必须连外部软件时，只按需调用已启用的 Lazy Tool Loading MCP。' }
+        ]
       }
     };
 
@@ -1058,7 +1081,8 @@
           { tab: 'l6new', label: '零代码老板治懒' },
           { tab: 'l16', label: '🎯 Skill精准封面' },
           { tab: 'l19', label: '💰 模型分级与算力路由' },
-          { tab: 'l21', label: '🔌 MCP万能插头' }
+          { tab: 'l21', label: '🔌 MCP万能插头' },
+          { tab: 'l22', label: '✂️ 治MCP臃肿(CLI优先)' }
         ]
       },
       s3: {
@@ -1320,7 +1344,10 @@
       { en: 'Permission to Abstain', cn: '允许诚实说“不知道”', desc: '阶段3｜口令明确写“查不到直接写未查到，严禁脑补”，把AI瞎编率直接砍掉80%。' },
       { en: 'MCP Server / Client', cn: '外设插座与万能插头', desc: '阶段2｜软件暴露标准插座(Server)、AI自带插头(Client)，一插即通所有软件告别手动复制粘贴。' },
       { en: 'Tool Discovery', cn: '工具自动发现（自动认按钮）', desc: '阶段2｜连上MCP后AI自动看懂外部软件有哪些按钮能按，不用人手把手教接口。' },
-      { en: 'Least Privilege', cn: '最小权限原则（只读+高危硬停）', desc: '阶段2｜默认只给AI查看和读取权限，删文件/对外发送/付款等高危动作必须配HITL人工拍板。' }
+      { en: 'Least Privilege', cn: '最小权限原则（只读+高危硬停）', desc: '阶段2｜默认只给AI查看和读取权限，删文件/对外发送/付款等高危动作必须配HITL人工拍板。' },
+      { en: 'Tool Bloat', cn: '工具臃肿（MCP塞爆案板）', desc: '阶段2｜常驻MCP装太多，几百个工具说明书一开场就把AI脑容量吃掉一半，导致变慢和挑错按钮。' },
+      { en: 'Lazy Tool Loading', cn: '工具懒加载（用时才翻说明）', desc: '阶段2｜平时只给AI挂极短工具名，真要调用时才加载详细说明，大幅省下上下文脑容量。' },
+      { en: 'CLI-First', cn: '脚本/命令行优先（0占用）', desc: '阶段2｜凡是本机命令行或Python脚本能干完的活，绝不盲目堆重型MCP，0案板占用且更快。' }
     ];
     const fc = document.getElementById('flashcards');
     terms.forEach(t => {
@@ -1347,7 +1374,8 @@
       { title: '14. 下线旧工具/旧 AI 防烂尾（Graceful Drain + Tombstone Archival）', text: '准备停用【旧成员/旧模块】，禁止直接硬删！请严格按生命周期规范执行：① Graceful Drain（优雅排空）交接在手未完任务；② Zero-Zombie Lease Cleanup 立即释放全部文件锁与 worktree；③ Tombstone Archival（墓碑冷库封存）标为 archived，确保不再被误唤醒且历史证据 100% 可查。' },
       { title: '💰 15. 省 80% 算力防乱烧额度（Model Routing + Plan-Execute Split）', text: '这个任务请按 Model Routing（算力路由）和 Plan-Execute Split（顶配画图+主力施工）来省算力：先只花 1 轮给我出清晰蓝图与验收标准，机械检查全部交给 0 档 Deterministic Script，重复搬砖拆给轻量分身执行，绝不拿顶配大脑硬算杂活！' },
       { title: '⚓ 16. 防 AI 一本正经瞎编（Grounding + Citation-First + Permission to Abstain）', text: '回答这个问题必须严防 Hallucination（AI 幻觉）：① 严格执行 Grounding（事实锚定），先读取真实文件或实时检索一手来源，严禁凭记忆背诵；② 采用 Citation-First，每条关键结论必须附原始文件路径/行号或真实网址出处；③ 明确给予 Permission to Abstain：查不到的地方直接写“未查到”，绝不脑补瞎编！' },
-      { title: '🔌 17. 让 AI 用 MCP 自动干活不越权（Tool Discovery + Least Privilege + HITL）', text: '这件事不要让我手动复制粘贴！请先做 Tool Discovery 检查当前已连接的 MCP Server（如浏览器/桌面/飞书），直接通过 MCP 帮我读取并整理；同时严格遵守 Least Privilege（最小权限）：只读查询自动完成，涉及删除、覆盖或对外发送前必须触发 HITL 等我拍板！' }
+      { title: '🔌 17. 让 AI 用 MCP 自动干活不越权（Tool Discovery + Least Privilege + HITL）', text: '这件事不要让我手动复制粘贴！请先做 Tool Discovery 检查当前已连接的 MCP Server（如浏览器/桌面/飞书），直接通过 MCP 帮我读取并整理；同时严格遵守 Least Privilege（最小权限）：只读查询自动完成，涉及删除、覆盖或对外发送前必须触发 HITL 等我拍板！' },
+      { title: '✂️ 18. 防 MCP 装太多变笨（CLI-First + 防 Tool Bloat + Lazy Loading）', text: '这件事请遵循 CLI-First 原则并严防 Tool Bloat（工具臃肿）：不要让我额外装一堆重型 MCP！能直接用本机现成 CLI 或本地 Python 脚本解决的直接跑脚本（0 案板占用）；确实必须连外部软件时，只按需调用已启用的 Lazy Tool Loading MCP。' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -2185,6 +2213,50 @@
     l21Good.onclick = () => { l21Mode = 'good'; l21t = 0; l21Good.className = 'btn primary'; l21Bad.className = 'btn'; };
     document.getElementById('l21-replay').onclick = () => { l21t = 0; };
 
+    // ================= LESSON 22: ANTI TOOL BLOAT & CLI-FIRST =================
+    let l22Mode = 'bad', l22t = 0;
+    const c22 = document.getElementById('c22'), l22Meter = document.getElementById('l22-meter'), l22Bad = document.getElementById('l22-bad'), l22Good = document.getElementById('l22-good');
+    function drawL22() {
+      const f = fitCanvas(c22); if (!f) return;
+      const { ctx, W, H } = f;
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+      if (l22Mode === 'bad') {
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Tool Bloat（工具臃肿）：还没开始聊天，200+ 工具说明书先把案板吃掉一半！', W / 2, 24);
+        const bx = 22, bw = 516, by = 46, bh = 220;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.2; rr(ctx, bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('新对话刚点开（AI 案板 Context Window）', W / 2, by + 26);
+        ['日历MCP(22按钮)', '邮件MCP(35按钮)', '设计MCP(40按钮)', '表格MCP(28按钮)', '数据库MCP(30按钮)', '天气MCP(12按钮)', '笔记MCP(26按钮)', '工单MCP(34按钮)'].forEach((m, i) => {
+          const p = ease((l22t - i * 0.08) / 0.25); if (p <= 0.01) return;
+          const col = i % 2, row = Math.floor(i / 2), cx = bx + 16 + col * 246, cy = by + 40 + row * 35;
+          ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = row >= 2 ? '#ef4444' : '#f59e0b'; rr(ctx, cx, cy, 236, 27, 6); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('🔌 ' + m, cx + 118, cy + 18); ctx.restore();
+        });
+        if (l22t > 0.68) { ctx.fillStyle = '#fef2f2'; ctx.strokeStyle = '#ef4444'; rr(ctx, bx + 20, by + 180, bw - 40, 30, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('😵 227 个按钮说明书糊满脸 → AI 选错工具、变慢、额度白烧！', W / 2, by + 199); }
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('MCP 比 Skill 更吃案板！绝不能见一个装一个全常驻！', W / 2, H - 14);
+        l22Meter.textContent = '起步占用：48%（还没干活先累垮）'; l22Meter.style.color = '#ef4444';
+      } else {
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('2026 防臃肿 3 招：能用脚本不装 MCP + 只留刚需 + 开启懒加载！', W / 2, 24);
+        [{ x: 14, w: 166, t: '① CLI-First 优先', s: '没装 MCP 照样能干', c: '#10b981', st: 0.0 }, { x: 197, w: 166, t: '② Lazy 懒加载', s: '只留 1–3 个刚需 MCP', c: '#2563eb', st: 0.25 }, { x: 380, w: 166, t: '③ 案板 95% 满血', s: '精准不挑错按钮', c: '#10b981', st: 0.55 }].forEach((col, idx) => {
+          const p = ease((l22t - col.st) / 0.28); ctx.save(); ctx.globalAlpha = Math.max(0.25, p);
+          ctx.fillStyle = '#fff'; ctx.strokeStyle = p > 0.5 ? col.c : '#cbd5e1'; ctx.lineWidth = p > 0.5 ? 2.2 : 1.4; rr(ctx, col.x, 46, col.w, 220, 12); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = col.c; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText(col.t, col.x + col.w / 2, 70);
+          ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText(col.s, col.x + col.w / 2, 88);
+          if (idx === 0) { ['📁 硬盘文件 → Python', '🐙 GitHub → gh CLI', '📊 表格批处理 → 脚本'].forEach((s, si) => { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.2; rr(ctx, col.x + 10, 102 + si * 39, col.w - 20, 30, 6); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText(s, col.x + col.w / 2, 121 + si * 39); }); ctx.fillStyle = '#10b981'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('占案板 0% · 不用装!', col.x + col.w / 2, 244); }
+          else if (idx === 1 && p > 0.1) { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 1.4; rr(ctx, col.x + 10, 104, col.w - 20, 64, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('💤 平时只挂工具名', col.x + col.w / 2, 130); ctx.fillStyle = '#0f172a'; ctx.font = '11.5px sans-serif'; ctx.fillText('用到才翻开说明书', col.x + col.w / 2, 154); ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.4; rr(ctx, col.x + 10, 180, col.w - 20, 56, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 11.5px sans-serif'; ctx.fillText('🔌 偶用 MCP 用完就关', col.x + col.w / 2, 204); ctx.fillStyle = '#64748b'; ctx.font = '11px sans-serif'; ctx.fillText('按项目开关不常驻', col.x + col.w / 2, 225); }
+          else if (idx === 2 && p > 0.1) { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.8; rr(ctx, col.x + 14, 104, col.w - 28, 104, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#2563eb'; rr(ctx, col.x + 16, 106, col.w - 32, 10, 4); ctx.fill(); ctx.fillStyle = '#10b981'; ctx.font = 'bold 21px sans-serif'; ctx.fillText('95% 全空', col.x + col.w / 2, 160); ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif'; ctx.fillText('又快又准省算力', col.x + col.w / 2, 190); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 绝不挑错工具!', col.x + col.w / 2, 240); }
+          ctx.restore();
+        });
+        ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; [[180, 197], [363, 380]].forEach(([x1, x2], ai) => { if (l22t < (ai === 0 ? 0.22 : 0.52)) return; ctx.beginPath(); ctx.moveTo(x1 + 2, 155); ctx.lineTo(x2 - 2, 155); ctx.stroke(); });
+        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('铁律：没 MCP 优先用脚本/CLI；真要装也只留 1–3 个刚需并开懒加载！', W / 2, H - 14);
+        l22Meter.textContent = '起步占用：5%（95% 满血清爽）'; l22Meter.style.color = '#10b981';
+      }
+    }
+    l22Bad.onclick = () => { l22Mode = 'bad'; l22t = 0; l22Bad.className = 'btn danger'; l22Good.className = 'btn'; };
+    l22Good.onclick = () => { l22Mode = 'good'; l22t = 0; l22Good.className = 'btn primary'; l22Bad.className = 'btn'; };
+    document.getElementById('l22-replay').onclick = () => { l22t = 0; };
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -2204,7 +2276,8 @@
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
       if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
-      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21();
+      if (l22t < 1) l22t = Math.min(1, l22t + 0.013);
+      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22();
       requestAnimationFrame(loop);
     }
     loop();
