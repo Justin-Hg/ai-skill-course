@@ -2327,75 +2327,143 @@
     l22Good.onclick = () => { l22Lazy = true; l22Good.className = 'btn primary'; l22Bad.className = 'btn'; spawnL22Burst(280, 175, '#34d399', 18); };
     document.getElementById('l22-replay').onclick = () => { l22Crates.forEach((c, i) => { c.y = -25 - i * 16; }); };
 
-    // ================= LESSON 23 (v2.0 CINEMATIC LIVING PHYSICS): LOST IN THE MIDDLE vs CHUNKING + RAG =================
+    // ================= LESSON 23 (v2.1 LIVE 60FPS PHYSICS): LOST IN THE MIDDLE vs CHUNKING + RAG =================
     let l23Smart = false, l23Tick = 0, l23LiftY = 0, l23MagX = 280;
     const c23 = document.getElementById('c23'), l23Meter = document.getElementById('l23-meter'), l23Bad = document.getElementById('l23-bad'), l23Good = document.getElementById('l23-good'), l23Slider = document.getElementById('l23-slider'), l23Page = document.getElementById('l23-page');
-    const l23Sparks = [];
-    function spawnL23(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 0.7 + Math.random() * 2.2; l23Sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col, sz: 1.6 + Math.random() * 2 }); } }
+    const l23Sparks = [], l23Probes = [];
+    const l23Dust = Array.from({ length: 16 }, (_, i) => ({ ang: (i / 16) * Math.PI * 2, rad: 16 + (i % 5) * 13, spd: 0.035 + (i % 3) * 0.014 }));
+    const l23Packets = Array.from({ length: 5 }, (_, i) => ({ t: i * 0.2 }));
+    function spawnL23(x, y, col, n) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, s = 0.8 + Math.random() * 2.3; l23Sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col, sz: 1.6 + Math.random() * 2.1 }); } }
     function drawL23() {
       const f = fitCanvas(c23); if (!f) return;
       const { ctx, W, H } = f;
       l23Tick++;
       const page = Number(l23Slider ? l23Slider.value : 52);
       if (l23Page) l23Page.textContent = page + '页';
-      const missed = !l23Smart && page >= 26 && page <= 74;
+      const inMiddle = page >= 26 && page <= 74;
+      const missed = !l23Smart && inMiddle;
+
       const bg = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 340);
-      bg.addColorStop(0, missed ? '#291224' : (l23Smart ? '#0a2936' : '#142038')); bg.addColorStop(1, '#070b15');
+      bg.addColorStop(0, missed ? '#2a1024' : (l23Smart ? '#082c36' : '#13223c')); bg.addColorStop(1, '#060a14');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      const gridOff = (l23Tick * 0.35) % 28;
       ctx.strokeStyle = 'rgba(148,163,184,0.06)'; ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let x = -28 + gridOff; x < W + 28; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-      ctx.fillStyle = missed ? '#fda4af' : '#6ee7b7'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(missed ? '⚠ 中间失忆（Lost in the Middle）：关键细节掉进中间黑洞，探照灯直接漏看！' : (l23Smart ? '🧭 切片 + RAG 精准磁吸：不管藏在第几页，只吸出关键 1 页送上聚光灯！' : '当前细节刚好在开头/结尾（照得到）——把滑块拖到 50 页试试！'), W / 2, 24);
+
+      ctx.fillStyle = missed ? '#fda4af' : '#6ee7b7'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(missed ? '⚠ 中间失忆：AI 扫光探针一进中间就被黑洞吞掉，直接漏看！' : (l23Smart ? '🧭 切片 + RAG 磁吸：无人机直奔目标页吸起单段送进 AI 大脑！' : '😎 关键细节刚好在开头/结尾——探照灯和扫描光束直接锁定！'), W / 2, 22);
+
       const startX = 42, endX = 518, baseY = 236, gemX = startX + ((page - 1) / 99) * (endX - startX);
+      const brainX = 280, brainY = 78 + Math.sin(l23Tick * 0.08) * 2.5;
+
       if (!l23Smart) {
-        const gL = ctx.createLinearGradient(95, 64, 95, 250); gL.addColorStop(0, 'rgba(56,189,248,0.30)'); gL.addColorStop(1, 'rgba(56,189,248,0.02)');
-        ctx.fillStyle = gL; ctx.beginPath(); ctx.moveTo(95, 64); ctx.lineTo(28, 252); ctx.lineTo(175, 252); ctx.closePath(); ctx.fill();
-        const gR = ctx.createLinearGradient(465, 64, 465, 250); gR.addColorStop(0, 'rgba(56,189,248,0.30)'); gR.addColorStop(1, 'rgba(56,189,248,0.02)');
-        ctx.fillStyle = gR; ctx.beginPath(); ctx.moveTo(465, 64); ctx.lineTo(385, 252); ctx.lineTo(532, 252); ctx.closePath(); ctx.fill();
-        const fog = ctx.createRadialGradient(280, 218, 10, 280, 218, 115); fog.addColorStop(0, 'rgba(244,63,94,0.30)'); fog.addColorStop(1, 'rgba(15,23,42,0)');
-        ctx.fillStyle = fog; ctx.fillRect(160, 150, 240, 110);
-        ctx.fillStyle = 'rgba(253,164,175,0.88)'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('🌫️ 中间注意力黑洞（第 26–74 页易漏看）', 280, 184);
-        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText('🔦 开头记得清', 95, 60); ctx.fillText('🔦 结尾记得清', 465, 60);
+        const sweepL = Math.sin(l23Tick * 0.045) * 30, sweepR = Math.cos(l23Tick * 0.045) * 30;
+        const gL = ctx.createLinearGradient(96, 52, 96 + sweepL, 242); gL.addColorStop(0, 'rgba(56,189,248,0.34)'); gL.addColorStop(1, 'rgba(56,189,248,0.02)');
+        ctx.fillStyle = gL; ctx.beginPath(); ctx.moveTo(96, 52); ctx.lineTo(28 + sweepL * 0.5, 244); ctx.lineTo(168 + sweepL * 0.7, 244); ctx.closePath(); ctx.fill();
+        const gR = ctx.createLinearGradient(464, 52, 464 + sweepR, 242); gR.addColorStop(0, 'rgba(56,189,248,0.34)'); gR.addColorStop(1, 'rgba(56,189,248,0.02)');
+        ctx.fillStyle = gR; ctx.beginPath(); ctx.moveTo(464, 52); ctx.lineTo(392 + sweepR * 0.7, 244); ctx.lineTo(532 + sweepR * 0.5, 244); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText('🔦 开头探照区', 96, 48); ctx.fillText('🔦 结尾探照区', 464, 48);
+
+        const vx = 280, vy = 186;
+        const fog = ctx.createRadialGradient(vx, vy, 8, vx, vy, 90); fog.addColorStop(0, 'rgba(244,63,94,0.36)'); fog.addColorStop(0.55, 'rgba(136,19,55,0.16)'); fog.addColorStop(1, 'rgba(15,23,42,0)');
+        ctx.fillStyle = fog; ctx.beginPath(); ctx.arc(vx, vy, 90, 0, Math.PI * 2); ctx.fill();
+        for (let k = 0; k < 3; k++) {
+          ctx.save(); ctx.translate(vx, vy); ctx.scale(1.6, 0.7); ctx.rotate(l23Tick * (0.035 + k * 0.014) * (k % 2 === 0 ? 1 : -1));
+          ctx.strokeStyle = k === 0 ? 'rgba(251,113,133,0.45)' : 'rgba(244,63,94,0.28)'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, 20 + k * 14, 0, Math.PI * 1.35); ctx.stroke(); ctx.restore();
+        }
+        l23Dust.forEach(d => {
+          d.ang += d.spd; d.rad -= 0.24; if (d.rad < 8) d.rad = 58 + Math.random() * 16;
+          ctx.fillStyle = 'rgba(253,164,175,0.55)'; ctx.beginPath(); ctx.arc(vx + Math.cos(d.ang) * d.rad * 1.5, vy + Math.sin(d.ang) * d.rad * 0.65, 1.8, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = 'rgba(253,164,175,0.92)'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText('🌀 中间注意力黑洞（第 26–74 页信号被吞）', vx, 152);
+
+        if (l23Tick % 20 === 0) {
+          const cycle = (Math.floor(l23Tick / 20)) % 3;
+          let tx = cycle === 0 ? (page < 26 ? gemX : 58 + Math.random() * 82) : (cycle === 2 ? (page > 74 ? gemX : 420 + Math.random() * 82) : (inMiddle ? gemX : 230 + Math.random() * 100));
+          l23Probes.push({ x: brainX, y: brainY + 18, tx, ty: baseY - 22, isMid: cycle === 1, returning: false, life: 1, hitGem: (!inMiddle && ((cycle === 0 && page < 26) || (cycle === 2 && page > 74))) });
+        }
       }
+
       for (let i = 0; i < 25; i++) {
-        const px = startX + (i / 24) * (endX - startX), bp = Math.round(1 + (i / 24) * 99), isMid = bp >= 26 && bp <= 74, ng = Math.abs(px - gemX) < 12, h = ng ? 38 : (isMid && !l23Smart ? 22 : 30);
-        ctx.fillStyle = ng ? (missed ? 'rgba(244,63,94,0.55)' : 'rgba(52,211,153,0.55)') : (isMid && !l23Smart ? 'rgba(71,85,105,0.4)' : 'rgba(56,189,248,0.28)');
-        ctx.strokeStyle = ng ? (missed ? '#f43f5e' : '#34d399') : 'rgba(148,163,184,0.28)'; ctx.lineWidth = 1.2; rr(ctx, px - 6, baseY - h, 12, h, 3); ctx.fill(); ctx.stroke();
+        const px = startX + (i / 24) * (endX - startX), bp = Math.round(1 + (i / 24) * 99), isMid = bp >= 26 && bp <= 74, ng = Math.abs(px - gemX) < 12;
+        const wave = Math.sin(l23Tick * 0.08 + i * 0.45) * (l23Smart ? 1.8 : 2.5);
+        const h = (ng ? 38 : (isMid && !l23Smart ? 18 : 28)) + wave;
+        ctx.fillStyle = ng ? (missed ? 'rgba(244,63,94,0.58)' : 'rgba(52,211,153,0.62)') : (l23Smart ? 'rgba(16,185,129,0.22)' : (isMid ? 'rgba(71,85,105,0.36)' : 'rgba(56,189,248,0.30)'));
+        ctx.strokeStyle = ng ? (missed ? '#f43f5e' : '#34d399') : (l23Smart ? 'rgba(52,211,153,0.45)' : 'rgba(148,163,184,0.26)'); ctx.lineWidth = ng ? 1.8 : 1.1; rr(ctx, px - 6, baseY - h, 12, h, 3); ctx.fill(); ctx.stroke();
       }
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 10.5px monospace'; ctx.fillText('第1页(开头)', 56, 254); ctx.fillText('第50页(正中间)', 280, 254); ctx.fillText('第100页(结尾)', 502, 254);
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 10px monospace'; ctx.fillText('第1页(开头)', 56, 254); ctx.fillText('第50页(正中间)', 280, 254); ctx.fillText('第100页(结尾)', 502, 254);
+
+      for (let i = l23Probes.length - 1; i >= 0; i--) {
+        const p = l23Probes[i];
+        if (!p.returning) {
+          if (p.isMid) {
+            p.x += (280 - p.x) * 0.08 + Math.sin(l23Tick * 0.25 + i) * 3.5; p.y += (186 - p.y) * 0.08 + 1.2; p.life -= 0.032;
+            if (p.life <= 0.12) { spawnL23(p.x, p.y, '#f43f5e', 6); l23Probes.splice(i, 1); continue; }
+          } else {
+            p.x += (p.tx - p.x) * 0.12; p.y += (p.ty - p.y) * 0.12;
+            if (Math.hypot(p.tx - p.x, p.ty - p.y) < 10) { p.returning = true; spawnL23(p.tx, p.ty, p.hitGem ? '#fbbf24' : '#38bdf8', p.hitGem ? 10 : 5); }
+          }
+        } else {
+          p.x += (brainX - p.x) * 0.13; p.y += (brainY - p.y) * 0.13;
+          if (Math.hypot(brainX - p.x, brainY - p.y) < 16) { spawnL23(brainX, brainY, p.hitGem ? '#fbbf24' : '#34d399', 5); l23Probes.splice(i, 1); continue; }
+        }
+        ctx.save(); ctx.globalAlpha = Math.max(0.1, p.life);
+        const pc = p.isMid ? '#f43f5e' : (p.hitGem ? '#fbbf24' : (p.returning ? '#34d399' : '#38bdf8'));
+        ctx.shadowColor = pc; ctx.shadowBlur = 10; ctx.fillStyle = pc; ctx.beginPath(); ctx.arc(p.x, p.y, p.isMid ? 4.5 * p.life + 1 : 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      }
+
       l23LiftY += ((l23Smart ? 88 : 0) - l23LiftY) * 0.14; l23MagX += (gemX - l23MagX) * 0.18;
       if (l23Smart) {
-        const dy = 78 + Math.sin(l23Tick * 0.09) * 2.5, beam = ctx.createLinearGradient(l23MagX, dy + 16, l23MagX, baseY - 24);
-        beam.addColorStop(0, 'rgba(52,211,153,0.42)'); beam.addColorStop(1, 'rgba(52,211,153,0.04)');
-        ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(l23MagX - 10, dy + 16); ctx.lineTo(l23MagX + 10, dy + 16); ctx.lineTo(l23MagX + 28, baseY - 12); ctx.lineTo(l23MagX - 28, baseY - 12); ctx.closePath(); ctx.fill();
+        const dy = 76 + Math.sin(l23Tick * 0.1) * 2.5, beam = ctx.createLinearGradient(l23MagX, dy + 14, l23MagX, baseY - 12);
+        beam.addColorStop(0, 'rgba(52,211,153,0.45)'); beam.addColorStop(1, 'rgba(52,211,153,0.03)');
+        ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(l23MagX - 10, dy + 14); ctx.lineTo(l23MagX + 10, dy + 14); ctx.lineTo(l23MagX + 28, baseY - 8); ctx.lineTo(l23MagX - 28, baseY - 8); ctx.closePath(); ctx.fill();
+        for (let rIdx = 0; rIdx < 3; rIdx++) {
+          const prog = ((l23Tick * 0.025 + rIdx / 3) % 1), ry = (baseY - 16) - prog * (baseY - 16 - (dy + 18)), rw = 21 * (1 - prog * 0.55);
+          ctx.strokeStyle = `rgba(110,231,183,${0.75 * (1 - prog * 0.7)})`; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.ellipse(l23MagX, ry, rw, 4, 0, 0, Math.PI * 2); ctx.stroke();
+        }
         ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.shadowColor = '#10b981'; ctx.shadowBlur = 12;
-        rr(ctx, l23MagX - 58, dy - 16, 116, 30, 999); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('🧲 RAG 磁吸检索', l23MagX, dy + 3);
+        rr(ctx, l23MagX - 54, dy - 14, 108, 26, 999); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText('🧲 RAG 磁吸检索', l23MagX, dy + 3);
       }
-      const gy = baseY - 22 - l23LiftY + Math.sin(l23Tick * 0.1) * 2.5, gc = missed ? '#f43f5e' : '#fbbf24';
-      ctx.save(); ctx.shadowColor = gc; ctx.shadowBlur = missed ? 6 : 16; ctx.fillStyle = missed ? 'rgba(244,63,94,0.35)' : '#fbbf24'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(gemX, gy - 12); ctx.lineTo(gemX + 12, gy); ctx.lineTo(gemX, gy + 12); ctx.lineTo(gemX - 12, gy); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText(`💎 关键条款(第${page}页)`, gemX, gy - 17); ctx.restore();
+
+      const gy = baseY - 22 - l23LiftY + Math.sin(l23Tick * 0.12) * 2.5, gc = missed ? '#f43f5e' : '#fbbf24', pulse = 1 + Math.sin(l23Tick * 0.15) * 0.1;
+      ctx.save(); ctx.translate(gemX, gy); ctx.scale(pulse, pulse); ctx.shadowColor = gc; ctx.shadowBlur = missed ? 8 : 18; ctx.fillStyle = missed ? 'rgba(244,63,94,0.40)' : '#fbbf24'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(11, 0); ctx.lineTo(0, 11); ctx.lineTo(-11, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0; ctx.restore();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 10.5px sans-serif'; ctx.fillText(`💎 第${page}页`, gemX, gy - 16);
+
       if (!l23Smart) {
-        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = missed ? '#f43f5e' : '#34d399'; ctx.lineWidth = 2.2; rr(ctx, 202, 76, 156, 42, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = missed ? '#fda4af' : '#6ee7b7'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText(missed ? '😵 AI：翻晕了，漏看！' : '😎 AI：在边上，找到了！', 280, 102);
+        const bc = missed ? '#f43f5e' : '#34d399';
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = bc; ctx.lineWidth = 2.2; ctx.shadowColor = bc; ctx.shadowBlur = 12; rr(ctx, brainX - 78, brainY - 19, 156, 38, 19); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = bc; ctx.beginPath(); ctx.arc(brainX + Math.cos(l23Tick * 0.1) * 74, brainY + Math.sin(l23Tick * 0.1) * 16, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = missed ? '#fda4af' : '#6ee7b7'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(missed ? '😵 AI：中间全漏看了！' : '😎 AI：在边上，扫到了！', brainX, brainY + 4);
       } else {
-        const chipX = l23MagX > 280 ? 110 : 450;
-        ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2.2; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -l23Tick * 1.4;
-        ctx.beginPath(); ctx.moveTo(gemX, gy); ctx.lineTo(chipX, 130); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; rr(ctx, chipX - 82, 108, 164, 44, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('⚡ 100% 精准命中！', chipX, 127);
-        ctx.fillStyle = '#94a3b8'; ctx.font = '10.5px sans-serif'; ctx.fillText('只读这一段 · 案板仅占 4%', chipX, 144);
+        const chipX = l23MagX > 280 ? 110 : 450, chipY = 126;
+        ctx.strokeStyle = 'rgba(52,211,153,0.45)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.lineDashOffset = -l23Tick * 1.8;
+        ctx.beginPath(); ctx.moveTo(gemX, gy); ctx.quadraticCurveTo((gemX + chipX) / 2, 86, chipX, chipY); ctx.stroke(); ctx.setLineDash([]);
+        l23Packets.forEach(pk => {
+          pk.t = (pk.t + 0.018) % 1; const u = 1 - pk.t, mx = (gemX + chipX) / 2, my = 86;
+          const px = u * u * gemX + 2 * u * pk.t * mx + pk.t * pk.t * chipX, py = u * u * gy + 2 * u * pk.t * my + pk.t * pk.t * chipY;
+          ctx.save(); ctx.shadowColor = '#34d399'; ctx.shadowBlur = 10; ctx.fillStyle = '#6ee7b7'; ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px, py, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          if (pk.t > 0.97) spawnL23(chipX, chipY, '#34d399', 4);
+        });
+        ctx.fillStyle = '#0f172a'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2; ctx.shadowColor = '#10b981'; ctx.shadowBlur = 12; rr(ctx, chipX - 78, chipY - 22, 156, 44, 12); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = '#6ee7b7'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('⚡ 100% 精准命中！', chipX, chipY - 3);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif'; ctx.fillText('只读这一段 · 案板仅占 4%', chipX, chipY + 13);
       }
-      for (let i = l23Sparks.length - 1; i >= 0; i--) { const s = l23Sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.035; if (s.life <= 0) { l23Sparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-      ctx.fillStyle = missed ? '#fda4af' : '#6ee7b7'; ctx.font = 'bold 11.5px sans-serif';
-      ctx.fillText(missed ? '💥 整本 100 页硬塞，中间天然最易漏看！拖滑块到开头/结尾立刻见分晓！' : '⚡ 超长文档先切片建索引（Chunking），再精准捞出相关段（RAG）送上案板！', W / 2, H - 14);
-      l23Meter.textContent = missed ? `第${page}页 · 掉进黑洞漏看` : (l23Smart ? `第${page}页 · 磁吸精准命中` : `第${page}页 · 边角探照命中`); l23Meter.style.color = missed ? '#ef4444' : '#10b981';
+
+      for (let i = l23Sparks.length - 1; i >= 0; i--) { const s = l23Sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.036; if (s.life <= 0) { l23Sparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+      ctx.fillStyle = missed ? '#fda4af' : '#6ee7b7'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(missed ? '💥 看黑洞把中间探针全吞掉了！拖滑块到开头/结尾，或切 RAG 磁吸！' : '⚡ 超长文档先切片建索引（Chunking），再精准捞出相关段（RAG）送上案板！', W / 2, H - 12);
+      l23Meter.textContent = missed ? `第${page}页 · 黑洞漏看` : (l23Smart ? `第${page}页 · 磁吸命中` : `第${page}页 · 边角命中`); l23Meter.style.color = missed ? '#ef4444' : '#10b981';
     }
-    l23Bad.onclick = () => { l23Smart = false; l23Bad.className = 'btn danger'; l23Good.className = 'btn'; spawnL23(280, 165, '#fb7185', 16); };
-    l23Good.onclick = () => { l23Smart = true; l23Good.className = 'btn primary'; l23Bad.className = 'btn'; spawnL23(280, 165, '#34d399', 16); };
-    document.getElementById('l23-replay').onclick = () => { l23LiftY = 0; };
+    l23Bad.onclick = () => { l23Smart = false; l23Bad.className = 'btn danger'; l23Good.className = 'btn'; l23Probes.length = 0; spawnL23(280, 165, '#fb7185', 18); };
+    l23Good.onclick = () => { l23Smart = true; l23Good.className = 'btn primary'; l23Bad.className = 'btn'; l23Probes.length = 0; spawnL23(280, 165, '#34d399', 18); };
+    document.getElementById('l23-replay').onclick = () => { l23LiftY = 0; l23Probes.length = 0; };
 
     function loop() {
       l1Tick++;
