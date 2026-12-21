@@ -82,6 +82,15 @@
     .lc-copy-btn { padding: 5px 11px; border-radius: 8px; border: 1px solid var(--primary); background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0; }
     .lc-copy-btn:active { transform: scale(0.97); }
     .lc-txt { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; font-size: 12.5px; color: var(--fg); line-height: 1.6; overflow-wrap: anywhere; }
+  
+    /* Clean single-page embed mode (?embed=1): keep original rich animation, hide duplicate chrome */
+    html.embed-mode, html.embed-mode body { background: transparent !important; background-image: none !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important; }
+    html.embed-mode .wrap { max-width: none !important; gap: 0 !important; padding: 0 !important; }
+    html.embed-mode .wrap > .card:first-child { display: none !important; }
+    html.embed-mode .wrap > .card:nth-child(2) { border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; background: transparent !important; }
+    html.embed-mode .wrap > .card:nth-child(2) > .topbar { display: none !important; }
+    html.embed-mode #termStrip, html.embed-mode #lesson-companion { display: none !important; }
+    html.embed-mode .embed-mode-bar { display: flex; gap: 6px; margin-bottom: 10px; justify-content: center; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -391,6 +400,48 @@
           }
         });
       });
+    })();
+  </script>
+
+  <script id="embed-mode-script">
+    (function () {
+      var isEmbed = (location.search.indexOf('embed=1') !== -1) || (location.hash.indexOf('embed') !== -1) || (window.self !== window.top); if (!isEmbed) return;
+      document.documentElement.classList.add('embed-mode');
+
+      // Preserve mode toggle buttons that lived inside hidden header/topbar
+      var gv = document.getElementById('gameView');
+      if (gv) {
+        var btnOld = document.getElementById('btnOld');
+        var btnNew = document.getElementById('btnNew');
+        if (btnOld && btnNew && btnOld.parentElement) {
+          var bar = btnOld.parentElement;
+          if (!gv.contains(bar)) {
+            var holder = document.createElement('div');
+            holder.className = 'embed-mode-bar';
+            holder.appendChild(bar);
+            gv.insertBefore(holder, gv.firstChild);
+          }
+        }
+      }
+
+      // For Lesson 11 (qa-gate-game), auto-start scanner immediately so there is no blocking start menu
+      var btnStart = document.getElementById('btnStart');
+      if (btnStart) { setTimeout(function () { btnStart.click(); }, 60); }
+
+      // Report exact height to parent index.html so iframe has ZERO inner scrollbar
+      function postHeight() {
+        var h = Math.ceil(document.body.scrollHeight);
+        if (h > 80 && window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'course-embed-height', src: location.pathname.split('/').pop(), height: h }, '*');
+        }
+      }
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(postHeight).observe(document.body);
+      }
+      window.addEventListener('load', postHeight);
+      window.addEventListener('resize', postHeight);
+      setTimeout(postHeight, 120);
+      setTimeout(postHeight, 450);
     })();
   </script>
 </body>

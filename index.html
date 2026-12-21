@@ -144,6 +144,23 @@
     }
     .fs-btn:active { transform: scale(0.96); }
 
+    /* Seamless auto-height original animation frame for Lessons 11-15 */
+    .embed-box {
+      position: relative;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: transparent;
+    }
+    .embed-frame {
+      display: block;
+      width: 100%;
+      height: 410px;
+      border: 0;
+      background: transparent;
+    }
+
     /* Video-Player Fullscreen Theater Overlay (auto-rotates 90deg on portrait phones!) */
     .fs-overlay {
       position: fixed;
@@ -642,85 +659,50 @@
     <div id="panel-l11" class="card panel">
       <h2>第 11 课：防越权与假命令（X 光真安检）</h2>
       <div class="sub">绝不能只信 AI 嘴上说“我是老板”或看文件名！必须验真凭证、防偷改考规、锁死绝对路径白名单。</div>
-      <div class="ctrl-bar">
-        <div class="btn-group">
-          <button id="l11-bad" class="btn">😵 漏洞防线（嘴说就放行）</button>
-          <button id="l11-good" class="btn primary">🛡️ X 光安检（真凭证+白名单）</button>
-        </div>
-        <span id="l11-meter" class="meter"></span>
-      </div>
-      <div class="stage-box"><canvas id="c11"></canvas></div>
+      <div class="embed-box"><iframe id="ef-l11" class="embed-frame" data-src="./qa-gate-game.html?embed=1" title="第11课 X光安检动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>OWASP API5 (BFLA)</strong>（越权） · <strong>Policy Downgrade</strong>（改考规） · <strong>CWE-78</strong>（路径白名单）</span>
-        <span><a href="./qa-gate-game.html" style="color:#64748b;text-decoration:none;font-size:12px;margin-right:10px;">🎮 互动游戏版</a><button id="l11-replay" class="link-btn">↻ 重播</button></span>
+        <button id="l11-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
     <div id="panel-l12" class="card panel">
       <h2>第 12 课：真微内核 vs 改名换壳（物理拔卡通电）</h2>
       <div class="sub">真解耦不是把旧名字改一改，而是把上层插件全部物理拔掉后，裸主板依然能 0 报错通电！</div>
-      <div class="ctrl-bar">
-        <div class="btn-group">
-          <button id="l12-bad" class="btn">🎭 改名换壳（拔插件就炸）</button>
-          <button id="l12-good" class="btn primary">🔌 真微内核（拔光照常通电）</button>
-        </div>
-        <span id="l12-meter" class="meter"></span>
-      </div>
-      <div class="stage-box"><canvas id="c12"></canvas></div>
+      <div class="embed-box"><iframe id="ef-l12" class="embed-frame" data-src="./microkernel-game.html?embed=1" title="第12课 主板微内核动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>Microkernel</strong>（裸主板+插槽） · <strong>Rename Laundering</strong>（假解耦） · <strong>Physical Strip Test</strong>（拔卡冷测）</span>
-        <span><a href="./microkernel-game.html" style="color:#64748b;text-decoration:none;font-size:12px;margin-right:10px;">🎮 互动游戏版</a><button id="l12-replay" class="link-btn">↻ 重播</button></span>
+        <button id="l12-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
     <div id="panel-l13" class="card panel">
       <h2>第 13 课：多 AI 通信防失联（主动敲门 + 原会话续聊）</h2>
       <div class="sub">睡着的 AI 不会自己去翻信箱！必须用主动敲门唤醒 + 事务出件箱防丢信 + 按原会话续聊不失忆。</div>
-      <div class="ctrl-bar">
-        <div class="btn-group">
-          <button id="l13-bad" class="btn">😴 被动信箱（石沉大海/失忆）</button>
-          <button id="l13-good" class="btn primary">📡 主动敲门 + 原会话续聊</button>
-        </div>
-        <span id="l13-meter" class="meter"></span>
-      </div>
-      <div class="stage-box"><canvas id="c13"></canvas></div>
+      <div class="embed-box"><iframe id="ef-l13" class="embed-frame" data-src="./comm-wakeup-game.html?embed=1" title="第13课 主动敲门唤醒动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>Pull vs Push Wakeup</strong>（主动敲门） · <strong>Stateful Resume</strong>（不断片） · <strong>Transactional Outbox</strong>（不丢信）</span>
-        <span><a href="./comm-wakeup-game.html" style="color:#64748b;text-decoration:none;font-size:12px;margin-right:10px;">🎮 互动游戏版</a><button id="l13-replay" class="link-btn">↻ 重播</button></span>
+        <button id="l13-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
     <div id="panel-l14" class="card panel">
       <h2>第 14 课：多 AI 告别“手动点插队”（防积压高速）</h2>
       <div class="sub">别把所有消息全挤在 1 条正在干重活的单车道！合并零碎通知 + 急件走独立快车道 + 忙时派空闲分身。</div>
-      <div class="ctrl-bar">
-        <div class="btn-group">
-          <button id="l14-bad" class="btn">🚗 单车道堵死（逼人点插队）</button>
-          <button id="l14-good" class="btn primary">🚦 合并防洪 + 急件快车道</button>
-        </div>
-        <span id="l14-meter" class="meter"></span>
-      </div>
-      <div class="stage-box"><canvas id="c14"></canvas></div>
+      <div class="embed-box"><iframe id="ef-l14" class="embed-frame" data-src="./anti-backlog-game.html?embed=1" title="第14课 防积压高速动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>Head-of-Line Blocking</strong>（队头阻塞） · <strong>Message Coalescing</strong>（合并） · <strong>Priority Preemption</strong>（急件超车）</span>
-        <span><a href="./anti-backlog-game.html" style="color:#64748b;text-decoration:none;font-size:12px;margin-right:10px;">🎮 互动游戏版</a><button id="l14-replay" class="link-btn">↻ 重播</button></span>
+        <button id="l14-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
     <div id="panel-l15" class="card panel">
       <h2>第 15 课：加新 AI 与退旧 AI（动态入驻 + 优雅封存）</h2>
       <div class="sub">加新 AI 不改代码即插即用；退旧 AI 绝不硬删！先交接释放文件锁再进墓碑冷库，历史 100% 可查。</div>
-      <div class="ctrl-bar">
-        <div class="btn-group">
-          <button id="l15-bad" class="btn">💥 暴力硬删（丢历史+僵尸锁）</button>
-          <button id="l15-good" class="btn primary">🏢 优雅排空 + 墓碑冷库封存</button>
-        </div>
-        <span id="l15-meter" class="meter"></span>
-      </div>
-      <div class="stage-box"><canvas id="c15"></canvas></div>
+      <div class="embed-box"><iframe id="ef-l15" class="embed-frame" data-src="./agent-lifecycle-game.html?embed=1" title="第15课 动态入驻与封存动画" scrolling="no"></iframe></div>
       <div class="legend">
         <span><strong>Dynamic Registry</strong>（动态入驻） · <strong>Graceful Drain</strong>（优雅排空） · <strong>Tombstone Archival</strong>（冷库不丢史）</span>
-        <span><a href="./agent-lifecycle-game.html" style="color:#64748b;text-decoration:none;font-size:12px;margin-right:10px;">🎮 互动游戏版</a><button id="l15-replay" class="link-btn">↻ 重播</button></span>
+        <button id="l15-replay" class="link-btn">↻ 重播</button>
       </div>
     </div>
 
@@ -942,12 +924,31 @@
       lcBox.style.display = 'block';
     }
 
+    function activateEmbedIfAny(tabId) {
+      const panel = document.getElementById('panel-' + tabId);
+      if (!panel) return;
+      const fr = panel.querySelector('iframe.embed-frame');
+      if (fr && !fr.getAttribute('src')) {
+        fr.setAttribute('src', fr.getAttribute('data-src'));
+      }
+    }
+    window.addEventListener('message', (e) => {
+      if (!e.data || e.data.type !== 'course-embed-height' || !e.data.height) return;
+      document.querySelectorAll('iframe.embed-frame').forEach(fr => {
+        const ds = fr.getAttribute('data-src') || '';
+        if (e.data.src && ds.indexOf(e.data.src) !== -1) {
+          fr.style.height = Math.max(280, Math.min(720, Number(e.data.height) + 4)) + 'px';
+        }
+      });
+    });
+
     const tabBtns = document.querySelectorAll('.tab-btn');
     const panels = document.querySelectorAll('.panel');
     tabBtns.forEach(b => b.addEventListener('click', () => {
       tabBtns.forEach(x => x.classList.remove('active'));
       b.classList.add('active');
       panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.tab));
+      activateEmbedIfAny(b.dataset.tab);
       renderCompanion(b.dataset.tab);
       b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }));
@@ -1675,279 +1676,14 @@
     l10nLean.onclick = () => { l10nMode = 'lean'; l10nt = 0; l10nLean.className = 'btn primary'; l10nBloat.className = 'btn'; };
     document.getElementById('l10n-replay').onclick = () => { l10nt = 0; };
 
-    // ================= LESSON 11: X-RAY SECURITY GATE =================
-    let l11Mode = 'good', l11t = 0;
-    const c11 = document.getElementById('c11'), l11Meter = document.getElementById('l11-meter'), l11Bad = document.getElementById('l11-bad'), l11Good = document.getElementById('l11-good');
-    function drawL11() {
-      const f = fitCanvas(c11); if (!f) return;
-      const { ctx, W, H } = f;
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = l11Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(l11Mode === 'bad' ? '漏洞防线：只信嘴上喊“我是老板”和文件名，3 个黑客全混过关！' : 'X 光真安检：查真凭证 + 禁改考规 + 绝对路径白名单，精准拦截！', W / 2, 24);
-      const lx = 14, lw = 212, gx = 248, gw = 104, rx = 374, rw = 172;
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l11Mode === 'bad' ? '#ef4444' : '#2563eb'; ctx.lineWidth = 2.2; rr(ctx, gx, 46, gw, 224, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = l11Mode === 'bad' ? '#ef4444' : '#2563eb'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(l11Mode === 'bad' ? '糊涂门卫' : '🛡️ X光安检门', gx + gw / 2, 72);
-      ctx.fillStyle = '#64748b'; ctx.font = '11.5px sans-serif';
-      ctx.fillText(l11Mode === 'bad' ? '只听嘴说' : '查 HttpOnly', gx + gw / 2, 94);
-      ctx.fillText(l11Mode === 'bad' ? '不核真凭证' : '+ 路径白名单', gx + gw / 2, 112);
-      const visitors = [
-        { name: '① 嘴喊“我是老板”(越权)', tag: 'BFLA', bad: true },
-        { name: '② 偷把互审改单人(降级)', tag: 'Policy', bad: true },
-        { name: '③ cmd改名假git(伪装)', tag: 'CWE-78', bad: true },
-        { name: '④ 真老板(HttpOnly真卡)', tag: 'PASS', bad: false }
-      ];
-      visitors.forEach((v, i) => {
-        const y = 50 + i * 56, p = ease((l11t - i * 0.16) / 0.35);
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = v.bad ? '#f59e0b' : '#10b981'; ctx.lineWidth = 1.6; rr(ctx, lx, y, lw, 46, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(v.name, lx + lw / 2, y + 28);
-        if (p > 0.05) {
-          const blocked = l11Mode === 'good' && v.bad;
-          const ex = blocked ? gx + 4 : rx;
-          const cx = (lx + lw) + (ex - (lx + lw)) * p;
-          ctx.strokeStyle = blocked ? '#ef4444' : (v.bad ? '#ef4444' : '#10b981'); ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.moveTo(lx + lw, y + 23); ctx.lineTo(cx, y + 23); ctx.stroke();
-          if (p > 0.75) {
-            ctx.fillStyle = blocked ? '#ef4444' : (v.bad ? '#ef4444' : '#10b981');
-            rr(ctx, rx, y, rw, 46, 8); ctx.fill();
-            ctx.fillStyle = '#fff'; ctx.font = 'bold 12.5px sans-serif';
-            ctx.fillText(blocked ? '🚫 403 拦截击飞！' : (v.bad ? '💥 混进去了！(失守)' : '✅ 200 绿灯放行'), rx + rw / 2, y + 28);
-          }
-        }
-      });
-      ctx.fillStyle = l11Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(l11Mode === 'bad' ? '只信嘴上声明 = 3 个黑客全部长驱直入！' : '真凭证 + 禁改考规 + 完整路径白名单 = 3 拦截 1 放行！', W / 2, H - 14);
-      l11Meter.textContent = l11Mode === 'bad' ? '安检结果：失守（放进 3 个冒牌货）' : '安检结果：100% 防守成功'; l11Meter.style.color = l11Mode === 'bad' ? '#ef4444' : '#10b981';
-    }
-    l11Bad.onclick = () => { l11Mode = 'bad'; l11t = 0; l11Bad.className = 'btn danger'; l11Good.className = 'btn'; };
-    l11Good.onclick = () => { l11Mode = 'good'; l11t = 0; l11Good.className = 'btn primary'; l11Bad.className = 'btn'; };
-    document.getElementById('l11-replay').onclick = () => { l11t = 0; };
-
-    // ================= LESSON 12: MICROKERNEL STRIP TEST =================
-    let l12Mode = 'good', l12t = 0;
-    const c12 = document.getElementById('c12'), l12Meter = document.getElementById('l12-meter'), l12Bad = document.getElementById('l12-bad'), l12Good = document.getElementById('l12-good');
-    function drawL12() {
-      const f = fitCanvas(c12); if (!f) return;
-      const { ctx, W, H } = f;
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = l12Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(l12Mode === 'bad' ? '改名换壳假解耦：物理拔掉插件一通电，裸底座立刻报错炸锅！' : '真微内核（Physical Strip Test）：拔空全部插件，裸主板 0 报错通电！', W / 2, 24);
-      const bx = 26, by = 144, bw = 310, bh = 114, rx = 360, rw = 180;
-      const pullP = ease(l12t / 0.45), powP = ease((l12t - 0.5) / 0.35);
-      // Motherboard
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = powP > 0.3 ? (l12Mode === 'bad' ? '#ef4444' : '#10b981') : '#2563eb'; ctx.lineWidth = 2.4;
-      rr(ctx, bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px sans-serif'; ctx.fillText(l12Mode === 'bad' ? '假解耦底座（焊死业务字段）' : '🔌 真微内核裸主板（标准插槽）', bx + bw / 2, by + 32);
-      ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif';
-      ctx.fillText(l12Mode === 'bad' ? '只把 task 改名 item，仍依赖上层插件' : '只管存数据 / 记日志 / 并发锁 + DomainHooks', bx + bw / 2, by + 56);
-      // Two slots
-      ['插槽 A：蜂群插件', '插槽 B：业务插件'].forEach((s, i) => {
-        const sx = bx + 18 + i * 142, sy = by + 72;
-        ctx.strokeStyle = '#cbd5e1'; ctx.setLineDash([4, 3]); rr(ctx, sx, sy, 130, 28, 6); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#94a3b8'; ctx.font = '11.5px sans-serif'; ctx.fillText('空插槽', sx + 65, sy + 18);
-        // Plug flying out upward!
-        const py = sy - pullP * 86;
-        ctx.save(); ctx.globalAlpha = 1 - pullP * 0.35;
-        ctx.fillStyle = i === 0 ? '#3b82f6' : '#8b5cf6'; rr(ctx, sx, py, 130, 30, 7); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('↑ 拔出 ' + s.slice(4), sx + 65, py + 19); ctx.restore();
-      });
-      // Right result panel
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = powP > 0.3 ? (l12Mode === 'bad' ? '#ef4444' : '#10b981') : '#cbd5e1'; ctx.lineWidth = 2.2;
-      rr(ctx, rx, 56, rw, 202, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('⚡ 拔光后通电测试', rx + rw / 2, 82);
-      if (powP > 0.05) {
-        ctx.save(); ctx.globalAlpha = powP;
-        ctx.fillStyle = l12Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.beginPath(); ctx.arc(rx + rw / 2, 134, 24, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 21px sans-serif'; ctx.fillText(l12Mode === 'bad' ? '💥' : '✓', rx + rw / 2, 142);
-        ctx.fillStyle = l12Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif';
-        ctx.fillText(l12Mode === 'bad' ? '通电报错崩溃！' : '0 报错 0 泄露！', rx + rw / 2, 186);
-        ctx.fillStyle = '#0f172a'; ctx.font = '12.5px sans-serif';
-        ctx.fillText(l12Mode === 'bad' ? '找不到写死的上层模块' : '纯底座独立稳稳跑通', rx + rw / 2, 212);
-        ctx.fillText(l12Mode === 'bad' ? '（改名换壳当场露馅）' : '（真热插拔微内核）', rx + rw / 2, 236);
-        ctx.restore();
+    // ================= LESSONS 11-15: ORIGINAL RICH ANIMATIONS (EMBEDDED IN-PLACE) =================
+    ['l11', 'l12', 'l13', 'l14', 'l15'].forEach(id => {
+      const btn = document.getElementById(id + '-replay');
+      const fr = document.getElementById('ef-' + id);
+      if (btn && fr) {
+        btn.onclick = () => { fr.setAttribute('src', fr.getAttribute('data-src') + '&r=' + Date.now()); };
       }
-      ctx.fillStyle = l12Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(l12Mode === 'bad' ? '不看嘴上喊“纯内核”，拔光 plugins/ 通电一测立刻现原形！' : '底层只留标准插槽，拔光插件 0 报错通电才算真微内核！', W / 2, H - 14);
-      l12Meter.textContent = l12Mode === 'bad' ? '冷测结果：通电崩溃（假解耦）' : '冷测结果：0 报错通电（真解耦）'; l12Meter.style.color = l12Mode === 'bad' ? '#ef4444' : '#10b981';
-    }
-    l12Bad.onclick = () => { l12Mode = 'bad'; l12t = 0; l12Bad.className = 'btn danger'; l12Good.className = 'btn'; };
-    l12Good.onclick = () => { l12Mode = 'good'; l12t = 0; l12Good.className = 'btn primary'; l12Bad.className = 'btn'; };
-    document.getElementById('l12-replay').onclick = () => { l12t = 0; };
-
-    // ================= LESSON 13: PUSH WAKEUP + OUTBOX =================
-    let l13Mode = 'good', l13t = 0;
-    const c13 = document.getElementById('c13'), l13Meter = document.getElementById('l13-meter'), l13Bad = document.getElementById('l13-bad'), l13Good = document.getElementById('l13-good');
-    function drawL13() {
-      const f = fitCanvas(c13); if (!f) return;
-      const { ctx, W, H } = f;
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = l13Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(l13Mode === 'bad' ? '被动信箱：睡着的 AI 根本不刷信箱，发信石沉大海或叫醒失忆！' : '主动敲门 + 事务出件箱：原子落盘不丢信，按原会话 ID 叫醒续聊！', W / 2, 24);
-      const colW = 160, c1X = 16, c2X = 200, c3X = 384;
-      // Col 1: Sender
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; rr(ctx, c1X, 48, colW, 206, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#2563eb'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('① 主控发出任务', c1X + colW / 2, 74);
-      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; rr(ctx, c1X + 12, 96, colW - 24, 72, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('“@搭档：请把刚才', c1X + colW / 2, 124); ctx.fillText('那份脚本补测完”', c1X + colW / 2, 148);
-      ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('发出后等对方响应', c1X + colW / 2, 210);
-      // Col 2: Bus / Mailbox
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l13Mode === 'bad' ? '#f59e0b' : '#10b981'; ctx.lineWidth = 2.2; rr(ctx, c2X, 48, colW, 206, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = l13Mode === 'bad' ? '#f59e0b' : '#10b981'; ctx.font = 'bold 13.5px sans-serif';
-      ctx.fillText(l13Mode === 'bad' ? '② 被动死信箱' : '② 主动传呼总机', c2X + colW / 2, 74);
-      if (l13Mode === 'bad') {
-        ['✉️ 未读消息 #1', '✉️ 未读消息 #2', '✉️ 未读消息 #3'].forEach((m, i) => {
-          const p = ease((l13t - i * 0.18) / 0.25); if (p <= 0.01) return;
-          ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#f59e0b'; rr(ctx, c2X + 12, 96 + i * 38, colW - 24, 30, 6); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#92400e'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(m, c2X + colW / 2, 115 + i * 38); ctx.restore();
-        });
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('没人去敲门，死等！', c2X + colW / 2, 232);
-      } else {
-        ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c2X + 10, 94, colW - 20, 56, 8); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('📦 Outbox 事务落盘', c2X + colW / 2, 118);
-        ctx.fillStyle = '#0f172a'; ctx.font = '11.5px sans-serif'; ctx.fillText('离线自动重试绝不丢信', c2X + colW / 2, 138);
-        const kp = ease((l13t - 0.3) / 0.3);
-        if (kp > 0.01) {
-          ctx.save(); ctx.globalAlpha = kp; ctx.fillStyle = '#2563eb'; rr(ctx, c2X + 10, 166, colW - 20, 56, 8); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('🔔 Push 主动敲门！', c2X + colW / 2, 190);
-          ctx.font = '11.5px sans-serif'; ctx.fillText('带原 Session ID 续聊', c2X + colW / 2, 210); ctx.restore();
-        }
-      }
-      // Col 3: Target AI
-      const woke = l13Mode === 'good' && l13t > 0.62;
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = woke ? '#10b981' : (l13Mode === 'bad' && l13t > 0.5 ? '#ef4444' : '#cbd5e1'); ctx.lineWidth = 2.2;
-      rr(ctx, c3X, 48, colW, 206, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('③ 对方 AI 状态', c3X + colW / 2, 74);
-      if (l13Mode === 'bad') {
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 24px sans-serif'; ctx.fillText('😴 Zzz…', c3X + colW / 2, 136);
-        ctx.font = 'bold 13px sans-serif'; ctx.fillText('一直睡着不看信箱', c3X + colW / 2, 178);
-        ctx.fillStyle = '#64748b'; ctx.font = '12px sans-serif'; ctx.fillText('强开临时工又全失忆', c3X + colW / 2, 208);
-      } else if (woke) {
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 22px sans-serif'; ctx.fillText('⚡ 秒醒续聊', c3X + colW / 2, 132);
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('“接着刚才那份脚本', c3X + colW / 2, 170); ctx.fillText('立刻补测完回报！”', c3X + colW / 2, 194);
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('✓ 不失忆 · 不丢信', c3X + colW / 2, 228);
-      } else {
-        ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('待唤醒中…', c3X + colW / 2, 150);
-      }
-      ctx.strokeStyle = l13Mode === 'bad' ? '#f59e0b' : '#10b981'; ctx.lineWidth = 2.4;
-      [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2], i) => { if (l13Mode === 'bad' && i === 1) return; ctx.beginPath(); ctx.moveTo(x1 + 3, 150); ctx.lineTo(x2 - 4, 150); ctx.stroke(); });
-      ctx.fillStyle = l13Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(l13Mode === 'bad' ? '被动信箱靠对方自觉查 = 永远失联！' : '主动敲门 + 原会话续接 + 事务出件箱 = 秒响应不断片！', W / 2, H - 14);
-      l13Meter.textContent = l13Mode === 'bad' ? '状态：3 条未读积压（失联）' : '状态：主动唤醒秒续聊'; l13Meter.style.color = l13Mode === 'bad' ? '#ef4444' : '#10b981';
-    }
-    l13Bad.onclick = () => { l13Mode = 'bad'; l13t = 0; l13Bad.className = 'btn danger'; l13Good.className = 'btn'; };
-    l13Good.onclick = () => { l13Mode = 'good'; l13t = 0; l13Good.className = 'btn primary'; l13Bad.className = 'btn'; };
-    document.getElementById('l13-replay').onclick = () => { l13t = 0; };
-
-    // ================= LESSON 14: ANTI-BACKLOG HIGHWAY =================
-    let l14Mode = 'good', l14t = 0;
-    const c14 = document.getElementById('c14'), l14Meter = document.getElementById('l14-meter'), l14Bad = document.getElementById('l14-bad'), l14Good = document.getElementById('l14-good');
-    function drawL14() {
-      const f = fitCanvas(c14); if (!f) return;
-      const { ctx, W, H } = f;
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = l14Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(l14Mode === 'bad' ? '单车道队头阻塞：前面 1 个重活卡住，后面急件全堵死逼你点“插队”！' : '防积压高速：零碎合并防洪 + 急件独立快车道超车 + 空闲分身分流！', W / 2, 24);
-      const p = ease(l14t / 0.85);
-      if (l14Mode === 'bad') {
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; rr(ctx, 20, 74, 520, 128, 12); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('唯一单车道聊天框（Head-of-Line Blocking）', 34, 96);
-        // Heavy truck stuck at right
-        ctx.fillStyle = '#64748b'; rr(ctx, 392, 114, 134, 54, 8); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🚚 重活跑 5 分钟', 459, 146);
-        // 3 cars jammed behind
-        [{ t: '🚨 紧急叫停!', c: '#ef4444', x: 274 }, { t: '零碎提醒#2', c: '#f59e0b', x: 162 }, { t: '零碎提醒#1', c: '#f59e0b', x: 50 }].forEach((car, i) => {
-          const cx = car.x - (1 - p) * 30;
-          ctx.fillStyle = car.c; rr(ctx, cx, 118, 102, 46, 8); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.fillText(car.t, cx + 51, 146);
-        });
-        if (l14t > 0.55) {
-          ctx.fillStyle = '#fef2f2'; ctx.strokeStyle = '#ef4444'; rr(ctx, 130, 218, 300, 44, 10); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13.5px sans-serif'; ctx.fillText('⚠ 全堵死！逼着人类手动去点“插队”！', W / 2, 245);
-        }
-        l14Meter.textContent = '队列状态：严重积压 3 条（需手动插队）'; l14Meter.style.color = '#ef4444';
-      } else {
-        // Lane 1: Priority Preemption Express
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.8; rr(ctx, 20, 48, 520, 58, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('① 急件快车道（Priority Preemption）', 32, 66);
-        const ex = 36 + p * 356;
-        ctx.fillStyle = '#ef4444'; rr(ctx, ex, 72, 132, 28, 6); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🚨 紧急叫停·秒超车!', ex + 66, 90);
-        // Lane 2: Message Coalescing
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.8; rr(ctx, 20, 118, 520, 58, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('② 合并防洪道（Message Coalescing）', 32, 136);
-        const mx = 36 + p * 310;
-        ctx.fillStyle = '#f59e0b'; rr(ctx, mx, 142, 178, 28, 6); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📦 3条零碎合1包(-70%)', mx + 89, 160);
-        // Lane 3: Externalized State Dispatch
-        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#10b981'; ctx.lineWidth = 1.8; rr(ctx, 20, 188, 520, 62, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('③ 外置状态分流道（Externalized State Dispatch）', 32, 206);
-        ctx.fillStyle = '#64748b'; rr(ctx, 36, 214, 150, 28, 6); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('主会话忙：跑重活中', 111, 232);
-        const sx = 210 + p * 170;
-        ctx.fillStyle = '#10b981'; rr(ctx, sx, 214, 148, 28, 6); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.fillText('⚡ 空闲分身并行接手', sx + 74, 232);
-        ctx.fillStyle = '#10b981'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('3 条车道分流并行 = 0 积压、永远不用人类手动点插队！', W / 2, H - 16);
-        l14Meter.textContent = '队列状态：0 积压（自动超车免插队）'; l14Meter.style.color = '#10b981';
-      }
-    }
-    l14Bad.onclick = () => { l14Mode = 'bad'; l14t = 0; l14Bad.className = 'btn danger'; l14Good.className = 'btn'; };
-    l14Good.onclick = () => { l14Mode = 'good'; l14t = 0; l14Good.className = 'btn primary'; l14Bad.className = 'btn'; };
-    document.getElementById('l14-replay').onclick = () => { l14t = 0; };
-
-    // ================= LESSON 15: DYNAMIC REGISTRY & TOMBSTONE ARCHIVAL =================
-    let l15Mode = 'good', l15t = 0;
-    const c15 = document.getElementById('c15'), l15Meter = document.getElementById('l15-meter'), l15Bad = document.getElementById('l15-bad'), l15Good = document.getElementById('l15-good');
-    function drawL15() {
-      const f = fitCanvas(c15); if (!f) return;
-      const { ctx, W, H } = f;
-      ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = l15Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(l15Mode === 'bad' ? '暴力硬删旧 AI：在手任务摔烂尾 + 僵尸文件锁卡死 + 历史全清空！' : '动态入驻 + 优雅封存：新 AI 即插即入，旧 AI 释放锁进冷库保历史！', W / 2, 24);
-      const colW = 164, c1X = 16, c2X = 198, c3X = 380;
-      // Col 1: Active roster
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; rr(ctx, c1X, 48, colW, 206, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#2563eb'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('① 团队成员变动', c1X + colW / 2, 72);
-      ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#f59e0b'; rr(ctx, c1X + 12, 92, colW - 24, 58, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#92400e'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('旧 AI 准备退场', c1X + colW / 2, 116); ctx.font = '11.5px sans-serif'; ctx.fillText('手头还有活+文件锁', c1X + colW / 2, 138);
-      ctx.fillStyle = '#eff6ff'; ctx.strokeStyle = '#2563eb'; rr(ctx, c1X + 12, 166, colW - 24, 62, 8); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#1d4ed8'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('✨ 新 AI 申请加入', c1X + colW / 2, 192); ctx.font = '11.5px sans-serif'; ctx.fillText('带能力描述卡报到', c1X + colW / 2, 214);
-      // Col 2: Processing
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = l15Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.2; rr(ctx, c2X, 48, colW, 206, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = l15Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(l15Mode === 'bad' ? '② 暴力硬删+写死代码' : '② 标准生命周期处理', c2X + colW / 2, 72);
-      const p1 = ease((l15t - 0.15) / 0.35), p2 = ease((l15t - 0.4) / 0.35);
-      if (l15Mode === 'bad') {
-        if (p1 > 0.01) { ctx.save(); ctx.globalAlpha = p1; ctx.fillStyle = '#fef2f2'; ctx.strokeStyle = '#ef4444'; rr(ctx, c2X + 10, 92, colW - 20, 62, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('💥 直接 rm -rf 硬杀', c2X + colW / 2, 118); ctx.font = '11.5px sans-serif'; ctx.fillText('半路摔活 + 留僵尸锁', c2X + colW / 2, 140); ctx.restore(); }
-        if (p2 > 0.01) { ctx.save(); ctx.globalAlpha = p2; ctx.fillStyle = '#fef2f2'; ctx.strokeStyle = '#ef4444'; rr(ctx, c2X + 10, 168, colW - 20, 62, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('🔧 改 8 处硬编码名单', c2X + colW / 2, 194); ctx.font = '11.5px sans-serif'; ctx.fillText('新 AI 半天接不进来', c2X + colW / 2, 216); ctx.restore(); }
-      } else {
-        if (p1 > 0.01) { ctx.save(); ctx.globalAlpha = p1; ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c2X + 10, 92, colW - 20, 62, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('1. Graceful Drain', c2X + colW / 2, 116); ctx.fillStyle = '#0f172a'; ctx.font = '11.5px sans-serif'; ctx.fillText('交接完活 + 清零僵尸锁', c2X + colW / 2, 138); ctx.restore(); }
-        if (p2 > 0.01) { ctx.save(); ctx.globalAlpha = p2; ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#2563eb'; rr(ctx, c2X + 10, 168, colW - 20, 62, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#2563eb'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('2. Dynamic Registry', c2X + colW / 2, 192); ctx.fillStyle = '#0f172a'; ctx.font = '11.5px sans-serif'; ctx.fillText('动态登记能力卡即插即入', c2X + colW / 2, 214); ctx.restore(); }
-      }
-      // Col 3: Outcome
-      const p3 = ease((l15t - 0.65) / 0.25);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = p3 > 0.3 ? (l15Mode === 'bad' ? '#ef4444' : '#10b981') : '#cbd5e1'; ctx.lineWidth = 2.2;
-      rr(ctx, c3X, 48, colW, 206, 12); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('③ 最终结果', c3X + colW / 2, 72);
-      if (p3 > 0.01) {
-        ctx.save(); ctx.globalAlpha = p3;
-        if (l15Mode === 'bad') {
-          ctx.fillStyle = '#ef4444'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('✕ 历史证据全删丢！', c3X + colW / 2, 118); ctx.fillText('✕ 僵尸锁卡死新同事！', c3X + colW / 2, 152); ctx.fillText('✕ @all 还会报错！', c3X + colW / 2, 186);
-        } else {
-          ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#10b981'; rr(ctx, c3X + 10, 92, colW - 20, 66, 8); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#10b981'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('📦 墓碑冷库 archived', c3X + colW / 2, 116); ctx.fillStyle = '#0f172a'; ctx.font = '11.5px sans-serif'; ctx.fillText('@all零打扰·历史100%可查', c3X + colW / 2, 140);
-          ctx.fillStyle = '#10b981'; ctx.font = 'bold 12.5px sans-serif'; ctx.fillText('✓ 0 僵尸锁 · 0 烂尾', c3X + colW / 2, 192); ctx.fillText('✓ 新 AI 1 秒上岗', c3X + colW / 2, 220);
-        }
-        ctx.restore();
-      }
-      ctx.strokeStyle = l15Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.4;
-      [[c1X + colW, c2X], [c2X + colW, c3X]].forEach(([x1, x2]) => { ctx.beginPath(); ctx.moveTo(x1 + 3, 150); ctx.lineTo(x2 - 4, 150); ctx.stroke(); });
-      ctx.fillStyle = l15Mode === 'bad' ? '#ef4444' : '#10b981'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(l15Mode === 'bad' ? '暴力硬删 = 丢历史、留死锁、拖垮新成员！' : '动态注册 + 优雅排空 + 墓碑冷库封存 = 团队无限扩缩零事故！', W / 2, H - 14);
-      l15Meter.textContent = l15Mode === 'bad' ? '风险：丢历史 + 僵尸锁卡死' : '正解：0 僵尸锁 + 历史永存'; l15Meter.style.color = l15Mode === 'bad' ? '#ef4444' : '#10b981';
-    }
-    l15Bad.onclick = () => { l15Mode = 'bad'; l15t = 0; l15Bad.className = 'btn danger'; l15Good.className = 'btn'; };
-    l15Good.onclick = () => { l15Mode = 'good'; l15t = 0; l15Good.className = 'btn primary'; l15Bad.className = 'btn'; };
-    document.getElementById('l15-replay').onclick = () => { l15t = 0; };
+    });
 
     // ================= LESSON 16: TRIGGER RADAR =================
     let l16Mode = 'bad', l16t = 0;
@@ -2138,15 +1874,10 @@
       if (l8nt < 1) l8nt = Math.min(1, l8nt + 0.015);
       if (l9nt < 1) l9nt = Math.min(1, l9nt + 0.014);
       if (l10nt < 1) l10nt = Math.min(1, l10nt + 0.014);
-      if (l11t < 1) l11t = Math.min(1, l11t + 0.013);
-      if (l12t < 1) l12t = Math.min(1, l12t + 0.013);
-      if (l13t < 1) l13t = Math.min(1, l13t + 0.013);
-      if (l14t < 1) l14t = Math.min(1, l14t + 0.013);
-      if (l15t < 1) l15t = Math.min(1, l15t + 0.013);
       if (l16t < 1) l16t = Math.min(1, l16t + 0.012);
       if (l17t < 1) l17t = Math.min(1, l17t + 0.013);
       if (l18t < 1) l18t = Math.min(1, l18t + 0.012);
-      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL11(); drawL12(); drawL13(); drawL14(); drawL15(); drawL16(); drawL17(); drawL18();
+      drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18();
       requestAnimationFrame(loop);
     }
     loop();
