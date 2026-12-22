@@ -165,9 +165,9 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="badge">🏛️ 个人跨领域学习学院 · 总大厅</div>
-      <h1>不同领域独立成院，永远清清爽爽不搞混</h1>
-      <div class="sub">1 个永久总网址管全部学习领域：每个领域各自独立大页、物理分目录、按用途阶段沉淀；无论在哪个设备或找哪个 AI 学的新知识，都能干净归位。</div>
+      <div class="badge">🏛️ 跨领域互动实战学习学院 · 总大厅</div>
+      <h1>不同领域独立成院，清清爽爽看动画学实战</h1>
+      <div class="sub">每个领域各自独立大页、按真实用途与阶段整理，手机与电脑随时打开即看；每课配直观交互动画、专业词闪卡与一键复制实用口令。</div>
     </section>
 
     <div class="sec-title">🎓 选择进入对应学院（独立大页 · 互不串台）</div>
@@ -226,50 +226,14 @@
       <div class="academy future" style="grid-column: 1 / -1;">
         <div class="ac-top">
           <span class="ac-icon">➕</span>
-          <span class="ac-pill">无限扩展预留位</span>
+          <span class="ac-pill">持续扩展方向</span>
         </div>
-        <div class="ac-title" style="color:#475569;">未来新领域独立学院</div>
-        <div class="ac-desc">以后你用任何 AI 学剪辑、商业运营、视觉设计、理财或编程等全新领域，只需在仓库新建一个独立学院目录并在这里加 1 张大卡片，绝不和旧学院混在一起！</div>
+        <div class="ac-title" style="color:#475569;">更多新领域独立学院（按需生长）</div>
+        <div class="ac-desc">后续新增剪辑、视觉设计、效率工具或编程等全新领域时，各自独立成院、互不干扰，保持每个专题始终清爽易查。</div>
       </div>
     </section>
 
-    <section class="proto-card">
-      <div class="proto-head">
-        <div class="proto-title">🧭 跨设备 / 跨 AI 通用「教学与人机沟通协议」</div>
-        <div class="proto-actions">
-          <button id="copy-proto" type="button" class="btn">📋 一键复制给新 AI</button>
-          <a class="btn ghost" href="./00_AI教学与人机沟通协议.md" target="_blank" rel="noopener">📄 查看完整协议</a>
-        </div>
-      </div>
-      <div class="sub" style="margin-top:0;">已沉淀你的沟通习惯（含<strong>听不懂选择题立刻出可点击小样</strong>、<strong>大白话+高阶行话双杀</strong>与<strong>个人学院归位法</strong>）。换新电脑或找新 AI 聊天前，直接点上面按钮复制发给它：</div>
-      <div id="proto-text" class="prompt-box">请先阅读我的个人教学与人机沟通协议（https://justin-hg.github.io/ai-skill-course/00_AI教学与人机沟通协议.md 或仓库根目录 00_AI教学与人机沟通协议.md），严格按里面的沟通铁律（特别是我听不懂选择题时立刻给我出可点击交互小样）和个人学院结构与我协作。今天我想聊/学：【写你的主题】，过程中如有更好做法欢迎随时迭代升级本协议。</div>
-    </section>
-
-    <div class="footer">🏛️ 我的个人跨领域学习学院 · 1 个总大厅 × N 个独立领域大页 · 离线双击与手机在线同步可用</div>
+    <div class="footer">🏛️ 跨领域互动实战学习学院 · 手机在线与桌面离线同步可用 · 欢迎收藏与分享</div>
   </div>
-
-  <script>
-    const btn = document.getElementById('copy-proto');
-    const txt = document.getElementById('proto-text').textContent.trim();
-    function fallbackCopy(t, cb) {
-      const ta = document.createElement('textarea');
-      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta); cb();
-    }
-    btn.addEventListener('click', () => {
-      const done = () => {
-        const old = btn.textContent;
-        btn.textContent = '✓ 已复制开场口令';
-        setTimeout(() => btn.textContent = old, 1500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
-      } else {
-        fallbackCopy(txt, done);
-      }
-    });
-  </script>
 </body>
 </html>
