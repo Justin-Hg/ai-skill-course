@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 54 闪卡 + 27 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash/Revert/局部拼稿/定稿书签实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
+      <h1>7 大实战阶段 + 56 闪卡 + 28 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash/Revert/拼稿/书签/拆工位实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 54张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 27条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 56张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 28条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -949,6 +949,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 7 Lesson 5 (Branch Cleanup & Worktree Remove / Prune) -->
+    <div id="panel-g25" class="card panel">
+      <h2>⚙️ 阶段 7 · 分支与 Worktree 拆工位收口（告别僵尸分支与幽灵锁死）</h2>
+      <div class="sub">对比合并完只开不收导致旧分支堆积、手删文件夹留幽灵锁死分支的混乱，拖动收口滑块或点击画布 ①②③ 体验：安全删已合支线、规范拆临时工位、prune 一秒扫净幽灵残骸！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g25-bad" type="button" class="btn">😵 只开不收堆僵尸</button>
+          <button id="g25-good" type="button" class="btn primary">😎 合完就拆清爽收口</button>
+          <button id="g25-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g25-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🧹 收口</span>
+          <input id="g25-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g25-tag" class="meter" style="min-width:76px;text-align:right;color:#fbbf24;">②拆僵尸工位</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-25" style="background:#080d1a;">
+        <canvas id="c25"></canvas>
+        <button id="fs-open-25" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>git branch -d</strong>（删掉已合并旧支线） · <strong>worktree remove / prune</strong>（拆旧工位并清幽灵残骸）</span>
+        <span id="g25-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换收口</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -959,7 +985,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 54 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 56 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1062,12 +1088,7 @@
           { id: 'g22', label: '02 · 真后悔药：Reset vs Revert + Reflog' },
           { id: 'g23', label: '03 · 局部拼稿：restore 单捞 + Cherry-Pick' },
           { id: 'g24', label: '04 · 定稿书签与按词翻旧稿：Git Tag + git log' },
-          {
-            id: 'soon-prune', soon: true, label: '05 · 待开课：分支与 Worktree 拆工位收口',
-            title: '⚙️ 阶段 7 · 分支归并清理与拆除僵尸 Worktree（待开课）',
-            sub: '防止迭代支线越堆越多、旧 Worktree 合并后残留在盘里锁分支：',
-            body: '本课将拆解：合并后随手删旧分支、用 git worktree remove 与 prune 拆除僵尸工位，彻底告别分支堆积。'
-          },
+          { id: 'g25', label: '05 · 分支与 Worktree 拆工位收口' },
           {
             id: 'soon-config', soon: true, label: '06 · 待开课：新机 Git 防呆配置',
             title: '⚙️ 阶段 7 · 新电脑 Git 防呆配置（中文不乱码 + 换行 + 默认 main）（待开课）',
@@ -1149,7 +1170,9 @@
       { en: 'git restore --source', cn: '单文件精准穿越（局部捞旧稿）', desc: '不动当前其余最新文件，只把指定文件从早期某次提交里精准恢复到工作区，多稿拼满意后再拍一张全新 Commit。' },
       { en: 'Cherry-Pick', cn: '摘樱桃（单摘某次神来之笔）', desc: '从早期记录或另一条分支里，只把最满意的那 1 次提交像摘樱桃一样单独贴进当前分支，绝不整盘合并覆盖。' },
       { en: 'Git Tag', cn: '定稿永久书签（拍板留痕）', desc: '遇到自己超满意或老板/甲方刚拍板定稿的交接节点，立刻贴 1 张大白话书签（如 approved-v1），以后按名直达不翻乱码。' },
-      { en: 'git log -S', cn: '按关键词翻旧稿（模糊搜案）', desc: '忘了版本号、只记得改过某个词或配色时，按文件名、日期或关键词 3 秒筛出对应历史提交，精准定位再局部捞回。' }
+      { en: 'git log -S', cn: '按关键词翻旧稿（模糊搜案）', desc: '忘了版本号、只记得改过某个词或配色时，按文件名、日期或关键词 3 秒筛出对应历史提交，精准定位再局部捞回。' },
+      { en: 'git branch -d', cn: '安全删除已合并旧分支', desc: '支线成果合并进主线后随手清理旧分支；若尚未合并，小 -d 会自动拦截防误删。' },
+      { en: 'worktree remove / prune', cn: '拆旧工位并清幽灵残骸', desc: '任务做完用 git worktree remove 规范拆掉临时工位解锁分支；曾手删目录留下的幽灵记录用 prune 一秒清光。' }
     ];
 
     const PROMPTS = [
@@ -1260,6 +1283,10 @@
       {
         title: '🔖 招式 27：拍板贴定稿书签 + 忘了版本号按模糊印象翻旧稿（Git Tag + git log）',
         text: '我不记得具体是哪个版本号了，只记得之前有一版满足这个特征：【写你的模糊印象，如：上周调过配色 / 老板定稿前那版】。请用 git log -S 按文件名、日期或关键词帮我筛出最可能的 2–3 个历史节点，用大白话告诉我每次改了什么；我挑中后，你再帮我局部恢复并贴一个清晰书签（Git Tag）。'
+      },
+      {
+        title: '🧹 招式 28：合并完自动清旧分支、拆僵尸 Worktree 与 prune 扫尾',
+        text: '这个阶段任务已经合并进主线了，请帮我做一次彻底收口：① 用 git branch -d 安全清理已合并完毕的旧分支（未合并的先汇报给我确认，别强删）；② 用 git worktree list 检查并 git worktree remove 拆掉不再使用的临时工位；③ 最后跑一遍 git worktree prune 清理所有幽灵残留。'
       }
     ];
 
@@ -1359,6 +1386,10 @@
       g24: {
         tip: '拍板定稿想留永久书签，或者忘了具体版本号只想凭模糊印象把旧稿翻出来？直接复制下面口令交给 AI：',
         indices: [26, 25]
+      },
+      g25: {
+        tip: '任务合并完准备收尾，不想留下成堆旧分支和僵尸 Worktree？直接复制下面口令让 AI 一键彻底收口：',
+        indices: [27, 13]
       }
     };
 
@@ -1464,6 +1495,7 @@
       if (id === 'g22' && typeof syncDPR22 === 'function') { syncDPR22(); draw22(); }
       if (id === 'g23' && typeof syncDPR23 === 'function') { syncDPR23(); draw23(); }
       if (id === 'g24' && typeof syncDPR24 === 'function') { syncDPR24(); draw24(); }
+      if (id === 'g25' && typeof syncDPR25 === 'function') { syncDPR25(); draw25(); }
     }
 
     window.selectStage = function(key) {
@@ -7379,7 +7411,222 @@
     btnReplay24.onclick = () => { setMode24(mode24); if (mode24 === 'good') ripple24 = 1; };
     tlSlider24.addEventListener('input', (e) => setStep24(e.target.value));
 
-    // ================= 28. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 28. STAGE 7 LESSON 5 (BRANCH CLEANUP & WORKTREE REMOVE / PRUNE) =================
+    const canvas25 = document.getElementById('c25');
+    const ctx25 = canvas25.getContext('2d');
+    const btnBad25 = document.getElementById('g25-bad');
+    const btnGood25 = document.getElementById('g25-good');
+    const btnReplay25 = document.getElementById('g25-replay');
+    const sliderWrap25 = document.getElementById('g25-slider-wrap');
+    const clSlider25 = document.getElementById('g25-slider');
+    const clTag25 = document.getElementById('g25-tag');
+    const hint25 = document.getElementById('g25-hint');
+    let mode25 = 'good', step25 = 1, tick25 = 0, ripple25 = 0, raf25 = null, hitZones25 = [];
+
+    const STEPS25 = [
+      { short: '①删已合旧支线', col: '#38bdf8' },
+      { short: '②拆僵尸工位', col: '#fbbf24' },
+      { short: '③清幽灵残骸', col: '#34d399' }
+    ];
+
+    function syncDPR25() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas25.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas25.width !== cw || canvas25.height !== ch) { canvas25.width = cw; canvas25.height = ch; }
+      ctx25.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr25(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx25.beginPath(); ctx25.moveTo(x + rad, y);
+      ctx25.arcTo(x + w, y, x + w, y + h, rad); ctx25.arcTo(x + w, y + h, x, y + h, rad);
+      ctx25.arcTo(x, y + h, x, y, rad); ctx25.arcTo(x, y, x + w, y, rad); ctx25.closePath();
+    }
+    function drawBg25() {
+      const g = ctx25.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx25.fillStyle = g; ctx25.fillRect(0, 0, W, H);
+      ctx25.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx25.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad25() {
+      drawBg25();
+      const sh = Math.sin(tick25 * 0.5) * 2.5;
+
+      const stale = ['feat-old-1', 'try-v2', 'fix-temp', 'work-pc-3', 'exp-draft'];
+      rr25(24, 48, 236, 180, 14);
+      ctx25.fillStyle = 'rgba(15,23,42,0.92)'; ctx25.fill();
+      ctx25.strokeStyle = 'rgba(248,113,113,0.45)'; ctx25.lineWidth = 1.6; ctx25.stroke();
+
+      stale.forEach((b, i) => {
+        const y = 62 + i * 31;
+        rr25(36, y, 212, 23, 6);
+        ctx25.fillStyle = i % 2 === 0 ? 'rgba(127,29,29,0.4)' : 'rgba(30,41,59,0.85)'; ctx25.fill();
+        ctx25.fillStyle = '#fca5a5'; ctx25.font = '10.8px Consolas, monospace'; ctx25.textAlign = 'left';
+        ctx25.fillText('🌿 ' + b + '  (未收口)', 46, y + 15);
+      });
+
+      ctx25.save();
+      ctx25.shadowColor = '#f43f5e'; ctx25.shadowBlur = 16;
+      rr25(282 + sh, 56, 254, 164, 14);
+      ctx25.fillStyle = 'rgba(127,29,29,0.46)'; ctx25.fill();
+      ctx25.strokeStyle = '#fb7185'; ctx25.lineWidth = 2; ctx25.stroke();
+      ctx25.restore();
+
+      ctx25.textAlign = 'center';
+      ctx25.font = '30px sans-serif'; ctx25.fillText('🔒', 409 + sh, 108);
+      ctx25.fillStyle = '#fecdd3'; ctx25.font = 'bold 12.6px sans-serif';
+      ctx25.fillText('僵尸 Worktree 占盘锁死分支！', 409 + sh, 140);
+      ctx25.fillStyle = '#fda4af'; ctx25.font = '10.8px sans-serif';
+      ctx25.fillText('手删文件夹留幽灵记录，想切分支直接报错', 409 + sh, 168);
+
+      ctx25.fillStyle = '#fda4af'; ctx25.font = 'bold 11.8px sans-serif';
+      ctx25.fillText('任务合并完不收口，旧分支和临时工位会越积越乱！', 280, 260);
+      ctx25.textAlign = 'left';
+    }
+    function drawGood25() {
+      drawBg25();
+      hitZones25 = [];
+      const p = (tick25 % 84) / 84;
+
+      STEPS25.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step25;
+        rr25(bx, by, bw, bh, 8);
+        ctx25.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx25.fill();
+        ctx25.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx25.lineWidth = on ? 1.8 : 1; ctx25.stroke();
+        ctx25.textAlign = 'center';
+        ctx25.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx25.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx25.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones25.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      ctx25.save();
+      ctx25.shadowColor = '#34d399'; ctx25.shadowBlur = step25 === 2 ? 18 : 8;
+      rr25(24, 76, 196, 152, 15);
+      ctx25.fillStyle = 'rgba(6,78,59,0.34)'; ctx25.fill();
+      ctx25.strokeStyle = '#34d399'; ctx25.lineWidth = 2; ctx25.stroke();
+      ctx25.restore();
+
+      ctx25.textAlign = 'center';
+      ctx25.font = '26px sans-serif'; ctx25.fillText('🏠', 122, 122);
+      ctx25.fillStyle = '#6ee7b7'; ctx25.font = 'bold 12.6px sans-serif';
+      ctx25.fillText('main 正式主工位', 122, 152);
+      ctx25.fillStyle = '#a7f3d0'; ctx25.font = '10.8px sans-serif';
+      ctx25.fillText('已合并成果 · 稳如磐石', 122, 178);
+
+      const beamCol = STEPS25[step25].col;
+      ctx25.strokeStyle = beamCol; ctx25.lineWidth = 2.4; ctx25.setLineDash([6, 6]);
+      ctx25.beginPath(); ctx25.moveTo(228, 152); ctx25.lineTo(310, 152); ctx25.stroke();
+      ctx25.setLineDash([]);
+
+      ctx25.beginPath(); ctx25.arc(228 + p * 82, 152, 4.5, 0, Math.PI * 2); ctx25.fillStyle = '#ffffff'; ctx25.fill();
+
+      if (step25 === 0) {
+        const fade = Math.max(0.22, 1 - p * 0.85);
+        ctx25.save();
+        ctx25.globalAlpha = fade;
+        rr25(318, 76, 218, 152, 15);
+        ctx25.fillStyle = 'rgba(14,116,144,0.28)'; ctx25.fill();
+        ctx25.strokeStyle = '#38bdf8'; ctx25.lineWidth = 2; ctx25.stroke();
+        ctx25.restore();
+
+        ctx25.font = '26px sans-serif'; ctx25.fillText('🌿', 427, 122);
+        ctx25.fillStyle = '#e0f2fe'; ctx25.font = 'bold 12px Consolas, monospace';
+        ctx25.fillText('git branch -d feat-ui', 427, 152);
+        ctx25.fillStyle = '#7dd3fc'; ctx25.font = '10.8px sans-serif';
+        ctx25.fillText('已合并进 main，安全回收不留堆', 427, 180);
+      } else if (step25 === 1) {
+        const shrink = p * 16;
+        ctx25.save();
+        ctx25.shadowColor = '#fbbf24'; ctx25.shadowBlur = 12;
+        rr25(318 + shrink, 76 + shrink * 0.5, 218 - shrink * 2, 152 - shrink, 15);
+        ctx25.fillStyle = 'rgba(120,53,15,0.42)'; ctx25.fill();
+        ctx25.strokeStyle = '#fbbf24'; ctx25.lineWidth = 2; ctx25.stroke();
+        ctx25.restore();
+
+        ctx25.font = '26px sans-serif'; ctx25.fillText('🔓', 427, 122);
+        ctx25.fillStyle = '#fef3c7'; ctx25.font = 'bold 11.8px Consolas, monospace';
+        ctx25.fillText('git worktree remove', 427, 152);
+        ctx25.fillStyle = '#fde68a'; ctx25.font = '10.8px sans-serif';
+        ctx25.fillText('规范拆掉临时工位，立刻解锁分支', 427, 180);
+      } else {
+        ctx25.save();
+        ctx25.shadowColor = '#34d399'; ctx25.shadowBlur = 18;
+        rr25(318, 76, 218, 152, 15);
+        ctx25.fillStyle = 'rgba(6,78,59,0.45)'; ctx25.fill();
+        ctx25.strokeStyle = '#34d399'; ctx25.lineWidth = 2.2; ctx25.stroke();
+        ctx25.restore();
+
+        if (ripple25 > 0) {
+          ctx25.beginPath();
+          ctx25.arc(427, 152, (1 - ripple25) * 56 + 20, 0, Math.PI * 2);
+          ctx25.strokeStyle = '#34d399'; ctx25.globalAlpha = ripple25; ctx25.lineWidth = 2.4; ctx25.stroke();
+          ctx25.globalAlpha = 1;
+          ripple25 = Math.max(0, ripple25 - 0.032);
+        }
+
+        ctx25.font = '28px sans-serif'; ctx25.fillText('✨', 427, 122);
+        ctx25.fillStyle = '#a7f3d0'; ctx25.font = 'bold 11.8px Consolas, monospace';
+        ctx25.fillText('git worktree prune', 427, 152);
+        ctx25.fillStyle = '#6ee7b7'; ctx25.font = '10.8px sans-serif';
+        ctx25.fillText('扫净手删残留 · 0 僵尸工位', 427, 180);
+      }
+
+      const captions = [
+        '支线一旦安全合并进 main，顺手用 -d 删掉，未合并会自动拦防误删',
+        '别直接右键删 Worktree 文件夹！用 remove 规范拆工位才不锁分支',
+        '万一之前手删过文件夹，跑一句 prune 一秒清光幽灵残骸！'
+      ];
+      ctx25.fillStyle = '#94a3b8'; ctx25.font = 'bold 10.6px sans-serif';
+      ctx25.fillText(captions[step25], 280, 276);
+      ctx25.textAlign = 'left';
+    }
+    function setStep25(next) {
+      step25 = Number(next);
+      clSlider25.value = String(step25);
+      clTag25.textContent = STEPS25[step25].short;
+      clTag25.style.color = STEPS25[step25].col;
+      ripple25 = 1;
+      tick25 = 0;
+    }
+    function draw25() { syncDPR25(); if (mode25 === 'bad') drawBad25(); else drawGood25(); }
+    function loop25() { tick25++; draw25(); raf25 = requestAnimationFrame(loop25); }
+    function setMode25(next) {
+      mode25 = next; tick25 = 0;
+      btnBad25.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood25.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap25.style.opacity = '0.35';
+        sliderWrap25.style.pointerEvents = 'none';
+        hint25.textContent = '🎬 切右侧体验合并后 3 步清爽收口';
+      } else {
+        sliderWrap25.style.opacity = '1';
+        sliderWrap25.style.pointerEvents = 'auto';
+        hint25.textContent = '👆 拖滑块或点画布 ①②③ 切换收口';
+        ripple25 = 1;
+      }
+      if (!raf25) raf25 = requestAnimationFrame(loop25);
+    }
+    function toCanvasXY25(e) { const r = canvas25.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas25.addEventListener('click', (e) => {
+      if (mode25 !== 'good') return;
+      const pt = toCanvasXY25(e);
+      for (const z of hitZones25) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep25(z.idx); break; }
+      }
+    });
+    canvas25.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY25(e);
+      canvas25.style.cursor = (mode25 === 'good' && hitZones25.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad25.onclick = () => setMode25('bad');
+    btnGood25.onclick = () => setMode25('good');
+    btnReplay25.onclick = () => { setMode25(mode25); if (mode25 === 'good') ripple25 = 1; };
+    clSlider25.addEventListener('input', (e) => setStep25(e.target.value));
+
+    // ================= 29. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -7408,6 +7655,7 @@
     const stageHost22 = document.getElementById('stage-host-22');
     const stageHost23 = document.getElementById('stage-host-23');
     const stageHost24 = document.getElementById('stage-host-24');
+    const stageHost25 = document.getElementById('stage-host-25');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -7432,6 +7680,7 @@
     const fsOpen22 = document.getElementById('fs-open-22');
     const fsOpen23 = document.getElementById('fs-open-23');
     const fsOpen24 = document.getElementById('fs-open-24');
+    const fsOpen25 = document.getElementById('fs-open-25');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -7481,6 +7730,7 @@
     fsOpen22.onclick = () => openFs({ title: '阶段 7 · 真后悔药选型（Reset 硬删 vs Revert 留痕撤销 + Reflog 急救）', canvas: canvas22, host: stageHost22, btn: fsOpen22, drawFn: draw22, replayFn: () => { setMode22(mode22); if (mode22 === 'good') ripple22 = 1; } });
     fsOpen23.onclick = () => openFs({ title: '阶段 7 · 局部穿越与摘樱桃（多稿拼终稿，绝不整盘回退）', canvas: canvas23, host: stageHost23, btn: fsOpen23, drawFn: draw23, replayFn: () => { setMode23(mode23); if (mode23 === 'good') ripple23 = 1; } });
     fsOpen24.onclick = () => openFs({ title: '阶段 7 · 定稿书签与按词翻旧稿（Git Tag + git log -S）', canvas: canvas24, host: stageHost24, btn: fsOpen24, drawFn: draw24, replayFn: () => { setMode24(mode24); if (mode24 === 'good') ripple24 = 1; } });
+    fsOpen25.onclick = () => openFs({ title: '阶段 7 · 分支与 Worktree 拆工位收口（告别僵尸分支与幽灵锁死）', canvas: canvas25, host: stageHost25, btn: fsOpen25, drawFn: draw25, replayFn: () => { setMode25(mode25); if (mode25 === 'good') ripple25 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -7530,6 +7780,8 @@
     setMode23('good');
     setStep24(0);
     setMode24('good');
+    setStep25(1);
+    setMode25('good');
   </script>
 </body>
 </html>
