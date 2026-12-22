@@ -424,6 +424,15 @@
     .tab-btn.is-done { border-color: #6ee7b7; }
     .tab-btn.is-done::after { content: ' ✓'; color: #10b981; font-weight: 700; }
     .tab-btn.active.is-done::after { color: #d1fae5; }
+    .gsearch-wrap { position: relative; margin: 10px 0 8px; }
+    .gsearch-input { width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 13px; color: #0f172a; outline: none; transition: border-color .15s, box-shadow .15s, background .15s; }
+    .gsearch-input:focus { background: #fff; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .gsearch-results { display: none; margin-top: 6px; padding: 6px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; box-shadow: 0 8px 20px rgba(15,23,42,.08); max-height: 240px; overflow-y: auto; }
+    .gsearch-results.open { display: flex; flex-direction: column; gap: 4px; }
+    .gsearch-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: #f8fafc; color: #0f172a; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .gsearch-item:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .gsearch-badge { flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+    .gsearch-empty { padding: 8px 10px; font-size: 12px; color: #64748b; }
 
   </style>
 </head>
@@ -432,7 +441,12 @@
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
       <h1>5 大成长阶段 + 131 闪卡 + 48 行话口令</h1>
-      <div class="sub">告别杂乱课号！按真实用途从左往右学，以后找任何 AI 学的新内容都能按阶段归位，每课底部配独立一键复制口令。</div>
+      <div class="sub">告别杂乱课号！按真实用途从左往右学，忘了哪课在第几阶段直接用下方 1 秒搜课框直达，每课底部配独立一键复制口令。</div>
+
+      <div id="global-search-wrap" class="gsearch-wrap">
+        <input id="global-lesson-search" class="gsearch-input" type="search" placeholder="🔍 忘了在第几阶段？搜痛点或英文词 1 秒直达任意微课（如：改坏、弹窗、假设、密钥、分身）..." aria-label="全局搜索微课" />
+        <div id="global-search-results" class="gsearch-results" role="listbox"></div>
+      </div>
 
       <!-- Level 1: Panorama Opening + Tools + 5 Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
@@ -2024,6 +2038,48 @@
     ['s1', 's2', 's3', 's4', 's5'].forEach(sk => {
       STAGES[sk].lessons.forEach(ls => FLAT_LESSONS.push({ stage: sk, tab: ls.tab, label: ls.label }));
     });
+    const STAGE_SHORT = { s1: '阶段1', s2: '阶段2', s3: '阶段3', s4: '阶段4', s5: '阶段5' };
+    const SEARCH_INDEX = FLAT_LESSONS.map(item => {
+      const panelEl = document.getElementById('panel-' + item.tab);
+      const h2 = panelEl?.querySelector('h2')?.textContent || item.label;
+      const sub = panelEl?.querySelector('.sub')?.textContent || '';
+      const leg = panelEl?.querySelector('.legend')?.textContent || '';
+      const pr = (typeof PROMPTS !== 'undefined' && PROMPTS[item.tab]) ? (PROMPTS[item.tab].tip + ' ' + PROMPTS[item.tab].items.map(x => x.title + ' ' + x.text).join(' ')) : '';
+      return { ...item, title: h2.replace(/^[🟢🔵🟠🟣🔴]\s*阶段\s*\d+\s*·\s*/, '').trim(), hay: (item.label + ' ' + h2 + ' ' + sub + ' ' + leg + ' ' + pr).toLowerCase() };
+    });
+    (function initGlobalSearch() {
+      const inp = document.getElementById('global-lesson-search');
+      const box = document.getElementById('global-search-results');
+      if (!inp || !box) return;
+      function render(qRaw) {
+        const q = (qRaw || '').trim().toLowerCase();
+        if (!q) { box.classList.remove('open'); box.innerHTML = ''; return; }
+        const toks = q.split(/\s+/).filter(Boolean);
+        const hits = SEARCH_INDEX.filter(x => toks.every(tk => x.hay.includes(tk))).slice(0, 8);
+        box.innerHTML = '';
+        if (!hits.length) {
+          box.innerHTML = '<div class="gsearch-empty">未找到匹配微课，可换个大白话关键词或去「⚡ 闪卡 / 📋 口令」页搜索</div>';
+        } else {
+          hits.forEach(h => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'gsearch-item';
+            b.dataset.jumpTab = h.tab;
+            b.innerHTML = `<span>${h.title}</span><span class="gsearch-badge">${STAGE_SHORT[h.stage]} · ${h.label}</span>`;
+            b.onclick = () => {
+              selectStage(h.stage, h.tab);
+              inp.value = '';
+              box.classList.remove('open');
+              box.innerHTML = '';
+            };
+            box.appendChild(b);
+          });
+        }
+        box.classList.add('open');
+      }
+      inp.addEventListener('input', () => render(inp.value));
+      inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; render(''); } });
+    })();
     let activeLessonTab = null;
 
     function updateLessonNavBar(tabId) {
