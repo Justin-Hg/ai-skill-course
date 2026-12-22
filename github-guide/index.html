@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>5 大实战阶段 + 32 闪卡 + 16 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 存档、分支试错、多 AI 并行、PR 安检与 Fork 个人备份。</div>
+      <h1>5 大实战阶段 + 34 闪卡 + 17 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、看懂门面挑准包，到本地 Git 存档、分支试错、多 AI 并行、PR 安检与 .gitignore 防泄密门禁。</div>
 
       <!-- Level 1: Tools + 5 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 32张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 16条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 34张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 17条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -635,9 +635,9 @@
       </div>
     </div>
 
-    <!-- PANEL: Stage 5 Lesson 5 (Fork Personal Backup & Sync Fork Upstream) -->
+    <!-- PANEL: Stage 4 Lesson 3 (Fork Personal Backup & Sync Fork Upstream) -->
     <div id="panel-g13" class="card panel">
-      <h2>🔴 阶段 5 · Fork 个人备份与同步更新（防删库还能一键追原版）</h2>
+      <h2>🟣 阶段 4 · Fork 个人备份与同步更新（防删库还能一键追原版）</h2>
       <div class="sub">对比只点 Star 收藏遇到删库变 404 的尴尬，拖动演练滑块或点击画布 ①②③ 体验：一键 Fork 复刻进自己账号、原库发新、一键 Sync Fork 追平上游！</div>
       <div class="ctrl-bar">
         <div class="btn-group">
@@ -661,6 +661,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 5 Lesson 5 (.gitignore Security Gate: Block .env Secrets & Huge Cache) -->
+    <div id="panel-g14" class="card panel">
+      <h2>🔴 阶段 5 · .gitignore 自动门禁（拦住隐私密码与超大缓存不上云）</h2>
+      <div class="sub">看传送带上的正文、本机密码文件和 500MB 缓存怎么流向云端，切换按钮或拖动门禁档位滑块，亲眼看 .gitignore 把敏感文件与大缓存安全拦截在本机！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g14-bad" type="button" class="btn">😵 没装门禁全传</button>
+          <button id="g14-good" type="button" class="btn primary">😎 装上 .gitignore 门禁</button>
+          <button id="g14-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g14-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🛡️ 门禁档位</span>
+          <input id="g14-slider" type="range" min="0" max="2" step="1" value="2" style="width:82px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g14-tag" class="meter" style="min-width:54px;text-align:right;color:#10b981;">全拦截</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-14" style="background:#080d1a;">
+        <canvas id="c14"></canvas>
+        <button id="fs-open-14" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>.gitignore</strong>（自动拦住不上传的门禁清单） · <strong>.env</strong>（严禁上云的本机密码文件）</span>
+        <span id="g14-hint" style="font-family:Consolas,monospace;">👆 拖滑块切换：已关闭 / 仅拦密码 / 全拦截</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -671,7 +697,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 32 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 34 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -739,24 +765,25 @@
         ]
       },
       s4: {
-        desc: '🟣 阶段 4 · 挖宝与信息雷达：被动刷 Trending 与 Awesome，零词汇用 AI 楼层图/Topics/高手 Stars 摸清整条赛道',
+        desc: '🟣 阶段 4 · 挖宝与信息雷达：被动刷 Trending 与 Awesome，零词汇摸清整条赛道，并用 Fork 把宝藏项目永久备份防删库',
         lessons: [
           { id: 'g7', label: '01 · 信息雷达：刷热榜 + 捞平替 + 追新版' },
-          { id: 'g8', label: '02 · 模糊方向破冰：零词汇摸清赛道' }
+          { id: 'g8', label: '02 · 模糊方向破冰：零词汇摸清赛道' },
+          { id: 'g13', label: '03 · Fork 个人备份与一键同步更新' }
         ]
       },
       s5: {
-        desc: '🔴 阶段 5 · 本地 Git 与规范存档：告别满桌“最终版_v2”，掌握 Commit 本地读档，逐步点亮分支、多开工位与云端协作',
+        desc: '🔴 阶段 5 · 本地 Git 与规范存档：管理自己项目的 5 件套——时光读档、平行分支、Worktree 多 AI 并行、PR 安检与 .gitignore 防泄密',
         lessons: [
           { id: 'g9', label: '01 · 本地 Git 时光机：告别最终版_v2' },
           { id: 'g10', label: '02 · Git 分支：开平行宇宙大胆试错' },
           { id: 'g11', label: '03 · Worktree 多开工位：多 AI 并行不打架' },
           { id: 'g12', label: '04 · 云端同步与 PR：合并前的云端安检' },
-          { id: 'g13', label: '05 · Fork 个人备份与一键同步更新' }
+          { id: 'g14', label: '05 · .gitignore 门禁：拦密码与大缓存' }
         ]
       },
       s6: {
-        desc: '➕ 深入进阶方向 · 想继续拓展免费建站或公网防泄密，随时点亮下面任意方向开新课',
+        desc: '➕ 深入进阶方向 · 想继续拓展免费建站或合并冲突处理，随时点亮下面任意方向开新课',
         lessons: [
           {
             id: 'soon-pages', soon: true, label: '方向A · 待开课：Pages 免费建站与 Actions 自动化',
@@ -765,10 +792,10 @@
             body: '本方向将拆解：0 成本开启 GitHub Pages 永久网址（就像你现在看的这个学院）、防缓存更新技巧，以及用 GitHub Actions 让云端机器自动检查和打包发布。'
           },
           {
-            id: 'soon-ignore', soon: true, label: '方向B · 待开课：.gitignore 防泄密盾牌',
-            title: '➕ 进阶方向 B · .gitignore 防泄密盾牌：绝不把密码和私密文件传上公网',
-            sub: '发公开仓库或让 AI 自动推送时，怎么给敏感文件加一道永久隐形门禁：',
-            body: '本方向将拆解：为什么千万不能把密码、密钥和个人隐私直接放进公开库，以及如何用 .gitignore 清单让 Git 自动忽略私密文件与超大缓存。'
+            id: 'soon-conflict', soon: true, label: '方向B · 待开课：Merge Conflict 合并冲突怎么解',
+            title: '➕ 进阶方向 B · 多电脑或双分支改了同一行怎么解（Merge Conflict）',
+            sub: '公司电脑和家里电脑同时改到同一段，同步打架时怎么 10 秒安全合并：',
+            body: '本方向将拆解：冲突标记长什么样、为什么 Git 宁愿停下来问你也不瞎覆盖，以及怎么让 AI 帮你对照保留两边内容不丢稿。'
           }
         ]
       }
@@ -806,7 +833,9 @@
       { en: 'Push / Pull', cn: '上传存档 / 拉取最新', desc: 'Push 把本地新存档推送到云端 GitHub，Pull 把云端最新正式版一键拉回当前电脑，换设备无缝同步。' },
       { en: 'Pull Request (PR)', cn: '合并前的云端安检口', desc: '把独立分支推上云端后，先发起一份清晰的 PR 对照改动并验收把关，确认无误再绿灯放行合并进正式主线。' },
       { en: 'Fork', cn: '完整复刻到自己账号', desc: '把喜欢的开源项目完整复制一份存到自己 GitHub 名下；哪怕原作者删库或改收费，你的个人备份照样永久可用。' },
-      { en: 'Sync Fork / Upstream', cn: '一键追平上游原版更新', desc: 'Upstream 是原作者的上游原库；原库发新版时在自己备份库点一下 Sync Fork，就能一键把上游新功能同步过来。' }
+      { en: 'Sync Fork / Upstream', cn: '一键追平上游原版更新', desc: 'Upstream 是原作者的上游原库；原库发新版时在自己备份库点一下 Sync Fork，就能一键把上游新功能同步过来。' },
+      { en: '.gitignore', cn: '自动门禁清单（防传错文件）', desc: '写进 .gitignore 名单里的密码文件、本地隐私与超大临时缓存会被 Git 永久忽略，推送时自动留在本机不上云。' },
+      { en: '.env', cn: '本机密码文件（严禁上云）', desc: '专门存放账号密码与 API 密钥的本地环境变量文件；必须第一时间加入 .gitignore 门禁，绝不上传公开仓库。' }
     ];
 
     const PROMPTS = [
@@ -873,6 +902,10 @@
       {
         title: '🍴 招式 16：防删库个人备份与追踪原版更新（Fork + Sync Fork）',
         text: '我很喜欢这个开源项目，怕以后失效或想按自己习惯微调：[贴网址]。请先帮我把它的 Fork 备份思路与同步上游（Sync Fork）步骤列成 3 步大白话，并在需要本地拉取时帮我把上游地址（Upstream）一起配好。'
+      },
+      {
+        title: '🛡️ 招式 17：推送前装好 .gitignore 防泄密与瘦身门禁',
+        text: '往 GitHub 推送前，请先帮我建好或检查 .gitignore 自动门禁清单：确保 .env、本地密钥、临时缓存和超大垃圾文件全部被拦截，并帮我核对本次待提交文件里绝对没有泄露任何密码或个人隐私。'
       }
     ];
 
@@ -928,6 +961,10 @@
       g13: {
         tip: '碰到怕删库或想按自己习惯微调的宝藏开源项目？直接复制下面口令，让 AI 帮你配好 Fork 备份与上游追平：',
         indices: [15, 14]
+      },
+      g14: {
+        tip: '准备把自己的项目推上 GitHub 前，直接复制下面口令让 AI 装好 .gitignore 自动门禁并做防泄密核对：',
+        indices: [16, 14]
       }
     };
 
@@ -1022,6 +1059,7 @@
       if (id === 'g11' && typeof syncDPR11 === 'function') { syncDPR11(); draw11(); }
       if (id === 'g12' && typeof syncDPR12 === 'function') { syncDPR12(); draw12(); }
       if (id === 'g13' && typeof syncDPR13 === 'function') { syncDPR13(); draw13(); }
+      if (id === 'g14' && typeof syncDPR14 === 'function') { syncDPR14(); draw14(); }
     }
 
     window.selectStage = function(key) {
@@ -4560,7 +4598,171 @@
     btnReplay13.onclick = () => { setMode13(mode13); if (mode13 === 'good') ripple13 = 1; };
     fkSlider13.addEventListener('input', (e) => setStep13(e.target.value));
 
-    // ================= 17. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 17. STAGE 5 LESSON 5 (.GITIGNORE SECURITY GATE & .ENV PROTECTION) =================
+    const canvas14 = document.getElementById('c14');
+    const ctx14 = canvas14.getContext('2d');
+    const btnBad14 = document.getElementById('g14-bad');
+    const btnGood14 = document.getElementById('g14-good');
+    const btnReplay14 = document.getElementById('g14-replay');
+    const igSlider14 = document.getElementById('g14-slider');
+    const igTag14 = document.getElementById('g14-tag');
+    const hint14 = document.getElementById('g14-hint');
+    let level14 = 2, tick14 = 0, raf14 = null;
+
+    const PARCELS14 = [
+      { kind: 'clean', lbl: '📄 正文.md', col: '#34d399', bg: '#064e3b', phase: 0.0 },
+      { kind: 'secret', lbl: '🔑 .env 密码', col: '#fb7185', bg: '#4c0519', phase: 0.33 },
+      { kind: 'cache', lbl: '🗑️ 500MB缓存', col: '#fbbf24', bg: '#451a03', phase: 0.66 }
+    ];
+
+    function syncDPR14() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas14.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas14.width !== cw || canvas14.height !== ch) { canvas14.width = cw; canvas14.height = ch; }
+      ctx14.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr14(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx14.beginPath(); ctx14.moveTo(x + rad, y);
+      ctx14.arcTo(x + w, y, x + w, y + h, rad); ctx14.arcTo(x + w, y + h, x, y + h, rad);
+      ctx14.arcTo(x, y + h, x, y, rad); ctx14.arcTo(x, y, x + w, y, rad); ctx14.closePath();
+    }
+    function drawBg14() {
+      const g = ctx14.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx14.fillStyle = g; ctx14.fillRect(0, 0, W, H);
+      ctx14.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx14.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function isBlocked14(kind) {
+      if (kind === 'secret') return level14 >= 1;
+      if (kind === 'cache') return level14 >= 2;
+      return false;
+    }
+    function draw14() {
+      syncDPR14();
+      drawBg14();
+
+      const beltY = 130;
+      const gateX = 280;
+      const cloudAlarm = level14 === 0;
+      const cloudBloat = level14 === 1;
+
+      rr14(104, beltY + 18, 352, 12, 6);
+      ctx14.fillStyle = 'rgba(30,41,59,0.9)'; ctx14.fill();
+      ctx14.strokeStyle = 'rgba(148,163,184,0.28)'; ctx14.lineWidth = 1.2; ctx14.stroke();
+
+      ctx14.fillStyle = 'rgba(148,163,184,0.35)';
+      for (let i = 0; i < 13; i++) {
+        const tx = 112 + ((i * 27 + tick14 * 1.4) % 336);
+        ctx14.fillRect(tx, beltY + 21, 8, 6);
+      }
+
+      rr14(20, 78, 96, 96, 14);
+      ctx14.fillStyle = '#0f172a'; ctx14.fill();
+      ctx14.strokeStyle = '#60a5fa'; ctx14.lineWidth = 1.8; ctx14.stroke();
+      ctx14.textAlign = 'center';
+      ctx14.font = '26px sans-serif'; ctx14.fillText('💻', 68, 116);
+      ctx14.fillStyle = '#e0f2fe'; ctx14.font = 'bold 12px sans-serif'; ctx14.fillText('本地目录', 68, 144);
+      ctx14.fillStyle = '#94a3b8'; ctx14.font = '10px sans-serif'; ctx14.fillText('打包推送', 68, 162);
+
+      const cloudCol = cloudAlarm ? '#f43f5e' : (cloudBloat ? '#fbbf24' : '#34d399');
+      const sh = cloudAlarm ? Math.sin(tick14 * 0.9) * 3 : 0;
+      ctx14.save();
+      ctx14.shadowColor = cloudCol; ctx14.shadowBlur = 16;
+      rr14(442 + sh, 78, 98, 96, 14);
+      ctx14.fillStyle = cloudAlarm ? 'rgba(127,29,29,0.5)' : (cloudBloat ? 'rgba(120,53,15,0.45)' : 'rgba(6,78,59,0.5)'); ctx14.fill();
+      ctx14.strokeStyle = cloudCol; ctx14.lineWidth = 2.2; ctx14.stroke();
+      ctx14.restore();
+
+      ctx14.font = '26px sans-serif'; ctx14.fillText(cloudAlarm ? '🚨' : (cloudBloat ? '⚠️' : '☁️'), 491 + sh, 116);
+      ctx14.fillStyle = '#f8fafc'; ctx14.font = 'bold 11.5px sans-serif'; ctx14.fillText('你的 GitHub', 491 + sh, 144);
+      ctx14.fillStyle = cloudCol; ctx14.font = 'bold 10.5px sans-serif';
+      ctx14.fillText(cloudAlarm ? '泄密又撑爆！' : (cloudBloat ? '缓存撑爆中' : '干净又轻巧'), 491 + sh, 162);
+
+      if (level14 > 0) {
+        const pulse = 0.5 + 0.5 * Math.sin(tick14 * 0.1);
+        ctx14.save();
+        ctx14.shadowColor = '#38bdf8'; ctx14.shadowBlur = 14 + pulse * 8;
+        rr14(gateX - 10, 48, 20, 134, 10);
+        ctx14.fillStyle = 'rgba(14,165,233,0.28)'; ctx14.fill();
+        ctx14.strokeStyle = '#38bdf8'; ctx14.lineWidth = 2.2; ctx14.stroke();
+        ctx14.restore();
+        ctx14.fillStyle = '#7dd3fc'; ctx14.font = 'bold 12px Consolas, monospace';
+        ctx14.fillText('🛡️ .gitignore 门禁', gateX, 36);
+      } else {
+        ctx14.strokeStyle = 'rgba(248,113,113,0.4)'; ctx14.setLineDash([5, 5]);
+        ctx14.beginPath(); ctx14.moveTo(gateX, 50); ctx14.lineTo(gateX, 178); ctx14.stroke();
+        ctx14.setLineDash([]);
+        ctx14.fillStyle = '#fca5a5'; ctx14.font = 'bold 11.5px sans-serif';
+        ctx14.fillText('❌ 无门禁拦截', gateX, 36);
+      }
+
+      rr14(184, 212, 192, 58, 12);
+      ctx14.fillStyle = 'rgba(15,23,42,0.9)'; ctx14.fill();
+      ctx14.strokeStyle = level14 > 0 ? 'rgba(56,189,248,0.55)' : 'rgba(148,163,184,0.2)'; ctx14.lineWidth = 1.6; ctx14.stroke();
+      ctx14.fillStyle = level14 > 0 ? '#bae6fd' : '#64748b'; ctx14.font = 'bold 11.5px sans-serif';
+      ctx14.fillText('🔒 安全留在本机（永不上云）', gateX, 238);
+      ctx14.fillStyle = '#94a3b8'; ctx14.font = '10.5px sans-serif';
+      ctx14.fillText(level14 === 2 ? '已拦：.env 密码 + 大缓存' : (level14 === 1 ? '已拦：.env 密码' : '空置中（全漏出去了）'), gateX, 256);
+
+      PARCELS14.forEach(pr => {
+        const p = ((tick14 * 0.0065 + pr.phase) % 1);
+        const blocked = isBlocked14(pr.kind);
+        let px, py, alpha = 1;
+        if (!blocked) {
+          px = 122 + p * 314;
+          py = beltY;
+          if (p > 0.9) alpha = (1 - p) * 10;
+        } else {
+          if (p < 0.48) {
+            px = 122 + (p / 0.48) * (gateX - 146);
+            py = beltY;
+          } else {
+            const dp = (p - 0.48) / 0.52;
+            px = (gateX - 24) + dp * 24;
+            py = beltY + dp * 88;
+            if (dp > 0.78) alpha = (1 - dp) / 0.22;
+          }
+        }
+        ctx14.save();
+        ctx14.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx14.shadowColor = pr.col; ctx14.shadowBlur = 10;
+        rr14(px - 44, py - 15, 88, 30, 8);
+        ctx14.fillStyle = pr.bg; ctx14.fill();
+        ctx14.strokeStyle = pr.col; ctx14.lineWidth = 1.8; ctx14.stroke();
+        ctx14.fillStyle = '#f8fafc'; ctx14.font = 'bold 10.2px sans-serif';
+        ctx14.fillText(pr.lbl, px, py + 4);
+        ctx14.restore();
+      });
+      ctx14.textAlign = 'left';
+    }
+    function loop14() { tick14++; draw14(); raf14 = requestAnimationFrame(loop14); }
+    function setLevel14(next) {
+      level14 = Number(next);
+      igSlider14.value = String(level14);
+      if (level14 === 0) {
+        btnBad14.className = 'btn danger';
+        btnGood14.className = 'btn';
+        igTag14.textContent = '已关闭';
+        igTag14.style.color = '#f43f5e';
+        hint14.textContent = '⚠️ 门禁已关闭：密码与缓存全冲上公网！';
+      } else {
+        btnBad14.className = 'btn';
+        btnGood14.className = 'btn primary';
+        igTag14.textContent = level14 === 1 ? '仅拦密码' : '全拦截';
+        igTag14.style.color = level14 === 1 ? '#fbbf24' : '#10b981';
+        hint14.textContent = '👆 拖滑块切换：已关闭 / 仅拦密码 / 全拦截';
+      }
+      if (!raf14) raf14 = requestAnimationFrame(loop14);
+    }
+    btnBad14.onclick = () => setLevel14(0);
+    btnGood14.onclick = () => setLevel14(2);
+    btnReplay14.onclick = () => { tick14 = 0; setLevel14(level14); };
+    igSlider14.addEventListener('input', (e) => setLevel14(e.target.value));
+
+    // ================= 18. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -4578,6 +4780,7 @@
     const stageHost11 = document.getElementById('stage-host-11');
     const stageHost12 = document.getElementById('stage-host-12');
     const stageHost13 = document.getElementById('stage-host-13');
+    const stageHost14 = document.getElementById('stage-host-14');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -4591,6 +4794,7 @@
     const fsOpen11 = document.getElementById('fs-open-11');
     const fsOpen12 = document.getElementById('fs-open-12');
     const fsOpen13 = document.getElementById('fs-open-13');
+    const fsOpen14 = document.getElementById('fs-open-14');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -4628,7 +4832,8 @@
     fsOpen10.onclick = () => openFs({ title: '阶段 5 · Git 分支（开平行宇宙大胆试错，绝不改崩主线）', canvas: canvas10, host: stageHost10, btn: fsOpen10, drawFn: draw10, replayFn: () => { setMode10(mode10); if (mode10 === 'good') ripple10 = 1; } });
     fsOpen11.onclick = () => openFs({ title: '阶段 5 · Worktree 多开工位（多 AI 并行干活绝不打架）', canvas: canvas11, host: stageHost11, btn: fsOpen11, drawFn: draw11, replayFn: () => setMode11(mode11) });
     fsOpen12.onclick = () => openFs({ title: '阶段 5 · 云端同步与 PR 协作（合并前的云端安检口）', canvas: canvas12, host: stageHost12, btn: fsOpen12, drawFn: draw12, replayFn: () => { setMode12(mode12); if (mode12 === 'good') ripple12 = 1; } });
-    fsOpen13.onclick = () => openFs({ title: '阶段 5 · Fork 个人备份与同步更新（防删库还能一键追原版）', canvas: canvas13, host: stageHost13, btn: fsOpen13, drawFn: draw13, replayFn: () => { setMode13(mode13); if (mode13 === 'good') ripple13 = 1; } });
+    fsOpen13.onclick = () => openFs({ title: '阶段 4 · Fork 个人备份与同步更新（防删库还能一键追原版）', canvas: canvas13, host: stageHost13, btn: fsOpen13, drawFn: draw13, replayFn: () => { setMode13(mode13); if (mode13 === 'good') ripple13 = 1; } });
+    fsOpen14.onclick = () => openFs({ title: '阶段 5 · .gitignore 自动门禁（拦住隐私密码与超大缓存不上云）', canvas: canvas14, host: stageHost14, btn: fsOpen14, drawFn: draw14, replayFn: () => { tick14 = 0; setLevel14(level14); } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -4657,6 +4862,7 @@
     setMode12('good');
     setStep13(1);
     setMode13('good');
+    setLevel14(2);
   </script>
 </body>
 </html>
