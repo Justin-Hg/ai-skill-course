@@ -332,20 +332,21 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>6 大实战阶段 + 46 闪卡 + 23 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档，再到 Pages 建站、Actions 边界、公私分库与 gh CLI 门禁卡直连。</div>
+      <h1>7 大实战阶段 + 48 闪卡 + 24 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash 实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
-      <!-- Level 1: Tools + 6 Core Stages + Expandable Deeper Tracks -->
+      <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 46张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 23条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 48张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 24条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
         <button class="stage-btn" data-stage="s4">🟣 阶段4·挖宝与信息雷达</button>
         <button class="stage-btn" data-stage="s5">🔴 阶段5·本地Git与规范存档</button>
         <button class="stage-btn" data-stage="s6">🟡 阶段6·建站与自动发布</button>
-        <button class="stage-btn dashed" data-stage="s7">➕ 深入进阶方向</button>
+        <button class="stage-btn" data-stage="s7">⚙️ 阶段7·Git实战排雷</button>
+        <button class="stage-btn dashed" data-stage="s8">➕ 深入进阶方向</button>
       </div>
       <div class="swipe-hint">👈 左右滑动切换阶段，选定阶段后下方展开该阶段微课</div>
 
@@ -844,6 +845,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 7 Lesson 1 (Stage Shopping Cart & Stash Temporary Drawer) -->
+    <div id="panel-g21" class="card panel">
+      <h2>⚙️ 阶段 7 · 三区挑选与临时草稿箱（Stage 购物车 + Stash 草稿抽屉）</h2>
+      <div class="sub">对比不挑货一股脑全存变杂烩脏存档的痛点，拖动演练滑块或点击画布 ①②③ 体验：Stage 只挑改好成品进干净存档、突发急事 Stash 秒藏半成品、忙完原样掏出续写！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g21-bad" type="button" class="btn">😵 一股脑全打包</button>
+          <button id="g21-good" type="button" class="btn primary">😎 购物车 + 临时抽屉</button>
+          <button id="g21-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g21-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🎬 演练</span>
+          <input id="g21-slider" type="range" min="0" max="2" step="1" value="0" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g21-tag" class="meter" style="min-width:68px;text-align:right;color:#38bdf8;">①挑货打包</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-21" style="background:#080d1a;">
+        <canvas id="c21"></canvas>
+        <button id="fs-open-21" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Stage</strong>（只挑改好的进购物车打包） · <strong>Stash</strong>（半成品临时藏抽屉，切分支不留脏存档）</span>
+        <span id="g21-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换演练</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -854,7 +881,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 46 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 48 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -951,6 +978,30 @@
         ]
       },
       s7: {
+        desc: '⚙️ 阶段 7 · Git 实战排雷与收口：精准挑货打包、安全读档回退、拆僵尸工位与新机防呆配置',
+        lessons: [
+          { id: 'g21', label: '01 · 三区挑选与草稿箱：Stage + Stash' },
+          {
+            id: 'soon-revert', soon: true, label: '02 · 待开课：真后悔药 Reset vs Revert',
+            title: '⚙️ 阶段 7 · 真后悔药：Reset 硬删 vs Revert 留痕撤销 + Reflog 急救（待开课）',
+            sub: '想撤回改错的版本，怎么选才不会把已推送到云端的历史搞炸：',
+            body: '本课将拆解：本地没推可用 Reset、已推云端必须用 Revert 留痕撤销，以及误删提交后如何用 Reflog 时光黑匣子一键找回。'
+          },
+          {
+            id: 'soon-prune', soon: true, label: '03 · 待开课：分支与 Worktree 拆工位收口',
+            title: '⚙️ 阶段 7 · 分支归并清理与拆除僵尸 Worktree（待开课）',
+            sub: '防止迭代支线越堆越多、旧 Worktree 合并后残留在盘里锁分支：',
+            body: '本课将拆解：合并后随手删旧分支、用 git worktree remove 与 prune 拆除僵尸工位，彻底告别分支堆积。'
+          },
+          {
+            id: 'soon-config', soon: true, label: '04 · 待开课：新机 Git 防呆配置',
+            title: '⚙️ 阶段 7 · 新电脑 Git 防呆配置（中文不乱码 + 换行 + 默认 main）（待开课）',
+            sub: '1 次配置永久解决中文文件名乱码、Windows 换行符警告和主分支名不统一：',
+            body: '本课将拆解：quotepath 防中文转义、autocrlf 换行规范、init.defaultBranch 统一为 main 与推前安检门禁。'
+          }
+        ]
+      },
+      s8: {
         desc: '➕ 深入进阶方向 · 想继续拓展开源反馈或正式发版打标签，随时点亮下面任意方向开新课',
         lessons: [
           {
@@ -1015,7 +1066,9 @@
       { en: 'Public Repo', cn: '公开橱窗仓库（免费建站）', desc: '免费开 GitHub Pages 网站且云端 Actions 额度不限，适合公开学院、作品集与开源工具；严禁放密码、本机路径或公司资料。' },
       { en: 'Private Repo', cn: '私人金库仓库（仅本人可见）', desc: '无限免费建库且仅本人可见，适合个人工具与私密笔记；免费版不开 Pages，云端 Actions 限 2,000 分钟/月（Linux 1× 最省）。' },
       { en: 'GitHub CLI (gh)', cn: '官方命令行遥控器', desc: '网页点一次授权后，AI 直接用 gh 命令建库、提 PR、查状态，不再反复弹出密码框，比操作浏览器快 10 倍。' },
-      { en: 'Token / SSH', cn: '替代密码的专属门禁卡', desc: 'GitHub 早就禁用明文密码推送；把专属 Token 或 SSH 门禁卡锁进本机系统凭证库，不留明文且换电脑随时可作废。' }
+      { en: 'Token / SSH', cn: '替代密码的专属门禁卡', desc: 'GitHub 早就禁用明文密码推送；把专属 Token 或 SSH 门禁卡锁进本机系统凭证库，不留明文且换电脑随时可作废。' },
+      { en: 'Stage (git add)', cn: '暂存购物车（精准挑货）', desc: '改了一堆文件时先用 git add 只把已完成的相关文件装进暂存购物车单独拍干净 Commit，半成品留在桌面绝不混存。' },
+      { en: 'Stash (git stash)', cn: '临时草稿抽屉（切分支救急）', desc: '改到一半突发要切分支处理急件时，用 git stash 一秒把半成品藏进抽屉，不用硬拍脏 WIP 存档，回来 pop 秒掏出续写。' }
     ];
 
     const PROMPTS = [
@@ -1110,6 +1163,10 @@
       {
         title: '🪪 招式 23：安全配置 GitHub CLI (gh) 与门禁卡，告别推送卡登录',
         text: '请帮我检查本机是否装好官方 GitHub CLI（gh）并已通过安全的 Token 或 SSH 门禁卡完成授权；如果还没连上，引导我只点一次网页授权并锁进系统凭证库（严禁把明文密钥写进任何项目文件），以后由你直接用 gh 帮我管理仓库和 PR。'
+      },
+      {
+        title: '🛒 招式 24：精准挑文件打包 + 突发切分支藏草稿（Stage + Stash）',
+        text: '我现在工作目录里同时有已改好的文件和没写完的半成品。请用 Git Stage（git add）只挑选本次已完成的相关文件单独拍干净 Commit；如果我要临时切去别的分支处理急事，请用 git stash 把半成品安全收进草稿抽屉，不要拍 WIP 临时脏存档。'
       }
     ];
 
@@ -1193,6 +1250,10 @@
       g20: {
         tip: '每次推送或建 PR 总卡登录报错？直接复制下面口令让 AI 引导你 1 次网页授权配好 gh 遥控器与门禁卡：',
         indices: [22, 14]
+      },
+      g21: {
+        tip: '工作台同时堆着成品和半成品、又突然要切分支改急件？直接复制下面口令让 AI 用 Stage 挑货打包、用 Stash 安全藏草稿：',
+        indices: [23, 12]
       }
     };
 
@@ -1294,6 +1355,7 @@
       if (id === 'g18' && typeof syncDPR18 === 'function') { syncDPR18(); draw18(); }
       if (id === 'g19' && typeof syncDPR19 === 'function') { syncDPR19(); draw19(); }
       if (id === 'g20' && typeof syncDPR20 === 'function') { syncDPR20(); draw20(); }
+      if (id === 'g21' && typeof syncDPR21 === 'function') { syncDPR21(); draw21(); }
     }
 
     window.selectStage = function(key) {
@@ -6265,7 +6327,269 @@
     btnReplay20.onclick = () => { setMode20(mode20); if (mode20 === 'good') ripple20 = 1; };
     ghSlider20.addEventListener('input', (e) => setStep20(e.target.value));
 
-    // ================= 24. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 24. STAGE 7 LESSON 1 (STAGE SHOPPING CART & STASH TEMPORARY DRAWER) =================
+    const canvas21 = document.getElementById('c21');
+    const ctx21 = canvas21.getContext('2d');
+    const btnBad21 = document.getElementById('g21-bad');
+    const btnGood21 = document.getElementById('g21-good');
+    const btnReplay21 = document.getElementById('g21-replay');
+    const sliderWrap21 = document.getElementById('g21-slider-wrap');
+    const ssSlider21 = document.getElementById('g21-slider');
+    const ssTag21 = document.getElementById('g21-tag');
+    const hint21 = document.getElementById('g21-hint');
+    let mode21 = 'good', step21 = 0, tick21 = 0, ripple21 = 0, raf21 = null, hitZones21 = [];
+
+    const STEPS21 = [
+      { short: '①挑货打包', col: '#38bdf8' },
+      { short: '②急事藏草稿', col: '#fbbf24' },
+      { short: '③取回续写', col: '#34d399' }
+    ];
+
+    function syncDPR21() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas21.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas21.width !== cw || canvas21.height !== ch) { canvas21.width = cw; canvas21.height = ch; }
+      ctx21.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr21(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx21.beginPath(); ctx21.moveTo(x + rad, y);
+      ctx21.arcTo(x + w, y, x + w, y + h, rad); ctx21.arcTo(x + w, y + h, x, y + h, rad);
+      ctx21.arcTo(x, y + h, x, y, rad); ctx21.arcTo(x, y, x + w, y, rad); ctx21.closePath();
+    }
+    function drawBg21() {
+      const g = ctx21.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx21.fillStyle = g; ctx21.fillRect(0, 0, W, H);
+      ctx21.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx21.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad21() {
+      drawBg21();
+      const p = (tick21 % 85) / 85;
+      const sh = p > 0.65 ? Math.sin(tick21 * 1.1) * 3 : 0;
+
+      rr21(20, 56, 164, 156, 14);
+      ctx21.fillStyle = '#0f172a'; ctx21.fill();
+      ctx21.strokeStyle = '#94a3b8'; ctx21.lineWidth = 1.8; ctx21.stroke();
+
+      ctx21.textAlign = 'center';
+      ctx21.fillStyle = '#e2e8f0'; ctx21.font = 'bold 12px sans-serif';
+      ctx21.fillText('🛠️ 杂乱工作台', 102, 80);
+
+      const items = [
+        { t: '✅ 改好的首页', c: '#34d399', y: 98 },
+        { t: '🧪 写一半的草稿', c: '#fbbf24', y: 134 },
+        { t: '🐛 临时乱改测试', c: '#fb7185', y: 170 }
+      ];
+      items.forEach(it => {
+        const flyX = 102 + Math.min(1, p / 0.65) * 260;
+        rr21(flyX - 62, it.y, 124, 26, 7);
+        ctx21.fillStyle = 'rgba(30,41,59,0.92)'; ctx21.fill();
+        ctx21.strokeStyle = it.c; ctx21.lineWidth = 1.5; ctx21.stroke();
+        ctx21.fillStyle = '#f8fafc'; ctx21.font = 'bold 10.5px sans-serif';
+        ctx21.fillText(it.t, flyX, it.y + 17);
+      });
+
+      ctx21.save();
+      ctx21.shadowColor = '#f43f5e'; ctx21.shadowBlur = 16;
+      rr21(362 + sh, 60, 176, 148, 16);
+      ctx21.fillStyle = 'rgba(127,29,29,0.45)'; ctx21.fill();
+      ctx21.strokeStyle = '#fb7185'; ctx21.lineWidth = 2.2; ctx21.stroke();
+      ctx21.restore();
+
+      ctx21.font = '32px sans-serif'; ctx21.fillText('🍝', 450 + sh, 112);
+      ctx21.fillStyle = '#fecdd3'; ctx21.font = 'bold 12.5px sans-serif';
+      ctx21.fillText('一团乱麻脏存档 WIP', 450 + sh, 146);
+      ctx21.fillStyle = '#fda4af'; ctx21.font = '10.8px sans-serif';
+      ctx21.fillText('成品半成品混在一起', 450 + sh, 172);
+      ctx21.fillText('想退半成品连好的一起丢', 450 + sh, 192);
+
+      ctx21.fillStyle = '#fda4af'; ctx21.font = 'bold 11.8px sans-serif';
+      ctx21.fillText('不挑货直接全存 = 存档全变杂烩，切任务被迫硬拍 WIP！', 280, 260);
+      ctx21.textAlign = 'left';
+    }
+    function drawGood21() {
+      drawBg21();
+      hitZones21 = [];
+
+      STEPS21.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step21;
+        rr21(bx, by, bw, bh, 8);
+        ctx21.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx21.fill();
+        ctx21.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx21.lineWidth = on ? 1.8 : 1; ctx21.stroke();
+        ctx21.textAlign = 'center';
+        ctx21.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx21.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx21.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones21.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      const p = (tick21 % 64) / 64;
+
+      // 1. Left: Working Directory (Workbench)
+      rr21(18, 60, 154, 144, 14);
+      ctx21.fillStyle = '#0f172a'; ctx21.fill();
+      ctx21.strokeStyle = step21 === 1 ? '#34d399' : '#60a5fa'; ctx21.lineWidth = 2; ctx21.stroke();
+      ctx21.textAlign = 'center';
+      ctx21.fillStyle = '#bae6fd'; ctx21.font = 'bold 11.8px sans-serif';
+      ctx21.fillText('🛠️ 工作台 (Working)', 95, 82);
+
+      if (step21 === 0) {
+        rr21(28, 96, 134, 36, 8);
+        ctx21.fillStyle = 'rgba(52,211,153,0.18)'; ctx21.fill();
+        ctx21.strokeStyle = '#34d399'; ctx21.lineWidth = 1.5; ctx21.stroke();
+        ctx21.fillStyle = '#a7f3d0'; ctx21.font = 'bold 10.5px sans-serif';
+        ctx21.fillText('✅ 改好的首页 → 挑走', 95, 118);
+
+        rr21(28, 146, 134, 36, 8);
+        ctx21.fillStyle = 'rgba(251,191,36,0.14)'; ctx21.fill();
+        ctx21.strokeStyle = '#fbbf24'; ctx21.lineWidth = 1.5; ctx21.stroke();
+        ctx21.fillStyle = '#fde68a';
+        ctx21.fillText('🧪 半成品 · 留在桌面', 95, 168);
+      } else if (step21 === 1) {
+        ctx21.font = '28px sans-serif'; ctx21.fillText('✨', 95, 130);
+        ctx21.fillStyle = '#6ee7b7'; ctx21.font = 'bold 12px sans-serif';
+        ctx21.fillText('桌面已秒清零！', 95, 158);
+        ctx21.fillStyle = '#94a3b8'; ctx21.font = '10.5px sans-serif';
+        ctx21.fillText('随时安全切分支改急件', 95, 182);
+      } else {
+        rr21(28, 114, 134, 44, 9);
+        ctx21.fillStyle = 'rgba(52,211,153,0.22)'; ctx21.fill();
+        ctx21.strokeStyle = '#34d399'; ctx21.lineWidth = 2; ctx21.stroke();
+        ctx21.fillStyle = '#ecfdf5'; ctx21.font = 'bold 11.2px sans-serif';
+        ctx21.fillText('🧪 半成品原样回归', 95, 140);
+        ctx21.fillStyle = '#6ee7b7'; ctx21.font = '10.5px sans-serif';
+        ctx21.fillText('无缝接着刚才继续写', 95, 182);
+      }
+
+      // 2. Top-Middle: Stage Shopping Cart
+      const cartOn = step21 === 0;
+      ctx21.save();
+      if (cartOn) { ctx21.shadowColor = '#38bdf8'; ctx21.shadowBlur = 16; }
+      rr21(204, 60, 154, 110, 14);
+      ctx21.fillStyle = cartOn ? 'rgba(14,116,144,0.34)' : 'rgba(15,23,42,0.75)'; ctx21.fill();
+      ctx21.strokeStyle = cartOn ? '#38bdf8' : 'rgba(148,163,184,0.25)'; ctx21.lineWidth = cartOn ? 2.2 : 1.4; ctx21.stroke();
+      ctx21.restore();
+
+      ctx21.font = '24px sans-serif'; ctx21.fillText('🛒', 281, 94);
+      ctx21.fillStyle = cartOn ? '#e0f2fe' : '#94a3b8'; ctx21.font = 'bold 11.8px sans-serif';
+      ctx21.fillText('Stage 暂存购物车', 281, 120);
+      ctx21.fillStyle = cartOn ? '#7dd3fc' : '#64748b'; ctx21.font = '10.5px sans-serif';
+      ctx21.fillText(cartOn ? '只装✅成品 · 剔除草稿' : '空车待命', 281, 145);
+
+      // 3. Right: Clean Commit Repository
+      ctx21.save();
+      if (cartOn) { ctx21.shadowColor = '#34d399'; ctx21.shadowBlur = 14; }
+      rr21(390, 60, 152, 110, 14);
+      ctx21.fillStyle = cartOn ? 'rgba(6,78,59,0.45)' : 'rgba(15,23,42,0.8)'; ctx21.fill();
+      ctx21.strokeStyle = cartOn ? '#34d399' : 'rgba(148,163,184,0.28)'; ctx21.lineWidth = cartOn ? 2.2 : 1.4; ctx21.stroke();
+      ctx21.restore();
+
+      ctx21.font = '24px sans-serif'; ctx21.fillText('📸', 466, 94);
+      ctx21.fillStyle = '#ecfdf5'; ctx21.font = 'bold 11.8px sans-serif';
+      ctx21.fillText('Commit 干净存档', 466, 120);
+      ctx21.fillStyle = '#6ee7b7'; ctx21.font = '10.5px sans-serif';
+      ctx21.fillText('1 次只存 1 件完整事', 466, 145);
+
+      // Stage horizontal flow beams
+      ctx21.strokeStyle = cartOn ? '#38bdf8' : 'rgba(148,163,184,0.22)'; ctx21.lineWidth = 3;
+      ctx21.beginPath(); ctx21.moveTo(174, 115); ctx21.lineTo(202, 115); ctx21.stroke();
+      ctx21.beginPath(); ctx21.moveTo(360, 115); ctx21.lineTo(388, 115); ctx21.stroke();
+      if (cartOn) {
+        ctx21.beginPath(); ctx21.arc(174 + p * 28, 115, 4.2, 0, Math.PI * 2); ctx21.fillStyle = '#bae6fd'; ctx21.fill();
+        ctx21.beginPath(); ctx21.arc(360 + p * 28, 115, 4.2, 0, Math.PI * 2); ctx21.fillStyle = '#6ee7b7'; ctx21.fill();
+      }
+
+      // 4. Bottom: Stash Temporary Drawer
+      const stashOn = step21 >= 1;
+      const stCol = step21 === 1 ? '#fbbf24' : (step21 === 2 ? '#34d399' : '#64748b');
+      ctx21.save();
+      if (stashOn) { ctx21.shadowColor = stCol; ctx21.shadowBlur = 16; }
+      rr21(204, 188, 338, 70, 14);
+      ctx21.fillStyle = step21 === 1 ? 'rgba(120,53,15,0.42)' : (step21 === 2 ? 'rgba(6,78,59,0.42)' : 'rgba(15,23,42,0.82)'); ctx21.fill();
+      ctx21.strokeStyle = stCol; ctx21.lineWidth = stashOn ? 2.2 : 1.4; ctx21.stroke();
+      ctx21.restore();
+
+      ctx21.fillStyle = stashOn ? '#fef3c7' : '#94a3b8'; ctx21.font = 'bold 11.8px sans-serif';
+      ctx21.fillText(step21 === 1 ? '🗄️ Stash 抽屉（已藏入：🧪 半成品草稿）' : (step21 === 2 ? '🗄️ Stash 抽屉（已弹出原样恢复！）' : '🗄️ Stash 临时草稿抽屉（突发切任务时用）'), 373, 217);
+      ctx21.fillStyle = stashOn ? '#fde68a' : '#64748b'; ctx21.font = '10.6px sans-serif';
+      ctx21.fillText(step21 === 1 ? '不用硬拍脏 WIP 存档，切去改急件零负担' : (step21 === 2 ? 'git stash pop 一秒掏出继续干' : '改到一半临时有急事？点上方 ② 试试'), 373, 241);
+
+      // Curved Stash flow between Workbench <-> Drawer
+      ctx21.strokeStyle = stashOn ? stCol : 'rgba(148,163,184,0.25)'; ctx21.lineWidth = stashOn ? 3 : 2;
+      if (!stashOn) ctx21.setLineDash([5, 5]);
+      ctx21.beginPath(); ctx21.moveTo(95, 206); ctx21.quadraticCurveTo(95, 226, 202, 226); ctx21.stroke();
+      ctx21.setLineDash([]);
+
+      if (step21 === 1) {
+        const bx = (1 - p) * (1 - p) * 95 + 2 * (1 - p) * p * 95 + p * p * 202;
+        const by = (1 - p) * (1 - p) * 206 + 2 * (1 - p) * p * 226 + p * p * 226;
+        ctx21.beginPath(); ctx21.arc(bx, by, 4.5, 0, Math.PI * 2); ctx21.fillStyle = '#fde68a'; ctx21.fill();
+      } else if (step21 === 2) {
+        const q = 1 - p;
+        const bx = (1 - q) * (1 - q) * 95 + 2 * (1 - q) * q * 95 + q * q * 202;
+        const by = (1 - q) * (1 - q) * 206 + 2 * (1 - q) * q * 226 + q * q * 226;
+        ctx21.beginPath(); ctx21.arc(bx, by, 4.5, 0, Math.PI * 2); ctx21.fillStyle = '#6ee7b7'; ctx21.fill();
+      }
+
+      if (ripple21 > 0) {
+        ctx21.beginPath();
+        ctx21.arc(step21 === 0 ? 281 : 95, step21 === 0 ? 115 : 134, (1 - ripple21) * 50 + 18, 0, Math.PI * 2);
+        ctx21.strokeStyle = STEPS21[step21].col; ctx21.globalAlpha = ripple21; ctx21.lineWidth = 2.2; ctx21.stroke();
+        ctx21.globalAlpha = 1;
+        ripple21 = Math.max(0, ripple21 - 0.035);
+      }
+
+      ctx21.fillStyle = '#94a3b8'; ctx21.font = 'bold 10.6px sans-serif';
+      ctx21.fillText('Stage 挑成品进干净存档，Stash 藏半成品随时安全切分支！', 280, 281);
+      ctx21.textAlign = 'left';
+    }
+    function setStep21(next) {
+      step21 = Number(next);
+      ssSlider21.value = String(step21);
+      ssTag21.textContent = STEPS21[step21].short;
+      ssTag21.style.color = STEPS21[step21].col;
+      ripple21 = 1;
+    }
+    function draw21() { syncDPR21(); if (mode21 === 'bad') drawBad21(); else drawGood21(); }
+    function loop21() { tick21++; draw21(); raf21 = requestAnimationFrame(loop21); }
+    function setMode21(next) {
+      mode21 = next; tick21 = 0;
+      btnBad21.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood21.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap21.style.opacity = '0.35';
+        sliderWrap21.style.pointerEvents = 'none';
+        hint21.textContent = '🎬 切右侧体验 Stage 购物车 + Stash 草稿抽屉';
+      } else {
+        sliderWrap21.style.opacity = '1';
+        sliderWrap21.style.pointerEvents = 'auto';
+        hint21.textContent = '👆 拖滑块或点画布 ①②③ 切换演练';
+        ripple21 = 1;
+      }
+      if (!raf21) raf21 = requestAnimationFrame(loop21);
+    }
+    function toCanvasXY21(e) { const r = canvas21.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas21.addEventListener('click', (e) => {
+      if (mode21 !== 'good') return;
+      const pt = toCanvasXY21(e);
+      for (const z of hitZones21) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep21(z.idx); break; }
+      }
+    });
+    canvas21.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY21(e);
+      canvas21.style.cursor = (mode21 === 'good' && hitZones21.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad21.onclick = () => setMode21('bad');
+    btnGood21.onclick = () => setMode21('good');
+    btnReplay21.onclick = () => { setMode21(mode21); if (mode21 === 'good') ripple21 = 1; };
+    ssSlider21.addEventListener('input', (e) => setStep21(e.target.value));
+
+    // ================= 25. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -6290,6 +6614,7 @@
     const stageHost18 = document.getElementById('stage-host-18');
     const stageHost19 = document.getElementById('stage-host-19');
     const stageHost20 = document.getElementById('stage-host-20');
+    const stageHost21 = document.getElementById('stage-host-21');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -6310,6 +6635,7 @@
     const fsOpen18 = document.getElementById('fs-open-18');
     const fsOpen19 = document.getElementById('fs-open-19');
     const fsOpen20 = document.getElementById('fs-open-20');
+    const fsOpen21 = document.getElementById('fs-open-21');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -6355,6 +6681,7 @@
     fsOpen18.onclick = () => openFs({ title: '阶段 6 · GitHub Actions 云端自动流水线（何时用、何时别硬上）', canvas: canvas18, host: stageHost18, btn: fsOpen18, drawFn: draw18, replayFn: () => { setMode18(mode18); if (mode18 === 'good') ripple18 = 1; } });
     fsOpen19.onclick = () => openFs({ title: '阶段 6 · 公开库 vs 私有库（隐私边界与免费额度账）', canvas: canvas19, host: stageHost19, btn: fsOpen19, drawFn: draw19, replayFn: () => setMode19(mode19) });
     fsOpen20.onclick = () => openFs({ title: '阶段 6 · GitHub CLI (gh) 与安全门禁卡（一次授权让 AI 秒管仓库不卡登录）', canvas: canvas20, host: stageHost20, btn: fsOpen20, drawFn: draw20, replayFn: () => { setMode20(mode20); if (mode20 === 'good') ripple20 = 1; } });
+    fsOpen21.onclick = () => openFs({ title: '阶段 7 · 三区挑选与临时草稿箱（Stage 购物车 + Stash 草稿抽屉）', canvas: canvas21, host: stageHost21, btn: fsOpen21, drawFn: draw21, replayFn: () => { setMode21(mode21); if (mode21 === 'good') ripple21 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -6396,6 +6723,8 @@
     setMode19('good');
     setStep20(1);
     setMode20('good');
+    setStep21(0);
+    setMode21('good');
   </script>
 </body>
 </html>
