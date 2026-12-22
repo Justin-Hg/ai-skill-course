@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>5 大实战阶段 + 30 闪卡 + 15 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 存档、分支试错、多 AI 并行与云端 PR 安检。</div>
+      <h1>5 大实战阶段 + 32 闪卡 + 16 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 存档、分支试错、多 AI 并行、PR 安检与 Fork 个人备份。</div>
 
       <!-- Level 1: Tools + 5 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 30张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 15条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 32张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 16条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -635,6 +635,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 5 Lesson 5 (Fork Personal Backup & Sync Fork Upstream) -->
+    <div id="panel-g13" class="card panel">
+      <h2>🔴 阶段 5 · Fork 个人备份与同步更新（防删库还能一键追原版）</h2>
+      <div class="sub">对比只点 Star 收藏遇到删库变 404 的尴尬，拖动演练滑块或点击画布 ①②③ 体验：一键 Fork 复刻进自己账号、原库发新、一键 Sync Fork 追平上游！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g13-bad" type="button" class="btn">😵 只点 Star 收藏</button>
+          <button id="g13-good" type="button" class="btn primary">😎 Fork 个人备份</button>
+          <button id="g13-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g13-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🔄 同步演练</span>
+          <input id="g13-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g13-step-tag" class="meter" style="min-width:56px;text-align:right;color:#fbbf24;">②原库发新</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-13" style="background:#080d1a;">
+        <canvas id="c13"></canvas>
+        <button id="fs-open-13" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Fork</strong>（复刻到自己账号） · <strong>Sync Fork</strong>（一键追平新版） · <strong>Upstream</strong>（原作者上游源）</span>
+        <span id="g13-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换阶段</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -645,7 +671,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 30 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 32 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -725,23 +751,24 @@
           { id: 'g9', label: '01 · 本地 Git 时光机：告别最终版_v2' },
           { id: 'g10', label: '02 · Git 分支：开平行宇宙大胆试错' },
           { id: 'g11', label: '03 · Worktree 多开工位：多 AI 并行不打架' },
-          { id: 'g12', label: '04 · 云端同步与 PR：合并前的云端安检' }
+          { id: 'g12', label: '04 · 云端同步与 PR：合并前的云端安检' },
+          { id: 'g13', label: '05 · Fork 个人备份与一键同步更新' }
         ]
       },
       s6: {
-        desc: '➕ 深入进阶方向 · 想继续拓展个人备份或免费建站，随时点亮下面任意方向开新课',
+        desc: '➕ 深入进阶方向 · 想继续拓展免费建站或公网防泄密，随时点亮下面任意方向开新课',
         lessons: [
           {
-            id: 'soon-fork', soon: true, label: '方向A · 待开课：Fork 收藏与同步更新',
-            title: '➕ 进阶方向 A · Fork 收藏、Clone 落地与同步上游更新',
-            sub: '怕喜欢的开源项目哪天被删库、或想在自己电脑本地留一份随时同步最新版：',
-            body: '本方向将拆解：Star 收藏 vs Fork 个人备份的区别、怎么把仓库同步回自己电脑、上游作者发新版后如何一键 Sync Fork 不丢失自己的改动。需要深入时直接说一声即可开讲点亮！'
-          },
-          {
-            id: 'soon-pages', soon: true, label: '方向B · 待开课：Pages 免费建站与 Actions 自动化',
-            title: '➕ 进阶方向 B · GitHub Pages 免费建站与 Actions 自动打包',
+            id: 'soon-pages', soon: true, label: '方向A · 待开课：Pages 免费建站与 Actions 自动化',
+            title: '➕ 进阶方向 A · GitHub Pages 免费建站与 Actions 自动打包',
             sub: '想把自己的个人主页、知识库或小工具免费挂到公网，手机电脑随时直开：',
             body: '本方向将拆解：0 成本开启 GitHub Pages 永久网址（就像你现在看的这个学院）、防缓存更新技巧，以及用 GitHub Actions 让云端机器自动检查和打包发布。'
+          },
+          {
+            id: 'soon-ignore', soon: true, label: '方向B · 待开课：.gitignore 防泄密盾牌',
+            title: '➕ 进阶方向 B · .gitignore 防泄密盾牌：绝不把密码和私密文件传上公网',
+            sub: '发公开仓库或让 AI 自动推送时，怎么给敏感文件加一道永久隐形门禁：',
+            body: '本方向将拆解：为什么千万不能把密码、密钥和个人隐私直接放进公开库，以及如何用 .gitignore 清单让 Git 自动忽略私密文件与超大缓存。'
           }
         ]
       }
@@ -777,7 +804,9 @@
       { en: 'Git Worktree', cn: '同一仓库多开独立工位', desc: '共享同一份 Git 仓库底座，但拆出多个独立文件夹，同时跑不同分支不撞车，也不用重复克隆占硬盘。' },
       { en: 'Parallel Agents', cn: '多 AI 隔离并行协作', desc: '给每个并行干活的 AI 分配专属 Worktree 工位与独立分支，各自改完跑通验证后再合并，绝不互相覆盖。' },
       { en: 'Push / Pull', cn: '上传存档 / 拉取最新', desc: 'Push 把本地新存档推送到云端 GitHub，Pull 把云端最新正式版一键拉回当前电脑，换设备无缝同步。' },
-      { en: 'Pull Request (PR)', cn: '合并前的云端安检口', desc: '把独立分支推上云端后，先发起一份清晰的 PR 对照改动并验收把关，确认无误再绿灯放行合并进正式主线。' }
+      { en: 'Pull Request (PR)', cn: '合并前的云端安检口', desc: '把独立分支推上云端后，先发起一份清晰的 PR 对照改动并验收把关，确认无误再绿灯放行合并进正式主线。' },
+      { en: 'Fork', cn: '完整复刻到自己账号', desc: '把喜欢的开源项目完整复制一份存到自己 GitHub 名下；哪怕原作者删库或改收费，你的个人备份照样永久可用。' },
+      { en: 'Sync Fork / Upstream', cn: '一键追平上游原版更新', desc: 'Upstream 是原作者的上游原库；原库发新版时在自己备份库点一下 Sync Fork，就能一键把上游新功能同步过来。' }
     ];
 
     const PROMPTS = [
@@ -840,6 +869,10 @@
       {
         title: '🛡️ 招式 15：推送支线并发起 PR 安检合并（Push + Pull Request）',
         text: '请帮我把当前独立分支的改动 Push 推送到云端 GitHub，并直接发起一个清晰的 Pull Request（PR），用大白话写明改了什么、验证结果如何，等我过目确认后再安全合并进正式主线。'
+      },
+      {
+        title: '🍴 招式 16：防删库个人备份与追踪原版更新（Fork + Sync Fork）',
+        text: '我很喜欢这个开源项目，怕以后失效或想按自己习惯微调：[贴网址]。请先帮我把它的 Fork 备份思路与同步上游（Sync Fork）步骤列成 3 步大白话，并在需要本地拉取时帮我把上游地址（Upstream）一起配好。'
       }
     ];
 
@@ -891,6 +924,10 @@
       g12: {
         tip: '支线改完准备上云端主线？直接复制下面口令，让 AI 推送并发起一份清晰易懂的 PR 安检单：',
         indices: [14, 12]
+      },
+      g13: {
+        tip: '碰到怕删库或想按自己习惯微调的宝藏开源项目？直接复制下面口令，让 AI 帮你配好 Fork 备份与上游追平：',
+        indices: [15, 14]
       }
     };
 
@@ -984,6 +1021,7 @@
       if (id === 'g10' && typeof syncDPR10 === 'function') { syncDPR10(); draw10(); }
       if (id === 'g11' && typeof syncDPR11 === 'function') { syncDPR11(); draw11(); }
       if (id === 'g12' && typeof syncDPR12 === 'function') { syncDPR12(); draw12(); }
+      if (id === 'g13' && typeof syncDPR13 === 'function') { syncDPR13(); draw13(); }
     }
 
     window.selectStage = function(key) {
@@ -4308,7 +4346,221 @@
     btnReplay12.onclick = () => { setMode12(mode12); if (mode12 === 'good') ripple12 = 1; };
     prSlider12.addEventListener('input', (e) => setStage12(e.target.value));
 
-    // ================= 16. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 16. STAGE 5 LESSON 5 (FORK PERSONAL BACKUP & SYNC FORK) =================
+    const canvas13 = document.getElementById('c13');
+    const ctx13 = canvas13.getContext('2d');
+    const btnBad13 = document.getElementById('g13-bad');
+    const btnGood13 = document.getElementById('g13-good');
+    const btnReplay13 = document.getElementById('g13-replay');
+    const sliderWrap13 = document.getElementById('g13-slider-wrap');
+    const fkSlider13 = document.getElementById('g13-slider');
+    const fkTag13 = document.getElementById('g13-step-tag');
+    const hint13 = document.getElementById('g13-hint');
+    let mode13 = 'good', step13 = 1, tick13 = 0, ripple13 = 0, raf13 = null, hitZones13 = [];
+
+    const STEPS13 = [
+      { short: '①一键Fork', col: '#38bdf8' },
+      { short: '②原库发新', col: '#fbbf24' },
+      { short: '③Sync追平', col: '#34d399' }
+    ];
+
+    function syncDPR13() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas13.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas13.width !== cw || canvas13.height !== ch) { canvas13.width = cw; canvas13.height = ch; }
+      ctx13.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr13(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx13.beginPath(); ctx13.moveTo(x + rad, y);
+      ctx13.arcTo(x + w, y, x + w, y + h, rad); ctx13.arcTo(x + w, y + h, x, y + h, rad);
+      ctx13.arcTo(x, y + h, x, y, rad); ctx13.arcTo(x, y, x + w, y, rad); ctx13.closePath();
+    }
+    function drawBg13() {
+      const g = ctx13.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx13.fillStyle = g; ctx13.fillRect(0, 0, W, H);
+      ctx13.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx13.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad13() {
+      drawBg13();
+      const cy = 148;
+      const cycle = (tick13 % 110) / 110;
+      const gone = cycle > 0.48;
+
+      ctx13.strokeStyle = gone ? 'rgba(244,63,94,0.55)' : 'rgba(251,191,36,0.5)';
+      ctx13.lineWidth = 3; ctx13.setLineDash([7, 6]);
+      ctx13.beginPath(); ctx13.moveTo(194, cy);
+      if (gone) { ctx13.lineTo(256, cy); ctx13.moveTo(304, cy); ctx13.lineTo(366, cy); }
+      else { ctx13.lineTo(366, cy); }
+      ctx13.stroke();
+      ctx13.setLineDash([]);
+
+      if (gone) {
+        ctx13.textAlign = 'center'; ctx13.font = '24px sans-serif';
+        ctx13.fillText('✂️', 280, cy + 8);
+      }
+
+      ctx13.save();
+      ctx13.globalAlpha = gone ? 0.45 : 1;
+      rr13(34, 88, 160, 120, 14);
+      ctx13.fillStyle = gone ? 'rgba(127,29,29,0.4)' : '#0f172a'; ctx13.fill();
+      ctx13.strokeStyle = gone ? '#f43f5e' : '#38bdf8'; ctx13.lineWidth = 2; ctx13.stroke();
+      ctx13.restore();
+
+      ctx13.textAlign = 'center';
+      ctx13.font = '30px sans-serif'; ctx13.fillText(gone ? '💨' : '🏛️', 114, 134);
+      ctx13.fillStyle = gone ? '#fda4af' : '#e0f2fe'; ctx13.font = 'bold 12.5px sans-serif';
+      ctx13.fillText(gone ? '404 作者删库了' : '原作者宝藏仓库', 114, 164);
+      ctx13.fillStyle = '#94a3b8'; ctx13.font = '11px sans-serif';
+      ctx13.fillText(gone ? '源文件彻底消失' : '热门免费神器', 114, 186);
+
+      const sh = gone ? Math.sin(tick13 * 0.9) * 3 : 0;
+      ctx13.save();
+      ctx13.shadowColor = gone ? '#f43f5e' : '#fbbf24'; ctx13.shadowBlur = gone ? 16 : 8;
+      rr13(366 + sh, 88, 160, 120, 14);
+      ctx13.fillStyle = gone ? 'rgba(127,29,29,0.45)' : 'rgba(30,41,59,0.85)'; ctx13.fill();
+      ctx13.strokeStyle = gone ? '#fb7185' : '#fbbf24'; ctx13.lineWidth = 2; ctx13.stroke();
+      ctx13.restore();
+
+      ctx13.font = '30px sans-serif'; ctx13.fillText(gone ? '❌' : '⭐', 446 + sh, 134);
+      ctx13.fillStyle = gone ? '#fecdd3' : '#fef3c7'; ctx13.font = 'bold 12.5px sans-serif';
+      ctx13.fillText(gone ? '收藏变空链接！' : '你的 Star 收藏夹', 446 + sh, 164);
+      ctx13.fillStyle = gone ? '#fda4af' : '#fcd34d'; ctx13.font = '11px sans-serif';
+      ctx13.fillText(gone ? '只存了网址没存货' : '仅快捷方式', 446 + sh, 186);
+
+      ctx13.fillStyle = '#fda4af'; ctx13.font = 'bold 12px sans-serif';
+      ctx13.fillText('Star 只是书签；作者一旦删库，你的收藏也跟着打不开', 280, 256);
+      ctx13.textAlign = 'left';
+    }
+    function drawGood13() {
+      drawBg13();
+      hitZones13 = [];
+      const cy = 162;
+
+      STEPS13.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 18, bw = 152, bh = 28;
+        const on = idx === step13;
+        rr13(bx, by, bw, bh, 8);
+        ctx13.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx13.fill();
+        ctx13.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx13.lineWidth = on ? 1.8 : 1; ctx13.stroke();
+        ctx13.textAlign = 'center';
+        ctx13.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx13.font = on ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx13.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones13.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      const upCol = step13 === 1 ? '#fbbf24' : '#38bdf8';
+      ctx13.save();
+      ctx13.shadowColor = upCol; ctx13.shadowBlur = step13 === 1 ? 18 : 10;
+      rr13(28, 96, 166, 132, 16);
+      ctx13.fillStyle = '#0f172a'; ctx13.fill();
+      ctx13.strokeStyle = upCol; ctx13.lineWidth = 2.2; ctx13.stroke();
+      ctx13.restore();
+
+      ctx13.textAlign = 'center';
+      ctx13.font = '30px sans-serif'; ctx13.fillText('🏛️', 111, 138);
+      ctx13.fillStyle = '#f8fafc'; ctx13.font = 'bold 12.5px sans-serif'; ctx13.fillText('原作者仓库', 111, 166);
+      ctx13.fillStyle = upCol; ctx13.font = 'bold 11.5px Consolas, monospace';
+      ctx13.fillText(step13 === 0 ? 'v1.0 原版' : '✨ v2.0 新版', 111, 190);
+      ctx13.fillStyle = '#94a3b8'; ctx13.font = '10.5px sans-serif'; ctx13.fillText('Upstream 上游源', 111, 212);
+
+      const bridgeCol = step13 === 0 ? '#38bdf8' : (step13 === 2 ? '#34d399' : '#fbbf24');
+      ctx13.strokeStyle = bridgeCol;
+      ctx13.globalAlpha = step13 === 1 ? 0.35 : 0.75;
+      ctx13.lineWidth = 4;
+      if (step13 === 1) ctx13.setLineDash([6, 6]);
+      ctx13.beginPath(); ctx13.moveTo(198, cy); ctx13.lineTo(362, cy); ctx13.stroke();
+      ctx13.setLineDash([]);
+      ctx13.globalAlpha = 1;
+
+      if (step13 !== 1) {
+        for (let i = 0; i < 3; i++) {
+          const p = ((tick13 * 0.016 + i * 0.33) % 1);
+          const px = 200 + p * 160;
+          ctx13.beginPath(); ctx13.arc(px, cy, 4.5, 0, Math.PI * 2);
+          ctx13.fillStyle = '#ffffff'; ctx13.fill();
+        }
+      }
+
+      rr13(218, 122, 124, 28, 9);
+      ctx13.fillStyle = 'rgba(15,23,42,0.92)'; ctx13.fill();
+      ctx13.strokeStyle = bridgeCol; ctx13.lineWidth = 1.5; ctx13.stroke();
+      ctx13.fillStyle = bridgeCol; ctx13.font = 'bold 10.8px sans-serif';
+      const midTxt = step13 === 0 ? '🍴 完整复刻一份' : (step13 === 1 ? '🔔 可点 Sync Fork' : '⚡ 一键 Sync 追平');
+      ctx13.fillText(midTxt, 280, 140);
+
+      const fkCol = step13 === 2 ? '#34d399' : '#a78bfa';
+      ctx13.save();
+      ctx13.shadowColor = fkCol; ctx13.shadowBlur = step13 === 2 ? 20 : 12;
+      rr13(366, 96, 166, 132, 16);
+      ctx13.fillStyle = step13 === 2 ? 'rgba(6,78,59,0.52)' : '#1e1b4b'; ctx13.fill();
+      ctx13.strokeStyle = fkCol; ctx13.lineWidth = 2.4; ctx13.stroke();
+      ctx13.restore();
+
+      if (step13 === 2 && ripple13 > 0) {
+        ctx13.beginPath(); ctx13.arc(449, cy, (1 - ripple13) * 56 + 24, 0, Math.PI * 2);
+        ctx13.strokeStyle = '#34d399'; ctx13.globalAlpha = ripple13; ctx13.lineWidth = 2.5; ctx13.stroke();
+        ctx13.globalAlpha = 1;
+        ripple13 = Math.max(0, ripple13 - 0.035);
+      }
+
+      ctx13.font = '30px sans-serif'; ctx13.fillText('🔐', 449, 138);
+      ctx13.fillStyle = '#f8fafc'; ctx13.font = 'bold 12.5px sans-serif'; ctx13.fillText('你账号里的备份库', 449, 166);
+      ctx13.fillStyle = step13 === 2 ? '#6ee7b7' : '#ddd6fe'; ctx13.font = 'bold 11.5px Consolas, monospace';
+      ctx13.fillText(step13 === 2 ? '✅ v2.0 已同步' : '📦 v1.0 永久留存', 449, 190);
+      ctx13.fillStyle = '#cbd5e1'; ctx13.font = '10.5px sans-serif'; ctx13.fillText('原库删了它也在', 449, 212);
+
+      ctx13.fillStyle = '#94a3b8'; ctx13.font = 'bold 11px sans-serif';
+      ctx13.fillText('防删库 + 随时魔改 + 原作者更新了也能一键追平', 280, 266);
+      ctx13.textAlign = 'left';
+    }
+    function setStep13(next) {
+      step13 = Number(next);
+      fkSlider13.value = String(step13);
+      fkTag13.textContent = STEPS13[step13].short;
+      fkTag13.style.color = STEPS13[step13].col;
+      ripple13 = 1;
+    }
+    function draw13() { syncDPR13(); if (mode13 === 'bad') drawBad13(); else drawGood13(); }
+    function loop13() { tick13++; draw13(); raf13 = requestAnimationFrame(loop13); }
+    function setMode13(next) {
+      mode13 = next; tick13 = 0;
+      btnBad13.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood13.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap13.style.opacity = '0.35';
+        sliderWrap13.style.pointerEvents = 'none';
+        hint13.textContent = '🎬 切右侧体验 Fork 备份与一键追平';
+      } else {
+        sliderWrap13.style.opacity = '1';
+        sliderWrap13.style.pointerEvents = 'auto';
+        hint13.textContent = '👆 拖滑块或点画布 ①②③ 切换阶段';
+        ripple13 = 1;
+      }
+      if (!raf13) raf13 = requestAnimationFrame(loop13);
+    }
+    function toCanvasXY13(e) { const r = canvas13.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas13.addEventListener('click', (e) => {
+      if (mode13 !== 'good') return;
+      const pt = toCanvasXY13(e);
+      for (const z of hitZones13) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep13(z.idx); break; }
+      }
+    });
+    canvas13.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY13(e);
+      canvas13.style.cursor = (mode13 === 'good' && hitZones13.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad13.onclick = () => setMode13('bad');
+    btnGood13.onclick = () => setMode13('good');
+    btnReplay13.onclick = () => { setMode13(mode13); if (mode13 === 'good') ripple13 = 1; };
+    fkSlider13.addEventListener('input', (e) => setStep13(e.target.value));
+
+    // ================= 17. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -4325,6 +4577,7 @@
     const stageHost10 = document.getElementById('stage-host-10');
     const stageHost11 = document.getElementById('stage-host-11');
     const stageHost12 = document.getElementById('stage-host-12');
+    const stageHost13 = document.getElementById('stage-host-13');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -4337,6 +4590,7 @@
     const fsOpen10 = document.getElementById('fs-open-10');
     const fsOpen11 = document.getElementById('fs-open-11');
     const fsOpen12 = document.getElementById('fs-open-12');
+    const fsOpen13 = document.getElementById('fs-open-13');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -4374,6 +4628,7 @@
     fsOpen10.onclick = () => openFs({ title: '阶段 5 · Git 分支（开平行宇宙大胆试错，绝不改崩主线）', canvas: canvas10, host: stageHost10, btn: fsOpen10, drawFn: draw10, replayFn: () => { setMode10(mode10); if (mode10 === 'good') ripple10 = 1; } });
     fsOpen11.onclick = () => openFs({ title: '阶段 5 · Worktree 多开工位（多 AI 并行干活绝不打架）', canvas: canvas11, host: stageHost11, btn: fsOpen11, drawFn: draw11, replayFn: () => setMode11(mode11) });
     fsOpen12.onclick = () => openFs({ title: '阶段 5 · 云端同步与 PR 协作（合并前的云端安检口）', canvas: canvas12, host: stageHost12, btn: fsOpen12, drawFn: draw12, replayFn: () => { setMode12(mode12); if (mode12 === 'good') ripple12 = 1; } });
+    fsOpen13.onclick = () => openFs({ title: '阶段 5 · Fork 个人备份与同步更新（防删库还能一键追原版）', canvas: canvas13, host: stageHost13, btn: fsOpen13, drawFn: draw13, replayFn: () => { setMode13(mode13); if (mode13 === 'good') ripple13 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -4400,6 +4655,8 @@
     setMode11('good');
     setStage12(1);
     setMode12('good');
+    setStep13(1);
+    setMode13('good');
   </script>
 </body>
 </html>
