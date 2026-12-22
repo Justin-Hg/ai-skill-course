@@ -440,7 +440,7 @@
   <div class="wrap">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
-      <h1>5 大成长阶段 + 139 闪卡 + 52 行话口令</h1>
+      <h1>5 大成长阶段 + 141 闪卡 + 53 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，忘了哪课在第几阶段直接用下方 1 秒搜课框直达，每课底部配独立一键复制口令。</div>
 
       <div id="global-search-wrap" class="gsearch-wrap">
@@ -451,8 +451,8 @@
       <!-- Level 1: Panorama Opening + Tools + 5 Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
         <button class="stage-btn highlight active" data-stage="pano">🗺️ 全景总图</button>
-        <button class="stage-btn highlight" data-stage="flash">⚡ 139张闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 52大行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 141张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 53大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
@@ -473,7 +473,7 @@
     <!-- TAB 0 (OPENING DEFAULT): DYNAMIC PANORAMA PLAN MAP -->
     <div id="panel-pano" class="card panel active">
       <h2>🗺️ AI 实战学院 · 动态全景总图（当前学习计划）</h2>
-      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（已点亮 56 课 · 随时按需继续生长新课）。</div>
+      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（已点亮 57 课 · 随时按需继续生长新课）。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button type="button" class="btn primary pano-pick" data-idx="0">①沟通</button>
@@ -486,7 +486,7 @@
       </div>
       <div class="stage-box"><canvas id="c-pano" style="cursor:pointer;"></canvas></div>
       <div class="legend">
-        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>56 课</strong> · 开放持续生长</span>
+        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>57 课</strong> · 开放持续生长</span>
         <button id="pano-reset" class="link-btn">↻ 回到阶段1</button>
       </div>
       <div id="combo-box" class="combo-box">
@@ -502,10 +502,10 @@
     <!-- TAB 1: FLASHCARDS -->
     <div id="panel-l5" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <h2 style="margin:0">⚡ 139 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 52 条「大白话+行话双杀」口令 →</button>
+        <h2 style="margin:0">⚡ 141 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 53 条「大白话+行话双杀」口令 →</button>
       </div>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 56 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 57 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div class="filter-bar">
         <input id="fc-search" class="filter-input" type="search" placeholder="🔍 搜英文词、大白话或实战场景..." aria-label="搜索闪卡" />
         <div id="fc-stage-pills" class="filter-pills">
@@ -516,20 +516,20 @@
           <button type="button" class="f-pill" data-fstage="4">阶段4</button>
           <button type="button" class="f-pill" data-fstage="5">阶段5</button>
         </div>
-        <span id="fc-count" class="filter-count">显示 139 / 139 张</span>
+        <span id="fc-count" class="filter-count">显示 141 / 141 张</span>
       </div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 52 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 53 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！52 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！53 个高频场景一键复制口令（已嵌专业词）</h3>
       <div class="filter-bar">
         <input id="pr-search" class="filter-input" type="search" placeholder="🔍 搜场景痛点或英文术语（如 Spec-First、回滚、同步）..." aria-label="搜索口令" />
-        <span id="pr-count" class="filter-count">显示 52 / 52 条</span>
+        <span id="pr-count" class="filter-count">显示 53 / 53 条</span>
       </div>
       <div id="copy-prompts"></div>
 
@@ -1591,6 +1591,24 @@
       </div>
     </div>
 
+
+    <div id="panel-l57" class="card panel">
+      <h2>🟢 阶段 1 · 磨了 6 轮才出好结果，下次又要从头教 AI 怎么办？元提示词与反向拆解</h2>
+      <div class="sub">好不容易来回改了 6 轮才磨出满意的一版，下次换个同类任务又要从零苦熬！点下面切换「每次手工硬磨 6 轮」vs「反向倒模 + 元口令复刻」，看怎么让 AI 自己替你炼出 1 轮直出的模具口令！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group" style="align-items:center;">
+          <button id="l57-bad" class="btn danger">🪨 每次手工硬磨 6 轮</button>
+          <button id="l57-good" class="btn">💎 反向倒模 + 元口令复刻</button>
+        </div>
+        <span id="l57-meter" class="meter"></span>
+      </div>
+      <div class="stage-box" style="background:#070b15;"><canvas id="c57"></canvas></div>
+      <div class="legend">
+        <span><strong>Reverse Prompting</strong>（反向倒模提口令） · <strong>Meta-Prompting</strong>（让 AI 替你写口令）</span>
+        <button id="l57-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <div id="panel-more" class="card panel">
       <h2>➕ 深入进阶方向（按实际需求持续扩展）</h2>
       <div class="sub">本学院保持开放可扩展：日常零散问答自动记入素材清单，同类满 3 条或发来新的外部学习资料时，随时按需整理为新的交互微课。</div>
@@ -1994,6 +2012,12 @@
         items: [
           { title: '🧊 多 AI 开工前「空房间冷审 + 规格冻结」防跑偏口令（Cold Spec Review + Spec Freeze）', text: '需求讨论到此先停，别直接开工！请帮我走一遍 Cold Spec Review（空房间冷审）与 Spec Freeze（规格冻结）：① 先把我们刚才聊妥的结论压成 1 份独立的 SPEC.md（目标、边界、接口/数据结构、验收标准）；② 派 1 个完全没看过这段聊天的空房间新分身冷审 1 轮，只挑出它读不懂、有歧义或漏写兜底的地方（最多 1 轮，防分析瘫痪）；③ 我确认补齐后，把这份定稿 SPEC.md 提交进 Git 并贴 spec-v1 书签，后续所有并行 AI 严格照这份冻结蓝图施工。' }
         ]
+      },
+      l57: {
+        tip: '聊了好几轮终于磨出超满意的成品，或者网上看到一份绝佳范例，不想以后每次重头调教 AI？收尾发这 1 句反向倒模：',
+        items: [
+          { title: '💎 好成品反向倒模成 1 轮直出元口令（Reverse Prompting + Meta-Prompting）', text: '这一版结果我很满意！请立刻做一次 Reverse Prompting（反向拆解）与 Meta-Prompting（元提示词提炼）：总结刚才我们踩过的弯路、生效的语气结构与硬约束，反向替我写成 1 条干净、可直接复用的标准提示词模板（留好【待填变量】槽位），让我下次遇到同类活 1 轮就能直接出同样水准。' }
+        ]
       }
     };
 
@@ -2051,6 +2075,7 @@
           { tab: 'l39', label: '🧩 口令搭积木不打架' },
           { tab: 'l51', label: '🧮 2行公式控AI' },
           { tab: 'l53', label: '📏 卡尺自检提质' },
+          { tab: 'l57', label: '💎 反向倒模元口令' },
           { tab: 'l1', label: '案板 vs 书架' },
           { tab: 'l2', label: '4步接力交接单' },
           { tab: 'l3', label: '物理分身清零' },
@@ -2528,7 +2553,9 @@
       { en: 'Graceful Degradation', cn: '优雅降级（断网不白屏保核心）', desc: '阶段2｜高级接口或主力模型故障时自动关闭非核心特效，保住最基本可用功能绝不整页崩盘。' },
       { en: 'Fallback Strategy', cn: '兜底备胎方案（备用链路秒顶上）', desc: '阶段2｜提前给高风险外部依赖配好备用通道（如本地模型、缓存或纯脚本），主线一断自动切换。' },
       { en: 'Cold Spec Review', cn: '空房间冷审规格书', desc: '阶段5｜需求聊完后，把聊天记录留在门外，只把独立 SPEC.md 交给 0 记忆的新分身挑刺 1 轮；凡是空房间读出歧义之处，开工后多 AI 必跑偏。' },
-      { en: 'Spec Freeze', cn: '规格冻结入库', desc: '阶段5｜补齐冷审盲区后，把定稿 SPEC.md 拍进 Git 并贴 spec-v1 书签；之后所有并行 AI 只认这份冻结蓝图，杜绝中途各猜各的。' }
+      { en: 'Spec Freeze', cn: '规格冻结入库', desc: '阶段5｜补齐冷审盲区后，把定稿 SPEC.md 拍进 Git 并贴 spec-v1 书签；之后所有并行 AI 只认这份冻结蓝图，杜绝中途各猜各的。' },
+      { en: 'Reverse Prompting', cn: '反向倒模提口令（拿成品反推模板）', desc: '阶段1｜把折腾多轮才磨好的成品或优秀参考范例丢给 AI，反推出下次 1 轮直出的复用口令。' },
+      { en: 'Meta-Prompting', cn: '元提示词（让 AI 替你写/改口令）', desc: '阶段1｜别靠人脑死磕词藻，直接说清目标和翻车案例，让 AI 自己替你写出更精准的提示词。' }
     ];
     const fc = document.getElementById('flashcards');
     function inferTermStage(desc) {
@@ -2626,7 +2653,8 @@
       { title: '📏 49. 告别 60 分水稿的量化标尺与按尺自检（Evaluation Rubric + Self-Critique）', text: '别直接交初稿！请先按 Evaluation Rubric（量化评分标尺）设定 3 条硬标准（1. 结论前置 10 秒看懂；2. 零套话废话；3. 每条判断带具体依据）；写完初稿后在后台做 1 轮严格的 Self-Critique（按尺自检），找出最弱的 2 处硬伤并原地改掉，只把改完 90 分以上的定稿交给我，文末用 2 行告诉我你删改了哪 2 处硬伤。' },
       { title: '🔴 50. 开工前炸出致命死角的事前验尸与红队攻防（Pre-Mortem + Red Teaming）', text: '先别夸这个方案好！请立刻切换成 Red Teaming（红队对手视角）做一次 Pre-Mortem（事前验尸）：假定 3 个月后这个项目彻底失败了，请你毫不留情地猛攻我的方案，倒推出最致命的 3 个死因或极端边界翻车点，并给每个死因配 1 招低成本的提前加固兜底方案。' },
       { title: '🔋 51. 断网限流不断电的优雅降级与兜底备胎（Graceful Degradation + Fallback Strategy）', text: '这个工具依赖外部接口/云端模型，请设计 Graceful Degradation（优雅降级）与 Fallback Strategy（兜底备胎方案）：1）外部服务超时或 429 限流时严禁整套白屏崩溃，先暂停非核心增强项；2）自动降级切到备胎链路（本地小模型 / 缓存旧数据 / 纯规则脚本）保住最核心功能可用，并明确提示当前处于降级模式。' },
-      { title: '🧊 52. 多 AI 开工前「空房间冷审 + 规格冻结」防跑偏口令（Cold Spec Review + Spec Freeze）', text: '需求讨论到此先停，别直接开工！请帮我走一遍 Cold Spec Review（空房间冷审）与 Spec Freeze（规格冻结）：① 先把我们刚才聊妥的结论压成 1 份独立的 SPEC.md（目标、边界、接口/数据结构、验收标准）；② 派 1 个完全没看过这段聊天的空房间新分身冷审 1 轮，只挑出它读不懂、有歧义或漏写兜底的地方（最多 1 轮，防分析瘫痪）；③ 我确认补齐后，把这份定稿 SPEC.md 提交进 Git 并贴 spec-v1 书签，后续所有并行 AI 严格照这份冻结蓝图施工。' }
+      { title: '🧊 52. 多 AI 开工前「空房间冷审 + 规格冻结」防跑偏口令（Cold Spec Review + Spec Freeze）', text: '需求讨论到此先停，别直接开工！请帮我走一遍 Cold Spec Review（空房间冷审）与 Spec Freeze（规格冻结）：① 先把我们刚才聊妥的结论压成 1 份独立的 SPEC.md（目标、边界、接口/数据结构、验收标准）；② 派 1 个完全没看过这段聊天的空房间新分身冷审 1 轮，只挑出它读不懂、有歧义或漏写兜底的地方（最多 1 轮，防分析瘫痪）；③ 我确认补齐后，把这份定稿 SPEC.md 提交进 Git 并贴 spec-v1 书签，后续所有并行 AI 严格照这份冻结蓝图施工。' },
+      { title: '💎 53. 好成品反向倒模成 1 轮直出元口令（Reverse Prompting + Meta-Prompting）', text: '这一版结果我很满意！请立刻做一次 Reverse Prompting（反向拆解）与 Meta-Prompting（元提示词提炼）：总结刚才我们踩过的弯路、生效的语气结构与硬约束，反向替我写成 1 条干净、可直接复用的标准提示词模板（留好【待填变量】槽位），让我下次遇到同类活 1 轮就能直接出同样水准。' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -3792,7 +3820,7 @@
     const cPano = document.getElementById('c-pano'), panoJump = document.getElementById('pano-jump'), panoBtns = document.querySelectorAll('.pano-pick');
     let panoIdx = 0, panoTick = 0, panoRingX = 68;
     const PANO_DATA = [
-      { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会问、复杂大乱麻交 AI 自动拆、2 行伪公式控边界、长文档防爆防漏', done: ['🚀 新领域2招', '🎬 乱麻AI自动拆', '💬 3句话沟通', '🛑 反向拦截把关', '📡 雷达验货选型', '🧩 口令搭积木', '🧮 2行公式控AI', '📏 卡尺自检提质', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
+      { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会问、复杂大乱麻交 AI 自动拆、2 行伪公式控边界、长文档防爆防漏', done: ['🚀 新领域2招', '🎬 乱麻AI自动拆', '💬 3句话沟通', '🛑 反向拦截把关', '📡 雷达验货选型', '🧩 口令搭积木', '🧮 2行公式控AI', '📏 卡尺自检提质', '💎 反向倒模元口令', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
       { key: 's2', x: 174, y: 92, col: '#38bdf8', short: '② 工具', title: '🔵 阶段 2 · 治偷懒与造工具', mission: '精准活交给小脚本、大小模型分层省钱、MCP 瘦身，需要填表时套硬模具零废话', done: ['🧠 大脑vs机器', '🔍 现成扫码枪', '👔 老板治懒', '🎯 Skill封面', '💰 模型分级', '🔌 MCP插头', '✂️ 治MCP臃肿', '⚙️ 格式模具', '✂️ 防过度工程', '🛡️ 空跑与幂等', '🚩 退避与断点续传', '🔋 优雅降级备胎'], todo: ['➕ 按需拓展'] },
       { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['📐 先立验收合同', '🔴 事前验尸红队', '⚓ 防AI瞎编', '🧭 亮假设与把握度', '💣 埋雷验真', '🧪 防敷衍试跑', '🏆 黄金回归考卷', '🔎 抓根因复现', '🎯 最小补丁防改坏', '📡 治静默失败', '🛡️ X光安检', '🔐 环境变量保险箱', '🧱 防提示词注入', '⚡ 防死循环熔断'], todo: [] },
       { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗自动读入给回执、分抽屉防爆，手机直投收件箱免U盘多端加密同步', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '♻️ 防补丁杂乱', '🗄️ 规矩分抽屉', '🌐 跨端记忆同步', '🔄 自动读入同步', '📱 手机收件箱直投', '🗂️ 分拣升级活规矩'], todo: [] },
@@ -7755,6 +7783,99 @@
     setL56Step(1);
     setL56Mode(true);
 
+
+    // ================= LESSON 57 (LIVE 60FPS PHYSICAL): REVERSE PROMPTING + META-PROMPTING =================
+    let l57On = false, l57Mix = 0, l57Tick = 0;
+    const c57 = document.getElementById('c57'), l57Meter = document.getElementById('l57-meter'), l57Bad = document.getElementById('l57-bad'), l57Good = document.getElementById('l57-good');
+    const l57Sparks = [];
+    function spawnL57(x, y, col, n = 14) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 0.8 + Math.random() * 2.2; l57Sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col, sz: 1.5 + Math.random() * 2 }); } }
+    function drawGem57(ctx, x, y, r, col, glow) {
+      ctx.save(); ctx.translate(x, y);
+      if (glow) { ctx.shadowColor = col; ctx.shadowBlur = 14; }
+      ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * 0.85, -r * 0.25); ctx.lineTo(r * 0.55, r); ctx.lineTo(-r * 0.55, r); ctx.lineTo(-r * 0.85, -r * 0.25); ctx.closePath();
+      ctx.fillStyle = col + '33'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-r * 0.85, -r * 0.25); ctx.lineTo(r * 0.85, -r * 0.25); ctx.moveTo(0, -r); ctx.lineTo(0, r); ctx.stroke();
+      ctx.restore();
+    }
+    function drawL57() {
+      const f = fitCanvas(c57); if (!f) return;
+      const { ctx, W, H } = f;
+      l57Tick++;
+      l57Mix += ((l57On ? 1 : 0) - l57Mix) * 0.1;
+      const on = l57Mix > 0.5;
+      const t = l57Tick * 0.016;
+      const cycle = (t * 0.26) % 1;
+
+      ctx.fillStyle = '#070b15'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148,163,184,0.05)'; ctx.lineWidth = 1;
+      for (let gx = 28; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 28; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+      ctx.font = '700 13px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = on ? '#6ee7b7' : '#fda4af';
+      ctx.fillText(on ? '💎 反向倒模 + 元口令复刻：把好成品丢给 AI 倒模成 1 条模具，下次 1 轮直出！' : '🪨 每次手工硬磨 6 轮：换个同类新活又要从头磨 6 遍，累到怀疑人生！', W / 2, 24);
+
+      if (!on) {
+        const round = Math.min(6, Math.floor(cycle * 6) + 1), cx = 280, cy = 144, rough = Math.max(2, (7 - round) * 3.4);
+        ctx.save(); ctx.translate(cx, cy); ctx.beginPath();
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2, rad = 40 + Math.sin(i * 3.7 + round) * rough;
+          if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad); else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath(); ctx.fillStyle = 'rgba(244,63,94,0.15)'; ctx.fill(); ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#fda4af'; ctx.font = '800 15px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('第 ' + round + '/6 轮', 0, 5); ctx.restore();
+
+        const tap = Math.abs(Math.sin(t * 9)) * 11;
+        ctx.save(); ctx.translate(cx + 54 + tap, cy - 34 - tap * 0.6); ctx.rotate(-0.65);
+        rr(ctx, -4, -34, 8, 48, 3); ctx.fillStyle = '#94a3b8'; ctx.fill();
+        ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.moveTo(-6, 14); ctx.lineTo(6, 14); ctx.lineTo(0, 25); ctx.closePath(); ctx.fill(); ctx.restore();
+
+        for (let i = 1; i <= 6; i++) {
+          const dx = 165 + (i - 1) * 46, dy = 218;
+          ctx.beginPath(); ctx.arc(dx, dy, 6.5, 0, Math.PI * 2); ctx.fillStyle = i <= round ? '#fb7185' : '#1e293b'; ctx.fill();
+          ctx.strokeStyle = '#fb7185'; ctx.lineWidth = 1.4; ctx.stroke();
+        }
+        ctx.fillStyle = '#fda4af'; ctx.font = '700 11.5px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('换个新任务又要从第 1 轮重新敲 6 遍！', cx, 64);
+      } else {
+        const xGem = 86, xPress = 266, xOut = 456, yMid = 148;
+        ctx.strokeStyle = 'rgba(251,191,36,0.45)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(xGem + 30, yMid); ctx.lineTo(xPress - 50, yMid); ctx.stroke();
+        ctx.strokeStyle = 'rgba(52,211,153,0.55)'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(xPress + 50, yMid); ctx.lineTo(xOut - 50, yMid); ctx.stroke();
+
+        drawGem57(ctx, xGem, yMid, 22, '#38bdf8', true);
+        ctx.fillStyle = '#bae6fd'; ctx.font = '700 11px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('1 份好成品', xGem, yMid + 42);
+
+        ctx.save(); ctx.translate(xPress, yMid); ctx.shadowColor = '#fbbf24'; ctx.shadowBlur = 14;
+        rr(ctx, -48, -44, 96, 88, 14); ctx.fillStyle = 'rgba(251,191,36,0.14)'; ctx.fill(); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.stroke(); ctx.shadowBlur = 0;
+        const scanY = -28 + ((Math.sin(t * 4.5) + 1) / 2) * 56;
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-36, scanY); ctx.lineTo(36, scanY); ctx.stroke();
+        ctx.fillStyle = '#fde68a'; ctx.font = '800 12px system-ui,sans-serif'; ctx.fillText('反向倒模机', 0, -5);
+        ctx.fillStyle = '#fef08a'; ctx.font = '700 10px system-ui,sans-serif'; ctx.fillText('提炼 1 条元口令', 0, 14); ctx.restore();
+
+        if (cycle < 0.45) {
+          const p = cycle / 0.45; ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc((xGem + 32) + p * (xPress - 52 - (xGem + 32)), yMid, 4.8, 0, Math.PI * 2); ctx.fill();
+        } else {
+          const p = (cycle - 0.45) / 0.55; ctx.save(); ctx.shadowColor = '#10b981'; ctx.shadowBlur = 12; ctx.fillStyle = '#34d399';
+          ctx.beginPath(); ctx.arc((xPress + 52) + p * (xOut - 52 - (xPress + 52)), yMid, 5.8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+
+        drawGem57(ctx, xOut - 24, yMid - 20, 14, '#34d399', true);
+        drawGem57(ctx, xOut + 22, yMid - 20, 14, '#34d399', true);
+        drawGem57(ctx, xOut, yMid + 20, 16, '#34d399', true);
+        ctx.fillStyle = '#6ee7b7'; ctx.font = '700 11px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('下次 1 轮批量直出', xOut, yMid + 52);
+      }
+
+      ctx.font = '600 12px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = on ? '#a7f3d0' : '#fde68a';
+      ctx.fillText(on ? '⚡ 别自己苦思冥想凑口令：拿满意成品反向倒模，让 AI 替你造永久模具！' : '💥 别每次从零手敲 6 轮！点上方「反向倒模 + 元口令复刻」！', W / 2, H - 12);
+
+      for (let i = l57Sparks.length - 1; i >= 0; i--) { const s = l57Sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.04; if (s.life <= 0) { l57Sparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+      l57Meter.textContent = l57On ? '反向倒模 · 1 轮复刻 ✓' : '每次手磨 6 轮 ✗';
+      l57Meter.style.color = l57On ? '#10b981' : '#ef4444';
+    }
+    l57Bad.onclick = () => { l57On = false; l57Tick = 0; l57Bad.className = 'btn danger'; l57Good.className = 'btn'; spawnL57(280, 148, '#fb7185', 16); };
+    l57Good.onclick = () => { l57On = true; l57Tick = 0; l57Good.className = 'btn primary'; l57Bad.className = 'btn'; spawnL57(266, 148, '#fbbf24', 18); };
+    document.getElementById('l57-replay').onclick = () => { l57Tick = 0; };
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -7774,7 +7895,7 @@
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
       if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
-      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24(); drawL25(); drawL26(); drawL27(); drawL28(); drawL29(); drawL30(); drawL31(); drawL32(); drawL33(); drawL34(); drawL35(); drawL36(); drawL37(); drawL38(); drawL39(); drawL40(); drawL41(); drawL42(); drawL43(); drawL44(); drawL45(); drawL46(); drawL47(); drawL48(); drawL49(); drawL50(); drawL51(); drawL52(); drawL53(); drawL54(); drawL55(); drawL56();
+      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24(); drawL25(); drawL26(); drawL27(); drawL28(); drawL29(); drawL30(); drawL31(); drawL32(); drawL33(); drawL34(); drawL35(); drawL36(); drawL37(); drawL38(); drawL39(); drawL40(); drawL41(); drawL42(); drawL43(); drawL44(); drawL45(); drawL46(); drawL47(); drawL48(); drawL49(); drawL50(); drawL51(); drawL52(); drawL53(); drawL54(); drawL55(); drawL56(); drawL57();
       requestAnimationFrame(loop);
     }
     loop();
