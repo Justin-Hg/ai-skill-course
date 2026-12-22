@@ -333,13 +333,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 68 闪卡 + 34 行话口令</h1>
+      <h1>7 大实战阶段 + 70 闪卡 + 35 行话口令</h1>
       <div class="sub">从 1 屏日常防忘 6 步工作流与 2 行防呆公式、挖宝信息雷达与挑包排雷，到本地 Git 规范存档与阶段 7 全套排雷收口，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 68张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 34条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 70张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 35条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -1108,6 +1108,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Advanced Track E (Emergency Secret Rotation & History Scrub) -->
+    <div id="panel-g31" class="card panel">
+      <h2>➕ 进阶方向 E · 误传密钥与大文件紧急洗史（Secret Rotation + filter-repo）</h2>
+      <div class="sub">误把 API Key 或超大视频推上 GitHub 后，只在最新一版删掉文件根本没用——旧提交里照样明文可见！拖动急救滑块或点击画布 ①②③，掌握先吊销换新、再用 filter-repo 彻底洗史与补装双门禁的标准止损顺序！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g31-bad" type="button" class="btn">😵 只删文件再提交</button>
+          <button id="g31-good" type="button" class="btn primary">😎 先吊销钥匙 + 彻底洗史</button>
+          <button id="g31-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g31-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🚒 急救</span>
+          <input id="g31-slider" type="range" min="0" max="2" step="1" value="0" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g31-tag" class="meter" style="min-width:86px;text-align:right;color:#fb7185;">①立刻吊销换新</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-31" style="background:#080d1a;">
+        <canvas id="c31"></canvas>
+        <button id="fs-open-31" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Secret Rotation</strong>（误传密钥第一秒先去官网吊销换新） · <strong>History Scrub</strong>（用 filter-repo 从全部历史彻底抹净）</span>
+        <span id="g31-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 体验急救</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -1118,7 +1144,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 68 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 70 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1232,6 +1258,7 @@
           { id: 'g28', label: '方向B · 自建项目与多 AI：工单认领与自动销单' },
           { id: 'g29', label: '方向C · 用 Release Tag 给作品打正式版本号' },
           { id: 'g30', label: '方向D · 大文件防撑爆：Git LFS 边界与外存' },
+          { id: 'g31', label: '方向E · 误传密钥/大文件紧急洗史' },
           {
             id: 'soon-open-track', soon: true, label: '➕ 随时追加新专题（按实际痛点开课）',
             title: '➕ 开放扩展位 · 随时按真实痛点加新课',
@@ -1310,7 +1337,9 @@
       { en: 'SemVer (语义化版本号)', cn: '大改.新功能.修Bug 三段号', desc: '如 v1.2.0：第 1 位大改不兼容、第 2 位加新功能、第 3 位修小 Bug，看一眼数字就知道升不升级。' },
       { en: 'GitHub Release', cn: '正式发版柜台', desc: '基于稳定 Git Tag 生成的对外发布页，自动带更新日志与成品安装包附件（Assets），用 /releases/latest 永久直达不失效。' },
       { en: 'Git LFS', cn: '大文件提货券代管', desc: '把几十 MB 的设计资产移到独立存储仓，Git 仓库里只存 130 字节指针防历史膨胀；注意 GitHub 免费版 LFS 仅限 1 GB 存储与 1 GB 月流量。' },
-      { en: 'External Storage', cn: '超大素材外存清单', desc: '超过 100 MB 的视频、PSD 和 AI 模型一律用 .gitignore 拦截，放网盘、NAS 或单包最高 2 GB 的 GitHub Release 附件，库里只留轻量下载清单。' }
+      { en: 'External Storage', cn: '超大素材外存清单', desc: '超过 100 MB 的视频、PSD 和 AI 模型一律用 .gitignore 拦截，放网盘、NAS 或单包最高 2 GB 的 GitHub Release 附件，库里只留轻量下载清单。' },
+      { en: 'Secret Rotation', cn: '密钥立刻吊销换新', desc: '一旦把 API Key 或密码误推上 GitHub，哪怕 10 秒就删也视为已泄漏；第一秒必须先去官网作废旧钥匙并生成新钥匙放进本机 .env。' },
+      { en: 'History Scrub (filter-repo)', cn: '全历史彻底洗史', desc: '仅删除文件再提交无法清除历史记录；必须用 git filter-repo 从全部历史提交中抹净泄漏文件或超大体积垃圾，再补 .gitignore 与推送保护。' }
     ];
 
     const PROMPTS = [
@@ -1449,6 +1478,10 @@
       {
         title: '📦 招式 34：推送前扫描大文件并按 3 档分流防撑爆（Git / Git LFS / 外存清单）',
         text: '请先扫描当前项目目录里所有大于 5 MB 的文件，按「3 档分流」给我把关：① 小于 5 MB 的常规文件直接留给 Git；② 5–50 MB 且总和稳控在免费 1 GB 内的设计资产，评估是否启用 Git LFS；③ 超过 50–100 MB 的视频、PSD、压缩包或 AI 模型，立刻加入 .gitignore 拦截，帮我改成网盘/NAS/Release 外链清单，严禁硬塞进 Git 撑爆仓库或爆 LFS 免费额度。'
+      },
+      {
+        title: '🚒 招式 35：误传密钥或超大文件紧急止损与彻底洗史（Secret Rotation + filter-repo）',
+        text: '糟糕，我刚才不小心把敏感文件/密钥（或超大视频）提交并推送到 GitHub 了！请按急救顺序帮我止损：① 如果含密钥或密码，先立刻提醒我去对应官网做 Secret Rotation（吊销旧钥匙换新）；② 再用 git filter-repo 帮我把这个路径从全部 Git 历史记录里彻底洗净（先给我核对清理范围与备份）；③ 顺手把该路径补进 .gitignore 并检查仓库的 Secret Scanning 推送保护，防止再次误传。'
       }
     ];
 
@@ -1572,6 +1605,10 @@
       g30: {
         tip: '项目里有设计大图、视频或 AI 模型，怕推送撞 100 MB 红线或爆 LFS 免费额度？复制下面口令先扫一遍再 3 档分流：',
         indices: [33, 16]
+      },
+      g31: {
+        tip: '手滑把密钥或大视频推上 GitHub 别慌！复制下面口令按标准急救顺序先吊销换新、再用 filter-repo 彻底洗史并补门禁：',
+        indices: [34, 16]
       }
     };
 
@@ -1684,6 +1721,7 @@
       if (id === 'g28' && typeof syncDPR28 === 'function') { syncDPR28(); draw28(); }
       if (id === 'g29' && typeof syncDPR29 === 'function') { syncDPR29(); draw29(); }
       if (id === 'g30' && typeof syncDPR30 === 'function') { syncDPR30(); draw30(); }
+      if (id === 'g31' && typeof syncDPR31 === 'function') { syncDPR31(); draw31(); }
     }
 
     window.selectStage = function(key) {
@@ -9094,6 +9132,235 @@
     btnReplay30.onclick = () => { setMode30(mode30); if (mode30 === 'good') ripple30 = 1; };
     lfsSlider30.addEventListener('input', (e) => setStep30(e.target.value));
 
+    // ================= 29F. CANVAS 31: SECRET ROTATION & HISTORY SCRUB =================
+    const canvas31 = document.getElementById('c31');
+    const ctx31 = canvas31.getContext('2d');
+    const btnBad31 = document.getElementById('g31-bad');
+    const btnGood31 = document.getElementById('g31-good');
+    const btnReplay31 = document.getElementById('g31-replay');
+    const sliderWrap31 = document.getElementById('g31-slider-wrap');
+    const scSlider31 = document.getElementById('g31-slider');
+    const scTag31 = document.getElementById('g31-tag');
+    const hint31 = document.getElementById('g31-hint');
+    let mode31 = 'good', step31 = 0, tick31 = 0, ripple31 = 0, raf31 = null, hitZones31 = [];
+
+    const STEPS31 = [
+      { short: '①立刻吊销换新', col: '#fb7185' },
+      { short: '②洗史彻底抹除', col: '#38bdf8' },
+      { short: '③补门禁防再犯', col: '#34d399' }
+    ];
+
+    function syncDPR31() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas31.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas31.width !== cw || canvas31.height !== ch) { canvas31.width = cw; canvas31.height = ch; }
+      ctx31.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr31(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx31.beginPath(); ctx31.moveTo(x + rad, y);
+      ctx31.arcTo(x + w, y, x + w, y + h, rad); ctx31.arcTo(x + w, y + h, x, y + h, rad);
+      ctx31.arcTo(x, y + h, x, y, rad); ctx31.arcTo(x, y, x + w, y, rad); ctx31.closePath();
+    }
+    function drawBg31() {
+      const g = ctx31.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx31.fillStyle = g; ctx31.fillRect(0, 0, W, H);
+      ctx31.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx31.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad31() {
+      drawBg31();
+      const sh = Math.sin(tick31 * 0.55) * 2.5;
+      const railY = 136;
+
+      ctx31.strokeStyle = 'rgba(148,163,184,0.35)'; ctx31.lineWidth = 3;
+      ctx31.beginPath(); ctx31.moveTo(64, railY); ctx31.lineTo(496, railY); ctx31.stroke();
+
+      const nodes = [
+        { x: 104, lbl: 'c1 正常', col: '#64748b', danger: false },
+        { x: 280, lbl: 'c2 🔑密钥泄漏!', col: '#fb7185', danger: true },
+        { x: 456, lbl: 'c3 删了文件', col: '#38bdf8', danger: false }
+      ];
+      nodes.forEach((n) => {
+        ctx31.save();
+        if (n.danger) { ctx31.shadowColor = '#f43f5e'; ctx31.shadowBlur = 18; }
+        rr31(n.x - 62 + (n.danger ? sh : 0), railY - 34, 124, 68, 12);
+        ctx31.fillStyle = n.danger ? 'rgba(127,29,29,0.58)' : 'rgba(30,41,59,0.88)'; ctx31.fill();
+        ctx31.strokeStyle = n.col; ctx31.lineWidth = n.danger ? 2.4 : 1.6; ctx31.stroke();
+        ctx31.restore();
+
+        ctx31.textAlign = 'center';
+        ctx31.fillStyle = n.danger ? '#fecdd3' : '#e2e8f0'; ctx31.font = 'bold 11.5px sans-serif';
+        ctx31.fillText(n.lbl, n.x + (n.danger ? sh : 0), railY + 4);
+      });
+
+      rr31(136, 192, 288, 36, 9);
+      ctx31.fillStyle = 'rgba(127,29,29,0.5)'; ctx31.fill();
+      ctx31.strokeStyle = '#fb7185'; ctx31.lineWidth = 1.6; ctx31.stroke();
+      ctx31.textAlign = 'center';
+      ctx31.fillStyle = '#fecdd3'; ctx31.font = 'bold 11px sans-serif';
+      ctx31.fillText('⚠️ c3 表面删了，翻开 c2 历史照样明文可见！', 280, 214);
+
+      ctx31.fillStyle = '#fda4af'; ctx31.font = 'bold 11.2px sans-serif';
+      ctx31.fillText('公开库密码一旦推上去，3 秒就被扫走，只删文件根本没用！', 280, 266);
+      ctx31.textAlign = 'left';
+    }
+    function drawGood31() {
+      drawBg31();
+      hitZones31 = [];
+      const p = (tick31 % 80) / 80;
+
+      // Top 3 clickable step pills
+      STEPS31.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step31;
+        rr31(bx, by, bw, bh, 8);
+        ctx31.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx31.fill();
+        ctx31.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx31.lineWidth = on ? 1.8 : 1; ctx31.stroke();
+        ctx31.textAlign = 'center';
+        ctx31.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx31.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx31.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones31.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      if (step31 === 0) {
+        rr31(24, 80, 206, 142, 14);
+        ctx31.fillStyle = 'rgba(127,29,29,0.42)'; ctx31.fill();
+        ctx31.strokeStyle = '#fb7185'; ctx31.lineWidth = 2; ctx31.stroke();
+        ctx31.textAlign = 'center';
+        ctx31.font = '28px sans-serif'; ctx31.fillText('🗝️❌', 127, 126);
+        ctx31.fillStyle = '#fecdd3'; ctx31.font = 'bold 12px sans-serif';
+        ctx31.fillText('旧 Key 立刻作废 (Revoke)', 127, 160);
+        ctx31.fillStyle = '#fda4af'; ctx31.font = '10.6px sans-serif';
+        ctx31.fillText('哪怕别人拷走也彻底废铁一块', 127, 190);
+
+        ctx31.strokeStyle = '#fb7185'; ctx31.lineWidth = 2.4;
+        ctx31.beginPath(); ctx31.moveTo(230, 151); ctx31.lineTo(326, 151); ctx31.stroke();
+        ctx31.beginPath(); ctx31.arc(230 + p * 96, 151, 4.2, 0, Math.PI * 2);
+        ctx31.fillStyle = '#ffffff'; ctx31.fill();
+
+        ctx31.save();
+        ctx31.shadowColor = '#34d399'; ctx31.shadowBlur = 16;
+        rr31(326, 80, 210, 142, 14);
+        ctx31.fillStyle = 'rgba(6,78,59,0.44)'; ctx31.fill();
+        ctx31.strokeStyle = '#34d399'; ctx31.lineWidth = 2.2; ctx31.stroke();
+        ctx31.restore();
+        ctx31.font = '28px sans-serif'; ctx31.fillText('🔑✨', 431, 126);
+        ctx31.fillStyle = '#a7f3d0'; ctx31.font = 'bold 12px sans-serif';
+        ctx31.fillText('换新 Key 锁进本机 .env', 431, 160);
+        ctx31.fillStyle = '#6ee7b7'; ctx31.font = '10.6px sans-serif';
+        ctx31.fillText('第 10 秒先止血，绝不等洗史', 431, 190);
+      } else if (step31 === 1) {
+        const railY = 162;
+        ctx31.strokeStyle = 'rgba(56,189,248,0.45)'; ctx31.lineWidth = 3;
+        ctx31.beginPath(); ctx31.moveTo(64, railY); ctx31.lineTo(496, railY); ctx31.stroke();
+
+        const scanX = 76 + p * 408;
+        const beamG = ctx31.createLinearGradient(scanX, 66, scanX, 220);
+        beamG.addColorStop(0, 'rgba(56,189,248,0.58)');
+        beamG.addColorStop(1, 'rgba(56,189,248,0.06)');
+        ctx31.fillStyle = beamG; ctx31.fillRect(scanX - 18, 66, 36, 154);
+        ctx31.strokeStyle = '#38bdf8'; ctx31.lineWidth = 2.2;
+        ctx31.beginPath(); ctx31.moveTo(scanX, 66); ctx31.lineTo(scanX, 220); ctx31.stroke();
+
+        [110, 280, 450].forEach((x, idx) => {
+          const scrubbed = scanX >= x;
+          const isDirtyNode = idx === 1;
+          const col = (!isDirtyNode || scrubbed) ? '#34d399' : '#fb7185';
+          rr31(x - 56, railY - 32, 112, 64, 12);
+          ctx31.fillStyle = scrubbed ? 'rgba(6,78,59,0.5)' : 'rgba(15,23,42,0.94)'; ctx31.fill();
+          ctx31.strokeStyle = col; ctx31.lineWidth = 2; ctx31.stroke();
+          ctx31.textAlign = 'center';
+          ctx31.fillStyle = scrubbed ? '#a7f3d0' : '#fecdd3'; ctx31.font = 'bold 11.2px sans-serif';
+          ctx31.fillText(isDirtyNode ? (scrubbed ? 'c2 ✨已洗净' : 'c2 脏大文件') : ('c' + (idx + 1) + ' 干净'), x, railY + 4);
+        });
+
+        rr31(146, 66, 268, 30, 9);
+        ctx31.fillStyle = 'rgba(14,116,144,0.38)'; ctx31.fill();
+        ctx31.strokeStyle = '#38bdf8'; ctx31.lineWidth = 1.6; ctx31.stroke();
+        ctx31.textAlign = 'center';
+        ctx31.fillStyle = '#e0f2fe'; ctx31.font = 'bold 11.2px Consolas, monospace';
+        ctx31.fillText('🧹 git filter-repo --invert-paths', 280, 85);
+      } else {
+        ctx31.save();
+        ctx31.shadowColor = '#34d399'; ctx31.shadowBlur = 20;
+        rr31(46, 72, 468, 156, 16);
+        ctx31.fillStyle = 'rgba(6,78,59,0.42)'; ctx31.fill();
+        ctx31.strokeStyle = '#34d399'; ctx31.lineWidth = 2.2; ctx31.stroke();
+        ctx31.restore();
+
+        if (ripple31 > 0) {
+          ctx31.beginPath();
+          ctx31.arc(280, 150, (1 - ripple31) * 70 + 22, 0, Math.PI * 2);
+          ctx31.strokeStyle = '#34d399'; ctx31.globalAlpha = ripple31; ctx31.lineWidth = 2.4; ctx31.stroke();
+          ctx31.globalAlpha = 1;
+          ripple31 = Math.max(0, ripple31 - 0.032);
+        }
+
+        ctx31.textAlign = 'center';
+        ctx31.font = '32px sans-serif'; ctx31.fillText('🛡️', 280, 120);
+        ctx31.fillStyle = '#6ee7b7'; ctx31.font = 'bold 13.5px sans-serif';
+        ctx31.fillText('.gitignore + GitHub Secret Scanning 双重门禁', 280, 156);
+        ctx31.fillStyle = '#a7f3d0'; ctx31.font = '11px sans-serif';
+        ctx31.fillText('以后哪怕手滑含密钥，推送当场被拦截上不了云！', 280, 188);
+      }
+
+      const captions = [
+        '第一步先止损：立刻去官网吊销泄漏密钥换新，绝不心存侥幸',
+        '第二步清历史：用 git filter-repo 把误传文件或大视频从全历史抹净',
+        '第三步装双锁：补 .gitignore 并开 GitHub 密钥推送保护，永绝后患！'
+      ];
+      ctx31.fillStyle = '#94a3b8'; ctx31.font = 'bold 10.6px sans-serif';
+      ctx31.textAlign = 'center';
+      ctx31.fillText(captions[step31], 280, 276);
+      ctx31.textAlign = 'left';
+    }
+    function setStep31(next) {
+      step31 = Number(next);
+      scSlider31.value = String(step31);
+      scTag31.textContent = STEPS31[step31].short;
+      scTag31.style.color = STEPS31[step31].col;
+      ripple31 = 1;
+      tick31 = 0;
+    }
+    function draw31() { syncDPR31(); if (mode31 === 'bad') drawBad31(); else drawGood31(); }
+    function loop31() { tick31++; draw31(); raf31 = requestAnimationFrame(loop31); }
+    function setMode31(next) {
+      mode31 = next; tick31 = 0;
+      btnBad31.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood31.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap31.style.opacity = '0.35';
+        sliderWrap31.style.pointerEvents = 'none';
+        hint31.textContent = '🎬 切右侧体验先吊销钥匙 + 彻底洗史';
+      } else {
+        sliderWrap31.style.opacity = '1';
+        sliderWrap31.style.pointerEvents = 'auto';
+        hint31.textContent = '👆 拖滑块或点画布 ①②③ 体验急救';
+        ripple31 = 1;
+      }
+      if (!raf31) raf31 = requestAnimationFrame(loop31);
+    }
+    function toCanvasXY31(e) { const r = canvas31.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas31.addEventListener('click', (e) => {
+      if (mode31 !== 'good') return;
+      const pt = toCanvasXY31(e);
+      for (const z of hitZones31) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep31(z.idx); break; }
+      }
+    });
+    canvas31.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY31(e);
+      canvas31.style.cursor = (mode31 === 'good' && hitZones31.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad31.onclick = () => setMode31('bad');
+    btnGood31.onclick = () => setMode31('good');
+    btnReplay31.onclick = () => { setMode31(mode31); if (mode31 === 'good') ripple31 = 1; };
+    scSlider31.addEventListener('input', (e) => setStep31(e.target.value));
+
     // ================= 30. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
@@ -9129,6 +9396,7 @@
     const stageHost28 = document.getElementById('stage-host-28');
     const stageHost29 = document.getElementById('stage-host-29');
     const stageHost30 = document.getElementById('stage-host-30');
+    const stageHost31 = document.getElementById('stage-host-31');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -9159,6 +9427,7 @@
     const fsOpen28 = document.getElementById('fs-open-28');
     const fsOpen29 = document.getElementById('fs-open-29');
     const fsOpen30 = document.getElementById('fs-open-30');
+    const fsOpen31 = document.getElementById('fs-open-31');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -9214,6 +9483,7 @@
     fsOpen28.onclick = () => openFs({ title: '进阶方向 B · 自建项目与本地多 AI 工单驱动（Issue 认领 + Closes #N 自动销单）', canvas: canvas28, host: stageHost28, btn: fsOpen28, drawFn: draw28, replayFn: () => { setMode28(mode28); if (mode28 === 'good') ripple28 = 1; } });
     fsOpen29.onclick = () => openFs({ title: '进阶方向 C · 用 Release Tag 给作品打正式版本号（SemVer + 一键上架安装包）', canvas: canvas29, host: stageHost29, btn: fsOpen29, drawFn: draw29, replayFn: () => { setMode29(mode29); if (mode29 === 'good') ripple29 = 1; } });
     fsOpen30.onclick = () => openFs({ title: '进阶方向 D · 大文件防撑爆（Git LFS 提货券边界与视频/模型外存）', canvas: canvas30, host: stageHost30, btn: fsOpen30, drawFn: draw30, replayFn: () => { setMode30(mode30); if (mode30 === 'good') ripple30 = 1; } });
+    fsOpen31.onclick = () => openFs({ title: '进阶方向 E · 误传密钥与大文件紧急洗史（Secret Rotation + filter-repo）', canvas: canvas31, host: stageHost31, btn: fsOpen31, drawFn: draw31, replayFn: () => { setMode31(mode31); if (mode31 === 'good') ripple31 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -9275,6 +9545,8 @@
     setMode29('good');
     setStep30(1);
     setMode30('good');
+    setStep31(0);
+    setMode31('good');
   </script>
 </body>
 </html>
