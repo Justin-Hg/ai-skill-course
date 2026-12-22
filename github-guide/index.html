@@ -333,13 +333,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 62 闪卡 + 31 行话口令</h1>
+      <h1>7 大实战阶段 + 64 闪卡 + 32 行话口令</h1>
       <div class="sub">从 1 屏日常防忘 6 步工作流与 2 行防呆公式、挖宝信息雷达与挑包排雷，到本地 Git 规范存档与阶段 7 全套排雷收口，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 62张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 31条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 64张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 32条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -1030,6 +1030,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Advanced Track B (Issue-Driven Multi-AI Dev & Closes #N Auto-Close) -->
+    <div id="panel-g28" class="card panel">
+      <h2>➕ 进阶方向 B · 自建项目与本地多 AI 工单驱动（Issue 认领 + Closes #N 自动销单）</h2>
+      <div class="sub">告别口头聊天派活导致多 AI 同时改同一处撞车或漏修旧账！拖动闭环滑块或点击画布 ①②③，体验统一挂单（云端 gh issue 或本地工单板）→ 各领 1 单开独立工位 → 合并自动销单！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g28-bad" type="button" class="btn">😵 聊天口头派活撞车</button>
+          <button id="g28-good" type="button" class="btn primary">😎 工单认领 + 自动销单</button>
+          <button id="g28-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g28-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>📋 闭环</span>
+          <input id="g28-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g28-tag" class="meter" style="min-width:86px;text-align:right;color:#a78bfa;">②多AI各领1单</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-28" style="background:#080d1a;">
+        <canvas id="c28"></canvas>
+        <button id="fs-open-28" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Issue-Driven Dev</strong>（先挂工单再派多 AI 认领不撞车） · <strong>Closes #N</strong>（合并进主线自动划掉对应工单）</span>
+        <span id="g28-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 体验闭环</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -1040,7 +1066,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 62 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 64 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1148,12 +1174,13 @@
         ]
       },
       s8: {
-        desc: '➕ 深入进阶方向 · 想继续拓展开源反馈或正式发版打标签，随时点亮下面任意方向开新课',
+        desc: '➕ 深入进阶方向 · 想继续拓展开源反馈、工单驱动或正式发版打标签，随时点亮下面任意方向开新课',
         lessons: [
           { id: 'g27', label: '方向A · 给开源作者提秒回的规范 Issue' },
+          { id: 'g28', label: '方向B · 自建项目与多 AI：工单认领与自动销单' },
           {
-            id: 'soon-release-tag', soon: true, label: '方向B · 待开课：用 Release Tag 给软件打正式版本号',
-            title: '➕ 进阶方向 B · 用 Release Tag 给自己的作品打正式版本号',
+            id: 'soon-release-tag', soon: true, label: '方向C · 待开课：用 Release Tag 给软件打正式版本号',
+            title: '➕ 进阶方向 C · 用 Release Tag 给自己的作品打正式版本号',
             sub: '项目改了一轮又一轮，想给里程碑打上清晰的版本号标签并附上成品包供别人下载：',
             body: '本方向将拆解：语义化版本号怎么命名、如何给稳定节点打上 Git Tag，以及如何一键生成带更新日志与下载附件的正式 Release。'
           }
@@ -1223,7 +1250,9 @@
       { en: 'Compact Invariant', cn: '极简工程伪公式', desc: '用箭头 →、不等号 ≤ 与条件式 ? : 将冗长规矩压成 1–2 行零歧义硬约束，省 Token 且防 AI 误解。' },
       { en: 'Patch Bloat', cn: '补丁膨胀（顺手乱改无关代码）', desc: 'AI 顺手改了一堆与当前任务无关的代码或规则，导致难验收、易引新坑；用 Diff ≤ TaskScope 锁死边界即可根治。' },
       { en: 'Repro Steps', cn: '3步最小复现步骤', desc: '把触发 Bug 的操作精简成 3 步“先点啥→再点啥→出现啥错”，让作者照做 10 秒必现。' },
-      { en: 'Redacted Log', cn: '脱敏报错日志', desc: '提公开 Issue 前，把报错文本与截图里的本机用户名、绝对路径、API 密钥和邮箱全部抹掉再粘贴。' }
+      { en: 'Redacted Log', cn: '脱敏报错日志', desc: '提公开 Issue 前，把报错文本与截图里的本机用户名、绝对路径、API 密钥和邮箱全部抹掉再粘贴。' },
+      { en: 'Issue-Driven Dev', cn: '工单驱动开发', desc: '自己项目或本地多 AI 开工前，先把需求/Bug 写成独立编号工单（云端 gh issue 或本地单文件工单板），每个 AI 各领 1 单 + 1 个独立工位，不靠聊天记事绝不撞车。' },
+      { en: 'Closes #N', cn: '合并自动销单暗号', desc: '在提交说明或 PR 正文里写上 Closes #12，一旦验收合并进主线，GitHub 自动把 #12 号工单标为已完成并归档，零人工对账。' }
     ];
 
     const PROMPTS = [
@@ -1350,6 +1379,10 @@
       {
         title: '🎫 招式 31：把口语吐槽一键转成礼貌地道英文 GitHub Issue（自动脱敏 + 3 步复现）',
         text: '我用这个开源项目遇到了报错（或想提功能建议），请帮我整理成一份礼貌、地道英文的 GitHub Issue 模板：① 先让我核对系统与软件版本号（Environment）；② 把我的描述压缩成 3 步最小复现（Repro Steps）与预期/实际结果对比；③ 自动检查并抹掉报错和截图里的本机路径、用户名、邮箱与 API 密钥（Redacted Log），确认安全后再给我直接复制去提单：【贴你的报错/描述】'
+      },
+      {
+        title: '📋 招式 32：自建项目 / 本地多 AI 工单驱动派活（gh issue + Worktree + Closes #N）',
+        text: '现在按 Issue-Driven（工单驱动）推进我的自建项目：① 先把当前待办和 Bug 拆成带编号的最小工单（联网用 gh issue create，纯本地离线写进 1 份共享工单板），每单只写 3 行（目标/边界/验收）；② 每个并行 AI 只认领 1 个编号并开 1 个独立 Branch/Worktree；③ 完工提交或提 PR 时附上 Closes #编号，验收合并自动销单。'
       }
     ];
 
@@ -1461,6 +1494,10 @@
       g27: {
         tip: '遇到开源软件报错或想提功能建议，怕英文不地道或漏删个人路径密钥？复制下面口令让 AI 帮你一键整理脱敏 Issue：',
         indices: [30, 6]
+      },
+      g28: {
+        tip: '自己维护项目或同时开多个本地 AI 并行干活，不想改撞车或漏修旧账？复制下面口令直接用工单驱动派活与自动销单：',
+        indices: [31, 13]
       }
     };
 
@@ -1570,6 +1607,7 @@
       if (id === 'g25' && typeof syncDPR25 === 'function') { syncDPR25(); draw25(); }
       if (id === 'g26' && typeof syncDPR26 === 'function') { syncDPR26(); draw26(); }
       if (id === 'g27' && typeof syncDPR27 === 'function') { syncDPR27(); draw27(); }
+      if (id === 'g28' && typeof syncDPR28 === 'function') { syncDPR28(); draw28(); }
     }
 
     window.selectStage = function(key) {
@@ -8247,6 +8285,240 @@
     btnReplay27.onclick = () => { setMode27(mode27); if (mode27 === 'good') ripple27 = 1; };
     isSlider27.addEventListener('input', (e) => setStep27(e.target.value));
 
+    // ================= 29C. CANVAS 28: ISSUE-DRIVEN MULTI-AI DEV & AUTO-CLOSE =================
+    const canvas28 = document.getElementById('c28');
+    const ctx28 = canvas28.getContext('2d');
+    const btnBad28 = document.getElementById('g28-bad');
+    const btnGood28 = document.getElementById('g28-good');
+    const btnReplay28 = document.getElementById('g28-replay');
+    const sliderWrap28 = document.getElementById('g28-slider-wrap');
+    const idSlider28 = document.getElementById('g28-slider');
+    const idTag28 = document.getElementById('g28-tag');
+    const hint28 = document.getElementById('g28-hint');
+    let mode28 = 'good', step28 = 1, tick28 = 0, ripple28 = 0, raf28 = null, hitZones28 = [];
+
+    const STEPS28 = [
+      { short: '①拆单挂牌#11', col: '#38bdf8' },
+      { short: '②多AI各领1单', col: '#a78bfa' },
+      { short: '③Closes销单', col: '#34d399' }
+    ];
+
+    function syncDPR28() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas28.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas28.width !== cw || canvas28.height !== ch) { canvas28.width = cw; canvas28.height = ch; }
+      ctx28.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr28(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx28.beginPath(); ctx28.moveTo(x + rad, y);
+      ctx28.arcTo(x + w, y, x + w, y + h, rad); ctx28.arcTo(x + w, y + h, x, y + h, rad);
+      ctx28.arcTo(x, y + h, x, y, rad); ctx28.arcTo(x, y, x + w, y, rad); ctx28.closePath();
+    }
+    function drawBg28() {
+      const g = ctx28.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx28.fillStyle = g; ctx28.fillRect(0, 0, W, H);
+      ctx28.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx28.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad28() {
+      drawBg28();
+      const bump = Math.sin(tick28 * 0.22) * 12;
+      const sh = Math.sin(tick28 * 0.55) * 2;
+
+      // Two AIs colliding on the same task
+      rr28(22 + Math.max(0, bump), 78, 152, 118, 14);
+      ctx28.fillStyle = 'rgba(30,41,59,0.88)'; ctx28.fill();
+      ctx28.strokeStyle = '#fb7185'; ctx28.lineWidth = 1.8; ctx28.stroke();
+      ctx28.textAlign = 'center';
+      ctx28.font = '26px sans-serif'; ctx28.fillText('🤖', 98 + Math.max(0, bump), 124);
+      ctx28.fillStyle = '#fecdd3'; ctx28.font = 'bold 11.5px sans-serif';
+      ctx28.fillText('AI-1 也在改登录', 98 + Math.max(0, bump), 156);
+
+      rr28(386 - Math.max(0, bump), 78, 152, 118, 14);
+      ctx28.fillStyle = 'rgba(30,41,59,0.88)'; ctx28.fill();
+      ctx28.strokeStyle = '#fb7185'; ctx28.lineWidth = 1.8; ctx28.stroke();
+      ctx28.font = '26px sans-serif'; ctx28.fillText('🤖', 462 - Math.max(0, bump), 124);
+      ctx28.fillStyle = '#fecdd3'; ctx28.font = 'bold 11.5px sans-serif';
+      ctx28.fillText('AI-2 也冲去改登录', 462 - Math.max(0, bump), 156);
+
+      // Center collision explosion
+      ctx28.save();
+      ctx28.shadowColor = '#f43f5e'; ctx28.shadowBlur = 18;
+      rr28(206 + sh, 88, 148, 98, 14);
+      ctx28.fillStyle = 'rgba(127,29,29,0.52)'; ctx28.fill();
+      ctx28.strokeStyle = '#fb7185'; ctx28.lineWidth = 2; ctx28.stroke();
+      ctx28.restore();
+      ctx28.font = '26px sans-serif'; ctx28.fillText('💥', 280 + sh, 130);
+      ctx28.fillStyle = '#fecdd3'; ctx28.font = 'bold 11.5px sans-serif';
+      ctx28.fillText('重复改崩 + 漏修旧账', 280 + sh, 162);
+
+      ctx28.fillStyle = '#fda4af'; ctx28.font = 'bold 11.5px sans-serif';
+      ctx28.fillText('需求全埋在零散聊天窗里，多 AI 必然撞车或遗忘！', 280, 260);
+      ctx28.textAlign = 'left';
+    }
+    function drawGood28() {
+      drawBg28();
+      hitZones28 = [];
+      const p = (tick28 % 80) / 80;
+
+      // Top 3 clickable step pills
+      STEPS28.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step28;
+        rr28(bx, by, bw, bh, 8);
+        ctx28.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx28.fill();
+        ctx28.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx28.lineWidth = on ? 1.8 : 1; ctx28.stroke();
+        ctx28.textAlign = 'center';
+        ctx28.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx28.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx28.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones28.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      const closed = step28 === 2;
+
+      // Left: Shared Issue / Task Board
+      rr28(18, 66, 152, 168, 14);
+      ctx28.fillStyle = 'rgba(15,23,42,0.94)'; ctx28.fill();
+      ctx28.strokeStyle = closed ? '#34d399' : '#38bdf8'; ctx28.lineWidth = 1.8; ctx28.stroke();
+
+      ctx28.textAlign = 'center';
+      ctx28.fillStyle = closed ? '#6ee7b7' : '#7dd3fc'; ctx28.font = 'bold 11px sans-serif';
+      ctx28.fillText('📋 共享工单板 (Issues)', 94, 92);
+
+      const tickets = [
+        { y: 108, id: '#11 修登录', col: '#38bdf8' },
+        { y: 166, id: '#12 补暗色', col: '#a78bfa' }
+      ];
+      tickets.forEach((t) => {
+        rr28(28, t.y, 132, 46, 9);
+        ctx28.fillStyle = closed ? 'rgba(6,78,59,0.45)' : 'rgba(30,41,59,0.88)'; ctx28.fill();
+        ctx28.strokeStyle = closed ? '#34d399' : t.col; ctx28.lineWidth = 1.6; ctx28.stroke();
+        ctx28.fillStyle = closed ? '#a7f3d0' : '#f8fafc'; ctx28.font = 'bold 11px sans-serif';
+        ctx28.fillText(closed ? '✅ ' + t.id : '🎫 ' + t.id, 94, t.y + 27);
+      });
+
+      // Center: Two isolated local AI bays
+      const bays = [
+        { y: 70,  title: '🤖 AI-1 · wt-11', sub: '专攻 #11', col: '#38bdf8' },
+        { y: 156, title: '🤖 AI-2 · wt-12', sub: '专攻 #12', col: '#a78bfa' }
+      ];
+      bays.forEach((b, i) => {
+        const active = step28 >= 1;
+        ctx28.save();
+        if (active) { ctx28.shadowColor = b.col; ctx28.shadowBlur = 10; }
+        rr28(204, b.y, 144, 72, 12);
+        ctx28.fillStyle = active ? 'rgba(15,23,42,0.95)' : 'rgba(30,41,59,0.48)'; ctx28.fill();
+        ctx28.strokeStyle = active ? b.col : 'rgba(148,163,184,0.25)'; ctx28.lineWidth = active ? 2 : 1.2; ctx28.stroke();
+        ctx28.restore();
+
+        ctx28.textAlign = 'center';
+        ctx28.fillStyle = active ? '#f8fafc' : '#64748b'; ctx28.font = 'bold 11px Consolas, monospace';
+        ctx28.fillText(b.title, 276, b.y + 29);
+        ctx28.fillStyle = active ? b.col : '#64748b'; ctx28.font = 'bold 10.8px sans-serif';
+        ctx28.fillText(closed ? 'Closes #' + (11 + i) : b.sub, 276, b.y + 52);
+
+        // Beam: Board -> AI Bay
+        if (active) {
+          const y1 = 131 + i * 58;
+          const y2 = b.y + 36;
+          ctx28.strokeStyle = b.col; ctx28.lineWidth = 2.2;
+          ctx28.beginPath(); ctx28.moveTo(170, y1); ctx28.lineTo(204, y2); ctx28.stroke();
+          const t = (p + i * 0.35) % 1;
+          ctx28.beginPath(); ctx28.arc(170 + t * 34, y1 + t * (y2 - y1), 3.6, 0, Math.PI * 2);
+          ctx28.fillStyle = '#ffffff'; ctx28.fill();
+        }
+
+        // Beam: AI Bay -> Main Auto-Close Gate
+        if (closed) {
+          const y1 = b.y + 36;
+          const y2 = 150;
+          ctx28.strokeStyle = '#34d399'; ctx28.lineWidth = 2.2;
+          ctx28.beginPath(); ctx28.moveTo(348, y1); ctx28.lineTo(388, y2); ctx28.stroke();
+          const t = (p + i * 0.35) % 1;
+          ctx28.beginPath(); ctx28.arc(348 + t * 40, y1 + t * (y2 - y1), 3.6, 0, Math.PI * 2);
+          ctx28.fillStyle = '#ffffff'; ctx28.fill();
+        }
+      });
+
+      // Right: Main branch auto-close hub
+      ctx28.save();
+      if (closed) { ctx28.shadowColor = '#34d399'; ctx28.shadowBlur = 18; }
+      rr28(388, 78, 154, 144, 15);
+      ctx28.fillStyle = closed ? 'rgba(6,78,59,0.48)' : 'rgba(30,41,59,0.55)'; ctx28.fill();
+      ctx28.strokeStyle = closed ? '#34d399' : 'rgba(148,163,184,0.3)'; ctx28.lineWidth = closed ? 2.2 : 1.4; ctx28.stroke();
+      ctx28.restore();
+
+      if (closed && ripple28 > 0) {
+        ctx28.beginPath();
+        ctx28.arc(465, 150, (1 - ripple28) * 54 + 18, 0, Math.PI * 2);
+        ctx28.strokeStyle = '#34d399'; ctx28.globalAlpha = ripple28; ctx28.lineWidth = 2.4; ctx28.stroke();
+        ctx28.globalAlpha = 1;
+        ripple28 = Math.max(0, ripple28 - 0.032);
+      }
+
+      ctx28.textAlign = 'center';
+      ctx28.font = '26px sans-serif'; ctx28.fillText(closed ? '✅' : '🏠', 465, 124);
+      ctx28.fillStyle = closed ? '#6ee7b7' : '#cbd5e1'; ctx28.font = 'bold 12px sans-serif';
+      ctx28.fillText(closed ? '合并即自动销单！' : 'main 验收总闸', 465, 156);
+      ctx28.fillStyle = closed ? '#a7f3d0' : '#94a3b8'; ctx28.font = '10.2px Consolas, monospace';
+      ctx28.fillText(closed ? 'Closes #11, #12' : '等待工单归位', 465, 184);
+
+      const captions = [
+        '需求/Bug 先挂进同一张工单板（云端 gh issue 或本地黑板），绝不埋在聊天里',
+        '多个本地 AI 每人只认领 1 个编号 + 1 个独立工位，并行推进 0 撞车',
+        '提交说明写一句 Closes #编号，验收合并进 main 自动划掉旧单！'
+      ];
+      ctx28.fillStyle = '#94a3b8'; ctx28.font = 'bold 10.2px sans-serif';
+      ctx28.fillText(captions[step28], 280, 276);
+      ctx28.textAlign = 'left';
+    }
+    function setStep28(next) {
+      step28 = Number(next);
+      idSlider28.value = String(step28);
+      idTag28.textContent = STEPS28[step28].short;
+      idTag28.style.color = STEPS28[step28].col;
+      ripple28 = 1;
+      tick28 = 0;
+    }
+    function draw28() { syncDPR28(); if (mode28 === 'bad') drawBad28(); else drawGood28(); }
+    function loop28() { tick28++; draw28(); raf28 = requestAnimationFrame(loop28); }
+    function setMode28(next) {
+      mode28 = next; tick28 = 0;
+      btnBad28.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood28.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap28.style.opacity = '0.35';
+        sliderWrap28.style.pointerEvents = 'none';
+        hint28.textContent = '🎬 切右侧体验工单认领 + 自动销单';
+      } else {
+        sliderWrap28.style.opacity = '1';
+        sliderWrap28.style.pointerEvents = 'auto';
+        hint28.textContent = '👆 拖滑块或点画布 ①②③ 体验闭环';
+        ripple28 = 1;
+      }
+      if (!raf28) raf28 = requestAnimationFrame(loop28);
+    }
+    function toCanvasXY28(e) { const r = canvas28.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas28.addEventListener('click', (e) => {
+      if (mode28 !== 'good') return;
+      const pt = toCanvasXY28(e);
+      for (const z of hitZones28) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep28(z.idx); break; }
+      }
+    });
+    canvas28.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY28(e);
+      canvas28.style.cursor = (mode28 === 'good' && hitZones28.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad28.onclick = () => setMode28('bad');
+    btnGood28.onclick = () => setMode28('good');
+    btnReplay28.onclick = () => { setMode28(mode28); if (mode28 === 'good') ripple28 = 1; };
+    idSlider28.addEventListener('input', (e) => setStep28(e.target.value));
+
     // ================= 30. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
@@ -8279,6 +8551,7 @@
     const stageHost25 = document.getElementById('stage-host-25');
     const stageHost26 = document.getElementById('stage-host-26');
     const stageHost27 = document.getElementById('stage-host-27');
+    const stageHost28 = document.getElementById('stage-host-28');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -8306,6 +8579,7 @@
     const fsOpen25 = document.getElementById('fs-open-25');
     const fsOpen26 = document.getElementById('fs-open-26');
     const fsOpen27 = document.getElementById('fs-open-27');
+    const fsOpen28 = document.getElementById('fs-open-28');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -8358,6 +8632,7 @@
     fsOpen25.onclick = () => openFs({ title: '阶段 7 · 分支与 Worktree 拆工位收口（告别僵尸分支与幽灵锁死）', canvas: canvas25, host: stageHost25, btn: fsOpen25, drawFn: draw25, replayFn: () => { setMode25(mode25); if (mode25 === 'good') ripple25 = 1; } });
     fsOpen26.onclick = () => openFs({ title: '阶段 7 · 新机 Git 防呆配置（中文不乱码 + 换行 + 默认 main）', canvas: canvas26, host: stageHost26, btn: fsOpen26, drawFn: draw26, replayFn: () => { setMode26(mode26); if (mode26 === 'good') ripple26 = 1; } });
     fsOpen27.onclick = () => openFs({ title: '进阶方向 A · 给开源作者提一份秒回的规范 Issue 反馈（3 步复现 + 脱敏）', canvas: canvas27, host: stageHost27, btn: fsOpen27, drawFn: draw27, replayFn: () => { setMode27(mode27); if (mode27 === 'good') ripple27 = 1; } });
+    fsOpen28.onclick = () => openFs({ title: '进阶方向 B · 自建项目与本地多 AI 工单驱动（Issue 认领 + Closes #N 自动销单）', canvas: canvas28, host: stageHost28, btn: fsOpen28, drawFn: draw28, replayFn: () => { setMode28(mode28); if (mode28 === 'good') ripple28 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -8413,6 +8688,8 @@
     setMode26('good');
     setStep27(1);
     setMode27('good');
+    setStep28(1);
+    setMode28('good');
   </script>
 </body>
 </html>
