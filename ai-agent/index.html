@@ -409,6 +409,7 @@
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
         <button class="stage-btn" data-stage="s4">🟣 阶段4·记忆防爆</button>
         <button class="stage-btn" data-stage="s5">🔴 阶段5·多AI架构</button>
+        <button class="stage-btn" data-stage="more" style="border-style:dashed;color:#64748b;">➕ 深入进阶方向</button>
         
       </div>
       <div class="swipe-hint">👈 左右滑动切换阶段，选定阶段后下方展开该阶段课程</div>
@@ -1024,6 +1025,23 @@
       </div>
     </div>
 
+    <div id="panel-more" class="card panel">
+      <h2>➕ 深入进阶方向（按你的真实新卡点随时生长）</h2>
+      <div class="sub">本学院永不封顶！平时遇到零散疑问先自动记进「🧺 疑问与素材蓄水池」，同类攒满 3 条、或者你丢来新的外部好资料，AI 会随时在这里长出新的进阶微课！</div>
+      <div class="std-grid">
+        <div class="std-box">
+          <div class="en">🧺 零散疑问与素材蓄水池</div>
+          <div class="cn">已收录首批素材（Ponytail / Token瘦身 / 顶级约束）</div>
+          <div class="tool-desc">平时顺口问完的零散好工具和心得不会飘走，攒满 3 条同类自动提醒升格成正式微课。</div>
+        </div>
+        <div class="std-box">
+          <div class="en">🍊 外部资料投喂榨汁流水线</div>
+          <div class="cn">丢链接 / 视频 / 笔记 → 榨汁成课 + 阅后即焚</div>
+          <div class="tool-desc">随时丢任何新资料给 AI，自动归院消化成交互动画与闪卡，清理冗长果渣零负担。</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Per-Lesson Companion Card: Pro-Term Copy-Paste Prompt right below the active lesson animation -->
     <div id="lesson-companion" class="card" style="display:none;border-color:#93c5fd;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
@@ -1284,6 +1302,7 @@
     // ================= 5-STAGE PURPOSE LEARNING MAP (NO CHAOTIC LESSON NUMBERS) =================
     const STAGES = {
       pano: { directTab: 'pano' },
+      more: { directTab: 'more' },
       flash: { directTab: 'l5' },
       prompts: { directTab: 'std' },
       s1: {
