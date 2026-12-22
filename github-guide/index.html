@@ -333,13 +333,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 66 闪卡 + 33 行话口令</h1>
+      <h1>7 大实战阶段 + 68 闪卡 + 34 行话口令</h1>
       <div class="sub">从 1 屏日常防忘 6 步工作流与 2 行防呆公式、挖宝信息雷达与挑包排雷，到本地 Git 规范存档与阶段 7 全套排雷收口，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 66张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 33条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 68张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 34条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -1082,6 +1082,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Advanced Track D (Large Files: Git LFS Boundary & External Storage) -->
+    <div id="panel-g30" class="card panel">
+      <h2>➕ 进阶方向 D · 大文件防撑爆（Git LFS 提货券边界与视频/模型外存）</h2>
+      <div class="sub">告别硬塞大视频或 AI 模型撞 100 MB 拒收红线、撑爆仓库历史或超额 LFS 免费 1 GB！拖动分流滑块或点击画布 ①②③，体验小文件直进 Git、中资产 LFS 提货券与超大素材外存 3 档分流！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g30-bad" type="button" class="btn">😵 硬塞视频/PSD撑爆</button>
+          <button id="g30-good" type="button" class="btn primary">😎 3 档分流防撑爆</button>
+          <button id="g30-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g30-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>📦 分流</span>
+          <input id="g30-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g30-tag" class="meter" style="min-width:86px;text-align:right;color:#fbbf24;">②中图LFS指针</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-30" style="background:#080d1a;">
+        <canvas id="c30"></canvas>
+        <button id="fs-open-30" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Git LFS</strong>（仓库只留极小提货券，免费限 1GB） · <strong>External Storage</strong>（超大视频/模型外存，库里只记链接）</span>
+        <span id="g30-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 体验分流</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -1092,7 +1118,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 66 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 68 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1205,6 +1231,7 @@
           { id: 'g27', label: '方向A · 给开源作者提秒回的规范 Issue' },
           { id: 'g28', label: '方向B · 自建项目与多 AI：工单认领与自动销单' },
           { id: 'g29', label: '方向C · 用 Release Tag 给作品打正式版本号' },
+          { id: 'g30', label: '方向D · 大文件防撑爆：Git LFS 边界与外存' },
           {
             id: 'soon-open-track', soon: true, label: '➕ 随时追加新专题（按实际痛点开课）',
             title: '➕ 开放扩展位 · 随时按真实痛点加新课',
@@ -1281,7 +1308,9 @@
       { en: 'Issue-Driven Dev', cn: '工单驱动开发', desc: '自己项目或本地多 AI 开工前，先把需求/Bug 写成独立编号工单（云端 gh issue 或本地单文件工单板），每个 AI 各领 1 单 + 1 个独立工位，不靠聊天记事绝不撞车。' },
       { en: 'Closes #N', cn: '合并自动销单暗号', desc: '在提交说明或 PR 正文里写上 Closes #12，一旦验收合并进主线，GitHub 自动把 #12 号工单标为已完成并归档，零人工对账。' },
       { en: 'SemVer (语义化版本号)', cn: '大改.新功能.修Bug 三段号', desc: '如 v1.2.0：第 1 位大改不兼容、第 2 位加新功能、第 3 位修小 Bug，看一眼数字就知道升不升级。' },
-      { en: 'GitHub Release', cn: '正式发版柜台', desc: '基于稳定 Git Tag 生成的对外发布页，自动带更新日志与成品安装包附件（Assets），用 /releases/latest 永久直达不失效。' }
+      { en: 'GitHub Release', cn: '正式发版柜台', desc: '基于稳定 Git Tag 生成的对外发布页，自动带更新日志与成品安装包附件（Assets），用 /releases/latest 永久直达不失效。' },
+      { en: 'Git LFS', cn: '大文件提货券代管', desc: '把几十 MB 的设计资产移到独立存储仓，Git 仓库里只存 130 字节指针防历史膨胀；注意 GitHub 免费版 LFS 仅限 1 GB 存储与 1 GB 月流量。' },
+      { en: 'External Storage', cn: '超大素材外存清单', desc: '超过 100 MB 的视频、PSD 和 AI 模型一律用 .gitignore 拦截，放网盘、NAS 或单包最高 2 GB 的 GitHub Release 附件，库里只留轻量下载清单。' }
     ];
 
     const PROMPTS = [
@@ -1416,6 +1445,10 @@
       {
         title: '🏷️ 招式 33：一键给稳定作品打语义化版本号并上架 GitHub Release（SemVer + gh release）',
         text: '当前版本已经自测稳定，请帮我做一次正式发版：① 按 SemVer（大改.新功能.修Bug）建议本次版本号（如 v1.0.0）并给我确认；② 自动汇总距上个版本的改动写成清晰中文更新日志；③ 用 gh release create 打上 Git Tag、发布 GitHub Release 并附上传好的成品安装包，最后给我 /releases/latest 永久下载链接。'
+      },
+      {
+        title: '📦 招式 34：推送前扫描大文件并按 3 档分流防撑爆（Git / Git LFS / 外存清单）',
+        text: '请先扫描当前项目目录里所有大于 5 MB 的文件，按「3 档分流」给我把关：① 小于 5 MB 的常规文件直接留给 Git；② 5–50 MB 且总和稳控在免费 1 GB 内的设计资产，评估是否启用 Git LFS；③ 超过 50–100 MB 的视频、PSD、压缩包或 AI 模型，立刻加入 .gitignore 拦截，帮我改成网盘/NAS/Release 外链清单，严禁硬塞进 Git 撑爆仓库或爆 LFS 免费额度。'
       }
     ];
 
@@ -1535,6 +1568,10 @@
       g29: {
         tip: '作品测稳定了准备对外发布，不想再微信群发压缩包？复制下面口令让 AI 自动建议版本号、写更新日志并上架 Release：',
         indices: [32, 22]
+      },
+      g30: {
+        tip: '项目里有设计大图、视频或 AI 模型，怕推送撞 100 MB 红线或爆 LFS 免费额度？复制下面口令先扫一遍再 3 档分流：',
+        indices: [33, 16]
       }
     };
 
@@ -1646,6 +1683,7 @@
       if (id === 'g27' && typeof syncDPR27 === 'function') { syncDPR27(); draw27(); }
       if (id === 'g28' && typeof syncDPR28 === 'function') { syncDPR28(); draw28(); }
       if (id === 'g29' && typeof syncDPR29 === 'function') { syncDPR29(); draw29(); }
+      if (id === 'g30' && typeof syncDPR30 === 'function') { syncDPR30(); draw30(); }
     }
 
     window.selectStage = function(key) {
@@ -8813,6 +8851,249 @@
     btnReplay29.onclick = () => { setMode29(mode29); if (mode29 === 'good') ripple29 = 1; };
     rlSlider29.addEventListener('input', (e) => setStep29(e.target.value));
 
+    // ================= 29E. CANVAS 30: LARGE FILES — GIT LFS & EXTERNAL STORAGE =================
+    const canvas30 = document.getElementById('c30');
+    const ctx30 = canvas30.getContext('2d');
+    const btnBad30 = document.getElementById('g30-bad');
+    const btnGood30 = document.getElementById('g30-good');
+    const btnReplay30 = document.getElementById('g30-replay');
+    const sliderWrap30 = document.getElementById('g30-slider-wrap');
+    const lfsSlider30 = document.getElementById('g30-slider');
+    const lfsTag30 = document.getElementById('g30-tag');
+    const hint30 = document.getElementById('g30-hint');
+    let mode30 = 'good', step30 = 1, tick30 = 0, ripple30 = 0, raf30 = null, hitZones30 = [];
+
+    const STEPS30 = [
+      { short: '①小文件直进Git', col: '#38bdf8' },
+      { short: '②中图LFS指针', col: '#fbbf24' },
+      { short: '③大素材外存', col: '#34d399' }
+    ];
+
+    function syncDPR30() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas30.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas30.width !== cw || canvas30.height !== ch) { canvas30.width = cw; canvas30.height = ch; }
+      ctx30.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr30(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx30.beginPath(); ctx30.moveTo(x + rad, y);
+      ctx30.arcTo(x + w, y, x + w, y + h, rad); ctx30.arcTo(x + w, y + h, x, y + h, rad);
+      ctx30.arcTo(x, y + h, x, y, rad); ctx30.arcTo(x, y, x + w, y, rad); ctx30.closePath();
+    }
+    function drawBg30() {
+      const g = ctx30.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx30.fillStyle = g; ctx30.fillRect(0, 0, W, H);
+      ctx30.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx30.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad30() {
+      drawBg30();
+      const sh = Math.sin(tick30 * 0.55) * 2.5;
+      const p = (tick30 % 80) / 80;
+
+      // Left: Giant video + PSD trying to push
+      rr30(22, 66, 194, 146, 14);
+      ctx30.fillStyle = 'rgba(30,41,59,0.86)'; ctx30.fill();
+      ctx30.strokeStyle = 'rgba(248,113,113,0.5)'; ctx30.lineWidth = 1.6; ctx30.stroke();
+
+      ctx30.textAlign = 'center';
+      ctx30.font = '28px sans-serif'; ctx30.fillText('🎬', 119, 112);
+      ctx30.fillStyle = '#fecdd3'; ctx30.font = 'bold 12px Consolas, monospace';
+      ctx30.fillText('片头.mp4 (180 MB)', 119, 146);
+      ctx30.fillStyle = '#fca5a5'; ctx30.font = '10.6px sans-serif';
+      ctx30.fillText('每改 1 笔整份复制进历史', 119, 176);
+
+      // Blocked arrow
+      ctx30.strokeStyle = '#fb7185'; ctx30.lineWidth = 2.4;
+      ctx30.beginPath(); ctx30.moveTo(216, 139); ctx30.lineTo(278, 139); ctx30.stroke();
+      const bx = 216 + Math.min(0.85, p) * 62;
+      ctx30.beginPath(); ctx30.arc(bx, 139, 4.2, 0, Math.PI * 2);
+      ctx30.fillStyle = '#fb7185'; ctx30.fill();
+
+      // Right: GitHub 100MB rejection wall
+      ctx30.save();
+      ctx30.shadowColor = '#f43f5e'; ctx30.shadowBlur = 16;
+      rr30(282 + sh, 66, 256, 146, 14);
+      ctx30.fillStyle = 'rgba(127,29,29,0.48)'; ctx30.fill();
+      ctx30.strokeStyle = '#fb7185'; ctx30.lineWidth = 2; ctx30.stroke();
+      ctx30.restore();
+
+      ctx30.font = '28px sans-serif'; ctx30.fillText('🚫', 410 + sh, 112);
+      ctx30.fillStyle = '#fecdd3'; ctx30.font = 'bold 12.2px Consolas, monospace';
+      ctx30.fillText('Push Rejected (> 100 MB)', 410 + sh, 146);
+      ctx30.fillStyle = '#fda4af'; ctx30.font = '10.6px sans-serif';
+      ctx30.fillText('超 100MB 直接拒收，仓库卡爆拉不动', 410 + sh, 176);
+
+      ctx30.fillStyle = '#fda4af'; ctx30.font = 'bold 11.2px sans-serif';
+      ctx30.fillText('普通 Git 专为轻文本设计，别把大视频和 AI 模型硬塞进去！', 280, 260);
+      ctx30.textAlign = 'left';
+    }
+    function drawGood30() {
+      drawBg30();
+      hitZones30 = [];
+      const p = (tick30 % 80) / 80;
+      const curCol = STEPS30[step30].col;
+
+      // Top 3 clickable step pills
+      STEPS30.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step30;
+        rr30(bx, by, bw, bh, 8);
+        ctx30.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx30.fill();
+        ctx30.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx30.lineWidth = on ? 1.8 : 1; ctx30.stroke();
+        ctx30.textAlign = 'center';
+        ctx30.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx30.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx30.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones30.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      // Left: Incoming file card
+      const inputs = [
+        { icon: '📄', name: '代码 / 笔记', size: '< 5 MB' },
+        { icon: '🎨', name: '设计图 / 字体', size: '5 ~ 50 MB' },
+        { icon: '🎬', name: '视频 / AI模型', size: '> 100 MB ~ GB' }
+      ];
+      const inp = inputs[step30];
+      rr30(20, 80, 144, 142, 14);
+      ctx30.fillStyle = 'rgba(15,23,42,0.92)'; ctx30.fill();
+      ctx30.strokeStyle = curCol; ctx30.lineWidth = 1.8; ctx30.stroke();
+
+      ctx30.textAlign = 'center';
+      ctx30.font = '28px sans-serif'; ctx30.fillText(inp.icon, 92, 126);
+      ctx30.fillStyle = '#f8fafc'; ctx30.font = 'bold 12px sans-serif';
+      ctx30.fillText(inp.name, 92, 160);
+      ctx30.fillStyle = curCol; ctx30.font = 'bold 10.6px Consolas, monospace';
+      ctx30.fillText(inp.size, 92, 190);
+
+      // Right destinations depending on tier
+      if (step30 === 0) {
+        ctx30.strokeStyle = '#38bdf8'; ctx30.lineWidth = 2.4;
+        ctx30.beginPath(); ctx30.moveTo(164, 151); ctx30.lineTo(250, 151); ctx30.stroke();
+        ctx30.beginPath(); ctx30.arc(164 + p * 86, 151, 4.2, 0, Math.PI * 2);
+        ctx30.fillStyle = '#ffffff'; ctx30.fill();
+
+        ctx30.save();
+        ctx30.shadowColor = '#38bdf8'; ctx30.shadowBlur = 16;
+        rr30(250, 80, 290, 142, 15);
+        ctx30.fillStyle = 'rgba(14,116,144,0.3)'; ctx30.fill();
+        ctx30.strokeStyle = '#38bdf8'; ctx30.lineWidth = 2.2; ctx30.stroke();
+        ctx30.restore();
+
+        ctx30.font = '28px sans-serif'; ctx30.fillText('⚡', 395, 126);
+        ctx30.fillStyle = '#e0f2fe'; ctx30.font = 'bold 13px sans-serif';
+        ctx30.fillText('直接放进普通 Git 仓库', 395, 160);
+        ctx30.fillStyle = '#7dd3fc'; ctx30.font = '10.6px sans-serif';
+        ctx30.fillText('秒级推送 · 逐行看改动 · 零额外配置', 395, 190);
+      } else if (step30 === 1) {
+        [[108, '#fbbf24'], [194, '#a78bfa']].forEach(([ty, col], i) => {
+          ctx30.strokeStyle = col; ctx30.lineWidth = 2.2;
+          ctx30.beginPath(); ctx30.moveTo(164, 151); ctx30.quadraticCurveTo(212, 151, 250, ty); ctx30.stroke();
+          const t = (p + i * 0.35) % 1;
+          const bx = (1 - t) * (1 - t) * 164 + 2 * (1 - t) * t * 212 + t * t * 250;
+          const by = (1 - t) * (1 - t) * 151 + 2 * (1 - t) * t * 151 + t * t * ty;
+          ctx30.beginPath(); ctx30.arc(bx, by, 3.8, 0, Math.PI * 2);
+          ctx30.fillStyle = '#ffffff'; ctx30.fill();
+        });
+
+        rr30(250, 70, 290, 74, 12);
+        ctx30.fillStyle = 'rgba(120,53,15,0.45)'; ctx30.fill();
+        ctx30.strokeStyle = '#fbbf24'; ctx30.lineWidth = 1.8; ctx30.stroke();
+        ctx30.fillStyle = '#fef3c7'; ctx30.font = 'bold 11.8px sans-serif';
+        ctx30.fillText('🎫 Git 库里只存 130B 提货券指针', 395, 102);
+        ctx30.fillStyle = '#fde68a'; ctx30.font = '10.4px sans-serif';
+        ctx30.fillText('不膨胀历史，拉代码依然飞快', 395, 126);
+
+        rr30(250, 156, 290, 74, 12);
+        ctx30.fillStyle = 'rgba(76,29,149,0.42)'; ctx30.fill();
+        ctx30.strokeStyle = '#a78bfa'; ctx30.lineWidth = 1.8; ctx30.stroke();
+        ctx30.fillStyle = '#ede9fe'; ctx30.font = 'bold 11.8px sans-serif';
+        ctx30.fillText('🏬 真大文件存 Git LFS 云仓', 395, 188);
+        ctx30.fillStyle = '#c4b5fd'; ctx30.font = '10.4px sans-serif';
+        ctx30.fillText('注意：GitHub 免费版 LFS 仅限 1 GB！', 395, 212);
+      } else {
+        ctx30.strokeStyle = '#34d399'; ctx30.lineWidth = 2.4;
+        ctx30.beginPath(); ctx30.moveTo(164, 151); ctx30.lineTo(250, 151); ctx30.stroke();
+        ctx30.beginPath(); ctx30.arc(164 + p * 86, 151, 4.2, 0, Math.PI * 2);
+        ctx30.fillStyle = '#ffffff'; ctx30.fill();
+
+        ctx30.save();
+        ctx30.shadowColor = '#34d399'; ctx30.shadowBlur = 18;
+        rr30(250, 76, 290, 150, 15);
+        ctx30.fillStyle = 'rgba(6,78,59,0.45)'; ctx30.fill();
+        ctx30.strokeStyle = '#34d399'; ctx30.lineWidth = 2.2; ctx30.stroke();
+        ctx30.restore();
+
+        if (ripple30 > 0) {
+          ctx30.beginPath();
+          ctx30.arc(395, 151, (1 - ripple30) * 58 + 20, 0, Math.PI * 2);
+          ctx30.strokeStyle = '#34d399'; ctx30.globalAlpha = ripple30; ctx30.lineWidth = 2.4; ctx30.stroke();
+          ctx30.globalAlpha = 1;
+          ripple30 = Math.max(0, ripple30 - 0.032);
+        }
+
+        ctx30.font = '28px sans-serif'; ctx30.fillText('☁️', 395, 122);
+        ctx30.fillStyle = '#a7f3d0'; ctx30.font = 'bold 12px sans-serif';
+        ctx30.fillText('.gitignore 拦截 → 存网盘 / NAS / Release', 395, 156);
+        ctx30.fillStyle = '#6ee7b7'; ctx30.font = '10.6px sans-serif';
+        ctx30.fillText('库里只记 1 行下载链接 · 永不爆 1GB 额度', 395, 188);
+      }
+
+      const captions = [
+        '几 KB 到几 MB 的纯文本与小图，直接放进 Git 最稳最省事',
+        '几十 MB 的设计资产可用 Git LFS 提货券，但紧盯免费 1GB 上限',
+        '动辄几百 MB 的视频、PSD 和 AI 模型，外存网盘或挂 Release 最省钱！'
+      ];
+      ctx30.fillStyle = '#94a3b8'; ctx30.font = 'bold 10.6px sans-serif';
+      ctx30.fillText(captions[step30], 280, 276);
+      ctx30.textAlign = 'left';
+    }
+    function setStep30(next) {
+      step30 = Number(next);
+      lfsSlider30.value = String(step30);
+      lfsTag30.textContent = STEPS30[step30].short;
+      lfsTag30.style.color = STEPS30[step30].col;
+      ripple30 = 1;
+      tick30 = 0;
+    }
+    function draw30() { syncDPR30(); if (mode30 === 'bad') drawBad30(); else drawGood30(); }
+    function loop30() { tick30++; draw30(); raf30 = requestAnimationFrame(loop30); }
+    function setMode30(next) {
+      mode30 = next; tick30 = 0;
+      btnBad30.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood30.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap30.style.opacity = '0.35';
+        sliderWrap30.style.pointerEvents = 'none';
+        hint30.textContent = '🎬 切右侧体验 3 档分流防撑爆';
+      } else {
+        sliderWrap30.style.opacity = '1';
+        sliderWrap30.style.pointerEvents = 'auto';
+        hint30.textContent = '👆 拖滑块或点画布 ①②③ 体验分流';
+        ripple30 = 1;
+      }
+      if (!raf30) raf30 = requestAnimationFrame(loop30);
+    }
+    function toCanvasXY30(e) { const r = canvas30.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas30.addEventListener('click', (e) => {
+      if (mode30 !== 'good') return;
+      const pt = toCanvasXY30(e);
+      for (const z of hitZones30) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep30(z.idx); break; }
+      }
+    });
+    canvas30.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY30(e);
+      canvas30.style.cursor = (mode30 === 'good' && hitZones30.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad30.onclick = () => setMode30('bad');
+    btnGood30.onclick = () => setMode30('good');
+    btnReplay30.onclick = () => { setMode30(mode30); if (mode30 === 'good') ripple30 = 1; };
+    lfsSlider30.addEventListener('input', (e) => setStep30(e.target.value));
+
     // ================= 30. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
@@ -8847,6 +9128,7 @@
     const stageHost27 = document.getElementById('stage-host-27');
     const stageHost28 = document.getElementById('stage-host-28');
     const stageHost29 = document.getElementById('stage-host-29');
+    const stageHost30 = document.getElementById('stage-host-30');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -8876,6 +9158,7 @@
     const fsOpen27 = document.getElementById('fs-open-27');
     const fsOpen28 = document.getElementById('fs-open-28');
     const fsOpen29 = document.getElementById('fs-open-29');
+    const fsOpen30 = document.getElementById('fs-open-30');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -8930,6 +9213,7 @@
     fsOpen27.onclick = () => openFs({ title: '进阶方向 A · 给开源作者提一份秒回的规范 Issue 反馈（3 步复现 + 脱敏）', canvas: canvas27, host: stageHost27, btn: fsOpen27, drawFn: draw27, replayFn: () => { setMode27(mode27); if (mode27 === 'good') ripple27 = 1; } });
     fsOpen28.onclick = () => openFs({ title: '进阶方向 B · 自建项目与本地多 AI 工单驱动（Issue 认领 + Closes #N 自动销单）', canvas: canvas28, host: stageHost28, btn: fsOpen28, drawFn: draw28, replayFn: () => { setMode28(mode28); if (mode28 === 'good') ripple28 = 1; } });
     fsOpen29.onclick = () => openFs({ title: '进阶方向 C · 用 Release Tag 给作品打正式版本号（SemVer + 一键上架安装包）', canvas: canvas29, host: stageHost29, btn: fsOpen29, drawFn: draw29, replayFn: () => { setMode29(mode29); if (mode29 === 'good') ripple29 = 1; } });
+    fsOpen30.onclick = () => openFs({ title: '进阶方向 D · 大文件防撑爆（Git LFS 提货券边界与视频/模型外存）', canvas: canvas30, host: stageHost30, btn: fsOpen30, drawFn: draw30, replayFn: () => { setMode30(mode30); if (mode30 === 'good') ripple30 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -8989,6 +9273,8 @@
     setMode28('good');
     setStep29(0);
     setMode29('good');
+    setStep30(1);
+    setMode30('good');
   </script>
 </body>
 </html>
