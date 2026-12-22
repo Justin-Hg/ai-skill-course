@@ -342,7 +342,7 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 76 闪卡 + 38 行话口令</h1>
+      <h1>7 大实战阶段 + 78 闪卡 + 39 行话口令</h1>
       <div class="sub">从 1 屏日常防忘 6 步工作流与 2 行防呆公式、挖宝信息雷达与挑包排雷，到本地 Git 规范存档与阶段 7 全套排雷收口，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <div id="global-search-wrap" class="gsearch-wrap">
@@ -352,8 +352,8 @@
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 76张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 38条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 78张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 39条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -1222,6 +1222,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Advanced Track I (git bisect + git blame) -->
+    <div id="panel-g35" class="card panel">
+      <h2>➕ 进阶方向 I · 几十次提交里突然报错怎么 5 步抓真凶？（git bisect + git blame）</h2>
+      <div class="sub">前几天还好好的功能突然报错，中间积了几十甚至上百次提交根本翻不动！切换对比或拖动破案滑块（也可点画布 ①②③），体验「折半 5 步锁死真凶提交 + 单行溯源查当初为啥写」！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g35-bad" type="button" class="btn">😵 几十条提交逐个盲翻</button>
+          <button id="g35-good" type="button" class="btn primary">😎 折半秒锁 + 单行溯源</button>
+          <button id="g35-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g35-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🔎 破案</span>
+          <input id="g35-slider" type="range" min="0" max="2" step="1" value="0" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g35-tag" class="meter" style="min-width:86px;text-align:right;color:#38bdf8;">①折半砍一半</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-35" style="background:#080d1a;">
+        <canvas id="c35"></canvas>
+        <button id="fs-open-35" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>git bisect</strong>（二分折半 5 步抓出改坏的提交） · <strong>git blame</strong>（1 秒查清某行代码当初为啥写）</span>
+        <span id="g35-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 体验折半破案</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -1232,7 +1258,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 76 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 78 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1350,6 +1376,7 @@
           { id: 'g32', label: '方向F · 本地多 AI 防误传铁闸：Pre-Commit' },
           { id: 'g33', label: '方向G · 单人+多 AI 端到端 5 步总路线卡' },
           { id: 'g34', label: '方向H · 方案定稿派人盯进度：Assignees + Projects' },
+          { id: 'g35', label: '方向I · 折半查 Bug 与溯源：git bisect + blame' },
           {
             id: 'soon-open-track', soon: true, label: '➕ 随时追加新专题（按实际痛点开课）',
             title: '➕ 开放扩展位 · 随时按真实痛点加新课',
@@ -1436,7 +1463,9 @@
       { en: 'E2E Workflow', cn: '单人+多 AI 端到端闭环', desc: '把跨两院的 5 大环节串成 1 条标准链：磨需求 → 冷审冻规格 → 工单+Worktree 并行干 → 冒烟回归验 → 单维打磨踩停手线发版。' },
       { en: 'Zero-Drift Handoff', cn: '零跑偏交接', desc: '跨阶段与跨 AI 不靠翻长聊天交接，全程只凭冻结的 SPEC.md、带编号工单和 Pre-Commit 自动门禁衔接。' },
       { en: 'Assignees', cn: '工单唯一责任人', desc: '方案拆单后每张 Issue 只指派 1 个具体负责人（真人或指定 AI），彻底消除群聊派活互相推诿。' },
-      { en: 'GitHub Projects', cn: '自动推进度看板', desc: '把仓库工单与发版里程碑（Milestone）汇成「待办 → 进行中 → 已完成」可视化看板，成员合并 PR 自动推卡，老板零人工催进度。' }
+      { en: 'GitHub Projects', cn: '自动推进度看板', desc: '把仓库工单与发版里程碑（Milestone）汇成「待办 → 进行中 → 已完成」可视化看板，成员合并 PR 自动推卡，老板零人工催进度。' },
+      { en: 'git bisect', cn: '二分折半查真凶', desc: '几十甚至上千次提交里突然冒出 Bug 时，只需标出“哪版好、哪版坏”，Git 自动折半排除，32 条仅 5 步、1000 条仅 10 步精准锁死改坏的那 1 次提交。' },
+      { en: 'git blame', cn: '单行代码溯源', desc: '看到一行奇怪代码不敢乱删时，1 秒查清它是谁、哪天、为了修复什么问题写进去的，看清身世再决定改还是留。' }
     ];
 
     const PROMPTS = [
@@ -1591,6 +1620,10 @@
       {
         title: '📋 招式 38：方案定稿后一键拆单指派责任人并挂入里程碑看板（Assignees + Projects）',
         text: '我的方案已经定稿，准备派给团队成员（或多个 AI）推进：【贴方案摘要与人员分工】。请帮我用 gh issue create 按模块拆成最小可执行工单：① 每张工单锁死 1 个唯一 Assignee（责任人）、标明优先级 Label（P0/P1）并写清 3 行验收标准；② 全部挂入同一个发版 Milestone（如 v1.0）与 GitHub Projects 看板；③ 给我一份 1 屏分工总表，以后成员合并 PR 自动推进看板进度。'
+      },
+      {
+        title: '🔎 招式 39：几十次提交里突然报错？用 git bisect 折半秒锁真凶 + git blame 单行溯源',
+        text: '这个功能在【写正常版本/日期】还好好的，现在突然坏了，中间积了几十次提交我肉眼翻不动！请帮我用 git bisect（或自动跑测试的 git bisect run）按二分折半法精准找出首次把它改坏的那 1 条提交，并顺手用 git blame 查清相关关键行当初是为了什么需求写的，用大白话告诉我前因后果和最安全的修复方案。'
       }
     ];
 
@@ -1730,6 +1763,10 @@
       g34: {
         tip: '方案定稿后要派给真人同事或多个 AI 并行落地，不想再在群里挨个催进度？直接复制下面口令一键拆单锁人、自动挂进里程碑看板：',
         indices: [37, 31]
+      },
+      g35: {
+        tip: '几十次提交里突然冒出隐蔽 Bug，或者看到某行怪代码不敢乱删？复制下面口令让 AI 用二分折半 + 单行溯源几秒破案：',
+        indices: [38, 24]
       }
     };
 
@@ -1846,6 +1883,7 @@
       if (id === 'g32' && typeof syncDPR32 === 'function') { syncDPR32(); draw32(); }
       if (id === 'g33' && typeof syncDPR33 === 'function') { syncDPR33(); draw33(); }
       if (id === 'g34' && typeof syncDPR34 === 'function') { syncDPR34(); draw34(); }
+      if (id === 'g35' && typeof syncDPR35 === 'function') { syncDPR35(); draw35(); }
     }
 
     window.selectStage = function(key, targetLessonId) {
@@ -10197,6 +10235,250 @@
     btnReplay34.onclick = () => { setMode34(mode34); if (mode34 === 'good') ripple34 = 1; };
     pjSlider34.addEventListener('input', (e) => setStep34(e.target.value));
 
+    // ================= 29J. CANVAS 35: GIT BISECT + GIT BLAME =================
+    const canvas35 = document.getElementById('c35');
+    const ctx35 = canvas35.getContext('2d');
+    const btnBad35 = document.getElementById('g35-bad');
+    const btnGood35 = document.getElementById('g35-good');
+    const btnReplay35 = document.getElementById('g35-replay');
+    const sliderWrap35 = document.getElementById('g35-slider-wrap');
+    const bsSlider35 = document.getElementById('g35-slider');
+    const bsTag35 = document.getElementById('g35-tag');
+    const hint35 = document.getElementById('g35-hint');
+    let mode35 = 'good', step35 = 0, tick35 = 0, ripple35 = 0, raf35 = null, hitZones35 = [];
+
+    const STEPS35 = [
+      { short: '①折半砍一半', col: '#38bdf8' },
+      { short: '②5步锁死真凶', col: '#fb7185' },
+      { short: '③Blame查动机', col: '#fbbf24' }
+    ];
+
+    function syncDPR35() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas35.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas35.width !== cw || canvas35.height !== ch) { canvas35.width = cw; canvas35.height = ch; }
+      ctx35.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr35(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx35.beginPath(); ctx35.moveTo(x + rad, y);
+      ctx35.arcTo(x + w, y, x + w, y + h, rad); ctx35.arcTo(x + w, y + h, x, y + h, rad);
+      ctx35.arcTo(x, y + h, x, y, rad); ctx35.arcTo(x, y, x + w, y, rad); ctx35.closePath();
+    }
+    function drawBg35() {
+      const g = ctx35.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx35.fillStyle = g; ctx35.fillRect(0, 0, W, H);
+      ctx35.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx35.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad35() {
+      drawBg35();
+      hitZones35 = [];
+      const cur = Math.floor(tick35 / 14) % 16;
+
+      for (let i = 0; i < 16; i++) {
+        const bx = 27 + i * 32;
+        const on = i === cur;
+        rr35(bx, 94, 26, 44, 6);
+        ctx35.fillStyle = on ? 'rgba(251,113,133,0.45)' : 'rgba(30,41,59,0.85)'; ctx35.fill();
+        ctx35.strokeStyle = on ? '#fb7185' : 'rgba(148,163,184,0.3)'; ctx35.lineWidth = on ? 2 : 1.2; ctx35.stroke();
+        ctx35.textAlign = 'center';
+        ctx35.fillStyle = on ? '#fecdd3' : '#94a3b8'; ctx35.font = 'bold 9.2px Consolas, monospace';
+        ctx35.fillText('c' + (i + 1), bx + 13, 120);
+      }
+
+      const mx = 40 + cur * 32;
+      ctx35.font = '20px sans-serif'; ctx35.textAlign = 'center';
+      ctx35.fillText('🔍', mx, 80);
+
+      rr35(92, 162, 376, 56, 12);
+      ctx35.fillStyle = 'rgba(127,29,29,0.46)'; ctx35.fill();
+      ctx35.strokeStyle = '#fb7185'; ctx35.lineWidth = 1.8; ctx35.stroke();
+      ctx35.fillStyle = '#fecdd3'; ctx35.font = 'bold 12.2px sans-serif';
+      ctx35.fillText('⏳ 一条条试着回退查错：翻完 30 条天都黑了！', 280, 195);
+
+      ctx35.fillStyle = '#fda4af'; ctx35.font = 'bold 11.4px sans-serif';
+      ctx35.fillText('几周改了几十稿突然报错，千万别用肉眼逐条瞎翻！', 280, 264);
+      ctx35.textAlign = 'left';
+    }
+    function drawGood35() {
+      drawBg35();
+      hitZones35 = [];
+      const p = (tick35 % 84) / 84;
+
+      STEPS35.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step35;
+        rr35(bx, by, bw, bh, 8);
+        ctx35.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx35.fill();
+        ctx35.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx35.lineWidth = on ? 1.8 : 1; ctx35.stroke();
+        ctx35.textAlign = 'center';
+        ctx35.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx35.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx35.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones35.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      if (step35 === 0 || step35 === 1) {
+        const caught = step35 === 1;
+        for (let i = 0; i < 16; i++) {
+          const bx = 27 + i * 32;
+          const isCulprit = i === 10;
+          const eliminated = step35 === 0 ? (i < 8) : (i !== 10);
+
+          ctx35.save();
+          if (caught && isCulprit) { ctx35.shadowColor = '#fb7185'; ctx35.shadowBlur = 18; }
+          rr35(bx, 100, 26, 48, 6);
+          if (caught && isCulprit) {
+            ctx35.fillStyle = 'rgba(159,18,57,0.75)'; ctx35.strokeStyle = '#fb7185';
+          } else if (eliminated) {
+            ctx35.fillStyle = 'rgba(15,23,42,0.45)'; ctx35.strokeStyle = 'rgba(148,163,184,0.16)';
+          } else {
+            ctx35.fillStyle = 'rgba(14,116,144,0.34)'; ctx35.strokeStyle = '#38bdf8';
+          }
+          ctx35.fill();
+          ctx35.lineWidth = (caught && isCulprit) ? 2.4 : 1.4;
+          ctx35.stroke();
+          ctx35.restore();
+
+          ctx35.textAlign = 'center';
+          ctx35.fillStyle = (caught && isCulprit) ? '#fecdd3' : (eliminated ? '#475569' : '#e0f2fe');
+          ctx35.font = 'bold 9.2px Consolas, monospace';
+          ctx35.fillText('c' + (i + 1), bx + 13, 128);
+        }
+
+        ctx35.textAlign = 'left';
+        ctx35.fillStyle = '#34d399'; ctx35.font = 'bold 10.8px sans-serif';
+        ctx35.fillText('🟢 c1 正常 (good)', 27, 86);
+        ctx35.textAlign = 'right';
+        ctx35.fillStyle = '#fb7185';
+        ctx35.fillText('🔴 c16 报错 (bad)', 533, 86);
+
+        if (step35 === 0) {
+          const cutX = 280;
+          ctx35.strokeStyle = '#38bdf8'; ctx35.lineWidth = 2.6;
+          ctx35.setLineDash([5, 4]);
+          ctx35.beginPath(); ctx35.moveTo(cutX, 70); ctx35.lineTo(cutX, 172); ctx35.stroke();
+          ctx35.setLineDash([]);
+          ctx35.beginPath(); ctx35.arc(cutX, 70 + p * 102, 4.2, 0, Math.PI * 2);
+          ctx35.fillStyle = '#ffffff'; ctx35.fill();
+
+          rr35(96, 184, 368, 44, 10);
+          ctx35.fillStyle = 'rgba(14,116,144,0.3)'; ctx35.fill();
+          ctx35.strokeStyle = '#38bdf8'; ctx35.lineWidth = 1.6; ctx35.stroke();
+          ctx35.textAlign = 'center';
+          ctx35.fillStyle = '#e0f2fe'; ctx35.font = 'bold 11.8px sans-serif';
+          ctx35.fillText('✂️ 1 刀砍掉前半段！每次排除 50% 嫌疑提交', 280, 211);
+        } else {
+          const cx = 27 + 10 * 32 + 13;
+          if (ripple35 > 0) {
+            ctx35.beginPath();
+            ctx35.arc(cx, 124, (1 - ripple35) * 44 + 16, 0, Math.PI * 2);
+            ctx35.strokeStyle = '#fb7185'; ctx35.globalAlpha = ripple35; ctx35.lineWidth = 2.4; ctx35.stroke();
+            ctx35.globalAlpha = 1;
+            ripple35 = Math.max(0, ripple35 - 0.032);
+          }
+
+          rr35(86, 184, 388, 44, 10);
+          ctx35.fillStyle = 'rgba(127,29,29,0.5)'; ctx35.fill();
+          ctx35.strokeStyle = '#fb7185'; ctx35.lineWidth = 1.8; ctx35.stroke();
+          ctx35.textAlign = 'center';
+          ctx35.fillStyle = '#fecdd3'; ctx35.font = 'bold 11.8px sans-serif';
+          ctx35.fillText('🎯 仅 4–5 步锁死唯一真凶 c11（1000 条也只需 10 步！）', 280, 211);
+        }
+      } else {
+        rr35(20, 78, 232, 146, 14);
+        ctx35.fillStyle = 'rgba(15,23,42,0.95)'; ctx35.fill();
+        ctx35.strokeStyle = 'rgba(148,163,184,0.35)'; ctx35.lineWidth = 1.6; ctx35.stroke();
+
+        ctx35.textAlign = 'left';
+        ctx35.fillStyle = '#64748b'; ctx35.font = '10.6px Consolas, monospace';
+        ctx35.fillText('18  const mode = "fast";', 34, 114);
+
+        rr35(28, 128, 216, 32, 7);
+        ctx35.fillStyle = 'rgba(120,53,15,0.55)'; ctx35.fill();
+        ctx35.strokeStyle = '#fbbf24'; ctx35.lineWidth = 1.6; ctx35.stroke();
+        ctx35.fillStyle = '#fef3c7'; ctx35.font = 'bold 10.6px Consolas, monospace';
+        ctx35.fillText('19  timeout = 5000; // 怪?', 34, 148);
+
+        ctx35.fillStyle = '#64748b'; ctx35.font = '10.6px Consolas, monospace';
+        ctx35.fillText('20  runExport(mode);', 34, 188);
+
+        ctx35.strokeStyle = '#fbbf24'; ctx35.lineWidth = 2.4;
+        ctx35.beginPath(); ctx35.moveTo(252, 144); ctx35.lineTo(308, 144); ctx35.stroke();
+        ctx35.beginPath(); ctx35.arc(252 + p * 56, 144, 4.2, 0, Math.PI * 2);
+        ctx35.fillStyle = '#ffffff'; ctx35.fill();
+
+        ctx35.save();
+        ctx35.shadowColor = '#fbbf24'; ctx35.shadowBlur = 16;
+        rr35(308, 78, 232, 146, 14);
+        ctx35.fillStyle = 'rgba(120,53,15,0.42)'; ctx35.fill();
+        ctx35.strokeStyle = '#fbbf24'; ctx35.lineWidth = 2.2; ctx35.stroke();
+        ctx35.restore();
+
+        ctx35.textAlign = 'center';
+        ctx35.fillStyle = '#fde68a'; ctx35.font = 'bold 11.4px Consolas, monospace';
+        ctx35.fillText('🏷️ git blame · 第 19 行身世', 424, 114);
+        ctx35.fillStyle = '#f8fafc'; ctx35.font = 'bold 11.8px sans-serif';
+        ctx35.fillText('c11 · 上周三 · 修复大文件超时', 424, 150);
+        ctx35.fillStyle = '#fef3c7'; ctx35.font = '10.6px sans-serif';
+        ctx35.fillText('看清当初为啥写，再决定改还是留！', 424, 186);
+      }
+
+      const captions = [
+        '告诉 Git 哪版好、哪版坏，bisect 自动像猜数字一样折半砍掉一半嫌疑',
+        '不管积了 30 条还是 1000 条提交，几秒就能把唯一改坏的那 1 次拎出来',
+        '看不懂某行怪代码别乱删！git blame 1 秒查清它是哪次提交为了啥写的'
+      ];
+      ctx35.fillStyle = '#94a3b8'; ctx35.font = 'bold 10.6px sans-serif';
+      ctx35.textAlign = 'center';
+      ctx35.fillText(captions[step35], 280, 272);
+      ctx35.textAlign = 'left';
+    }
+    function setStep35(next) {
+      step35 = Number(next);
+      bsSlider35.value = String(step35);
+      bsTag35.textContent = STEPS35[step35].short;
+      bsTag35.style.color = STEPS35[step35].col;
+      ripple35 = 1; tick35 = 0;
+    }
+    function draw35() { syncDPR35(); if (mode35 === 'bad') drawBad35(); else drawGood35(); }
+    function loop35() { tick35++; draw35(); raf35 = requestAnimationFrame(loop35); }
+    function setMode35(next) {
+      mode35 = next; tick35 = 0;
+      btnBad35.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood35.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap35.style.opacity = '0.35';
+        sliderWrap35.style.pointerEvents = 'none';
+        hint35.textContent = '🎬 切右侧体验折半秒锁 + 单行溯源';
+      } else {
+        sliderWrap35.style.opacity = '1';
+        sliderWrap35.style.pointerEvents = 'auto';
+        hint35.textContent = '👆 拖滑块或点画布 ①②③ 体验折半破案';
+        ripple35 = 1;
+      }
+      if (!raf35) raf35 = requestAnimationFrame(loop35);
+    }
+    function toCanvasXY35(e) { const r = canvas35.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas35.addEventListener('click', (e) => {
+      if (mode35 !== 'good') return;
+      const pt = toCanvasXY35(e);
+      for (const z of hitZones35) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep35(z.idx); break; }
+      }
+    });
+    canvas35.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY35(e);
+      canvas35.style.cursor = (mode35 === 'good' && hitZones35.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad35.onclick = () => setMode35('bad');
+    btnGood35.onclick = () => setMode35('good');
+    btnReplay35.onclick = () => { setMode35(mode35); if (mode35 === 'good') ripple35 = 1; };
+    bsSlider35.addEventListener('input', (e) => setStep35(e.target.value));
+
     // ================= 30. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
@@ -10236,6 +10518,7 @@
     const stageHost32 = document.getElementById('stage-host-32');
     const stageHost33 = document.getElementById('stage-host-33');
     const stageHost34 = document.getElementById('stage-host-34');
+    const stageHost35 = document.getElementById('stage-host-35');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -10270,6 +10553,7 @@
     const fsOpen32 = document.getElementById('fs-open-32');
     const fsOpen33 = document.getElementById('fs-open-33');
     const fsOpen34 = document.getElementById('fs-open-34');
+    const fsOpen35 = document.getElementById('fs-open-35');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -10329,6 +10613,7 @@
     fsOpen32.onclick = () => openFs({ title: '进阶方向 F · 本地多 AI 防误传铁闸（Pre-Commit Hook + Ref-Only Handoff）', canvas: canvas32, host: stageHost32, btn: fsOpen32, drawFn: draw32, replayFn: () => { setMode32(mode32); if (mode32 === 'good') ripple32 = 1; } });
     fsOpen33.onclick = () => openFs({ title: '进阶方向 G · 单人 + 本地多 AI 端到端 5 步总路线卡（E2E Workflow + Zero-Drift Handoff）', canvas: canvas33, host: stageHost33, btn: fsOpen33, drawFn: draw33, replayFn: () => { setMode33(mode33); ripple33 = 1; } });
     fsOpen34.onclick = () => openFs({ title: '进阶方向 H · 方案定稿后怎么派人盯进度（Assignees + GitHub Projects 自动看板）', canvas: canvas34, host: stageHost34, btn: fsOpen34, drawFn: draw34, replayFn: () => { setMode34(mode34); if (mode34 === 'good') ripple34 = 1; } });
+    fsOpen35.onclick = () => openFs({ title: '进阶方向 I · 折半 5 步查 Bug 与单行溯源（git bisect + git blame）', canvas: canvas35, host: stageHost35, btn: fsOpen35, drawFn: draw35, replayFn: () => { setMode35(mode35); if (mode35 === 'good') ripple35 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -10397,6 +10682,8 @@
     setMode33('map');
     setStep34(1);
     setMode34('good');
+    setStep35(0);
+    setMode35('good');
   </script>
 </body>
 </html>
