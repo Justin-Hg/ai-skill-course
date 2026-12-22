@@ -332,18 +332,19 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>4 大实战阶段 + 22 闪卡 + 11 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包，到排雷避坑与 AI 联动；后续想深入 Git 协作或建站可随时按需拓展新阶段。</div>
+      <h1>5 大实战阶段 + 24 闪卡 + 12 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 时光机存档与后续协作进阶。</div>
 
-      <!-- Level 1: Tools + 4 Core Stages + Expandable Deeper Tracks -->
+      <!-- Level 1: Tools + 5 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 22张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 11条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 24张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 12条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
         <button class="stage-btn" data-stage="s4">🟣 阶段4·挖宝与信息雷达</button>
-        <button class="stage-btn dashed" data-stage="s5">➕ 深入进阶方向</button>
+        <button class="stage-btn" data-stage="s5">🔴 阶段5·本地Git与规范存档</button>
+        <button class="stage-btn dashed" data-stage="s6">➕ 深入进阶方向</button>
       </div>
       <div class="swipe-hint">👈 左右滑动切换阶段，选定阶段后下方展开该阶段微课</div>
 
@@ -530,6 +531,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 5 Lesson 1 (Local Git Time Machine: Commit & Git vs GitHub) -->
+    <div id="panel-g9" class="card panel">
+      <h2>🔴 阶段 5 · 本地 Git 时光机（告别最终版_v2，随时一键读档）</h2>
+      <div class="sub">对比桌面堆满手动另存为副本的混乱现场，亲自拖动时光读档滑块或点击画布里 3 个存档点，体验只管维护 1 个文件、改崩随时秒读档！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g9-bad" type="button" class="btn">😵 混乱另存为</button>
+          <button id="g9-good" type="button" class="btn primary">😎 Git 时光存档</button>
+          <button id="g9-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g9-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>⏪ 时光读档</span>
+          <input id="g9-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g9-ver-tag" class="meter" style="min-width:48px;text-align:right;color:#10b981;">②完美版</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-9" style="background:#080d1a;">
+        <canvas id="c9"></canvas>
+        <button id="fs-open-9" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Commit</strong>（给文件拍游戏存档） · <strong>Git</strong>（本地存档机） · <strong>GitHub</strong>（云端保险箱）</span>
+        <span id="g9-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 随时读档</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -540,7 +567,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 22 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 24 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -615,7 +642,31 @@
         ]
       },
       s5: {
-        desc: '➕ 深入进阶方向 · 想从“会用”进阶到“自己管理仓库与协作”，随时点亮下面任意方向开新阶段',
+        desc: '🔴 阶段 5 · 本地 Git 与规范存档：告别满桌“最终版_v2”，掌握 Commit 本地读档，逐步点亮分支、多开工位与云端协作',
+        lessons: [
+          { id: 'g9', label: '01 · 本地 Git 时光机：告别最终版_v2' },
+          {
+            id: 'soon-branch', soon: true, label: '02 · 待开课：Git 分支（平行宇宙试错）',
+            title: '🔴 阶段 5 · 02 · Git 分支（Branch：开一条平行宇宙安心试错）',
+            sub: '想大胆改版或让 AI 折腾新功能，又绝不想污染原来的稳定主线：',
+            body: '本课将拆解：为什么严禁直接在 main 主线乱改、怎么 1 秒切出独立分支（Branch）当平行宇宙做实验、试好了怎么干净合并回来、试砸了怎么直接删掉分支零残留。'
+          },
+          {
+            id: 'soon-worktree', soon: true, label: '03 · 待开课：Worktree 多开工位（多 AI 并行）',
+            title: '🔴 阶段 5 · 03 · Worktree 多开工位（让多个 AI 同时干活互不打架）',
+            sub: '同一份项目既要修文案又要改页面，传统切分支一次只能干一件事：',
+            body: '本课将拆解：Git Worktree 怎么像给团队多开几张物理工位一样，让不同分支各自拥有独立文件夹同时开工，多个 AI 并发编辑零文件冲突。'
+          },
+          {
+            id: 'soon-pr', soon: true, label: '04 · 待开课：云端同步与 PR 协作',
+            title: '🔴 阶段 5 · 04 · 云端同步与 Pull Request（PR）协作',
+            sub: '把本地 Git 存档机连上 GitHub 云端保险箱，换电脑秒同步或邀请队友审核合并：',
+            body: '本课将拆解：Push 推送与 Pull 拉取的日常节奏、怎么提一份清清爽爽的 Pull Request（PR）让他人或 AI 先验收再合入主线。'
+          }
+        ]
+      },
+      s6: {
+        desc: '➕ 深入进阶方向 · 想继续拓展个人备份或免费建站，随时点亮下面任意方向开新课',
         lessons: [
           {
             id: 'soon-fork', soon: true, label: '方向A · 待开课：Fork 收藏与同步更新',
@@ -624,14 +675,8 @@
             body: '本方向将拆解：Star 收藏 vs Fork 个人备份的区别、怎么把仓库同步回自己电脑、上游作者发新版后如何一键 Sync Fork 不丢失自己的改动。需要深入时直接说一声即可开讲点亮！'
           },
           {
-            id: 'soon-git', soon: true, label: '方向B · 待开课：分支、提交与多人协作（PR）',
-            title: '➕ 进阶方向 B · Branch 分支、Commit 存档与 Pull Request 协作',
-            sub: '想自己改点文案/配置、不怕改崩随时回滚，甚至给开源项目提建议或修 Bug：',
-            body: '本方向将拆解：为什么严禁直推 main、用分支当平行宇宙试错、Commit 怎么像游戏存档一样随时回退、以及怎么提规范 Issue 和 Pull Request（PR）参与开源协作。'
-          },
-          {
-            id: 'soon-pages', soon: true, label: '方向C · 待开课：Pages 免费建站与 Actions 自动化',
-            title: '➕ 进阶方向 C · GitHub Pages 免费建站与 Actions 自动打包',
+            id: 'soon-pages', soon: true, label: '方向B · 待开课：Pages 免费建站与 Actions 自动化',
+            title: '➕ 进阶方向 B · GitHub Pages 免费建站与 Actions 自动打包',
             sub: '想把自己的个人主页、知识库或小工具免费挂到公网，手机电脑随时直开：',
             body: '本方向将拆解：0 成本开启 GitHub Pages 永久网址（就像你现在看的这个学院）、防缓存更新技巧，以及用 GitHub Actions 让云端机器自动检查和打包发布。'
           }
@@ -661,7 +706,9 @@
       { en: 'Awesome List', cn: '全领域精选神仙清单', desc: '站内搜 awesome-ai / awesome-windows 等清单，全是网友人工筛好的精品工具导航，照单挑宝不踩雷。' },
       { en: 'Watch (Releases Only)', cn: '仅订阅新版发布（零打扰追更）', desc: '在仓库右上角点 Watch → Custom → 只勾 Releases：平时零邮件轰炸，作者一发新安装包就第一时间通知你。' },
       { en: 'Landscape Mapping', cn: '赛道楼层图测绘（模糊破冰）', desc: '只有一个模糊大方向、连关键词都不会搜时，先让 AI 把这个领域拆成 3–4 个大白话子分类再挑楼层。' },
-      { en: 'GitHub Topics', cn: '蓝色标签传送门（免搜找同类）', desc: '仓库右侧 About 下的蓝色胶囊标签（如 #video-editor、#ai-agent），点一下直接进入该赛道高星货架。' }
+      { en: 'GitHub Topics', cn: '蓝色标签传送门（免搜找同类）', desc: '仓库右侧 About 下的蓝色胶囊标签（如 #video-editor、#ai-agent），点一下直接进入该赛道高星货架。' },
+      { en: 'Commit', cn: '本地游戏存档（快照节点）', desc: '只管维护 1 个主文件，每次改好拍一张存档并写清说明，改崩随时 1 秒读档，彻底告别满桌“最终版_v2”。' },
+      { en: 'Git vs GitHub', cn: '本地存档机 vs 云端保险箱', desc: 'Git 是装在你电脑上的本地存档机，断网也能随时存档与读档；GitHub 是云端保险箱，帮你防丢备份、换电脑秒同步。' }
     ];
 
     const PROMPTS = [
@@ -708,6 +755,10 @@
       {
         title: '🗺️ 招式 11：模糊方向零词汇破冰（GitHub Landscape Mapping 赛道楼层图）',
         text: '我对【写你的模糊大方向，比如：AI 视频剪辑 / 自动化办公 / 本地免费 AI】很感兴趣，但我是纯小白，连应该搜什么关键词都不知道。别直接甩一堆看不懂的工具名！请先帮我做一次 GitHub Landscape Mapping（赛道楼层图测绘）：① 把这个大方向拆成 3–4 个大白话子方向（像商场楼层图一样）；② 每个子方向只举 1 个 GitHub 上最出名的免费代表项目 + 1 句人话解释；③ 最后结合新手最容易上手的原则，主动推荐 1 个最值得先试的方向问我确认。'
+      },
+      {
+        title: '⏪ 招式 12：让 AI 当你的本地 Git 存档管家（Commit + 一键读档）',
+        text: '请帮我给当前工作目录初始化本地 Git 存档机，并在每次大改前自动帮我拍一张干净的 Commit 存档（写清中文修改说明）；如果我改坏了或者不满意，直接帮我一键回滚到上一个完美存档，全程不要让我手敲复杂命令。'
       }
     ];
 
@@ -743,6 +794,10 @@
       g8: {
         tip: '只有一个模糊大方向、完全不知道搜什么关键词？直接复制下面这句让 AI 先画赛道楼层图：',
         indices: [10, 8]
+      },
+      g9: {
+        tip: '不想背复杂命令、又想彻底告别满桌“最终版_v2”？直接复制下面口令，让 AI 替你当本地 Git 存档管家：',
+        indices: [11]
       }
     };
 
@@ -832,6 +887,7 @@
       if (id === 'g6' && typeof syncDPR6 === 'function') { syncDPR6(); draw6(); }
       if (id === 'g7' && typeof syncDPR7 === 'function') { syncDPR7(); draw7(); }
       if (id === 'g8' && typeof syncDPR8 === 'function') { syncDPR8(); draw8(); }
+      if (id === 'g9' && typeof syncDPR9 === 'function') { syncDPR9(); draw9(); }
     }
 
     window.selectStage = function(key) {
@@ -3328,7 +3384,225 @@
     btnGood8.onclick = () => setMode8('good');
     btnReplay8.onclick = () => setMode8(mode8);
 
-    // ================= 12. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 12. STAGE 5 LESSON 1 (LOCAL GIT TIME MACHINE: COMMIT & GIT VS GITHUB) =================
+    const canvas9 = document.getElementById('c9');
+    const ctx9 = canvas9.getContext('2d');
+    const btnBad9 = document.getElementById('g9-bad');
+    const btnGood9 = document.getElementById('g9-good');
+    const btnReplay9 = document.getElementById('g9-replay');
+    const sliderWrap9 = document.getElementById('g9-slider-wrap');
+    const verSlider9 = document.getElementById('g9-slider');
+    const verTag9 = document.getElementById('g9-ver-tag');
+    const hint9 = document.getElementById('g9-hint');
+    let mode9 = 'good', ver9 = 1, tick9 = 0, ripple9 = 0, raf9 = null, hitNodes9 = [];
+
+    const VERS9 = [
+      { short: '①初稿', col: '#38bdf8', badge: '初稿存档', icon: '📄', x: 165 },
+      { short: '②完美版', col: '#34d399', badge: '完美版存档', icon: '✨', x: 300 },
+      { short: '③改崩了', col: '#f43f5e', badge: '改崩现场', icon: '💥', x: 435 }
+    ];
+
+    function syncDPR9() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas9.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas9.width !== cw || canvas9.height !== ch) { canvas9.width = cw; canvas9.height = ch; }
+      ctx9.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr9(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx9.beginPath(); ctx9.moveTo(x + rad, y);
+      ctx9.arcTo(x + w, y, x + w, y + h, rad); ctx9.arcTo(x + w, y + h, x, y + h, rad);
+      ctx9.arcTo(x, y + h, x, y, rad); ctx9.arcTo(x, y, x + w, y, rad); ctx9.closePath();
+    }
+    function drawBg9() {
+      const g = ctx9.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx9.fillStyle = g; ctx9.fillRect(0, 0, W, H);
+      ctx9.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx9.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad9() {
+      drawBg9();
+      const copies = [
+        { name: '方案_最终版', x: 96, y: 72, ang: -0.09 },
+        { name: '方案_v2_改', x: 162, y: 122, ang: 0.08 },
+        { name: '方案_真最终版', x: 108, y: 176, ang: -0.05 },
+        { name: '方案_打死不改', x: 196, y: 214, ang: 0.1 }
+      ];
+      copies.forEach((c, i) => {
+        const jx = Math.sin(tick9 * 0.08 + i * 1.7) * 4;
+        const jy = Math.cos(tick9 * 0.06 + i * 1.3) * 3;
+        ctx9.save();
+        ctx9.translate(c.x + jx, c.y + jy);
+        ctx9.rotate(c.ang + Math.sin(tick9 * 0.05 + i) * 0.02);
+        ctx9.shadowColor = 'rgba(244,63,94,0.35)'; ctx9.shadowBlur = 12;
+        rr9(-62, -21, 124, 42, 10);
+        ctx9.fillStyle = 'rgba(30,41,59,0.92)'; ctx9.fill();
+        ctx9.strokeStyle = i === 3 ? '#f43f5e' : 'rgba(248,113,113,0.55)';
+        ctx9.lineWidth = 1.6; ctx9.stroke();
+        ctx9.fillStyle = '#fecaca'; ctx9.font = 'bold 11.5px sans-serif'; ctx9.textAlign = 'center';
+        ctx9.fillText('📄 ' + c.name, 0, 4);
+        ctx9.restore();
+      });
+
+      for (let i = 0; i < 5; i++) {
+        const p = ((tick9 * 0.015 + i * 0.2) % 1);
+        const qx = 308 + Math.sin(p * 6 + i) * 28;
+        const qy = 228 - p * 155;
+        ctx9.fillStyle = `rgba(251,113,133,${(1 - p).toFixed(2)})`;
+        ctx9.font = 'bold 18px sans-serif'; ctx9.textAlign = 'center';
+        ctx9.fillText('?', qx, qy);
+      }
+
+      const pulse = 0.5 + 0.5 * Math.sin(tick9 * 0.1);
+      ctx9.save();
+      ctx9.shadowColor = '#f43f5e'; ctx9.shadowBlur = 14 * pulse;
+      rr9(352, 68, 182, 160, 16);
+      ctx9.fillStyle = 'rgba(127,29,29,0.3)'; ctx9.fill();
+      ctx9.strokeStyle = '#fb7185'; ctx9.lineWidth = 2; ctx9.stroke();
+      ctx9.restore();
+
+      ctx9.textAlign = 'center';
+      ctx9.font = '42px sans-serif'; ctx9.fillText('🤯', 443, 138);
+      ctx9.fillStyle = '#fecdd3'; ctx9.font = 'bold 13.5px sans-serif'; ctx9.fillText('满桌副本 · 找不到旧版', 443, 176);
+      ctx9.fillStyle = '#fda4af'; ctx9.font = '12px sans-serif'; ctx9.fillText('电脑一坏全丢失', 443, 204);
+      ctx9.textAlign = 'left';
+    }
+    function drawGood9() {
+      drawBg9();
+      hitNodes9 = [];
+      const cur = VERS9[ver9];
+
+      const rg = ctx9.createRadialGradient(134, 114, 10, 134, 114, 96);
+      rg.addColorStop(0, ver9 === 2 ? 'rgba(244,63,94,0.28)' : (ver9 === 1 ? 'rgba(52,211,153,0.28)' : 'rgba(56,189,248,0.25)'));
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx9.fillStyle = rg; ctx9.fillRect(28, 14, 212, 200);
+
+      if (ripple9 > 0) {
+        const rRad = (1 - ripple9) * 86 + 26;
+        ctx9.beginPath(); ctx9.arc(134, 114, rRad, 0, Math.PI * 2);
+        ctx9.strokeStyle = cur.col; ctx9.globalAlpha = ripple9; ctx9.lineWidth = 3; ctx9.stroke();
+        ctx9.globalAlpha = 1;
+        ripple9 = Math.max(0, ripple9 - 0.035);
+      }
+
+      const bob = Math.sin(tick9 * 0.06) * 3;
+      ctx9.save();
+      ctx9.shadowColor = cur.col; ctx9.shadowBlur = 16;
+      rr9(64, 56 + bob, 140, 112, 16);
+      ctx9.fillStyle = '#0f172a'; ctx9.fill();
+      ctx9.strokeStyle = cur.col; ctx9.lineWidth = 2.4; ctx9.stroke();
+      ctx9.restore();
+
+      ctx9.textAlign = 'center';
+      ctx9.font = '32px sans-serif'; ctx9.fillText(cur.icon, 134, 102 + bob);
+      ctx9.fillStyle = '#f8fafc'; ctx9.font = 'bold 13px sans-serif'; ctx9.fillText('永远只有 1 个文件', 134, 132 + bob);
+      ctx9.fillStyle = cur.col; ctx9.font = 'bold 11.5px sans-serif'; ctx9.fillText(cur.badge, 134, 154 + bob);
+
+      ctx9.save();
+      ctx9.shadowColor = '#818cf8'; ctx9.shadowBlur = 14;
+      rr9(366, 46, 166, 86, 16);
+      ctx9.fillStyle = 'rgba(30,27,75,0.85)'; ctx9.fill();
+      ctx9.strokeStyle = '#818cf8'; ctx9.lineWidth = 2; ctx9.stroke();
+      ctx9.restore();
+
+      ctx9.font = '26px sans-serif'; ctx9.fillText('☁️', 449, 82);
+      ctx9.fillStyle = '#e0e7ff'; ctx9.font = 'bold 13px sans-serif'; ctx9.fillText('GitHub 云端保险箱', 449, 108);
+      ctx9.fillStyle = '#a5b4fc'; ctx9.font = '10.5px sans-serif'; ctx9.fillText('换电脑秒同步', 449, 124);
+
+      ctx9.save();
+      ctx9.strokeStyle = 'rgba(129,140,248,0.45)'; ctx9.lineWidth = 2; ctx9.setLineDash([5, 5]);
+      ctx9.beginPath(); ctx9.moveTo(208, 96); ctx9.quadraticCurveTo(287, 46, 364, 86); ctx9.stroke();
+      ctx9.setLineDash([]);
+      for (let i = 0; i < 3; i++) {
+        const t = ((tick9 * 0.014 + i * 0.33) % 1);
+        const bx = (1 - t) * (1 - t) * 208 + 2 * (1 - t) * t * 287 + t * t * 364;
+        const by = (1 - t) * (1 - t) * 96 + 2 * (1 - t) * t * 46 + t * t * 86;
+        ctx9.beginPath(); ctx9.arc(bx, by, 4, 0, Math.PI * 2); ctx9.fillStyle = '#c7d2fe'; ctx9.fill();
+      }
+      ctx9.restore();
+
+      const ry = 232;
+      ctx9.strokeStyle = 'rgba(148,163,184,0.35)'; ctx9.lineWidth = 4;
+      ctx9.beginPath(); ctx9.moveTo(122, ry); ctx9.lineTo(478, ry); ctx9.stroke();
+
+      ctx9.strokeStyle = cur.col; ctx9.lineWidth = 4;
+      ctx9.beginPath(); ctx9.moveTo(122, ry); ctx9.lineTo(cur.x, ry); ctx9.stroke();
+
+      const orbT = (tick9 % 60) / 60;
+      const lx = cur.x + (134 - cur.x) * orbT;
+      const ly = (ry - 16) + (172 - (ry - 16)) * orbT;
+      ctx9.strokeStyle = cur.col; ctx9.globalAlpha = 0.45; ctx9.lineWidth = 1.6;
+      ctx9.beginPath(); ctx9.moveTo(cur.x, ry - 16); ctx9.lineTo(134, 172); ctx9.stroke();
+      ctx9.globalAlpha = 1;
+      ctx9.beginPath(); ctx9.arc(lx, ly, 4.2, 0, Math.PI * 2); ctx9.fillStyle = '#ffffff'; ctx9.fill();
+
+      ctx9.fillStyle = '#94a3b8'; ctx9.font = 'bold 11.5px sans-serif'; ctx9.textAlign = 'left';
+      ctx9.fillText('⏱️ Git 本地存档', 18, ry + 4);
+
+      VERS9.forEach((v, idx) => {
+        const active = idx === ver9;
+        const pulse = active ? 2 + Math.sin(tick9 * 0.12) * 2.5 : 0;
+        ctx9.save();
+        if (active) { ctx9.shadowColor = v.col; ctx9.shadowBlur = 16; }
+        ctx9.beginPath(); ctx9.arc(v.x, ry, active ? 13 + pulse * 0.3 : 10, 0, Math.PI * 2);
+        ctx9.fillStyle = active ? v.col : '#1e293b'; ctx9.fill();
+        ctx9.strokeStyle = v.col; ctx9.lineWidth = 2.2; ctx9.stroke();
+        ctx9.restore();
+
+        ctx9.textAlign = 'center';
+        ctx9.fillStyle = active ? '#ffffff' : '#cbd5e1';
+        ctx9.font = active ? 'bold 12px sans-serif' : '600 11px sans-serif';
+        ctx9.fillText(v.short, v.x, ry + 32);
+
+        hitNodes9.push({ x: v.x - 42, y: ry - 26, w: 84, h: 68, idx });
+      });
+      ctx9.textAlign = 'left';
+    }
+    function setVer9(next) {
+      ver9 = Number(next);
+      verSlider9.value = String(ver9);
+      verTag9.textContent = VERS9[ver9].short;
+      verTag9.style.color = VERS9[ver9].col;
+      ripple9 = 1;
+    }
+    function draw9() { syncDPR9(); if (mode9 === 'bad') drawBad9(); else drawGood9(); }
+    function loop9() { tick9++; draw9(); raf9 = requestAnimationFrame(loop9); }
+    function setMode9(next) {
+      mode9 = next; tick9 = 0;
+      btnBad9.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood9.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap9.style.opacity = '0.35';
+        sliderWrap9.style.pointerEvents = 'none';
+        hint9.textContent = '🎬 切右侧亲手体验 Git 一键读档';
+      } else {
+        sliderWrap9.style.opacity = '1';
+        sliderWrap9.style.pointerEvents = 'auto';
+        hint9.textContent = '👆 拖滑块或点画布 ①②③ 随时读档';
+        ripple9 = 1;
+      }
+      if (!raf9) raf9 = requestAnimationFrame(loop9);
+    }
+    function toCanvasXY9(e) { const r = canvas9.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas9.addEventListener('click', (e) => {
+      if (mode9 !== 'good') return;
+      const pt = toCanvasXY9(e);
+      for (const n of hitNodes9) {
+        if (pt.x >= n.x && pt.x <= n.x + n.w && pt.y >= n.y && pt.y <= n.y + n.h) { setVer9(n.idx); break; }
+      }
+    });
+    canvas9.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY9(e);
+      canvas9.style.cursor = (mode9 === 'good' && hitNodes9.some(n => pt.x >= n.x && pt.x <= n.x + n.w && pt.y >= n.y && pt.y <= n.y + n.h)) ? 'pointer' : 'default';
+    });
+    btnBad9.onclick = () => setMode9('bad');
+    btnGood9.onclick = () => setMode9('good');
+    btnReplay9.onclick = () => { setMode9(mode9); if (mode9 === 'good') ripple9 = 1; };
+    verSlider9.addEventListener('input', (e) => setVer9(e.target.value));
+
+    // ================= 13. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -3341,6 +3615,7 @@
     const stageHost6 = document.getElementById('stage-host-6');
     const stageHost7 = document.getElementById('stage-host-7');
     const stageHost8 = document.getElementById('stage-host-8');
+    const stageHost9 = document.getElementById('stage-host-9');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -3349,6 +3624,7 @@
     const fsOpen6 = document.getElementById('fs-open-6');
     const fsOpen7 = document.getElementById('fs-open-7');
     const fsOpen8 = document.getElementById('fs-open-8');
+    const fsOpen9 = document.getElementById('fs-open-9');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -3382,6 +3658,7 @@
     fsOpen6.onclick = () => openFs({ title: '阶段 3 · Issues 避坑验货 & AI 联动彩蛋', canvas: canvas6, host: stageHost6, btn: fsOpen6, drawFn: draw6, replayFn: () => setMode6(mode6) });
     fsOpen7.onclick = () => openFs({ title: '阶段 4 · GitHub 信息雷达（刷热榜 + 捞平替 + 追新版）', canvas: canvas7, host: stageHost7, btn: fsOpen7, drawFn: draw7, replayFn: () => setMode7(mode7) });
     fsOpen8.onclick = () => openFs({ title: '阶段 4 · 模糊方向破冰（零词汇摸清整个赛道）', canvas: canvas8, host: stageHost8, btn: fsOpen8, drawFn: draw8, replayFn: () => setMode8(mode8) });
+    fsOpen9.onclick = () => openFs({ title: '阶段 5 · 本地 Git 时光机（告别最终版_v2，随时一键读档）', canvas: canvas9, host: stageHost9, btn: fsOpen9, drawFn: draw9, replayFn: () => { setMode9(mode9); if (mode9 === 'good') ripple9 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -3401,6 +3678,8 @@
     setMode6('good');
     setMode7('good');
     setMode8('good');
+    setVer9(1);
+    setMode9('good');
   </script>
 </body>
 </html>
