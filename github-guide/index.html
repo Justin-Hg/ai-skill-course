@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>5 大实战阶段 + 36 闪卡 + 18 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、看懂门面挑准包，到本地 Git 存档、分支试错、多 AI 并行、PR 安检、.gitignore 防泄密与跨电脑换机迁移。</div>
+      <h1>5 大实战阶段 + 38 闪卡 + 19 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、看懂门面挑准包，到本地 Git 存档、分支试错、多 AI 并行、PR 安检、.gitignore 防泄密、换机迁移与多路线安全收口。</div>
 
       <!-- Level 1: Tools + 5 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 36张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 18条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 38张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 19条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -713,6 +713,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 5 Lesson 7 (Reconcile Routes: Merge Conflict & Archive Branch) -->
+    <div id="panel-g16" class="card panel">
+      <h2>🔴 阶段 5 · 多条试错路线怎么安全收口（旧试错进冷库，双端对齐唯一主线）</h2>
+      <div class="sub">对比新旧路线直接硬撞满屏 Merge Conflict 的混乱，拖动收口步骤滑块或点击画布 ①②③ 体验：认准云端唯一主线、旧实验打包进 Archive 冷库、私人电脑清爽对齐！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g16-bad" type="button" class="btn">😵 新旧路线硬撞</button>
+          <button id="g16-good" type="button" class="btn primary">😎 封存旧路 · 唯一主线</button>
+          <button id="g16-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g16-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🧭 收口步骤</span>
+          <input id="g16-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g16-tag" class="meter" style="min-width:60px;text-align:right;color:#fbbf24;">②旧路封存</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-16" style="background:#080d1a;">
+        <canvas id="c16"></canvas>
+        <button id="fs-open-16" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Merge Conflict</strong>（双端改同一处的冲突保护） · <strong>Archive Branch</strong>（旧试错封存分支）</span>
+        <span id="g16-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换步骤</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -723,7 +749,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 36 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 38 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -799,18 +825,19 @@
         ]
       },
       s5: {
-        desc: '🔴 阶段 5 · 本地 Git 与规范存档：管理自己项目的 6 件套——时光读档、平行分支、Worktree 多 AI 并行、PR 安检、.gitignore 防泄密与换机迁移',
+        desc: '🔴 阶段 5 · 本地 Git 与规范存档：管理自己项目的 7 件套——时光读档、平行分支、Worktree 多 AI 并行、PR 安检、.gitignore 防泄密、换机迁移与多路线收口',
         lessons: [
           { id: 'g9', label: '01 · 本地 Git 时光机：告别最终版_v2' },
           { id: 'g10', label: '02 · Git 分支：开平行宇宙大胆试错' },
           { id: 'g11', label: '03 · Worktree 多开工位：多 AI 并行不打架' },
           { id: 'g12', label: '04 · 云端同步与 PR：合并前的云端安检' },
           { id: 'g14', label: '05 · .gitignore 门禁：拦密码与大缓存' },
-          { id: 'g15', label: '06 · 被拦文件怎么换机：删垃圾 + 带钥匙' }
+          { id: 'g15', label: '06 · 被拦文件怎么换机：删垃圾 + 带钥匙' },
+          { id: 'g16', label: '07 · 多路线怎么收口：封存旧路对齐主线' }
         ]
       },
       s6: {
-        desc: '➕ 深入进阶方向 · 想继续拓展免费建站或合并冲突处理，随时点亮下面任意方向开新课',
+        desc: '➕ 深入进阶方向 · 想继续拓展免费建站或自动化打包发布，随时点亮下面任意方向开新课',
         lessons: [
           {
             id: 'soon-pages', soon: true, label: '方向A · 待开课：Pages 免费建站与 Actions 自动化',
@@ -819,10 +846,10 @@
             body: '本方向将拆解：0 成本开启 GitHub Pages 永久网址（就像你现在看的这个学院）、防缓存更新技巧，以及用 GitHub Actions 让云端机器自动检查和打包发布。'
           },
           {
-            id: 'soon-conflict', soon: true, label: '方向B · 待开课：Merge Conflict 合并冲突怎么解',
-            title: '➕ 进阶方向 B · 多电脑或双分支改了同一行怎么解（Merge Conflict）',
-            sub: '公司电脑和家里电脑同时改到同一段，同步打架时怎么 10 秒安全合并：',
-            body: '本方向将拆解：冲突标记长什么样、为什么 Git 宁愿停下来问你也不瞎覆盖，以及怎么让 AI 帮你对照保留两边内容不丢稿。'
+            id: 'soon-release-self', soon: true, label: '方向B · 待开课：给自己小工具自动打包发 Releases',
+            title: '➕ 进阶方向 B · 用 GitHub Actions 给自己的小工具自动打包发 Releases',
+            sub: '以后自己或让 AI 写了好用的小工具，怎么一键打成 .exe 挂到自己仓库的 Releases：',
+            body: '本方向将拆解：云端自动化流水线（GitHub Actions）怎么替你免费自动测试和打包软件，像你前面下载 OpenChatCut 一样发布自己的成品。'
           }
         ]
       }
@@ -864,7 +891,9 @@
       { en: '.gitignore', cn: '自动门禁清单（防传错文件）', desc: '写进 .gitignore 名单里的密码文件、本地隐私与超大临时缓存会被 Git 永久忽略，推送时自动留在本机不上云。' },
       { en: '.env', cn: '本机密码文件（严禁上云）', desc: '专门存放账号密码与 API 密钥的本地环境变量文件；必须第一时间加入 .gitignore 门禁，绝不上传公开仓库。' },
       { en: '.env.example', cn: '空壳配置模板（可安全上云）', desc: '只留空白格子名不含真密码的模板文件，随代码上传 GitHub；到私人电脑照表填空，绝不漏项。' },
-      { en: 'Secrets Vault', cn: '私密钥匙独立保险箱', desc: '换电脑时把再生缓存全删，只把 .env 真钥匙放进加密密码本或离线 U 盘带走，离开公司电脑清干净零残留。' }
+      { en: 'Secrets Vault', cn: '私密钥匙独立保险箱', desc: '换电脑时把再生缓存全删，只把 .env 真钥匙放进加密密码本或离线 U 盘带走，离开公司电脑清干净零残留。' },
+      { en: 'Merge Conflict', cn: '双端改同一处的冲突保护', desc: '两台电脑或两条分支改到同一处时，Git 宁愿停下提示冲突也不瞎覆盖，防止好规则被旧试错冲坏。' },
+      { en: 'Archive Branch', cn: '旧试错封存冷库分支', desc: '收口前把旧实验先存进带日期的独立备份分支不丢稿，再让当前电脑干净对齐云端唯一最新主线。' }
     ];
 
     const PROMPTS = [
@@ -939,6 +968,10 @@
       {
         title: '🚚 招式 18：跨设备换电脑清理体检（.env.example + 删缓存 + 带钥匙）',
         text: '我准备把当前项目从这台电脑迁移到另一台私人电脑。请帮我做一次换机体检：① 把所有被 .gitignore 拦截的文件分成“可直接删除的再生缓存”和“需要我带走的真配置/密钥”；② 自动生成一份不含真密码的 .env.example 空壳模板提交进仓库；③ 给我一份清理旧电脑敏感残留的极简清单。'
+      },
+      {
+        title: '🧭 招式 19：多试错路线安全收口，旧实验封存不丢稿（Archive Branch）',
+        text: '我这台电脑上有以前独立试错留下的旧版本和多条分支，现在想以云端最新主线为准统一收口。严禁直接硬合并把最新规则冲乱！请先帮我把本机旧改动全部打包存进一条带日期的 Archive 备份分支留底，再帮我把当前工作目录干净对齐到云端最新主线。'
       }
     ];
 
@@ -1002,6 +1035,10 @@
       g15: {
         tip: '要把项目从公司电脑搬回私人电脑，怕拷爆 U 盘又怕丢密码？直接复制下面口令让 AI 做换机体检：',
         indices: [17, 16]
+      },
+      g16: {
+        tip: '电脑里留着几条旧试错路线、想安全对齐云端最新主线又不想丢旧灵感？直接复制下面口令让 AI 封存收口：',
+        indices: [18, 12]
       }
     };
 
@@ -1098,6 +1135,7 @@
       if (id === 'g13' && typeof syncDPR13 === 'function') { syncDPR13(); draw13(); }
       if (id === 'g14' && typeof syncDPR14 === 'function') { syncDPR14(); draw14(); }
       if (id === 'g15' && typeof syncDPR15 === 'function') { syncDPR15(); draw15(); }
+      if (id === 'g16' && typeof syncDPR16 === 'function') { syncDPR16(); draw16(); }
     }
 
     window.selectStage = function(key) {
@@ -5005,7 +5043,209 @@
     btnReplay15.onclick = () => { setMode15(mode15); if (mode15 === 'good') ripple15 = 1; };
     mgSlider15.addEventListener('input', (e) => setStep15(e.target.value));
 
-    // ================= 19. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 19. STAGE 5 LESSON 7 (RECONCILE ROUTES: MERGE CONFLICT & ARCHIVE BRANCH) =================
+    const canvas16 = document.getElementById('c16');
+    const ctx16 = canvas16.getContext('2d');
+    const btnBad16 = document.getElementById('g16-bad');
+    const btnGood16 = document.getElementById('g16-good');
+    const btnReplay16 = document.getElementById('g16-replay');
+    const sliderWrap16 = document.getElementById('g16-slider-wrap');
+    const rcSlider16 = document.getElementById('g16-slider');
+    const rcTag16 = document.getElementById('g16-tag');
+    const hint16 = document.getElementById('g16-hint');
+    let mode16 = 'good', step16 = 1, tick16 = 0, ripple16 = 0, raf16 = null, hitZones16 = [];
+
+    const STEPS16 = [
+      { short: '①认准主线', col: '#38bdf8' },
+      { short: '②旧路封存', col: '#fbbf24' },
+      { short: '③双端对齐', col: '#34d399' }
+    ];
+
+    function syncDPR16() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas16.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas16.width !== cw || canvas16.height !== ch) { canvas16.width = cw; canvas16.height = ch; }
+      ctx16.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr16(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx16.beginPath(); ctx16.moveTo(x + rad, y);
+      ctx16.arcTo(x + w, y, x + w, y + h, rad); ctx16.arcTo(x + w, y + h, x, y + h, rad);
+      ctx16.arcTo(x, y + h, x, y, rad); ctx16.arcTo(x, y, x + w, y, rad); ctx16.closePath();
+    }
+    function drawBg16() {
+      const g = ctx16.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx16.fillStyle = g; ctx16.fillRect(0, 0, W, H);
+      ctx16.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx16.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad16() {
+      drawBg16();
+      const cy = 152;
+      const cycle = (tick16 % 90) / 90;
+      const clash = cycle > 0.45;
+      const dx = clash ? 98 : (cycle / 0.45) * 98;
+
+      rr16(26 + dx, cy - 36, 146, 72, 12);
+      ctx16.fillStyle = 'rgba(120,53,15,0.45)'; ctx16.fill();
+      ctx16.strokeStyle = '#fbbf24'; ctx16.lineWidth = 2; ctx16.stroke();
+      ctx16.textAlign = 'center';
+      ctx16.fillStyle = '#fef3c7'; ctx16.font = 'bold 11.5px sans-serif'; ctx16.fillText('🏠 私人电脑旧试错', 99 + dx, cy - 6);
+      ctx16.fillStyle = '#fcd34d'; ctx16.font = '10.5px sans-serif'; ctx16.fillText('3条老实验路线', 99 + dx, cy + 16);
+
+      rr16(388 - dx, cy - 36, 146, 72, 12);
+      ctx16.fillStyle = 'rgba(14,116,144,0.45)'; ctx16.fill();
+      ctx16.strokeStyle = '#38bdf8'; ctx16.lineWidth = 2; ctx16.stroke();
+      ctx16.fillStyle = '#e0f2fe'; ctx16.font = 'bold 11.5px sans-serif'; ctx16.fillText('☁️ 云端最新规则', 461 - dx, cy - 6);
+      ctx16.fillStyle = '#7dd3fc'; ctx16.font = '10.5px sans-serif'; ctx16.fillText('公司刚定版', 461 - dx, cy + 16);
+
+      if (clash) {
+        for (let i = 0; i < 12; i++) {
+          const ang = (i / 12) * Math.PI * 2 + tick16 * 0.08;
+          const dist = 18 + ((cycle - 0.45) / 0.55) * 58;
+          ctx16.beginPath();
+          ctx16.arc(280 + Math.cos(ang) * dist, cy + Math.sin(ang) * dist * 0.7, 3.5, 0, Math.PI * 2);
+          ctx16.fillStyle = i % 2 === 0 ? '#fb7185' : '#fbbf24'; ctx16.fill();
+        }
+        rr16(186, 42, 188, 44, 11);
+        ctx16.fillStyle = 'rgba(127,29,29,0.85)'; ctx16.fill();
+        ctx16.strokeStyle = '#fb7185'; ctx16.lineWidth = 2; ctx16.stroke();
+        ctx16.fillStyle = '#fecdd3'; ctx16.font = 'bold 13px sans-serif'; ctx16.fillText('⚡ Merge Conflict 撞车！', 280, 69);
+      }
+
+      ctx16.fillStyle = '#fda4af'; ctx16.font = 'bold 11.8px sans-serif';
+      ctx16.fillText('两边改了同一批文件直接硬合，满屏冲突不知留哪边', 280, 258);
+      ctx16.textAlign = 'left';
+    }
+    function drawGood16() {
+      drawBg16();
+      hitZones16 = [];
+
+      STEPS16.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step16;
+        rr16(bx, by, bw, bh, 8);
+        ctx16.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx16.fill();
+        ctx16.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx16.lineWidth = on ? 1.8 : 1; ctx16.stroke();
+        ctx16.textAlign = 'center';
+        ctx16.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx16.font = on ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx16.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones16.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      const p = (tick16 % 60) / 60;
+
+      ctx16.save();
+      ctx16.shadowColor = step16 === 2 ? '#34d399' : '#38bdf8'; ctx16.shadowBlur = 16;
+      rr16(372, 72, 162, 92, 14);
+      ctx16.fillStyle = 'rgba(6,78,59,0.45)'; ctx16.fill();
+      ctx16.strokeStyle = '#34d399'; ctx16.lineWidth = 2.2; ctx16.stroke();
+      ctx16.restore();
+
+      ctx16.textAlign = 'center';
+      ctx16.font = '24px sans-serif'; ctx16.fillText('👑', 453, 106);
+      ctx16.fillStyle = '#ecfdf5'; ctx16.font = 'bold 12px sans-serif'; ctx16.fillText('唯一最新主线', 453, 130);
+      ctx16.fillStyle = '#6ee7b7'; ctx16.font = '10.5px sans-serif'; ctx16.fillText('云端最新规则为准', 453, 150);
+
+      const pcCol = step16 === 2 ? '#34d399' : '#fbbf24';
+      ctx16.save();
+      ctx16.shadowColor = pcCol; ctx16.shadowBlur = step16 === 2 ? 18 : 10;
+      rr16(26, 72, 162, 92, 14);
+      ctx16.fillStyle = step16 === 2 ? 'rgba(6,78,59,0.48)' : '#0f172a'; ctx16.fill();
+      ctx16.strokeStyle = pcCol; ctx16.lineWidth = 2.2; ctx16.stroke();
+      ctx16.restore();
+
+      if (step16 === 2 && ripple16 > 0) {
+        ctx16.beginPath(); ctx16.arc(107, 118, (1 - ripple16) * 54 + 22, 0, Math.PI * 2);
+        ctx16.strokeStyle = '#34d399'; ctx16.globalAlpha = ripple16; ctx16.lineWidth = 2.5; ctx16.stroke();
+        ctx16.globalAlpha = 1;
+        ripple16 = Math.max(0, ripple16 - 0.035);
+      }
+
+      ctx16.font = '24px sans-serif'; ctx16.fillText(step16 === 2 ? '✨' : '🏠', 107, 106);
+      ctx16.fillStyle = '#f8fafc'; ctx16.font = 'bold 12px sans-serif'; ctx16.fillText('私人电脑', 107, 130);
+      ctx16.fillStyle = step16 === 2 ? '#6ee7b7' : '#fcd34d'; ctx16.font = '10.5px sans-serif';
+      ctx16.fillText(step16 === 2 ? '✅ 已对齐唯一主线' : '有旧试错改动', 107, 150);
+
+      ctx16.save();
+      ctx16.shadowColor = '#fbbf24'; ctx16.shadowBlur = step16 === 1 ? 16 : 5;
+      rr16(180, 198, 200, 66, 12);
+      ctx16.fillStyle = 'rgba(120,53,15,0.36)'; ctx16.fill();
+      ctx16.strokeStyle = '#fbbf24'; ctx16.lineWidth = 1.8; ctx16.stroke();
+      ctx16.restore();
+
+      ctx16.fillStyle = '#fef3c7'; ctx16.font = 'bold 12px sans-serif'; ctx16.fillText('📦 Archive 旧试错冷库分支', 280, 224);
+      ctx16.fillStyle = '#fcd34d'; ctx16.font = '10.5px sans-serif'; ctx16.fillText('旧灵感全留着可查 · 绝不污染主线', 280, 246);
+
+      ctx16.strokeStyle = step16 >= 1 ? '#fbbf24' : 'rgba(148,163,184,0.3)'; ctx16.lineWidth = 2.5;
+      ctx16.beginPath(); ctx16.moveTo(107, 166); ctx16.quadraticCurveTo(107, 230, 178, 230); ctx16.stroke();
+      if (step16 === 1) {
+        const ax = (1 - p) * (1 - p) * 107 + 2 * (1 - p) * p * 107 + p * p * 178;
+        const ay = (1 - p) * (1 - p) * 166 + 2 * (1 - p) * p * 230 + p * p * 230;
+        ctx16.beginPath(); ctx16.arc(ax, ay, 4.5, 0, Math.PI * 2); ctx16.fillStyle = '#fde68a'; ctx16.fill();
+      }
+
+      ctx16.strokeStyle = step16 === 2 ? '#34d399' : 'rgba(56,189,248,0.35)'; ctx16.lineWidth = step16 === 2 ? 3.5 : 2;
+      if (step16 < 2) ctx16.setLineDash([6, 6]);
+      ctx16.beginPath(); ctx16.moveTo(370, 118); ctx16.lineTo(190, 118); ctx16.stroke();
+      ctx16.setLineDash([]);
+      if (step16 === 2) {
+        for (let i = 0; i < 3; i++) {
+          const t = ((tick16 * 0.016 + i * 0.33) % 1);
+          const sx = 368 - t * 176;
+          ctx16.beginPath(); ctx16.arc(sx, 118, 4.5, 0, Math.PI * 2); ctx16.fillStyle = '#ffffff'; ctx16.fill();
+        }
+      }
+      ctx16.fillStyle = step16 === 2 ? '#6ee7b7' : '#7dd3fc'; ctx16.font = 'bold 10.8px sans-serif';
+      ctx16.fillText(step16 === 2 ? '⬅ 干净对齐最新版本' : '先封存旧实验，再清爽同步', 280, 108);
+      ctx16.textAlign = 'left';
+    }
+    function setStep16(next) {
+      step16 = Number(next);
+      rcSlider16.value = String(step16);
+      rcTag16.textContent = STEPS16[step16].short;
+      rcTag16.style.color = STEPS16[step16].col;
+      ripple16 = 1;
+    }
+    function draw16() { syncDPR16(); if (mode16 === 'bad') drawBad16(); else drawGood16(); }
+    function loop16() { tick16++; draw16(); raf16 = requestAnimationFrame(loop16); }
+    function setMode16(next) {
+      mode16 = next; tick16 = 0;
+      btnBad16.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood16.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap16.style.opacity = '0.35';
+        sliderWrap16.style.pointerEvents = 'none';
+        hint16.textContent = '🎬 切右侧体验封存旧路对齐主线';
+      } else {
+        sliderWrap16.style.opacity = '1';
+        sliderWrap16.style.pointerEvents = 'auto';
+        hint16.textContent = '👆 拖滑块或点画布 ①②③ 切换步骤';
+        ripple16 = 1;
+      }
+      if (!raf16) raf16 = requestAnimationFrame(loop16);
+    }
+    function toCanvasXY16(e) { const r = canvas16.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas16.addEventListener('click', (e) => {
+      if (mode16 !== 'good') return;
+      const pt = toCanvasXY16(e);
+      for (const z of hitZones16) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep16(z.idx); break; }
+      }
+    });
+    canvas16.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY16(e);
+      canvas16.style.cursor = (mode16 === 'good' && hitZones16.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad16.onclick = () => setMode16('bad');
+    btnGood16.onclick = () => setMode16('good');
+    btnReplay16.onclick = () => { setMode16(mode16); if (mode16 === 'good') ripple16 = 1; };
+    rcSlider16.addEventListener('input', (e) => setStep16(e.target.value));
+
+    // ================= 20. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -5025,6 +5265,7 @@
     const stageHost13 = document.getElementById('stage-host-13');
     const stageHost14 = document.getElementById('stage-host-14');
     const stageHost15 = document.getElementById('stage-host-15');
+    const stageHost16 = document.getElementById('stage-host-16');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -5040,6 +5281,7 @@
     const fsOpen13 = document.getElementById('fs-open-13');
     const fsOpen14 = document.getElementById('fs-open-14');
     const fsOpen15 = document.getElementById('fs-open-15');
+    const fsOpen16 = document.getElementById('fs-open-16');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -5080,6 +5322,7 @@
     fsOpen13.onclick = () => openFs({ title: '阶段 4 · Fork 个人备份与同步更新（防删库还能一键追原版）', canvas: canvas13, host: stageHost13, btn: fsOpen13, drawFn: draw13, replayFn: () => { setMode13(mode13); if (mode13 === 'good') ripple13 = 1; } });
     fsOpen14.onclick = () => openFs({ title: '阶段 5 · .gitignore 自动门禁（拦住隐私密码与超大缓存不上云）', canvas: canvas14, host: stageHost14, btn: fsOpen14, drawFn: draw14, replayFn: () => { tick14 = 0; setLevel14(level14); } });
     fsOpen15.onclick = () => openFs({ title: '阶段 5 · 被拦截文件怎么搬家（删掉再生垃圾，带走真钥匙，新电脑秒复活）', canvas: canvas15, host: stageHost15, btn: fsOpen15, drawFn: draw15, replayFn: () => { setMode15(mode15); if (mode15 === 'good') ripple15 = 1; } });
+    fsOpen16.onclick = () => openFs({ title: '阶段 5 · 多条试错路线怎么安全收口（旧试错进冷库，双端对齐唯一主线）', canvas: canvas16, host: stageHost16, btn: fsOpen16, drawFn: draw16, replayFn: () => { setMode16(mode16); if (mode16 === 'good') ripple16 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -5111,6 +5354,8 @@
     setLevel14(2);
     setStep15(1);
     setMode15('good');
+    setStep16(1);
+    setMode16('good');
   </script>
 </body>
 </html>
