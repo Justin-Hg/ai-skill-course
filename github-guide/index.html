@@ -311,6 +311,15 @@
       line-height: 1.7;
     }
     .footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 4px 0; }
+    .gsearch-wrap { position: relative; margin: 10px 0 8px; }
+    .gsearch-input { width: 100%; box-sizing: border-box; padding: 8px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: 13px; color: #0f172a; outline: none; transition: border-color .15s, background .15s; }
+    .gsearch-input:focus { background: #fff; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .gsearch-results { display: none; margin-top: 6px; padding: 6px; border-radius: 10px; border: 1px solid #cbd5e1; background: #fff; box-shadow: 0 8px 20px rgba(15,23,42,.08); max-height: 240px; overflow-y: auto; }
+    .gsearch-results.open { display: flex; flex-direction: column; gap: 4px; }
+    .gsearch-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: #f8fafc; color: #0f172a; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .gsearch-item:hover { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .gsearch-badge { flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+    .gsearch-empty { padding: 8px 10px; font-size: 12px; color: #64748b; }
 
     @media (max-width: 640px) {
       body { padding: 10px 8px 34px; }
@@ -333,13 +342,18 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 72 闪卡 + 36 行话口令</h1>
+      <h1>7 大实战阶段 + 74 闪卡 + 37 行话口令</h1>
       <div class="sub">从 1 屏日常防忘 6 步工作流与 2 行防呆公式、挖宝信息雷达与挑包排雷，到本地 Git 规范存档与阶段 7 全套排雷收口，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
+
+      <div id="global-search-wrap" class="gsearch-wrap">
+        <input id="global-lesson-search" class="gsearch-input" type="search" placeholder="🔍 忘了在第几阶段？搜痛点或英文词 1 秒直达任意微课（如：拼稿、乱码、Worktree、LFS、Tag、Issue、Pre-Commit）..." aria-label="全局搜索微课" />
+        <div id="global-search-results" class="gsearch-results" role="listbox"></div>
+      </div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 72张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 36条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 74张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 37条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -1160,6 +1174,28 @@
       </div>
     </div>
 
+    <!-- PANEL: Advanced Track G (Solo + Local Multi-AI E2E 5-Step Roadmap) -->
+    <div id="panel-g33" class="card panel">
+      <h2>➕ 进阶方向 G · 单人 + 本地多 AI 端到端 5 步总路线卡（E2E Workflow + Zero-Drift Handoff）</h2>
+      <div class="sub">把跨两院最核心的 5 大环节串成 1 条标准作战链：磨需求 → 冷审冻规格 → 工单 + Worktree 并行干 → 冒烟回归验 → 单维打磨踩停手线发版！点击画布 5 个站点静止探索，或一键切到「2 行全链路总控公式」。</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g33-map" type="button" class="btn primary">🗺️ 5步跨院端到端总图</button>
+          <button id="g33-eq" type="button" class="btn">⚡ 2行全链路总控公式</button>
+          <button id="g33-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <span id="g33-meter" class="meter">👆 点节点探索 · 1 / 5</span>
+      </div>
+      <div class="stage-box" id="stage-host-33" style="background:#080d1a;">
+        <canvas id="c33"></canvas>
+        <button id="fs-open-33" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>E2E Workflow</strong>（跨两院 5 步从想法到发版闭环） · <strong>Zero-Drift Handoff</strong>（凭冻结蓝图与工单交接不跑偏）</span>
+        <span id="g33-hint" style="font-family:Consolas,monospace;">👆 点画布 ①②③④⑤ 静止看每步要点</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -1170,7 +1206,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 72 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 74 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1286,6 +1322,7 @@
           { id: 'g30', label: '方向D · 大文件防撑爆：Git LFS 边界与外存' },
           { id: 'g31', label: '方向E · 误传密钥/大文件紧急洗史' },
           { id: 'g32', label: '方向F · 本地多 AI 防误传铁闸：Pre-Commit' },
+          { id: 'g33', label: '方向G · 单人+多 AI 端到端 5 步总路线卡' },
           {
             id: 'soon-open-track', soon: true, label: '➕ 随时追加新专题（按实际痛点开课）',
             title: '➕ 开放扩展位 · 随时按真实痛点加新课',
@@ -1368,7 +1405,9 @@
       { en: 'Secret Rotation', cn: '密钥立刻吊销换新', desc: '一旦把 API Key 或密码误推上 GitHub，哪怕 10 秒就删也视为已泄漏；第一秒必须先去官网作废旧钥匙并生成新钥匙放进本机 .env。' },
       { en: 'History Scrub (filter-repo)', cn: '全历史彻底洗史', desc: '仅删除文件再提交无法清除历史记录；必须用 git filter-repo 从全部历史提交中抹净泄漏文件或超大体积垃圾，再补 .gitignore 与推送保护。' },
       { en: 'Pre-Commit Hook', cn: '本地提交前自动铁闸', desc: '挂在本地 Git 仓库里的 0.1 秒安检脚本，不管同时开几个 AI 或换哪家模型，只要提交正文夹带密钥或超大文件立刻硬拦截拒收，从源头杜绝洗史。' },
-      { en: 'Ref-Only Handoff', cn: '只传变量名交接', desc: '本地多 AI 经由共享黑板、记忆或交接单互通时，只写“读取 $API_KEY”，严禁贴入明文密码或 Token，防止被其他 AI 顺手写进仓库。' }
+      { en: 'Ref-Only Handoff', cn: '只传变量名交接', desc: '本地多 AI 经由共享黑板、记忆或交接单互通时，只写“读取 $API_KEY”，严禁贴入明文密码或 Token，防止被其他 AI 顺手写进仓库。' },
+      { en: 'E2E Workflow', cn: '单人+多 AI 端到端闭环', desc: '把跨两院的 5 大环节串成 1 条标准链：磨需求 → 冷审冻规格 → 工单+Worktree 并行干 → 冒烟回归验 → 单维打磨踩停手线发版。' },
+      { en: 'Zero-Drift Handoff', cn: '零跑偏交接', desc: '跨阶段与跨 AI 不靠翻长聊天交接，全程只凭冻结的 SPEC.md、带编号工单和 Pre-Commit 自动门禁衔接。' }
     ];
 
     const PROMPTS = [
@@ -1515,6 +1554,10 @@
       {
         title: '🚧 招式 36：给本地多 AI 仓库装上 Pre-Commit 自动安检铁闸（防硬编码密钥与大文件）',
         text: '我会在本地同时开多个 AI 操作这个 Git 仓库，请帮我装一道零依赖的本地 Pre-Commit Hook 自动铁闸：① 每次 git commit 前 0.1 秒自动扫描待提交文件，一旦检测到疑似 API 密钥/Token 明文、本机绝对路径或超过 5 MB 的大文件立刻硬拦截报错（非 0 退出）；② 帮我用 1 条假密钥做一次实测确认能抓红；③ 提醒所有协作 AI 在共享黑板与交接单里只写环境变量名（Ref-Only），绝不贴明文。'
+      },
+      {
+        title: '🗺️ 招式 37：开新项目直接丢给主控 AI 的「单人+多 AI 2 行全链路总控公式」',
+        text: '现在启动一个新项目，请全程严格按以下 2 行单人+多 AI 全链路公式推进（先对齐方向再动工）：\nFlow: Idea → ColdSpec(1x,P0) → Freeze(Tag) → Issue+WT → Smoke → Polish → Release\nGuard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧ Cleanup'
       }
     ];
 
@@ -1646,6 +1689,10 @@
       g32: {
         tip: '本地开多个 AI 改同一个仓库，想从源头杜绝误贴密钥或大文件？复制下面口令装上 0.1 秒自动拦截铁闸并实测抓红：',
         indices: [35, 34]
+      },
+      g33: {
+        tip: '启动任意新项目时，不用翻长笔记！开局直接把下面这条 2 行单人+多 AI 全链路总控公式发给主控 AI，即可串起从磨需求到冻结发版的全闭环：',
+        indices: [36, 29]
       }
     };
 
@@ -1760,9 +1807,10 @@
       if (id === 'g30' && typeof syncDPR30 === 'function') { syncDPR30(); draw30(); }
       if (id === 'g31' && typeof syncDPR31 === 'function') { syncDPR31(); draw31(); }
       if (id === 'g32' && typeof syncDPR32 === 'function') { syncDPR32(); draw32(); }
+      if (id === 'g33' && typeof syncDPR33 === 'function') { syncDPR33(); draw33(); }
     }
 
-    window.selectStage = function(key) {
+    window.selectStage = function(key, targetLessonId) {
       stageBtns.forEach(b => b.classList.toggle('active', b.dataset.stage === key));
       const cfg = STAGES[key];
       if (!cfg) return;
@@ -1773,7 +1821,9 @@
       }
       stageDesc.textContent = cfg.desc;
       tabStrip.innerHTML = '';
+      let targetIdx = 0;
       cfg.lessons.forEach((l, idx) => {
+        if (targetLessonId && l.id === targetLessonId) targetIdx = idx;
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'tab-btn' + (l.soon ? ' soon' : '') + (idx === 0 ? ' active' : '');
@@ -1793,9 +1843,72 @@
         tabStrip.appendChild(b);
       });
       subbar.classList.add('open');
-      tabStrip.children[0].click();
+      if (tabStrip.children[targetIdx]) tabStrip.children[targetIdx].click();
     };
     stageBtns.forEach(b => b.addEventListener('click', () => selectStage(b.dataset.stage)));
+
+    // ================= 3B. TOP 1-SECOND GLOBAL LESSON SEARCH =================
+    (function initGlobalSearch() {
+      const wrap = document.getElementById('global-search-wrap');
+      const inp = document.getElementById('global-lesson-search');
+      const box = document.getElementById('global-search-results');
+      if (!inp || !box) return;
+      const STAGE_SHORT = { s1: '阶段1', s2: '阶段2', s3: '阶段3', s4: '阶段4', s5: '阶段5', s6: '阶段6', s7: '阶段7', s8: '进阶方向' };
+      const SEARCH_INDEX = [];
+      Object.keys(STAGE_SHORT).forEach(sk => {
+        const st = STAGES[sk];
+        if (!st || !Array.isArray(st.lessons)) return;
+        st.lessons.forEach(l => {
+          if (l.soon) return;
+          const panelEl = document.getElementById('panel-' + l.id);
+          const h2 = panelEl?.querySelector('h2')?.textContent || l.label;
+          const sub = panelEl?.querySelector('.sub')?.textContent || '';
+          const leg = panelEl?.querySelector('.legend')?.textContent || '';
+          const lp = LESSON_PROMPTS[l.id];
+          const pr = lp ? (lp.tip + ' ' + lp.indices.map(i => (PROMPTS[i]?.title || '') + ' ' + (PROMPTS[i]?.text || '')).join(' ')) : '';
+          const cleanTitle = h2.replace(/^[🟢🔵🟠🟣🔴🟡⚙️➕]\s*(?:阶段\s*\d+|开篇总图|进阶方向\s*[A-Z])\s*·\s*/, '').trim();
+          SEARCH_INDEX.push({
+            stage: sk,
+            id: l.id,
+            label: l.label,
+            title: cleanTitle || l.label,
+            hay: (STAGE_SHORT[sk] + ' ' + l.label + ' ' + h2 + ' ' + sub + ' ' + leg + ' ' + pr).toLowerCase()
+          });
+        });
+      });
+      function closeBox() {
+        box.classList.remove('open');
+        box.innerHTML = '';
+      }
+      function render(qRaw) {
+        const q = (qRaw || '').trim().toLowerCase();
+        if (!q) { closeBox(); return; }
+        const toks = q.split(/\s+/).filter(Boolean);
+        const hits = SEARCH_INDEX.filter(x => toks.every(tk => x.hay.includes(tk))).slice(0, 8);
+        box.innerHTML = '';
+        if (!hits.length) {
+          box.innerHTML = '<div class="gsearch-empty">未找到匹配微课，可换个关键词或去「⚡ 闪卡 / 📋 口令」页搜索</div>';
+        } else {
+          hits.forEach(h => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'gsearch-item';
+            b.dataset.jumpId = h.id;
+            b.innerHTML = `<span>${h.title}</span><span class="gsearch-badge">${STAGE_SHORT[h.stage]} · ${h.label}</span>`;
+            b.onclick = () => {
+              selectStage(h.stage, h.id);
+              inp.value = '';
+              closeBox();
+            };
+            box.appendChild(b);
+          });
+        }
+        box.classList.add('open');
+      }
+      inp.addEventListener('input', () => render(inp.value));
+      inp.addEventListener('keydown', e => { if (e.key === 'Escape') { inp.value = ''; closeBox(); } });
+      document.addEventListener('click', e => { if (wrap && !wrap.contains(e.target)) closeBox(); });
+    })();
 
     // ================= 4. HYBRID CANVAS (DAILY WORKFLOW FORMULA + TREASURE HUNT) =================
     const canvas = document.getElementById('c1');
@@ -9654,6 +9767,180 @@
     btnReplay32.onclick = () => { setMode32(mode32); if (mode32 === 'good') ripple32 = 1; };
     pcSlider32.addEventListener('input', (e) => setStep32(e.target.value));
 
+    // ================= 29H. CANVAS 33: SOLO + LOCAL MULTI-AI E2E 5-STEP ROADMAP =================
+    const canvas33 = document.getElementById('c33');
+    const ctx33 = canvas33.getContext('2d');
+    const btnMap33 = document.getElementById('g33-map');
+    const btnEq33 = document.getElementById('g33-eq');
+    const btnReplay33 = document.getElementById('g33-replay');
+    const meter33 = document.getElementById('g33-meter');
+    const hint33 = document.getElementById('g33-hint');
+    let mode33 = 'map', idx33 = 0, tick33 = 0, ripple33 = 0, raf33 = null, hitZones33 = [];
+
+    const STAGES33 = [
+      { id: '①', title: '磨需求', sub: '0→0.5 发散', col: '#38bdf8', academy: 'AI 学院', desc: '先发散不碰 Git：反向拦截 + 查主流 + 2 行公式锁方向' },
+      { id: '②', title: '冻规格', sub: '0.5 蓝图', col: '#818cf8', academy: '两院衔接', desc: '带不做清单冷审 1 轮（只拦 P0），补完贴 spec-v1 入库' },
+      { id: '③', title: '并行干', sub: '0.5→0.8', col: '#a78bfa', academy: 'GitHub 学院', desc: '1 工单配 1 分支/Worktree，装 Pre-Commit 铁闸防误传' },
+      { id: '④', title: '验真假', sub: '0.8→0.9', col: '#fbbf24', academy: 'AI 学院', desc: '埋雷验脚本 + 真实环境冒烟 + 5 题黄金考卷抓根因' },
+      { id: '⑤', title: '磨&发版', sub: '0.9→1.0', col: '#34d399', academy: '两院闭环', desc: '1 轮只磨 1 维 + 踩 Ship Gate 贴 Release Tag + 拆旧工位' }
+    ];
+
+    function syncDPR33() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas33.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas33.width !== cw || canvas33.height !== ch) { canvas33.width = cw; canvas33.height = ch; }
+      ctx33.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr33(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx33.beginPath(); ctx33.moveTo(x + rad, y);
+      ctx33.arcTo(x + w, y, x + w, y + h, rad); ctx33.arcTo(x + w, y + h, x, y + h, rad);
+      ctx33.arcTo(x, y + h, x, y, rad); ctx33.arcTo(x, y, x + w, y, rad); ctx33.closePath();
+    }
+    function drawBg33() {
+      const g = ctx33.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx33.fillStyle = g; ctx33.fillRect(0, 0, W, H);
+      ctx33.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx33.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawMap33() {
+      drawBg33();
+      hitZones33 = [];
+      const p = (tick33 % 110) / 110;
+      const cur = STAGES33[idx33];
+
+      rr33(18, 14, 524, 30, 9);
+      ctx33.fillStyle = 'rgba(15,23,42,0.92)'; ctx33.fill();
+      ctx33.strokeStyle = 'rgba(56,189,248,0.4)'; ctx33.lineWidth = 1.4; ctx33.stroke();
+      ctx33.textAlign = 'center';
+      ctx33.fillStyle = '#7dd3fc'; ctx33.font = 'bold 10.2px Consolas, monospace';
+      ctx33.fillText('E2E: Idea → ColdSpec(1x) → Issue+Worktree → SmokeTest → Polish&Release', 280, 33);
+
+      const railY = 116;
+      ctx33.strokeStyle = 'rgba(148,163,184,0.3)'; ctx33.lineWidth = 3;
+      ctx33.beginPath(); ctx33.moveTo(56, railY); ctx33.lineTo(504, railY); ctx33.stroke();
+
+      ctx33.beginPath(); ctx33.arc(56 + p * 448, railY, 4.2, 0, Math.PI * 2);
+      ctx33.fillStyle = '#ffffff'; ctx33.fill();
+
+      STAGES33.forEach((s, i) => {
+        const cx = 68 + i * 106;
+        const on = i === idx33;
+
+        if (on && ripple33 > 0) {
+          ctx33.beginPath();
+          ctx33.arc(cx, railY, (1 - ripple33) * 34 + 18, 0, Math.PI * 2);
+          ctx33.strokeStyle = s.col; ctx33.globalAlpha = ripple33; ctx33.lineWidth = 2.2; ctx33.stroke();
+          ctx33.globalAlpha = 1;
+        }
+
+        ctx33.save();
+        if (on) { ctx33.shadowColor = s.col; ctx33.shadowBlur = 16; }
+        rr33(cx - 46, railY - 34, 92, 68, 12);
+        ctx33.fillStyle = on ? 'rgba(15,23,42,0.98)' : 'rgba(30,41,59,0.82)'; ctx33.fill();
+        ctx33.strokeStyle = on ? s.col : 'rgba(148,163,184,0.28)'; ctx33.lineWidth = on ? 2.4 : 1.2; ctx33.stroke();
+        ctx33.restore();
+
+        ctx33.textAlign = 'center';
+        ctx33.fillStyle = s.col; ctx33.font = 'bold 11.5px sans-serif';
+        ctx33.fillText(s.id + ' ' + s.title, cx, railY - 6);
+        ctx33.fillStyle = on ? '#e2e8f0' : '#94a3b8'; ctx33.font = '10px Consolas, monospace';
+        ctx33.fillText(s.sub, cx, railY + 18);
+
+        hitZones33.push({ x: cx - 46, y: railY - 34, w: 92, h: 68, idx: i });
+      });
+
+      if (ripple33 > 0) ripple33 = Math.max(0, ripple33 - 0.035);
+
+      ctx33.save();
+      ctx33.shadowColor = cur.col; ctx33.shadowBlur = 10;
+      rr33(22, 182, 516, 86, 14);
+      ctx33.fillStyle = 'rgba(15,23,42,0.94)'; ctx33.fill();
+      ctx33.strokeStyle = cur.col; ctx33.lineWidth = 1.8; ctx33.stroke();
+      ctx33.restore();
+
+      ctx33.textAlign = 'center';
+      ctx33.fillStyle = cur.col; ctx33.font = 'bold 12.6px sans-serif';
+      ctx33.fillText(cur.id + ' ' + cur.title + '（' + cur.sub + '） · 归属：' + cur.academy, 280, 214);
+      ctx33.fillStyle = '#e2e8f0'; ctx33.font = '11.8px sans-serif';
+      ctx33.fillText(cur.desc, 280, 246);
+      ctx33.textAlign = 'left';
+    }
+    function drawEq33() {
+      drawBg33();
+      hitZones33 = [];
+      const pulse = 0.5 + 0.5 * Math.sin(tick33 * 0.07);
+
+      ctx33.save();
+      ctx33.shadowColor = '#38bdf8'; ctx33.shadowBlur = 8 + pulse * 8;
+      rr33(20, 26, 520, 98, 14);
+      ctx33.fillStyle = 'rgba(14,116,144,0.28)'; ctx33.fill();
+      ctx33.strokeStyle = '#38bdf8'; ctx33.lineWidth = 2; ctx33.stroke();
+      ctx33.restore();
+
+      ctx33.textAlign = 'center';
+      ctx33.fillStyle = '#7dd3fc'; ctx33.font = 'bold 11.4px sans-serif';
+      ctx33.fillText('⚡ 第 1 行 · 全链路动线（新项目开局直接发给主控 AI）', 280, 56);
+      ctx33.fillStyle = '#f8fafc'; ctx33.font = 'bold 9.8px Consolas, monospace';
+      ctx33.fillText('Flow: Idea → ColdSpec(1x,P0) → Freeze(Tag) → Issue+WT → Smoke → Polish → Release', 280, 94);
+
+      ctx33.save();
+      ctx33.shadowColor = '#34d399'; ctx33.shadowBlur = 8 + pulse * 8;
+      rr33(20, 142, 520, 98, 14);
+      ctx33.fillStyle = 'rgba(6,78,59,0.34)'; ctx33.fill();
+      ctx33.strokeStyle = '#34d399'; ctx33.lineWidth = 2; ctx33.stroke();
+      ctx33.restore();
+
+      ctx33.fillStyle = '#6ee7b7'; ctx33.font = 'bold 11.4px sans-serif';
+      ctx33.fillText('🛡️ 第 2 行 · 防卡死与防改崩硬红线（全程自动护航）', 280, 172);
+      ctx33.fillStyle = '#f8fafc'; ctx33.font = 'bold 9.8px Consolas, monospace';
+      ctx33.fillText('Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧ Cleanup', 280, 210);
+
+      ctx33.fillStyle = '#94a3b8'; ctx33.font = 'bold 10.8px sans-serif';
+      ctx33.fillText('开任何新项目，只需把这 2 行公式丢给 AI 就能跑通单人 + 多 AI 全链路！', 280, 272);
+      ctx33.textAlign = 'left';
+    }
+    function draw33() { syncDPR33(); if (mode33 === 'map') drawMap33(); else drawEq33(); }
+    function loop33() { tick33++; draw33(); raf33 = requestAnimationFrame(loop33); }
+    function setMode33(next) {
+      mode33 = next; tick33 = 0; ripple33 = 1;
+      btnMap33.className = next === 'map' ? 'btn primary' : 'btn';
+      btnEq33.className = next === 'eq' ? 'btn primary' : 'btn';
+      if (next === 'map') {
+        meter33.textContent = '👆 点节点探索 · ' + (idx33 + 1) + ' / 5';
+        meter33.style.color = STAGES33[idx33].col;
+        hint33.textContent = '👆 点画布 ①②③④⑤ 静止看每步要点';
+      } else {
+        meter33.textContent = '⚡ 2行全链路公式已就绪';
+        meter33.style.color = '#10b981';
+        hint33.textContent = '📋 滑到下方直接复制「招式 37」开局发给 AI';
+      }
+      if (!raf33) raf33 = requestAnimationFrame(loop33);
+    }
+    function toCanvasXY33(e) { const r = canvas33.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas33.addEventListener('click', (e) => {
+      if (mode33 !== 'map') return;
+      const pt = toCanvasXY33(e);
+      for (const z of hitZones33) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) {
+          idx33 = z.idx;
+          ripple33 = 1;
+          meter33.textContent = '👆 点节点探索 · ' + (idx33 + 1) + ' / 5';
+          meter33.style.color = STAGES33[idx33].col;
+          break;
+        }
+      }
+    });
+    canvas33.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY33(e);
+      canvas33.style.cursor = (mode33 === 'map' && hitZones33.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnMap33.onclick = () => setMode33('map');
+    btnEq33.onclick = () => setMode33('eq');
+    btnReplay33.onclick = () => { setMode33(mode33); ripple33 = 1; };
+
     // ================= 30. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
@@ -9691,6 +9978,7 @@
     const stageHost30 = document.getElementById('stage-host-30');
     const stageHost31 = document.getElementById('stage-host-31');
     const stageHost32 = document.getElementById('stage-host-32');
+    const stageHost33 = document.getElementById('stage-host-33');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -9723,6 +10011,7 @@
     const fsOpen30 = document.getElementById('fs-open-30');
     const fsOpen31 = document.getElementById('fs-open-31');
     const fsOpen32 = document.getElementById('fs-open-32');
+    const fsOpen33 = document.getElementById('fs-open-33');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -9780,6 +10069,7 @@
     fsOpen30.onclick = () => openFs({ title: '进阶方向 D · 大文件防撑爆（Git LFS 提货券边界与视频/模型外存）', canvas: canvas30, host: stageHost30, btn: fsOpen30, drawFn: draw30, replayFn: () => { setMode30(mode30); if (mode30 === 'good') ripple30 = 1; } });
     fsOpen31.onclick = () => openFs({ title: '进阶方向 E · 误传密钥与大文件紧急洗史（Secret Rotation + filter-repo）', canvas: canvas31, host: stageHost31, btn: fsOpen31, drawFn: draw31, replayFn: () => { setMode31(mode31); if (mode31 === 'good') ripple31 = 1; } });
     fsOpen32.onclick = () => openFs({ title: '进阶方向 F · 本地多 AI 防误传铁闸（Pre-Commit Hook + Ref-Only Handoff）', canvas: canvas32, host: stageHost32, btn: fsOpen32, drawFn: draw32, replayFn: () => { setMode32(mode32); if (mode32 === 'good') ripple32 = 1; } });
+    fsOpen33.onclick = () => openFs({ title: '进阶方向 G · 单人 + 本地多 AI 端到端 5 步总路线卡（E2E Workflow + Zero-Drift Handoff）', canvas: canvas33, host: stageHost33, btn: fsOpen33, drawFn: draw33, replayFn: () => { setMode33(mode33); ripple33 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -9845,6 +10135,7 @@
     setMode31('good');
     setStep32(1);
     setMode32('good');
+    setMode33('map');
   </script>
 </body>
 </html>
