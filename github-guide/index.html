@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 52 闪卡 + 26 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash/Revert/局部拼稿实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
+      <h1>7 大实战阶段 + 54 闪卡 + 27 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash/Revert/局部拼稿/定稿书签实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 52张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 26条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 54张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 27条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -923,6 +923,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 7 Lesson 4 (Git Tag Permanent Bookmark & git log -S Keyword Search) -->
+    <div id="panel-g24" class="card panel">
+      <h2>⚙️ 阶段 7 · 定稿书签与按词翻旧稿（Git Tag + git log -S）</h2>
+      <div class="sub">告别满屏哈希乱码凭记忆盲翻！拖动找稿滑块或点击画布 ①②③ 体验：拍板定稿立刻贴 Git Tag 永久书签、忘了版本号用 git log -S 按词雷达秒定位、顺手补贴书签交局部拼稿！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g24-bad" type="button" class="btn">😵 凭记忆盲翻乱码</button>
+          <button id="g24-good" type="button" class="btn primary">😎 贴书签 + 按词秒捞</button>
+          <button id="g24-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g24-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🔖 找稿</span>
+          <input id="g24-slider" type="range" min="0" max="2" step="1" value="0" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g24-tag" class="meter" style="min-width:74px;text-align:right;color:#fbbf24;">①定稿贴书签</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-24" style="background:#080d1a;">
+        <canvas id="c24"></canvas>
+        <button id="fs-open-24" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Git Tag</strong>（给满意稿/拍板定稿贴永久书签） · <strong>git log -S</strong>（忘了版本号时按关键词秒翻旧稿）</span>
+        <span id="g24-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换找稿</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -933,7 +959,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 52 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 54 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1035,14 +1061,15 @@
           { id: 'g21', label: '01 · 三区挑选与草稿箱：Stage + Stash' },
           { id: 'g22', label: '02 · 真后悔药：Reset vs Revert + Reflog' },
           { id: 'g23', label: '03 · 局部拼稿：restore 单捞 + Cherry-Pick' },
+          { id: 'g24', label: '04 · 定稿书签与按词翻旧稿：Git Tag + git log' },
           {
-            id: 'soon-prune', soon: true, label: '04 · 待开课：分支与 Worktree 拆工位收口',
+            id: 'soon-prune', soon: true, label: '05 · 待开课：分支与 Worktree 拆工位收口',
             title: '⚙️ 阶段 7 · 分支归并清理与拆除僵尸 Worktree（待开课）',
             sub: '防止迭代支线越堆越多、旧 Worktree 合并后残留在盘里锁分支：',
             body: '本课将拆解：合并后随手删旧分支、用 git worktree remove 与 prune 拆除僵尸工位，彻底告别分支堆积。'
           },
           {
-            id: 'soon-config', soon: true, label: '05 · 待开课：新机 Git 防呆配置',
+            id: 'soon-config', soon: true, label: '06 · 待开课：新机 Git 防呆配置',
             title: '⚙️ 阶段 7 · 新电脑 Git 防呆配置（中文不乱码 + 换行 + 默认 main）（待开课）',
             sub: '1 次配置永久解决中文文件名乱码、Windows 换行符警告和主分支名不统一：',
             body: '本课将拆解：quotepath 防中文转义、autocrlf 换行规范、init.defaultBranch 统一为 main 与推前安检门禁。'
@@ -1120,7 +1147,9 @@
       { en: 'Reset vs Revert', cn: '本机撕草稿 vs 云端补撤销单', desc: '没 Push 上云的本地错存档可用 git reset 直接回退；已推云端的提交严禁强推覆盖，必须用 git revert 新增一条留痕撤销提交。' },
       { en: 'Git Reflog', cn: '30 天时光黑匣子（误删急救）', desc: 'Git 在本机默默记录每次指针移动轨迹；就算手滑 reset 删错了历史，30 天内都能靠 git reflog 找回原提交号一键捞回。' },
       { en: 'git restore --source', cn: '单文件精准穿越（局部捞旧稿）', desc: '不动当前其余最新文件，只把指定文件从早期某次提交里精准恢复到工作区，多稿拼满意后再拍一张全新 Commit。' },
-      { en: 'Cherry-Pick', cn: '摘樱桃（单摘某次神来之笔）', desc: '从早期记录或另一条分支里，只把最满意的那 1 次提交像摘樱桃一样单独贴进当前分支，绝不整盘合并覆盖。' }
+      { en: 'Cherry-Pick', cn: '摘樱桃（单摘某次神来之笔）', desc: '从早期记录或另一条分支里，只把最满意的那 1 次提交像摘樱桃一样单独贴进当前分支，绝不整盘合并覆盖。' },
+      { en: 'Git Tag', cn: '定稿永久书签（拍板留痕）', desc: '遇到自己超满意或老板/甲方刚拍板定稿的交接节点，立刻贴 1 张大白话书签（如 approved-v1），以后按名直达不翻乱码。' },
+      { en: 'git log -S', cn: '按关键词翻旧稿（模糊搜案）', desc: '忘了版本号、只记得改过某个词或配色时，按文件名、日期或关键词 3 秒筛出对应历史提交，精准定位再局部捞回。' }
     ];
 
     const PROMPTS = [
@@ -1227,6 +1256,10 @@
       {
         title: '🍒 招式 26：外科手术式多稿拼终稿（restore --source + Cherry-Pick）',
         text: '我不想整盘回退丢掉最新心血，只想局部拼稿：请用 git restore --source 帮我把【文件 A】单独恢复到【早期版本/提交号】，把【文件 B】恢复到【另一版本/提交号】，其余文件保持最新不动；拼好确认效果后，再帮我拍成一张全新的干净 Commit。'
+      },
+      {
+        title: '🔖 招式 27：拍板贴定稿书签 + 忘了版本号按模糊印象翻旧稿（Git Tag + git log）',
+        text: '我不记得具体是哪个版本号了，只记得之前有一版满足这个特征：【写你的模糊印象，如：上周调过配色 / 老板定稿前那版】。请用 git log -S 按文件名、日期或关键词帮我筛出最可能的 2–3 个历史节点，用大白话告诉我每次改了什么；我挑中后，你再帮我局部恢复并贴一个清晰书签（Git Tag）。'
       }
     ];
 
@@ -1322,6 +1355,10 @@
       g23: {
         tip: '既想要早期某稿的配色或版式，又舍不得丢掉最新一稿的心血？直接复制下面口令让 AI 做外科手术式局部拼稿：',
         indices: [25, 24]
+      },
+      g24: {
+        tip: '拍板定稿想留永久书签，或者忘了具体版本号只想凭模糊印象把旧稿翻出来？直接复制下面口令交给 AI：',
+        indices: [26, 25]
       }
     };
 
@@ -1426,6 +1463,7 @@
       if (id === 'g21' && typeof syncDPR21 === 'function') { syncDPR21(); draw21(); }
       if (id === 'g22' && typeof syncDPR22 === 'function') { syncDPR22(); draw22(); }
       if (id === 'g23' && typeof syncDPR23 === 'function') { syncDPR23(); draw23(); }
+      if (id === 'g24' && typeof syncDPR24 === 'function') { syncDPR24(); draw24(); }
     }
 
     window.selectStage = function(key) {
@@ -7100,7 +7138,248 @@
     btnReplay23.onclick = () => { setMode23(mode23); if (mode23 === 'good') ripple23 = 1; };
     cpSlider23.addEventListener('input', (e) => setStep23(e.target.value));
 
-    // ================= 27. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 27. STAGE 7 LESSON 4 (GIT TAG BOOKMARK & GIT LOG -S SEARCH) =================
+    const canvas24 = document.getElementById('c24');
+    const ctx24 = canvas24.getContext('2d');
+    const btnBad24 = document.getElementById('g24-bad');
+    const btnGood24 = document.getElementById('g24-good');
+    const btnReplay24 = document.getElementById('g24-replay');
+    const sliderWrap24 = document.getElementById('g24-slider-wrap');
+    const tlSlider24 = document.getElementById('g24-slider');
+    const tlTag24 = document.getElementById('g24-tag');
+    const hint24 = document.getElementById('g24-hint');
+    let mode24 = 'good', step24 = 0, tick24 = 0, ripple24 = 0, raf24 = null, hitZones24 = [];
+
+    const STEPS24 = [
+      { short: '①定稿贴书签', col: '#fbbf24' },
+      { short: '②忘了按词搜', col: '#38bdf8' },
+      { short: '③秒定交拼稿', col: '#34d399' }
+    ];
+
+    function syncDPR24() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas24.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas24.width !== cw || canvas24.height !== ch) { canvas24.width = cw; canvas24.height = ch; }
+      ctx24.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr24(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx24.beginPath(); ctx24.moveTo(x + rad, y);
+      ctx24.arcTo(x + w, y, x + w, y + h, rad); ctx24.arcTo(x + w, y + h, x, y + h, rad);
+      ctx24.arcTo(x, y + h, x, y, rad); ctx24.arcTo(x, y, x + w, y, rad); ctx24.closePath();
+    }
+    function drawBg24() {
+      const g = ctx24.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx24.fillStyle = g; ctx24.fillRect(0, 0, W, H);
+      ctx24.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx24.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad24() {
+      drawBg24();
+      const rows = ['a3f9c12  改一版', 'e82b401  又调了', '9d1c77a  最终版2', '4b0e19f  修改稿', 'c71d803  再改一次', 'f29a55e  临时代存'];
+      const scroll = (tick24 * 1.4) % 34;
+
+      ctx24.save();
+      rr24(24, 48, 264, 180, 14);
+      ctx24.fillStyle = 'rgba(15,23,42,0.9)'; ctx24.fill();
+      ctx24.strokeStyle = 'rgba(248,113,113,0.45)'; ctx24.lineWidth = 1.6; ctx24.stroke();
+      ctx24.clip();
+
+      for (let i = -1; i < 7; i++) {
+        const idx = ((i % rows.length) + rows.length) % rows.length;
+        const y = 58 + i * 34 - scroll;
+        rr24(36, y, 240, 25, 6);
+        ctx24.fillStyle = 'rgba(30,41,59,0.8)'; ctx24.fill();
+        ctx24.fillStyle = '#94a3b8'; ctx24.font = '11.2px Consolas, monospace'; ctx24.textAlign = 'left';
+        ctx24.fillText(rows[idx], 48, y + 17);
+      }
+      ctx24.restore();
+
+      const sh = Math.sin(tick24 * 0.45) * 2.5;
+      ctx24.save();
+      ctx24.shadowColor = '#f43f5e'; ctx24.shadowBlur = 14;
+      rr24(312 + sh, 66, 224, 144, 14);
+      ctx24.fillStyle = 'rgba(127,29,29,0.46)'; ctx24.fill();
+      ctx24.strokeStyle = '#fb7185'; ctx24.lineWidth = 2; ctx24.stroke();
+      ctx24.restore();
+
+      ctx24.textAlign = 'center';
+      ctx24.font = '28px sans-serif'; ctx24.fillText('😵', 424 + sh, 114);
+      ctx24.fillStyle = '#fecdd3'; ctx24.font = 'bold 12.6px sans-serif';
+      ctx24.fillText('老板定的究竟是哪一版？', 424 + sh, 144);
+      ctx24.fillStyle = '#fda4af'; ctx24.font = '10.8px sans-serif';
+      ctx24.fillText('满屏乱码大海捞针，越翻越崩溃', 424 + sh, 172);
+
+      ctx24.fillStyle = '#fda4af'; ctx24.font = 'bold 11.8px sans-serif';
+      ctx24.fillText('别靠人脑记乱码！拍板就贴书签，忘了就按词秒搜！', 280, 260);
+      ctx24.textAlign = 'left';
+    }
+    function drawGood24() {
+      drawBg24();
+      hitZones24 = [];
+      const p = (tick24 % 80) / 80;
+
+      STEPS24.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step24;
+        rr24(bx, by, bw, bh, 8);
+        ctx24.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx24.fill();
+        ctx24.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx24.lineWidth = on ? 1.8 : 1; ctx24.stroke();
+        ctx24.textAlign = 'center';
+        ctx24.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx24.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx24.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones24.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      const railY = 152;
+      ctx24.strokeStyle = 'rgba(148,163,184,0.35)'; ctx24.lineWidth = 3;
+      ctx24.beginPath(); ctx24.moveTo(42, railY); ctx24.lineTo(518, railY); ctx24.stroke();
+
+      const nodes = [
+        { x: 84,  code: 'c1', tag: false, hit: false },
+        { x: 182, code: 'c2', tag: true,  hit: false },
+        { x: 280, code: 'c3', tag: false, hit: false },
+        { x: 378, code: 'c4', tag: false, hit: true  },
+        { x: 476, code: 'c5', tag: false, hit: false }
+      ];
+
+      if (step24 === 1) {
+        const scanX = 84 + Math.min(1, p * 1.45) * 294;
+        const locked = p * 1.45 >= 1;
+        ctx24.save();
+        const beamG = ctx24.createLinearGradient(scanX, 58, scanX, railY + 24);
+        beamG.addColorStop(0, 'rgba(56,189,248,0.55)');
+        beamG.addColorStop(1, 'rgba(56,189,248,0.04)');
+        ctx24.fillStyle = beamG;
+        ctx24.fillRect(scanX - 18, 58, 36, railY - 36);
+        ctx24.strokeStyle = locked ? '#34d399' : '#38bdf8'; ctx24.lineWidth = 2;
+        ctx24.beginPath(); ctx24.moveTo(scanX, 60); ctx24.lineTo(scanX, railY + 18); ctx24.stroke();
+        ctx24.restore();
+
+        rr24(260, 58, 256, 28, 9);
+        ctx24.fillStyle = 'rgba(14,116,144,0.35)'; ctx24.fill();
+        ctx24.strokeStyle = '#38bdf8'; ctx24.lineWidth = 1.6; ctx24.stroke();
+        ctx24.textAlign = 'center';
+        ctx24.fillStyle = '#e0f2fe'; ctx24.font = 'bold 11.2px Consolas, monospace';
+        ctx24.fillText('🔍 git log -S "深蓝按钮"', 388, 76);
+      }
+
+      nodes.forEach((n) => {
+        const isTag = n.tag;
+        const isHit = n.hit && step24 >= 1;
+        const col = isHit ? (step24 === 2 ? '#34d399' : '#38bdf8') : (isTag ? '#fbbf24' : '#475569');
+        const glow = (step24 === 0 && isTag) || (step24 >= 1 && isHit);
+
+        if (glow && ripple24 > 0) {
+          ctx24.beginPath();
+          ctx24.arc(n.x, railY, (1 - ripple24) * 34 + 18, 0, Math.PI * 2);
+          ctx24.strokeStyle = col; ctx24.globalAlpha = ripple24; ctx24.lineWidth = 2.2; ctx24.stroke();
+          ctx24.globalAlpha = 1;
+        }
+
+        ctx24.save();
+        if (glow) { ctx24.shadowColor = col; ctx24.shadowBlur = 16; }
+        ctx24.beginPath();
+        ctx24.arc(n.x, railY, glow ? 17 : 13, 0, Math.PI * 2);
+        ctx24.fillStyle = glow ? 'rgba(15,23,42,0.95)' : 'rgba(30,41,59,0.85)'; ctx24.fill();
+        ctx24.strokeStyle = col; ctx24.lineWidth = glow ? 2.8 : 1.6; ctx24.stroke();
+        ctx24.restore();
+
+        ctx24.textAlign = 'center';
+        ctx24.fillStyle = glow ? '#f8fafc' : '#94a3b8'; ctx24.font = 'bold 11px Consolas, monospace';
+        ctx24.fillText(n.code, n.x, railY + 4);
+
+        if (isTag) {
+          const bob = step24 === 0 ? Math.sin(tick24 * 0.1) * 3 : 0;
+          ctx24.save();
+          ctx24.shadowColor = '#fbbf24'; ctx24.shadowBlur = step24 === 0 ? 14 : 5;
+          rr24(n.x - 56, 78 + bob, 112, 34, 9);
+          ctx24.fillStyle = 'rgba(120,53,15,0.58)'; ctx24.fill();
+          ctx24.strokeStyle = '#fbbf24'; ctx24.lineWidth = 1.8; ctx24.stroke();
+          ctx24.restore();
+
+          ctx24.fillStyle = '#fef3c7'; ctx24.font = 'bold 11px sans-serif';
+          ctx24.fillText('🔖 老板定稿-v1', n.x, 99 + bob);
+
+          ctx24.strokeStyle = '#fbbf24'; ctx24.lineWidth = 1.6;
+          ctx24.beginPath(); ctx24.moveTo(n.x, 112 + bob); ctx24.lineTo(n.x, railY - 17); ctx24.stroke();
+        }
+
+        if (isHit) {
+          const locked = step24 === 2 || (p * 1.45 >= 1);
+          if (locked) {
+            const bob = Math.sin(tick24 * 0.12) * 2.5;
+            ctx24.save();
+            ctx24.shadowColor = step24 === 2 ? '#34d399' : '#38bdf8'; ctx24.shadowBlur = 14;
+            rr24(n.x - 62, 188 + bob, 124, 34, 9);
+            ctx24.fillStyle = step24 === 2 ? 'rgba(6,78,59,0.62)' : 'rgba(14,116,144,0.48)'; ctx24.fill();
+            ctx24.strokeStyle = step24 === 2 ? '#34d399' : '#38bdf8'; ctx24.lineWidth = 1.8; ctx24.stroke();
+            ctx24.restore();
+
+            ctx24.fillStyle = step24 === 2 ? '#a7f3d0' : '#e0f2fe'; ctx24.font = 'bold 11px sans-serif';
+            ctx24.fillText(step24 === 2 ? '✅ 补书签·秒拼稿' : '🎯 命中满意旧稿!', n.x, 209 + bob);
+          }
+        }
+      });
+
+      if (ripple24 > 0) ripple24 = Math.max(0, ripple24 - 0.032);
+
+      const captions = [
+        '甲方/老板拍板或自己超满意，1 秒贴上 Git Tag 永久书签',
+        '忘了哪一版也不慌，git log -S 按模糊词 3 秒雷达定位',
+        '找到后顺手补贴书签，立刻交给局部拼稿零丢稿！'
+      ];
+      ctx24.fillStyle = '#94a3b8'; ctx24.font = 'bold 10.6px sans-serif'; ctx24.textAlign = 'center';
+      ctx24.fillText(captions[step24], 280, 276);
+      ctx24.textAlign = 'left';
+    }
+    function setStep24(next) {
+      step24 = Number(next);
+      tlSlider24.value = String(step24);
+      tlTag24.textContent = STEPS24[step24].short;
+      tlTag24.style.color = STEPS24[step24].col;
+      ripple24 = 1;
+      tick24 = 0;
+    }
+    function draw24() { syncDPR24(); if (mode24 === 'bad') drawBad24(); else drawGood24(); }
+    function loop24() { tick24++; draw24(); raf24 = requestAnimationFrame(loop24); }
+    function setMode24(next) {
+      mode24 = next; tick24 = 0;
+      btnBad24.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood24.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap24.style.opacity = '0.35';
+        sliderWrap24.style.pointerEvents = 'none';
+        hint24.textContent = '🎬 切右侧体验 Git Tag 书签 + 按词秒捞';
+      } else {
+        sliderWrap24.style.opacity = '1';
+        sliderWrap24.style.pointerEvents = 'auto';
+        hint24.textContent = '👆 拖滑块或点画布 ①②③ 切换找稿';
+        ripple24 = 1;
+      }
+      if (!raf24) raf24 = requestAnimationFrame(loop24);
+    }
+    function toCanvasXY24(e) { const r = canvas24.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas24.addEventListener('click', (e) => {
+      if (mode24 !== 'good') return;
+      const pt = toCanvasXY24(e);
+      for (const z of hitZones24) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep24(z.idx); break; }
+      }
+    });
+    canvas24.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY24(e);
+      canvas24.style.cursor = (mode24 === 'good' && hitZones24.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad24.onclick = () => setMode24('bad');
+    btnGood24.onclick = () => setMode24('good');
+    btnReplay24.onclick = () => { setMode24(mode24); if (mode24 === 'good') ripple24 = 1; };
+    tlSlider24.addEventListener('input', (e) => setStep24(e.target.value));
+
+    // ================= 28. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -7128,6 +7407,7 @@
     const stageHost21 = document.getElementById('stage-host-21');
     const stageHost22 = document.getElementById('stage-host-22');
     const stageHost23 = document.getElementById('stage-host-23');
+    const stageHost24 = document.getElementById('stage-host-24');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -7151,6 +7431,7 @@
     const fsOpen21 = document.getElementById('fs-open-21');
     const fsOpen22 = document.getElementById('fs-open-22');
     const fsOpen23 = document.getElementById('fs-open-23');
+    const fsOpen24 = document.getElementById('fs-open-24');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -7199,6 +7480,7 @@
     fsOpen21.onclick = () => openFs({ title: '阶段 7 · 三区挑选与临时草稿箱（Stage 购物车 + Stash 草稿抽屉）', canvas: canvas21, host: stageHost21, btn: fsOpen21, drawFn: draw21, replayFn: () => { setMode21(mode21); if (mode21 === 'good') ripple21 = 1; } });
     fsOpen22.onclick = () => openFs({ title: '阶段 7 · 真后悔药选型（Reset 硬删 vs Revert 留痕撤销 + Reflog 急救）', canvas: canvas22, host: stageHost22, btn: fsOpen22, drawFn: draw22, replayFn: () => { setMode22(mode22); if (mode22 === 'good') ripple22 = 1; } });
     fsOpen23.onclick = () => openFs({ title: '阶段 7 · 局部穿越与摘樱桃（多稿拼终稿，绝不整盘回退）', canvas: canvas23, host: stageHost23, btn: fsOpen23, drawFn: draw23, replayFn: () => { setMode23(mode23); if (mode23 === 'good') ripple23 = 1; } });
+    fsOpen24.onclick = () => openFs({ title: '阶段 7 · 定稿书签与按词翻旧稿（Git Tag + git log -S）', canvas: canvas24, host: stageHost24, btn: fsOpen24, drawFn: draw24, replayFn: () => { setMode24(mode24); if (mode24 === 'good') ripple24 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -7246,6 +7528,8 @@
     setMode22('good');
     setStep23(1);
     setMode23('good');
+    setStep24(0);
+    setMode24('good');
   </script>
 </body>
 </html>
