@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>6 大实战阶段 + 44 闪卡 + 22 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档，再到 Pages 建站、Actions 边界与公私分库隐私额度账。</div>
+      <h1>6 大实战阶段 + 46 闪卡 + 23 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档，再到 Pages 建站、Actions 边界、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 6 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 44张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 22条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 46张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 23条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -818,6 +818,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 6 Lesson 4 (GitHub CLI gh & Token/SSH Keycard Auth) -->
+    <div id="panel-g20" class="card panel">
+      <h2>🟡 阶段 6 · GitHub CLI (gh) 与安全门禁卡（一次授权让 AI 秒管仓库不卡登录）</h2>
+      <div class="sub">对比硬输账号密码被 GitHub 当场弹回的报错循环，拖动演练滑块或点击画布 ①②③ 体验：网页点 1 次授权、门禁卡锁进凭证库、AI 用 gh 遥控器秒连云端！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g20-bad" type="button" class="btn">😵 硬输账号密码</button>
+          <button id="g20-good" type="button" class="btn primary">😎 门禁卡 + gh 直连</button>
+          <button id="g20-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g20-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🪪 授权演练</span>
+          <input id="g20-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g20-tag" class="meter" style="min-width:68px;text-align:right;color:#38bdf8;">②领门禁卡</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-20" style="background:#080d1a;">
+        <canvas id="c20"></canvas>
+        <button id="fs-open-20" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>GitHub CLI (gh)</strong>（AI 1 秒管仓库的官方遥控器） · <strong>Token / SSH</strong>（替代密码的专属门禁卡）</span>
+        <span id="g20-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换步骤</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -828,7 +854,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 44 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 46 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -916,27 +942,28 @@
         ]
       },
       s6: {
-        desc: '🟡 阶段 6 · 建站与自动发布：0 成本把仓库变成永久网站，掌握云端流水线边界与公开/私有库隐私额度账',
+        desc: '🟡 阶段 6 · 建站与自动发布：0 成本建永久网站，掌握云端流水线边界、公私分库额度账与 gh 门禁卡直连',
         lessons: [
           { id: 'g17', label: '01 · GitHub Pages 免费建站与防缓存' },
           { id: 'g18', label: '02 · Actions 云端流水线（何时别硬上）' },
-          { id: 'g19', label: '03 · 公开库 vs 私有库：边界与额度账' }
+          { id: 'g19', label: '03 · 公开库 vs 私有库：边界与额度账' },
+          { id: 'g20', label: '04 · gh 遥控器与门禁卡（不卡登录）' }
         ]
       },
       s7: {
-        desc: '➕ 深入进阶方向 · 想继续拓展命令行提速或参与开源社区反馈，随时点亮下面任意方向开新课',
+        desc: '➕ 深入进阶方向 · 想继续拓展开源反馈或正式发版打标签，随时点亮下面任意方向开新课',
         lessons: [
           {
-            id: 'soon-gh-cli', soon: true, label: '方向A · 待开课：GitHub CLI (gh) 命令行提速',
-            title: '➕ 进阶方向 A · GitHub CLI (gh) 命令行极速协作',
-            sub: '不用在网页里反复点鼠标，让 AI 直接用官方 gh 工具一键建 PR、查状态和发版本：',
-            body: '本方向将拆解：为什么给 AI 配上官方 gh CLI 比让它去操作浏览器快 10 倍，以及日常最常用的 3 条安全只读与建 PR 指令。'
-          },
-          {
-            id: 'soon-issue-report', soon: true, label: '方向B · 待开课：给开源项目提规范 Issue 反馈',
-            title: '➕ 进阶方向 B · 给开源作者提一份秒回的规范 Issue 反馈',
+            id: 'soon-issue-report', soon: true, label: '方向A · 待开课：给开源项目提规范 Issue 反馈',
+            title: '➕ 进阶方向 A · 给开源作者提一份秒回的规范 Issue 反馈',
             sub: '遇到开源软件报错或想提实用功能建议，怎么写能让作者一眼看懂并优先修复：',
             body: '本方向将拆解：最小复现步骤、系统版本号与截图脱敏怎么整理，以及让 AI 帮你翻译成礼貌地道英文 Issue 的实用模板。'
+          },
+          {
+            id: 'soon-release-tag', soon: true, label: '方向B · 待开课：用 Release Tag 给软件打正式版本号',
+            title: '➕ 进阶方向 B · 用 Release Tag 给自己的作品打正式版本号',
+            sub: '项目改了一轮又一轮，想给里程碑打上清晰的版本号标签并附上成品包供别人下载：',
+            body: '本方向将拆解：语义化版本号怎么命名、如何给稳定节点打上 Git Tag，以及如何一键生成带更新日志与下载附件的正式 Release。'
           }
         ]
       }
@@ -986,7 +1013,9 @@
       { en: 'GitHub Actions', cn: '云端自动流水线工厂', desc: '推送代码后自动唤醒 GitHub 云端机器跑测试校验，甚至同时替你打出 Windows / Mac / Linux 三端安装包。' },
       { en: 'CI/CD', cn: '持续集成与自动发布（看边界）', desc: '跨平台打包或多人 PR 验错才真需要上云端流水线；纯静态小网页直接本机推前安检 + 原生 Pages 更稳更快。' },
       { en: 'Public Repo', cn: '公开橱窗仓库（免费建站）', desc: '免费开 GitHub Pages 网站且云端 Actions 额度不限，适合公开学院、作品集与开源工具；严禁放密码、本机路径或公司资料。' },
-      { en: 'Private Repo', cn: '私人金库仓库（仅本人可见）', desc: '无限免费建库且仅本人可见，适合个人工具与私密笔记；免费版不开 Pages，云端 Actions 限 2,000 分钟/月（Linux 1× 最省）。' }
+      { en: 'Private Repo', cn: '私人金库仓库（仅本人可见）', desc: '无限免费建库且仅本人可见，适合个人工具与私密笔记；免费版不开 Pages，云端 Actions 限 2,000 分钟/月（Linux 1× 最省）。' },
+      { en: 'GitHub CLI (gh)', cn: '官方命令行遥控器', desc: '网页点一次授权后，AI 直接用 gh 命令建库、提 PR、查状态，不再反复弹出密码框，比操作浏览器快 10 倍。' },
+      { en: 'Token / SSH', cn: '替代密码的专属门禁卡', desc: 'GitHub 早就禁用明文密码推送；把专属 Token 或 SSH 门禁卡锁进本机系统凭证库，不留明文且换电脑随时可作废。' }
     ];
 
     const PROMPTS = [
@@ -1077,6 +1106,10 @@
       {
         title: '🔐 招式 22：新建仓库公私分库与私有额度省钱把关（Public vs Private）',
         text: '建新仓库或配置云端检查前，请先帮我把关公私边界：① 需要免费开 GitHub Pages 展示且无隐私的内容才放 Public Repo；② 涉及个人工具、笔记或业务代码一律锁进 Private Repo；③ 若私有库确实要配云端检查，只用最省额度的 Linux 1× 机器且仅在 PR 时触发。'
+      },
+      {
+        title: '🪪 招式 23：安全配置 GitHub CLI (gh) 与门禁卡，告别推送卡登录',
+        text: '请帮我检查本机是否装好官方 GitHub CLI（gh）并已通过安全的 Token 或 SSH 门禁卡完成授权；如果还没连上，引导我只点一次网页授权并锁进系统凭证库（严禁把明文密钥写进任何项目文件），以后由你直接用 gh 帮我管理仓库和 PR。'
       }
     ];
 
@@ -1156,6 +1189,10 @@
       g19: {
         tip: '准备新建仓库或配云端检查时，直接复制下面口令让 AI 帮你把关公私分库边界与最省额度配置：',
         indices: [21, 16]
+      },
+      g20: {
+        tip: '每次推送或建 PR 总卡登录报错？直接复制下面口令让 AI 引导你 1 次网页授权配好 gh 遥控器与门禁卡：',
+        indices: [22, 14]
       }
     };
 
@@ -1256,6 +1293,7 @@
       if (id === 'g17' && typeof syncDPR17 === 'function') { syncDPR17(); draw17(); }
       if (id === 'g18' && typeof syncDPR18 === 'function') { syncDPR18(); draw18(); }
       if (id === 'g19' && typeof syncDPR19 === 'function') { syncDPR19(); draw19(); }
+      if (id === 'g20' && typeof syncDPR20 === 'function') { syncDPR20(); draw20(); }
     }
 
     window.selectStage = function(key) {
@@ -6029,7 +6067,205 @@
     btnReplay19.onclick = () => setMode19(mode19);
     ppSlider19.addEventListener('input', (e) => setStep19(e.target.value));
 
-    // ================= 23. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 23. STAGE 6 LESSON 4 (GITHUB CLI GH & TOKEN/SSH KEYCARD AUTH) =================
+    const canvas20 = document.getElementById('c20');
+    const ctx20 = canvas20.getContext('2d');
+    const btnBad20 = document.getElementById('g20-bad');
+    const btnGood20 = document.getElementById('g20-good');
+    const btnReplay20 = document.getElementById('g20-replay');
+    const sliderWrap20 = document.getElementById('g20-slider-wrap');
+    const ghSlider20 = document.getElementById('g20-slider');
+    const ghTag20 = document.getElementById('g20-tag');
+    const hint20 = document.getElementById('g20-hint');
+    let mode20 = 'good', step20 = 1, tick20 = 0, ripple20 = 0, raf20 = null, hitZones20 = [];
+
+    const STEPS20 = [
+      { short: '①网页点授权', col: '#a78bfa' },
+      { short: '②领门禁卡', col: '#38bdf8' },
+      { short: '③AI用gh秒连', col: '#34d399' }
+    ];
+
+    function syncDPR20() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas20.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas20.width !== cw || canvas20.height !== ch) { canvas20.width = cw; canvas20.height = ch; }
+      ctx20.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr20(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx20.beginPath(); ctx20.moveTo(x + rad, y);
+      ctx20.arcTo(x + w, y, x + w, y + h, rad); ctx20.arcTo(x + w, y + h, x, y + h, rad);
+      ctx20.arcTo(x, y + h, x, y, rad); ctx20.arcTo(x, y, x + w, y, rad); ctx20.closePath();
+    }
+    function drawBg20() {
+      const g = ctx20.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx20.fillStyle = g; ctx20.fillRect(0, 0, W, H);
+      ctx20.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx20.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad20() {
+      drawBg20();
+      const cy = 150;
+      const cycle = (tick20 % 90) / 90;
+      const bounced = cycle > 0.45;
+      const px = bounced ? 330 - ((cycle - 0.45) / 0.55) * 126 : 168 + (cycle / 0.45) * 162;
+      const py = bounced ? cy + Math.sin((cycle - 0.45) * 6) * 24 : cy;
+
+      rr20(24, 92, 128, 116, 14);
+      ctx20.fillStyle = '#0f172a'; ctx20.fill();
+      ctx20.strokeStyle = '#94a3b8'; ctx20.lineWidth = 1.8; ctx20.stroke();
+      ctx20.textAlign = 'center';
+      ctx20.font = '28px sans-serif'; ctx20.fillText('💻', 88, 136);
+      ctx20.fillStyle = '#e2e8f0'; ctx20.font = 'bold 12px sans-serif'; ctx20.fillText('每次推送卡登录', 88, 166);
+      ctx20.fillStyle = '#fda4af'; ctx20.font = '10.5px sans-serif'; ctx20.fillText('硬输登录密码', 88, 188);
+
+      ctx20.save();
+      ctx20.shadowColor = '#f43f5e'; ctx20.shadowBlur = 12;
+      rr20(px - 42, py - 16, 84, 32, 9);
+      ctx20.fillStyle = '#881337'; ctx20.fill();
+      ctx20.strokeStyle = '#fb7185'; ctx20.stroke();
+      ctx20.fillStyle = '#ffe4e6'; ctx20.font = 'bold 10.8px sans-serif';
+      ctx20.fillText(bounced ? '❌ 被弹回！' : '🔑 账号密码', px, py + 4);
+      ctx20.restore();
+
+      const sh = (cycle > 0.43 && cycle < 0.58) ? Math.sin(tick20 * 1.4) * 4 : 0;
+      rr20(384 + sh, 88, 152, 124, 14);
+      ctx20.fillStyle = 'rgba(127,29,29,0.42)'; ctx20.fill();
+      ctx20.strokeStyle = '#fb7185'; ctx20.lineWidth = 2.2; ctx20.stroke();
+      ctx20.font = '30px sans-serif'; ctx20.fillText('🚫', 460 + sh, 134);
+      ctx20.fillStyle = '#fecdd3'; ctx20.font = 'bold 12.2px sans-serif'; ctx20.fillText('GitHub 拒绝密码', 460 + sh, 166);
+      ctx20.fillStyle = '#fda4af'; ctx20.font = '10.5px sans-serif'; ctx20.fillText('早就禁用明文密码推送', 460 + sh, 188);
+
+      ctx20.fillStyle = '#fda4af'; ctx20.font = 'bold 12px sans-serif';
+      ctx20.fillText('GitHub 早就禁了密码推送，所以总报错弹框！', 280, 260);
+      ctx20.textAlign = 'left';
+    }
+    function drawGood20() {
+      drawBg20();
+      hitZones20 = [];
+      const cy = 160;
+
+      STEPS20.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step20;
+        rr20(bx, by, bw, bh, 8);
+        ctx20.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx20.fill();
+        ctx20.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx20.lineWidth = on ? 1.8 : 1; ctx20.stroke();
+        ctx20.textAlign = 'center';
+        ctx20.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx20.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx20.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones20.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      rr20(20, 100, 126, 120, 14);
+      ctx20.fillStyle = '#0f172a'; ctx20.fill();
+      ctx20.strokeStyle = step20 === 2 ? '#34d399' : '#a78bfa'; ctx20.lineWidth = 2; ctx20.stroke();
+      ctx20.textAlign = 'center';
+      ctx20.font = '28px sans-serif'; ctx20.fillText('🤖', 83, 142);
+      ctx20.fillStyle = '#f8fafc'; ctx20.font = 'bold 12px sans-serif'; ctx20.fillText('你的 AI + gh', 83, 172);
+      ctx20.fillStyle = step20 === 2 ? '#6ee7b7' : '#c4b5fd'; ctx20.font = '10.2px Consolas, monospace';
+      ctx20.fillText(step20 === 2 ? 'gh pr create' : 'gh auth login', 83, 196);
+
+      ctx20.strokeStyle = step20 >= 1 ? '#38bdf8' : 'rgba(148,163,184,0.35)'; ctx20.lineWidth = 3.5;
+      ctx20.beginPath(); ctx20.moveTo(148, cy); ctx20.lineTo(206, cy); ctx20.stroke();
+
+      ctx20.strokeStyle = step20 === 2 ? '#34d399' : 'rgba(148,163,184,0.35)'; ctx20.lineWidth = 3.5;
+      ctx20.beginPath(); ctx20.moveTo(354, cy); ctx20.lineTo(412, cy); ctx20.stroke();
+
+      const p = (tick20 % 48) / 48;
+      if (step20 === 0) {
+        ctx20.beginPath(); ctx20.arc(412 - p * 58, cy, 4.5, 0, Math.PI * 2); ctx20.fillStyle = '#ddd6fe'; ctx20.fill();
+      } else if (step20 === 1) {
+        ctx20.beginPath(); ctx20.arc(206 - p * 58, cy, 4.5, 0, Math.PI * 2); ctx20.fillStyle = '#7dd3fc'; ctx20.fill();
+      } else {
+        ctx20.beginPath(); ctx20.arc(148 + p * 58, cy, 4.5, 0, Math.PI * 2); ctx20.fillStyle = '#6ee7b7'; ctx20.fill();
+        ctx20.beginPath(); ctx20.arc(354 + p * 58, cy, 4.5, 0, Math.PI * 2); ctx20.fillStyle = '#6ee7b7'; ctx20.fill();
+      }
+
+      const cardCol = step20 === 2 ? '#34d399' : (step20 === 1 ? '#38bdf8' : '#a78bfa');
+      const bob = Math.sin(tick20 * 0.08) * 2.5;
+      ctx20.save();
+      ctx20.shadowColor = cardCol; ctx20.shadowBlur = 18;
+      rr20(206, 92 + bob, 148, 136, 16);
+      ctx20.fillStyle = 'rgba(15,23,42,0.95)'; ctx20.fill();
+      ctx20.strokeStyle = cardCol; ctx20.lineWidth = 2.4; ctx20.stroke();
+      ctx20.restore();
+
+      ctx20.font = '28px sans-serif'; ctx20.fillText('🪪', 280, 134 + bob);
+      ctx20.fillStyle = '#f8fafc'; ctx20.font = 'bold 12px sans-serif'; ctx20.fillText('Token / SSH 门禁卡', 280, 164 + bob);
+      ctx20.fillStyle = cardCol; ctx20.font = 'bold 10.5px sans-serif';
+      ctx20.fillText(step20 === 0 ? '网页点 1 次授权签发' : (step20 === 1 ? '锁进本机凭证库' : '✅ 刷卡秒通行'), 280, 190 + bob);
+      ctx20.fillStyle = '#94a3b8'; ctx20.font = '10px sans-serif'; ctx20.fillText('换电脑随时作废旧卡', 280, 212 + bob);
+
+      ctx20.save();
+      ctx20.shadowColor = '#34d399'; ctx20.shadowBlur = step20 === 2 ? 18 : 8;
+      rr20(412, 100, 128, 120, 14);
+      ctx20.fillStyle = step20 === 2 ? 'rgba(6,78,59,0.5)' : '#0f172a'; ctx20.fill();
+      ctx20.strokeStyle = step20 === 2 ? '#34d399' : '#64748b'; ctx20.lineWidth = 2; ctx20.stroke();
+      ctx20.restore();
+
+      if (step20 === 2 && ripple20 > 0) {
+        ctx20.beginPath(); ctx20.arc(476, cy, (1 - ripple20) * 50 + 22, 0, Math.PI * 2);
+        ctx20.strokeStyle = '#34d399'; ctx20.globalAlpha = ripple20; ctx20.lineWidth = 2.5; ctx20.stroke();
+        ctx20.globalAlpha = 1;
+        ripple20 = Math.max(0, ripple20 - 0.035);
+      }
+
+      ctx20.font = '28px sans-serif'; ctx20.fillText('🐙', 476, 142);
+      ctx20.fillStyle = '#f8fafc'; ctx20.font = 'bold 12px sans-serif'; ctx20.fillText('GitHub 云端', 476, 172);
+      ctx20.fillStyle = step20 === 2 ? '#6ee7b7' : '#94a3b8'; ctx20.font = '10.5px sans-serif';
+      ctx20.fillText(step20 === 2 ? '秒建库 · 秒发 PR' : '等待刷卡连接', 476, 196);
+
+      ctx20.fillStyle = '#94a3b8'; ctx20.font = 'bold 10.6px sans-serif';
+      ctx20.fillText('装好 gh 并网页授权 1 次，以后 AI 替你管仓库再也不卡密码！', 280, 272);
+      ctx20.textAlign = 'left';
+    }
+    function setStep20(next) {
+      step20 = Number(next);
+      ghSlider20.value = String(step20);
+      ghTag20.textContent = STEPS20[step20].short;
+      ghTag20.style.color = STEPS20[step20].col;
+      ripple20 = 1;
+    }
+    function draw20() { syncDPR20(); if (mode20 === 'bad') drawBad20(); else drawGood20(); }
+    function loop20() { tick20++; draw20(); raf20 = requestAnimationFrame(loop20); }
+    function setMode20(next) {
+      mode20 = next; tick20 = 0;
+      btnBad20.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood20.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap20.style.opacity = '0.35';
+        sliderWrap20.style.pointerEvents = 'none';
+        hint20.textContent = '🎬 切右侧体验门禁卡 + gh 遥控器直连';
+      } else {
+        sliderWrap20.style.opacity = '1';
+        sliderWrap20.style.pointerEvents = 'auto';
+        hint20.textContent = '👆 拖滑块或点画布 ①②③ 切换步骤';
+        ripple20 = 1;
+      }
+      if (!raf20) raf20 = requestAnimationFrame(loop20);
+    }
+    function toCanvasXY20(e) { const r = canvas20.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas20.addEventListener('click', (e) => {
+      if (mode20 !== 'good') return;
+      const pt = toCanvasXY20(e);
+      for (const z of hitZones20) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep20(z.idx); break; }
+      }
+    });
+    canvas20.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY20(e);
+      canvas20.style.cursor = (mode20 === 'good' && hitZones20.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad20.onclick = () => setMode20('bad');
+    btnGood20.onclick = () => setMode20('good');
+    btnReplay20.onclick = () => { setMode20(mode20); if (mode20 === 'good') ripple20 = 1; };
+    ghSlider20.addEventListener('input', (e) => setStep20(e.target.value));
+
+    // ================= 24. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -6053,6 +6289,7 @@
     const stageHost17 = document.getElementById('stage-host-17');
     const stageHost18 = document.getElementById('stage-host-18');
     const stageHost19 = document.getElementById('stage-host-19');
+    const stageHost20 = document.getElementById('stage-host-20');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -6072,6 +6309,7 @@
     const fsOpen17 = document.getElementById('fs-open-17');
     const fsOpen18 = document.getElementById('fs-open-18');
     const fsOpen19 = document.getElementById('fs-open-19');
+    const fsOpen20 = document.getElementById('fs-open-20');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -6116,6 +6354,7 @@
     fsOpen17.onclick = () => openFs({ title: '阶段 6 · GitHub Pages 免费建站（0 成本把仓库变成永久网站）', canvas: canvas17, host: stageHost17, btn: fsOpen17, drawFn: draw17, replayFn: () => { setMode17(mode17); if (mode17 === 'good') ripple17 = 1; } });
     fsOpen18.onclick = () => openFs({ title: '阶段 6 · GitHub Actions 云端自动流水线（何时用、何时别硬上）', canvas: canvas18, host: stageHost18, btn: fsOpen18, drawFn: draw18, replayFn: () => { setMode18(mode18); if (mode18 === 'good') ripple18 = 1; } });
     fsOpen19.onclick = () => openFs({ title: '阶段 6 · 公开库 vs 私有库（隐私边界与免费额度账）', canvas: canvas19, host: stageHost19, btn: fsOpen19, drawFn: draw19, replayFn: () => setMode19(mode19) });
+    fsOpen20.onclick = () => openFs({ title: '阶段 6 · GitHub CLI (gh) 与安全门禁卡（一次授权让 AI 秒管仓库不卡登录）', canvas: canvas20, host: stageHost20, btn: fsOpen20, drawFn: draw20, replayFn: () => { setMode20(mode20); if (mode20 === 'good') ripple20 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -6155,6 +6394,8 @@
     setMode18('good');
     setStep19(1);
     setMode19('good');
+    setStep20(1);
+    setMode20('good');
   </script>
 </body>
 </html>
