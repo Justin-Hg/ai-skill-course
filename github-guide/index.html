@@ -299,6 +299,7 @@
       color: #1e293b;
       line-height: 1.55;
       overflow-wrap: anywhere;
+      white-space: pre-wrap;
     }
     .soon-box {
       padding: 16px;
@@ -332,13 +333,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 58 闪卡 + 29 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与阶段 7 全套排雷收口（挑货、后悔药、拼稿、书签、拆工位与新机防呆），再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
+      <h1>7 大实战阶段 + 60 闪卡 + 30 行话口令</h1>
+      <div class="sub">从 1 屏日常防忘 6 步工作流与 2 行防呆公式、挖宝信息雷达与挑包排雷，到本地 Git 规范存档与阶段 7 全套排雷收口，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 58张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 29条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 60张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 30条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -357,25 +358,27 @@
       </div>
     </div>
 
-    <!-- PANEL: Standalone Lesson 1 (Dynamic Panorama Map — Evolved to 4 Steps!) -->
+    <!-- PANEL: Standalone Lesson 1 (Panorama: Daily 6-Step Workflow + Guard Formula & 5-Step Treasure Hunt) -->
     <div id="panel-g1" class="card panel active">
-      <h2>🟢 开篇总图 · 5 步玩转 GitHub 开源宝库</h2>
-      <div class="sub">新手误区看连贯演示，老手 5 步动线直接点画布里的 ① / ② / ③ / ④ / ⑤ 交互探索。</div>
+      <h2>🟢 开篇总图 · 1 屏日常防忘公式卡 &amp; 5 步开源探宝</h2>
+      <div class="sub">默认展示 6 步日常防忘工作流与 2 行防过度工程公式（点击画布节点静止探索）；也可一键切回 5 步开源探宝动线。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
+          <button id="g1-flow" type="button" class="btn primary">⚡ 日常6步公式</button>
+          <button id="g1-guard" type="button" class="btn">🛡️ 防过度工程铁律</button>
+          <button id="g1-good" type="button" class="btn">😎 探宝：5步动线</button>
           <button id="g1-bad" type="button" class="btn">😵 新手：误闯代码区</button>
-          <button id="g1-good" type="button" class="btn primary">😎 老手：5步全景动线</button>
           <button id="g1-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
         </div>
-        <span id="g1-meter" class="meter">交互模式 · 步骤 1 / 5</span>
+        <span id="g1-meter" class="meter">日常防忘公式 · 节点 1 / 6</span>
       </div>
-      <div class="stage-box" id="stage-host">
+      <div class="stage-box" id="stage-host" style="background:#080d1a;">
         <canvas id="c1"></canvas>
         <button id="fs-open" type="button" class="fs-btn">⛶ 全屏看</button>
       </div>
       <div class="legend">
-        <span><strong>Trending/Awesome</strong>(找宝雷达) · <strong>README</strong>(门面) · <strong>Releases/Assets</strong>(安装包) · <strong>Issues &amp; MCP</strong>(排雷接AI)</span>
-        <span id="g1-hint" style="font-family:Consolas,monospace;">👆 点画布 ①②③④⑤ 自由切换</span>
+        <span><strong>Flow</strong>（6步日常防忘动线） · <strong>Guard</strong>（防 Patch Bloat 与过度工程铁律） · <strong>README/Releases/MCP</strong>（开源探宝）</span>
+        <span id="g1-hint" style="font-family:Consolas,monospace;">👆 点画布 6 个节点静止探索（不自动跳页）</span>
       </div>
     </div>
 
@@ -1011,7 +1014,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 58 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 60 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1058,9 +1061,9 @@
       flash: { directPanel: 'flash' },
       prompts: { directPanel: 'prompts' },
       s1: {
-        desc: '🟢 阶段 1 · 开篇全景总图与门面 README：5 步看懂挖宝到验货全流程，辨别真免费与开源协议',
+        desc: '🟢 阶段 1 · 开篇全景总图与门面 README：1 屏掌握日常 6 步工作流与防呆工程公式，5 步看懂挖宝到验货并辨别真免费',
         lessons: [
-          { id: 'g1', label: '01 · 5步全景总图' },
+          { id: 'g1', label: '全景总图 · 日常6步公式卡 & 开源探宝' },
           { id: 'g2', label: '02 · 门面 README 与真免费辨别' }
         ]
       },
@@ -1195,7 +1198,9 @@
       { en: 'git branch -d', cn: '安全删除已合并旧分支', desc: '支线成果合并进主线后随手清理旧分支；若尚未合并，小 -d 会自动拦截防误删。' },
       { en: 'worktree remove / prune', cn: '拆旧工位并清幽灵残骸', desc: '任务做完用 git worktree remove 规范拆掉临时工位解锁分支；曾手删目录留下的幽灵记录用 prune 一秒清光。' },
       { en: 'core.quotepath', cn: '关闭中文文件名乱码', desc: '设为 false 后，Git 查状态和日志会直接显示清晰中文文件名，不再变成八进制数字乱码。' },
-      { en: 'git config --global', cn: '整台电脑全局防呆配置', desc: '一次配好 core.quotepath=false、core.autocrlf 换行换算与 init.defaultBranch=main，本机所有仓库永久生效。' }
+      { en: 'git config --global', cn: '整台电脑全局防呆配置', desc: '一次配好 core.quotepath=false、core.autocrlf 换行换算与 init.defaultBranch=main，本机所有仓库永久生效。' },
+      { en: 'Compact Invariant', cn: '极简工程伪公式', desc: '用箭头 →、不等号 ≤ 与条件式 ? : 将冗长规矩压成 1–2 行零歧义硬约束，省 Token 且防 AI 误解。' },
+      { en: 'Patch Bloat', cn: '补丁膨胀（顺手乱改无关代码）', desc: 'AI 顺手改了一堆与当前任务无关的代码或规则，导致难验收、易引新坑；用 Diff ≤ TaskScope 锁死边界即可根治。' }
     ];
 
     const PROMPTS = [
@@ -1314,13 +1319,17 @@
       {
         title: '🛡️ 招式 29：新电脑 10 秒配齐 Git 全局防呆（防中文乱码 + 换行 + 默认 main）',
         text: '请帮我检查并一键配好这台电脑的 Git 全局防呆设置（git config --global）：① 把 core.quotepath 设为 false 彻底杜绝中文文件名乱码；② 按当前操作系统配好 core.autocrlf 防止跨系统换行符假冲突；③ 把 init.defaultBranch 统一设为 main，并顺便核对我的用户名与邮箱是否配齐。'
+      },
+      {
+        title: '⚡ 招式 30：直接贴给任何 AI 的 2 行 Git+防过度工程硬公式（Compact Invariant）',
+        text: '本次涉及仓库改动，请严格遵守以下 2 行硬约束（零过度工程、零无关改动）：\nFlow:  Pull → Branch/Worktree → [Stage/Commit | Stash] → Gate(.gitignore) → Push/PR → Cleanup(branch -d + worktree prune)\nGuard: Diff ≤ TaskScope ∧ NoExtraFeature ∧ NoForcePush(main) ∧ (Pushed ? Revert : Reset) ∧ (Milestone → Tag)'
       }
     ];
 
     const LESSON_PROMPTS = {
       g1: {
-        tip: '想让 AI 帮你找免费工具，或直接拆解手头的陌生 GitHub 链接？复制下面任意一句 10 秒搞定：',
-        indices: [8, 0, 6]
+        tip: '开干前把 2 行 Git + 防过度工程硬公式直接贴给任何 AI，或让 AI 帮你找免费工具、拆解陌生 GitHub 链接：',
+        indices: [29, 8, 0, 6]
       },
       g2: {
         tip: '看到醒目的 Pro 按钮或不懂协议能不能免费用？直接复制下面口令让 AI 10 秒帮你验明真免费与隐藏成本：',
@@ -1503,6 +1512,7 @@
       } else {
         companion.style.display = 'none';
       }
+      if (id === 'g1' && typeof syncDPR === 'function') { syncDPR(); draw(); }
       if (id === 'g2' && typeof syncDPR2 === 'function') { syncDPR2(); draw2(); }
       if (id === 'g3' && typeof syncDPR3 === 'function') { syncDPR3(); draw3(); }
       if (id === 'g4' && typeof syncDPR4 === 'function') { syncDPR4(); draw4(); }
@@ -1565,17 +1575,22 @@
     };
     stageBtns.forEach(b => b.addEventListener('click', () => selectStage(b.dataset.stage)));
 
-    // ================= 4. HYBRID CANVAS (VIDEO FOR NOVICE + INTERACTIVE FOR PRO) =================
+    // ================= 4. HYBRID CANVAS (DAILY WORKFLOW FORMULA + TREASURE HUNT) =================
     const canvas = document.getElementById('c1');
     const ctx = canvas.getContext('2d');
     const meterEl = document.getElementById('g1-meter');
     const hintEl = document.getElementById('g1-hint');
+    const btnFlow = document.getElementById('g1-flow');
+    const btnGuard = document.getElementById('g1-guard');
     const btnBad = document.getElementById('g1-bad');
     const btnGood = document.getElementById('g1-good');
     const btnReplay = document.getElementById('g1-replay');
 
     const W = 560, H = 296;
-    let mode = 'good';
+    let mode = 'flow';
+    let flowIdx1 = 0;
+    let guardIdx1 = 0;
+    let ripple1 = 1;
     let proStep = 0;
     let assetsOpen = false;
     let cut1On = true;
@@ -1583,6 +1598,22 @@
     let frame = 0;
     let raf = null;
     let hitBoxes = [];
+
+    const FLOWS1 = [
+      { id: '①', key: 'Pull',        cn: '先拉最新',   col: '#38bdf8', desc: '开工前先同步云端最新主线，绝不基于旧档盲改' },
+      { id: '②', key: 'Branch/WT',   cn: '开支线工位', col: '#818cf8', desc: '大改开 Branch、多 AI 并行开 Worktree，严禁直改 main' },
+      { id: '③', key: 'Stage|Stash', cn: '挑货/草稿',  col: '#a78bfa', desc: '改好只挑成品 Stage 拍干净档；半成品塞 Stash 抽屉' },
+      { id: '④', key: 'Gate',        cn: '防泄密门禁', col: '#fbbf24', desc: '推送前过 .gitignore 门禁，零密码、零隐私、零缓存上云' },
+      { id: '⑤', key: 'Push/PR',     cn: '推送安检',   col: '#f472b6', desc: '推支线发 PR 对照验收，拍板定稿立刻贴 Git Tag 书签' },
+      { id: '⑥', key: 'Cleanup',     cn: '拆旧收口',   col: '#34d399', desc: '合完用 branch -d 删旧支线 + worktree prune 清残骸' }
+    ];
+
+    const GUARDS1 = [
+      { key: 'Diff ≤ TaskScope',        short: 'Diff ≤ Scope',   tag: '防 Patch Bloat',      col: '#38bdf8', desc: '只改当前任务必需的最小范围，绝不顺手乱动无关旧代码' },
+      { key: 'NoExtraFeature',          short: 'NoExtraFeature', tag: '防 Over-Engineering', col: '#fbbf24', desc: '拒绝过度设计与炫技加戏，先用最轻主流方案跑通交付' },
+      { key: 'Pushed ? Revert : Reset', short: 'Pushed?Rev:Res', tag: '真后悔药分流',        col: '#f472b6', desc: '未推云端用 Reset，已推云端严禁强推、必用 Revert 留痕撤销' },
+      { key: 'Milestone → Tag',         short: 'Milestone → Tag',tag: '定稿书签零遗忘',      col: '#34d399', desc: '拍板/满意节点秒贴 Git Tag；忘了哪一版用 git log -S 定位' }
+    ];
 
     const C = {
       bg: '#f8fafc',
@@ -2063,41 +2094,180 @@
       ctx.fillText('✅ 5 步实战闭环，想深入可随时开新阶段', 308, 247);
     }
 
+    function drawObsidianBg1() {
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx.fillRect(gx, gy, 1.3, 1.3);
+    }
+
+    function drawFlow1() {
+      drawObsidianBg1();
+      const p = (frame % 110) / 110;
+      const cur = FLOWS1[flowIdx1];
+      meterEl.textContent = '日常防忘公式 · 节点 ' + (flowIdx1 + 1) + ' / 6';
+      meterEl.style.color = cur.col;
+
+      rr(16, 14, 528, 32, 9);
+      ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(56,189,248,0.42)'; ctx.lineWidth = 1.4; ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#7dd3fc'; ctx.font = 'bold 10.4px Consolas, monospace';
+      ctx.fillText('Flow: Pull → Branch/WT → [Stage|Stash] → Gate → Push/PR → Cleanup', 280, 34);
+
+      const railY = 118;
+      ctx.strokeStyle = 'rgba(148,163,184,0.3)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(44, railY); ctx.lineTo(516, railY); ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(44 + p * 472, railY, 4.2, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+
+      FLOWS1.forEach((f, i) => {
+        const cx = 60 + i * 88;
+        const on = i === flowIdx1;
+
+        if (on && ripple1 > 0) {
+          ctx.beginPath(); ctx.arc(cx, railY, (1 - ripple1) * 32 + 18, 0, Math.PI * 2);
+          ctx.strokeStyle = f.col; ctx.globalAlpha = ripple1; ctx.lineWidth = 2.2; ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.save();
+        if (on) { ctx.shadowColor = f.col; ctx.shadowBlur = 14 + Math.sin(frame * 0.08) * 3; }
+        rr(cx - 40, railY - 36, 80, 72, 12);
+        ctx.fillStyle = on ? 'rgba(15,23,42,0.98)' : 'rgba(30,41,59,0.82)'; ctx.fill();
+        ctx.strokeStyle = on ? f.col : 'rgba(148,163,184,0.28)'; ctx.lineWidth = on ? 2.4 : 1.2; ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = f.col; ctx.font = 'bold 9.6px Consolas, monospace';
+        ctx.fillText(f.id + ' ' + f.key, cx, railY - 8);
+        ctx.fillStyle = on ? '#f8fafc' : '#cbd5e1'; ctx.font = on ? 'bold 10.8px sans-serif' : '600 10.5px sans-serif';
+        ctx.fillText(f.cn, cx, railY + 18);
+
+        addHit(cx - 40, railY - 36, 80, 72, () => { flowIdx1 = i; ripple1 = 1; });
+      });
+
+      if (ripple1 > 0) ripple1 = Math.max(0, ripple1 - 0.035);
+
+      ctx.save();
+      ctx.shadowColor = cur.col; ctx.shadowBlur = 10;
+      rr(20, 182, 520, 88, 14);
+      ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fill();
+      ctx.strokeStyle = cur.col; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.restore();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = cur.col; ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(cur.id + '  ' + cur.key + '（' + cur.cn + '）', 280, 214);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '12px sans-serif';
+      ctx.fillText(cur.desc, 280, 244);
+      ctx.textAlign = 'left';
+    }
+
+    function drawGuard1() {
+      drawObsidianBg1();
+      const cur = GUARDS1[guardIdx1];
+      meterEl.textContent = '防过度工程铁律 · ' + (guardIdx1 + 1) + ' / 4';
+      meterEl.style.color = cur.col;
+
+      rr(16, 14, 528, 32, 9);
+      ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(251,191,36,0.45)'; ctx.lineWidth = 1.4; ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 10px Consolas, monospace';
+      ctx.fillText('Guard: Diff≤Scope ∧ NoExtra ∧ (Pushed?Revert:Reset) ∧ (Milestone→Tag)', 280, 34);
+
+      GUARDS1.forEach((g, i) => {
+        const bx = 21 + i * 132, bw = 122, bh = 86, by = 70;
+        const on = i === guardIdx1;
+
+        ctx.save();
+        if (on) { ctx.shadowColor = g.col; ctx.shadowBlur = 14 + Math.sin(frame * 0.08) * 4; }
+        rr(bx, by, bw, bh, 12);
+        ctx.fillStyle = on ? 'rgba(15,23,42,0.98)' : 'rgba(30,41,59,0.78)'; ctx.fill();
+        ctx.strokeStyle = on ? g.col : 'rgba(148,163,184,0.28)'; ctx.lineWidth = on ? 2.4 : 1.2; ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = g.col; ctx.font = 'bold 10.2px Consolas, monospace';
+        ctx.fillText(g.short, bx + bw / 2, by + 34);
+        ctx.fillStyle = on ? '#f8fafc' : '#cbd5e1'; ctx.font = 'bold 10.2px sans-serif';
+        ctx.fillText(g.tag, bx + bw / 2, by + 62);
+
+        addHit(bx, by, bw, bh, () => { guardIdx1 = i; ripple1 = 1; });
+      });
+
+      ctx.save();
+      ctx.shadowColor = cur.col; ctx.shadowBlur = 10;
+      rr(20, 182, 520, 88, 14);
+      ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fill();
+      ctx.strokeStyle = cur.col; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.restore();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = cur.col; ctx.font = 'bold 12px Consolas, monospace';
+      ctx.fillText('🛡️ ' + cur.key + '  ·  ' + cur.tag, 280, 214);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '12px sans-serif';
+      ctx.fillText(cur.desc, 280, 244);
+      ctx.textAlign = 'left';
+    }
+
     function draw() {
       hitBoxes = [];
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = C.bg;
-      ctx.fillRect(0, 0, W, H);
-      if (mode === 'bad') {
-        drawBad(Math.min(1, frame / 135));
+      if (mode === 'flow') {
+        drawFlow1();
+      } else if (mode === 'guard') {
+        drawGuard1();
       } else {
-        const p = Math.min(1, frame / 32);
-        if (proStep === 0) drawProStep0();
-        else if (proStep === 1) drawProStep1(p);
-        else if (proStep === 2) drawProStep2();
-        else if (proStep === 3) drawProStep3();
-        else drawProStep4();
+        ctx.fillStyle = C.bg;
+        ctx.fillRect(0, 0, W, H);
+        if (mode === 'bad') {
+          drawBad(Math.min(1, frame / 135));
+        } else {
+          const p = Math.min(1, frame / 32);
+          if (proStep === 0) drawProStep0();
+          else if (proStep === 1) drawProStep1(p);
+          else if (proStep === 2) drawProStep2();
+          else if (proStep === 3) drawProStep3();
+          else drawProStep4();
+        }
       }
     }
 
     function tick() {
       frame++;
       draw();
-      const maxF = mode === 'bad' ? 145 : 36;
-      if (frame < maxF) raf = requestAnimationFrame(tick);
+      if (mode === 'flow' || mode === 'guard') {
+        raf = requestAnimationFrame(tick);
+      } else {
+        const maxF = mode === 'bad' ? 145 : 36;
+        if (frame < maxF) raf = requestAnimationFrame(tick); else raf = null;
+      }
     }
 
     function restartSettle() {
-      if (raf) cancelAnimationFrame(raf);
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
       frame = 0;
+      ripple1 = 1;
       tick();
     }
 
     function setMode(next) {
       mode = next;
-      btnBad.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnFlow.className = next === 'flow' ? 'btn primary' : 'btn';
+      btnGuard.className = next === 'guard' ? 'btn primary' : 'btn';
       btnGood.className = next === 'good' ? 'btn primary' : 'btn';
-      hintEl.textContent = next === 'bad' ? '🎬 单场景连贯视频演示' : '👆 点画布 ①②③ 自由切换';
+      btnBad.className = next === 'bad' ? 'btn danger' : 'btn';
+      const shEl = document.getElementById('stage-host');
+      if (shEl) shEl.style.background = (next === 'flow' || next === 'guard') ? '#080d1a' : '#f8fafc';
+      if (next === 'flow') hintEl.textContent = '👆 点画布 6 个节点静止探索（不自动跳页）';
+      else if (next === 'guard') hintEl.textContent = '👆 点画布 4 条工程铁律查看细则';
+      else if (next === 'bad') hintEl.textContent = '🎬 单场景连贯视频演示';
+      else hintEl.textContent = '👆 点画布 ①②③④⑤ 自由切换';
       restartSettle();
     }
 
@@ -2123,6 +2293,8 @@
       canvas.style.cursor = over ? 'pointer' : 'default';
     });
 
+    btnFlow.onclick = () => setMode('flow');
+    btnGuard.onclick = () => setMode('guard');
     btnBad.onclick = () => setMode('bad');
     btnGood.onclick = () => setMode('good');
     btnReplay.onclick = () => restartSettle();
@@ -7923,7 +8095,7 @@
       layoutFs();
       cfg.drawFn();
     }
-    fsOpen.onclick = () => openFs({ title: '开篇总图 · 5 步玩转 GitHub 开源宝库', canvas, host: stageHost, btn: fsOpen, drawFn: draw, replayFn: restartSettle });
+    fsOpen.onclick = () => openFs({ title: '开篇总图 · 1 屏日常防忘公式卡 & 5 步开源探宝', canvas, host: stageHost, btn: fsOpen, drawFn: draw, replayFn: restartSettle });
     fsOpen2.onclick = () => openFs({ title: '阶段 1 · 门面 README 与真免费辨别', canvas: canvas2, host: stageHost2, btn: fsOpen2, drawFn: draw2, replayFn: restartSettle2 });
     fsOpen3.onclick = () => openFs({ title: '阶段 2 · 一秒直达 Releases 与折叠 Assets', canvas: canvas3, host: stageHost3, btn: fsOpen3, drawFn: draw3, replayFn: () => setMode3(mode3) });
     fsOpen4.onclick = () => openFs({ title: '阶段 2 · 后缀钥匙孔与 x64 / arm64 芯片暗号', canvas: canvas4, host: stageHost4, btn: fsOpen4, drawFn: draw4, replayFn: () => setMode4(mode4) });
@@ -7960,7 +8132,7 @@
     window.addEventListener('resize', layoutFs);
 
     selectStage('s1');
-    setMode('good');
+    setMode('flow');
     setMode2('good');
     setMode3('good');
     setMode4('good');
