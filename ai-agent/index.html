@@ -440,7 +440,7 @@
   <div class="wrap">
     <div class="card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><div class="eyebrow" style="margin:0;">🤖 AI 协作与工具工程学院 · 独立大页</div><a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a></div>
-      <h1>5 大成长阶段 + 133 闪卡 + 49 行话口令</h1>
+      <h1>5 大成长阶段 + 135 闪卡 + 50 行话口令</h1>
       <div class="sub">告别杂乱课号！按真实用途从左往右学，忘了哪课在第几阶段直接用下方 1 秒搜课框直达，每课底部配独立一键复制口令。</div>
 
       <div id="global-search-wrap" class="gsearch-wrap">
@@ -451,8 +451,8 @@
       <!-- Level 1: Panorama Opening + Tools + 5 Purpose Stages -->
       <div class="stage-nav" id="stage-nav">
         <button class="stage-btn highlight active" data-stage="pano">🗺️ 全景总图</button>
-        <button class="stage-btn highlight" data-stage="flash">⚡ 133张闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 49大行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 135张闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 50大行话口令</button>
         <button class="stage-btn" data-stage="s1">🟢 阶段1·上手沟通</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·治懒造工具</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·验真安检</button>
@@ -473,7 +473,7 @@
     <!-- TAB 0 (OPENING DEFAULT): DYNAMIC PANORAMA PLAN MAP -->
     <div id="panel-pano" class="card panel active">
       <h2>🗺️ AI 实战学院 · 动态全景总图（当前学习计划）</h2>
-      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（已点亮 53 课 · 随时按需继续生长新课）。</div>
+      <div class="sub">开篇 1 分钟看清全部 5 大阶段！点画布上任意星球或下方按钮展开计划（已点亮 54 课 · 随时按需继续生长新课）。</div>
       <div class="ctrl-bar">
         <div class="btn-group">
           <button type="button" class="btn primary pano-pick" data-idx="0">①沟通</button>
@@ -486,7 +486,7 @@
       </div>
       <div class="stage-box"><canvas id="c-pano" style="cursor:pointer;"></canvas></div>
       <div class="legend">
-        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>53 课</strong> · 开放持续生长</span>
+        <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>54 课</strong> · 开放持续生长</span>
         <button id="pano-reset" class="link-btn">↻ 回到阶段1</button>
       </div>
       <div id="combo-box" class="combo-box">
@@ -502,10 +502,10 @@
     <!-- TAB 1: FLASHCARDS -->
     <div id="panel-l5" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
-        <h2 style="margin:0">⚡ 133 张高频专业词汇速查卡</h2>
-        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 49 条「大白话+行话双杀」口令 →</button>
+        <h2 style="margin:0">⚡ 135 张高频专业词汇速查卡</h2>
+        <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 50 条「大白话+行话双杀」口令 →</button>
       </div>
-      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 53 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="sub">点击任意卡片翻转看大白话（已补齐全部 54 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
       <div class="filter-bar">
         <input id="fc-search" class="filter-input" type="search" placeholder="🔍 搜英文词、大白话或实战场景..." aria-label="搜索闪卡" />
         <div id="fc-stage-pills" class="filter-pills">
@@ -516,20 +516,20 @@
           <button type="button" class="f-pill" data-fstage="4">阶段4</button>
           <button type="button" class="f-pill" data-fstage="5">阶段5</button>
         </div>
-        <span id="fc-count" class="filter-count">显示 133 / 133 张</span>
+        <span id="fc-count" class="filter-count">显示 135 / 135 张</span>
       </div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 49 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 50 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！49 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！50 个高频场景一键复制口令（已嵌专业词）</h3>
       <div class="filter-bar">
         <input id="pr-search" class="filter-input" type="search" placeholder="🔍 搜场景痛点或英文术语（如 Spec-First、回滚、同步）..." aria-label="搜索口令" />
-        <span id="pr-count" class="filter-count">显示 49 / 49 条</span>
+        <span id="pr-count" class="filter-count">显示 50 / 50 条</span>
       </div>
       <div id="copy-prompts"></div>
 
@@ -1533,6 +1533,24 @@
       </div>
     </div>
 
+
+    <div id="panel-l54" class="card panel">
+      <h2>🟠 阶段 3 · 大项目动手前怕漏掉致命死角怎么办？事前验尸与红队攻防</h2>
+      <div class="sub">盲目乐观直接动工，隐藏暗伤总在真上线那天轰然塌桥！点下面切换「盲目乐观直接上线」vs「事前验尸 + 红队压测」，看如何在动工前先把暗伤全炸出来加固！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group" style="align-items:center;">
+          <button id="l54-bad" class="btn danger">💥 盲目乐观直接上线</button>
+          <button id="l54-good" class="btn">🔴 事前验尸 + 红队压测</button>
+        </div>
+        <span id="l54-meter" class="meter"></span>
+      </div>
+      <div class="stage-box" style="background:#070c18;"><canvas id="c54"></canvas></div>
+      <div class="legend">
+        <span><strong>Pre-Mortem</strong>（事前验尸） · <strong>Red Teaming</strong>（红队攻防挑刺）</span>
+        <button id="l54-replay" class="link-btn">↻ 重播</button>
+      </div>
+    </div>
+
     <div id="panel-more" class="card panel">
       <h2>➕ 深入进阶方向（按实际需求持续扩展）</h2>
       <div class="sub">本学院保持开放可扩展：日常零散问答自动记入素材清单，同类满 3 条或发来新的外部学习资料时，随时按需整理为新的交互微课。</div>
@@ -1562,7 +1580,7 @@
 
     <div id="lesson-nav-bar" class="lesson-nav-bar">
       <button id="btn-prev-lesson" type="button" class="nav-step-btn">← 上一课</button>
-      <button id="btn-toggle-done" type="button" class="done-toggle-btn">☆ 标记已吃透 (0/53)</button>
+      <button id="btn-toggle-done" type="button" class="done-toggle-btn">☆ 标记已吃透 (0/54)</button>
       <button id="btn-next-lesson" type="button" class="nav-step-btn">下一课 →</button>
     </div>
 
@@ -1913,6 +1931,12 @@
           { title: '📏 告别 60 分水稿的量化标尺与自检口令（Evaluation Rubric + Self-Critique）', text: '别直接交初稿！请先按 Evaluation Rubric（量化评分标尺）设定 3 条硬标准（1. 结论前置 10 秒看懂；2. 零套话废话；3. 每条判断带具体依据）；写完初稿后在后台做 1 轮严格的 Self-Critique（按尺自检），找出最弱的 2 处硬伤并原地改掉，只把改完 90 分以上的定稿交给我，文末用 2 行告诉我你删改了哪 2 处硬伤。' }
         ]
       },
+      l54: {
+        tip: '大方案、新产品或关键上线前，不想只听 AI 顺着夸好话、怕上线当天踩致命死角？开工前发这 1 句：',
+        items: [
+          { title: '🔴 开工前炸出致命死角的事前验尸与红队口令（Pre-Mortem + Red Teaming）', text: '先别夸这个方案好！请立刻切换成 Red Teaming（红队对手视角）做一次 Pre-Mortem（事前验尸）：假定 3 个月后这个项目彻底失败了，请你毫不留情地猛攻我的方案，倒推出最致命的 3 个死因或极端边界翻车点，并给每个死因配 1 招低成本的提前加固兜底方案。' }
+        ]
+      },
       l51: {
         tip: '规矩一多写成长篇小作文容易让 AI 漏看或顺手乱加戏？发这 1 句让 AI 先压成 2 行工程伪公式再动工：',
         items: [
@@ -2001,6 +2025,7 @@
         desc: '🟠 阶段 3 · 验真假与安全安检：按真实做事先后——先立 3 行合同 → 防瞎编 → 埋雷验真 → 真试跑 → 安全安检 → 熔断兜底',
         lessons: [
           { tab: 'l33', label: '📐 先立3行验收合同' },
+          { tab: 'l54', label: '🔴 事前验尸与红队' },
           { tab: 'l20', label: '⚓ 防AI胡说八道(幻觉)' },
           { tab: 'l52', label: '🧭 亮假设与把握度' },
           { tab: 'l7new', label: '埋雷验真假' },
@@ -2443,7 +2468,9 @@
       { en: 'Assumption Surfacing', cn: '显式亮假设（把猜的前提摆桌面）', desc: '阶段3｜逼 AI 先摊开它暗自默认的前提条件，防止重要决定建立在看不见的错误猜测之上。' },
       { en: 'Confidence Calibration', cn: '置信度校准（几分把握说几分话）', desc: '阶段3｜要求 AI 按证据强弱诚实标注高/中/低把握度，杜绝只有六成把握却装十成笃定。' },
       { en: 'Evaluation Rubric', cn: '量化评分标尺（写前先定硬尺子）', desc: '阶段1｜做文案/方案/设计等主观活时先立 3 条可打分的硬标尺，替代空洞的“写专业点”。' },
-      { en: 'Self-Critique', cn: '按尺自检精修（挑完硬伤再交稿）', desc: '阶段1｜逼 AI 对照硬标尺先挑出自己初稿最弱的 2 处并原地修平，把 60 分水稿直接拉到 90 分。' }
+      { en: 'Self-Critique', cn: '按尺自检精修（挑完硬伤再交稿）', desc: '阶段1｜逼 AI 对照硬标尺先挑出自己初稿最弱的 2 处并原地修平，把 60 分水稿直接拉到 90 分。' },
+      { en: 'Pre-Mortem', cn: '事前验尸（假定失败倒推死因）', desc: '阶段3｜开工前假定项目 3 个月后已经惨败，逼 AI 倒推最致命的 3 个翻车隐患并提前堵死。' },
+      { en: 'Red Teaming', cn: '红队攻防（派对手专挑死角）', desc: '阶段3｜让 AI 切换成故意找茬的对手猛攻你的方案与安全防线，在真上线前先把漏洞炸出来。' }
     ];
     const fc = document.getElementById('flashcards');
     function inferTermStage(desc) {
@@ -2538,7 +2565,8 @@
       { title: '🎯 46. 锁死改动范围防改坏旧内容（Minimal Diff + Blast Radius）', text: '修改这份已有文件时请严守 Minimal Diff（最小补丁修改）与 Blast Radius（爆炸半径控制）：只准精准修改与【本次具体问题】直接相关的那几行，严禁顺手重写整篇、重排格式或改动无关模块；改完先给我看精简变更清单（改了哪几行、未碰其他区域），确认无误再落盘。' },
       { title: '🧮 47. 用 2 行工程伪公式（Compact Invariant）压缩需求，防 AI 过度工程与补丁膨胀', text: '别直接动工！我怕口语说太长导致 Over-Engineering（过度工程）和 Patch Bloat（补丁膨胀）。请先把我下面这段要求翻译成 2 行 Compact Invariant（工程伪公式，仅用 → / ≤ / ∧ / ? : 与精准英文词，严禁生僻数学符号）：第 1 行 Flow 写死先后步骤，第 2 行 Guard 写死最小改动边界与条件分流。发我确认后再严格按这 2 行公式执行：【写你的需求】' },
       { title: '🧭 48. 逼 AI 亮出隐含假设与真实把握度（Assumption Surfacing + Confidence Calibration）', text: '回答这个判断前请先做 Assumption Surfacing（显式亮假设）与 Confidence Calibration（置信度校准）：1）明确列出你暗自默认了哪 2–3 个前提假设，哪个前提一旦不成立结论就会翻转；2）按已有证据给你的结论标出真实把握度（高 / 中 / 低及原因），严禁拿不准还装作 100% 笃定。' },
-      { title: '📏 49. 告别 60 分水稿的量化标尺与按尺自检（Evaluation Rubric + Self-Critique）', text: '别直接交初稿！请先按 Evaluation Rubric（量化评分标尺）设定 3 条硬标准（1. 结论前置 10 秒看懂；2. 零套话废话；3. 每条判断带具体依据）；写完初稿后在后台做 1 轮严格的 Self-Critique（按尺自检），找出最弱的 2 处硬伤并原地改掉，只把改完 90 分以上的定稿交给我，文末用 2 行告诉我你删改了哪 2 处硬伤。' }
+      { title: '📏 49. 告别 60 分水稿的量化标尺与按尺自检（Evaluation Rubric + Self-Critique）', text: '别直接交初稿！请先按 Evaluation Rubric（量化评分标尺）设定 3 条硬标准（1. 结论前置 10 秒看懂；2. 零套话废话；3. 每条判断带具体依据）；写完初稿后在后台做 1 轮严格的 Self-Critique（按尺自检），找出最弱的 2 处硬伤并原地改掉，只把改完 90 分以上的定稿交给我，文末用 2 行告诉我你删改了哪 2 处硬伤。' },
+      { title: '🔴 50. 开工前炸出致命死角的事前验尸与红队攻防（Pre-Mortem + Red Teaming）', text: '先别夸这个方案好！请立刻切换成 Red Teaming（红队对手视角）做一次 Pre-Mortem（事前验尸）：假定 3 个月后这个项目彻底失败了，请你毫不留情地猛攻我的方案，倒推出最致命的 3 个死因或极端边界翻车点，并给每个死因配 1 招低成本的提前加固兜底方案。' }
     ];
     const cpBox = document.getElementById('copy-prompts');
     function copyText(txt, btn) {
@@ -3706,7 +3734,7 @@
     const PANO_DATA = [
       { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会问、复杂大乱麻交 AI 自动拆、2 行伪公式控边界、长文档防爆防漏', done: ['🚀 新领域2招', '🎬 乱麻AI自动拆', '💬 3句话沟通', '🛑 反向拦截把关', '📡 雷达验货选型', '🧩 口令搭积木', '🧮 2行公式控AI', '📏 卡尺自检提质', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
       { key: 's2', x: 174, y: 92, col: '#38bdf8', short: '② 工具', title: '🔵 阶段 2 · 治偷懒与造工具', mission: '精准活交给小脚本、大小模型分层省钱、MCP 瘦身，需要填表时套硬模具零废话', done: ['🧠 大脑vs机器', '🔍 现成扫码枪', '👔 老板治懒', '🎯 Skill封面', '💰 模型分级', '🔌 MCP插头', '✂️ 治MCP臃肿', '⚙️ 格式模具', '✂️ 防过度工程', '🛡️ 空跑与幂等', '🚩 退避与断点续传'], todo: ['➕ 按需拓展'] },
-      { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['📐 先立验收合同', '⚓ 防AI瞎编', '🧭 亮假设与把握度', '💣 埋雷验真', '🧪 防敷衍试跑', '🏆 黄金回归考卷', '🔎 抓根因复现', '🎯 最小补丁防改坏', '📡 治静默失败', '🛡️ X光安检', '🔐 环境变量保险箱', '🧱 防提示词注入', '⚡ 防死循环熔断'], todo: [] },
+      { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['📐 先立验收合同', '🔴 事前验尸红队', '⚓ 防AI瞎编', '🧭 亮假设与把握度', '💣 埋雷验真', '🧪 防敷衍试跑', '🏆 黄金回归考卷', '🔎 抓根因复现', '🎯 最小补丁防改坏', '📡 治静默失败', '🛡️ X光安检', '🔐 环境变量保险箱', '🧱 防提示词注入', '⚡ 防死循环熔断'], todo: [] },
       { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗自动读入给回执、分抽屉防爆，手机直投收件箱免U盘多端加密同步', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '♻️ 防补丁杂乱', '🗄️ 规矩分抽屉', '🌐 跨端记忆同步', '🔄 自动读入同步', '📱 手机收件箱直投', '🗂️ 分拣升级活规矩'], todo: [] },
       { key: 's5', x: 492, y: 92, col: '#f43f5e', short: '⑤ 团队', title: '🔴 阶段 5 · 多 AI 协作与架构', mission: '从单兵进阶多 AI 团队——微内核热插拔、主动敲门唤醒、优雅退场', done: ['🔌 主板微内核', '📡 主动敲门', '🚦 防积压高速', '⏱️ 超时额度封顶', '🧩 并行工作区隔离', '⚖️ 扇出分治裁决', '🛡️ 关键闸口审批', '🚦 权限分级防疲劳', '🏢 动态入驻封存'], todo: [] }
     ];
@@ -7231,6 +7259,118 @@
     l53Good.onclick = () => { l53On = true; l53Tick = 0; l53Good.className = 'btn primary'; l53Bad.className = 'btn'; spawnL53(220, 150, '#34d399', 18); };
     document.getElementById('l53-replay').onclick = () => { l53Tick = 0; };
 
+
+    // ================= LESSON 54 (LIVE 60FPS PHYSICAL): PRE-MORTEM + RED TEAMING =================
+    let l54On = false, l54Mix = 0, l54Tick = 0;
+    const c54 = document.getElementById('c54'), l54Meter = document.getElementById('l54-meter'), l54Bad = document.getElementById('l54-bad'), l54Good = document.getElementById('l54-good');
+    const l54Sparks = [];
+    function spawnL54(x, y, col, n = 14) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, sp = 0.8 + Math.random() * 2.2; l54Sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, col, sz: 1.5 + Math.random() * 2 }); } }
+    function drawTruck54(ctx, x, y, tilt, danger) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+      rr(ctx, -20, -18, 28, 15, 3); ctx.fillStyle = danger ? '#fb7185' : '#38bdf8'; ctx.fill();
+      rr(ctx, 8, -13, 11, 10, 2); ctx.fillStyle = danger ? '#fda4af' : '#bae6fd'; ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(-12, -2, 3.8, 0, Math.PI * 2); ctx.arc(11, -2, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(-12, -2, 3.8, 0, Math.PI * 2); ctx.arc(11, -2, 3.8, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    function drawL54() {
+      const f = fitCanvas(c54); if (!f) return;
+      const { ctx, W, H } = f;
+      l54Tick++;
+      l54Mix += ((l54On ? 1 : 0) - l54Mix) * 0.1;
+      const on = l54Mix > 0.5;
+      const t = l54Tick * 0.016;
+      const cycle = (t * 0.25) % 1;
+
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#070c18'); bg.addColorStop(0.65, '#0c1830'); bg.addColorStop(1, '#050914');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      ctx.font = '700 13px system-ui,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = on ? '#6ee7b7' : '#fda4af';
+      ctx.fillText(on ? '🔴 事前验尸 + 红队压测：上线前先猛攻空桥炸出 2 处暗伤加固，实车稳过！' : '💥 盲目乐观直接上线：隐藏暗伤没测出，真通车那天当场塌桥！', W / 2, 24);
+
+      const deckY = 178, leftCliffX = 88, rightCliffX = 472, tower1X = 168, tower2X = 392, weak1X = 234, weak2X = 326, midX = 280;
+
+      ctx.fillStyle = '#111c33';
+      ctx.beginPath(); ctx.moveTo(0, deckY); ctx.lineTo(leftCliffX, deckY); ctx.lineTo(leftCliffX - 22, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W, deckY); ctx.lineTo(rightCliffX, deckY); ctx.lineTo(rightCliffX + 22, H); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(0, deckY); ctx.lineTo(leftCliffX, deckY); ctx.moveTo(rightCliffX, deckY); ctx.lineTo(W, deckY); ctx.stroke();
+
+      const collapsed = !on && cycle >= 0.42 && cycle < 0.90;
+      const sag = collapsed ? Math.min(44, (cycle - 0.42) * 170) : 0;
+      const stressActive = on && cycle < 0.34;
+      const reinforced = on && cycle >= 0.34;
+
+      [tower1X, tower2X].forEach(tx => {
+        rr(ctx, tx - 6, 86, 12, deckY - 86 + 32, 3);
+        ctx.fillStyle = '#1e293b'; ctx.fill(); ctx.strokeStyle = reinforced ? '#34d399' : '#64748b'; ctx.lineWidth = 1.6; ctx.stroke();
+      });
+
+      ctx.strokeStyle = collapsed ? '#fb7185' : (reinforced ? '#34d399' : '#64748b'); ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(leftCliffX, deckY); ctx.quadraticCurveTo(128, 134, tower1X, 90);
+      ctx.quadraticCurveTo(midX, 158 + sag * 0.7, tower2X, 90); ctx.quadraticCurveTo(432, 134, rightCliffX, deckY); ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1.2;
+      for (let hx = 194; hx <= 366; hx += 28) {
+        const mf = 1 - Math.abs(hx - midX) / 120;
+        ctx.beginPath(); ctx.moveTo(hx, 126 + mf * 14); ctx.lineTo(hx, deckY + sag * mf); ctx.stroke();
+      }
+
+      ctx.save(); ctx.strokeStyle = collapsed ? '#fb7185' : (reinforced ? '#34d399' : '#94a3b8'); ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(leftCliffX, deckY);
+      if (collapsed) { ctx.lineTo(weak1X, deckY + sag * 0.55); ctx.lineTo(midX, deckY + sag); ctx.lineTo(weak2X, deckY + sag * 0.55); ctx.lineTo(rightCliffX, deckY); }
+      else ctx.lineTo(rightCliffX, deckY);
+      ctx.stroke(); ctx.restore();
+
+      [weak1X, weak2X].forEach((wx, idx) => {
+        const wy = deckY + (collapsed ? sag * 0.55 : 0);
+        if (stressActive) {
+          const pulse = (t * 2.4 + idx * 0.5) % 1;
+          ctx.save(); ctx.strokeStyle = 'rgba(244,63,94,' + (1 - pulse).toFixed(2) + ')'; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(wx, wy, 8 + pulse * 28, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#fbbf24'; ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(wx, wy, 6, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+          ctx.fillStyle = '#fef08a'; ctx.font = '700 10.5px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('暗伤' + (idx + 1), wx, wy - 15); ctx.restore();
+        } else if (reinforced) {
+          ctx.save(); ctx.shadowColor = '#10b981'; ctx.shadowBlur = 10;
+          rr(ctx, wx - 10, wy - 7, 20, 14, 4); ctx.fillStyle = '#10b981'; ctx.fill(); ctx.strokeStyle = '#a7f3d0'; ctx.lineWidth = 1.3; ctx.stroke(); ctx.restore();
+        } else if (collapsed) {
+          ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(wx, wy, 5, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+
+      if (stressActive) { ctx.fillStyle = '#fda4af'; ctx.font = '700 11.5px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔴 红队猛攻空桥 · 提前逼出 2 处致命暗伤!', midX, 62); }
+      else if (on && cycle >= 0.34 && cycle < 0.56) { ctx.fillStyle = '#6ee7b7'; ctx.font = '700 11.5px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🛠️ 动工前先锁死加固 2 处暗伤!', midX, 62); }
+
+      if (!on) {
+        const p = Math.min(1, cycle / 0.42), tx = 40 + p * 240, ty = collapsed ? deckY + sag - 4 : deckY - 3;
+        drawTruck54(ctx, tx, ty, collapsed ? 0.38 : 0, collapsed);
+        ctx.fillStyle = collapsed ? '#fb7185' : '#94a3b8'; ctx.font = '700 11.5px system-ui,sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(collapsed ? '💥 真上线当场塌桥!' : '没做压测 · 盲目乐观直接通车…', midX, 62);
+      } else if (cycle >= 0.56) {
+        const p = (cycle - 0.56) / 0.44;
+        drawTruck54(ctx, 40 + p * 480, deckY - 3, 0, false);
+        ctx.fillStyle = '#6ee7b7'; ctx.font = '700 11.5px system-ui,sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('✅ 暗伤已堵死 · 实车稳稳通车!', midX, 62);
+      } else {
+        drawTruck54(ctx, 44, deckY - 3, 0, false);
+      }
+
+      ctx.font = '600 12px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = on ? '#a7f3d0' : '#fde68a';
+      ctx.fillText(on ? '⚡ 动工前先假定 3 个月后惨败、派红队猛攻找死角，省掉 10 倍返工！' : '💥 别只听 AI 夸方案好就直接上线！点上方「事前验尸 + 红队压测」！', W / 2, H - 12);
+
+      for (let i = l54Sparks.length - 1; i >= 0; i--) { const s = l54Sparks[i]; s.x += s.vx; s.y += s.vy; s.life -= 0.04; if (s.life <= 0) { l54Sparks.splice(i, 1); continue; } ctx.save(); ctx.globalAlpha = s.life; ctx.fillStyle = s.col; ctx.beginPath(); ctx.arc(s.x, s.y, s.sz, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+
+      l54Meter.textContent = l54On ? '提前加固 · 稳稳通车 ✓' : '暗伤塌桥 · 返工惨重 ✗';
+      l54Meter.style.color = l54On ? '#10b981' : '#ef4444';
+    }
+    l54Bad.onclick = () => { l54On = false; l54Tick = 0; l54Bad.className = 'btn danger'; l54Good.className = 'btn'; spawnL54(280, 178, '#fb7185', 16); };
+    l54Good.onclick = () => { l54On = true; l54Tick = 0; l54Good.className = 'btn primary'; l54Bad.className = 'btn'; spawnL54(280, 178, '#34d399', 18); };
+    document.getElementById('l54-replay').onclick = () => { l54Tick = 0; };
+
     function loop() {
       l1Tick++;
       if (l1t < 1) l1t = Math.min(1, l1t + 0.018);
@@ -7250,7 +7390,7 @@
       if (l19t < 1) l19t = Math.min(1, l19t + 0.013);
       if (l20t < 1) l20t = Math.min(1, l20t + 0.012);
       if (l21t < 1) l21t = Math.min(1, l21t + 0.013);
-      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24(); drawL25(); drawL26(); drawL27(); drawL28(); drawL29(); drawL30(); drawL31(); drawL32(); drawL33(); drawL34(); drawL35(); drawL36(); drawL37(); drawL38(); drawL39(); drawL40(); drawL41(); drawL42(); drawL43(); drawL44(); drawL45(); drawL46(); drawL47(); drawL48(); drawL49(); drawL50(); drawL51(); drawL52(); drawL53();
+      drawPano(); drawL1(); drawL2(); drawL3(); drawL4n(); drawL5n(); drawL6n(); drawL7n(); drawL8n(); drawL9n(); drawL10n(); drawL16(); drawL17(); drawL18(); drawL19(); drawL20(); drawL21(); drawL22(); drawL23(); drawL24(); drawL25(); drawL26(); drawL27(); drawL28(); drawL29(); drawL30(); drawL31(); drawL32(); drawL33(); drawL34(); drawL35(); drawL36(); drawL37(); drawL38(); drawL39(); drawL40(); drawL41(); drawL42(); drawL43(); drawL44(); drawL45(); drawL46(); drawL47(); drawL48(); drawL49(); drawL50(); drawL51(); drawL52(); drawL53(); drawL54();
       requestAnimationFrame(loop);
     }
     loop();
