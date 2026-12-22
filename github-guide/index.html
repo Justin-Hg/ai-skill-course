@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>5 大实战阶段 + 24 闪卡 + 12 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 时光机存档与后续协作进阶。</div>
+      <h1>5 大实战阶段 + 26 闪卡 + 13 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 时光机存档与分支平行试错进阶。</div>
 
       <!-- Level 1: Tools + 5 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 24张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 12条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 26张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 13条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -557,6 +557,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 5 Lesson 2 (Git Branch & Merge: Parallel Sandbox Railway) -->
+    <div id="panel-g10" class="card panel">
+      <h2>🔴 阶段 5 · Git 分支（开平行宇宙大胆试错，绝不改崩主线）</h2>
+      <div class="sub">对比在正式主线直接硬改导致停摆的事故现场，拖动阶段滑块或点击画布 ①②③ 体验：开平行支线试错、支线改崩主线零影响、验完再一键合并！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g10-bad" type="button" class="btn">😵 直接在主线硬改</button>
+          <button id="g10-good" type="button" class="btn primary">😎 开分支平行试错</button>
+          <button id="g10-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g10-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🔀 演示阶段</span>
+          <input id="g10-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g10-step-tag" class="meter" style="min-width:56px;text-align:right;color:#fb7185;">②支线改崩</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-10" style="background:#080d1a;">
+        <canvas id="c10"></canvas>
+        <button id="fs-open-10" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Branch</strong>（平行试错支线） · <strong>Merge</strong>（验收合并回主线） · <strong>main</strong>（稳定正式主线）</span>
+        <span id="g10-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换阶段</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -567,7 +593,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 24 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 26 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -645,12 +671,7 @@
         desc: '🔴 阶段 5 · 本地 Git 与规范存档：告别满桌“最终版_v2”，掌握 Commit 本地读档，逐步点亮分支、多开工位与云端协作',
         lessons: [
           { id: 'g9', label: '01 · 本地 Git 时光机：告别最终版_v2' },
-          {
-            id: 'soon-branch', soon: true, label: '02 · 待开课：Git 分支（平行宇宙试错）',
-            title: '🔴 阶段 5 · 02 · Git 分支（Branch：开一条平行宇宙安心试错）',
-            sub: '想大胆改版或让 AI 折腾新功能，又绝不想污染原来的稳定主线：',
-            body: '本课将拆解：为什么严禁直接在 main 主线乱改、怎么 1 秒切出独立分支（Branch）当平行宇宙做实验、试好了怎么干净合并回来、试砸了怎么直接删掉分支零残留。'
-          },
+          { id: 'g10', label: '02 · Git 分支：开平行宇宙大胆试错' },
           {
             id: 'soon-worktree', soon: true, label: '03 · 待开课：Worktree 多开工位（多 AI 并行）',
             title: '🔴 阶段 5 · 03 · Worktree 多开工位（让多个 AI 同时干活互不打架）',
@@ -708,7 +729,9 @@
       { en: 'Landscape Mapping', cn: '赛道楼层图测绘（模糊破冰）', desc: '只有一个模糊大方向、连关键词都不会搜时，先让 AI 把这个领域拆成 3–4 个大白话子分类再挑楼层。' },
       { en: 'GitHub Topics', cn: '蓝色标签传送门（免搜找同类）', desc: '仓库右侧 About 下的蓝色胶囊标签（如 #video-editor、#ai-agent），点一下直接进入该赛道高星货架。' },
       { en: 'Commit', cn: '本地游戏存档（快照节点）', desc: '只管维护 1 个主文件，每次改好拍一张存档并写清说明，改崩随时 1 秒读档，彻底告别满桌“最终版_v2”。' },
-      { en: 'Git vs GitHub', cn: '本地存档机 vs 云端保险箱', desc: 'Git 是装在你电脑上的本地存档机，断网也能随时存档与读档；GitHub 是云端保险箱，帮你防丢备份、换电脑秒同步。' }
+      { en: 'Git vs GitHub', cn: '本地存档机 vs 云端保险箱', desc: 'Git 是装在你电脑上的本地存档机，断网也能随时存档与读档；GitHub 是云端保险箱，帮你防丢备份、换电脑秒同步。' },
+      { en: 'Branch', cn: '平行试错支线', desc: '大改前先从 main 正式主线分出一条独立支线，在支线上怎么折腾或改崩都不会波及正式版，不满意直接删掉零残留。' },
+      { en: 'Merge', cn: '验收合并回主线', desc: '在平行分支上把新改动自测到完全满意后，一键把支线成果安全合并回正式主线 main。' }
     ];
 
     const PROMPTS = [
@@ -759,6 +782,10 @@
       {
         title: '⏪ 招式 12：让 AI 当你的本地 Git 存档管家（Commit + 一键读档）',
         text: '请帮我给当前工作目录初始化本地 Git 存档机，并在每次大改前自动帮我拍一张干净的 Commit 存档（写清中文修改说明）；如果我改坏了或者不满意，直接帮我一键回滚到上一个完美存档，全程不要让我手敲复杂命令。'
+      },
+      {
+        title: '🔀 招式 13：大改先开独立分支试错，验完再合并（Branch + Merge）',
+        text: '准备做大改动前，严禁直接在正式主线（main）上动手！请先帮我新开一条独立 Branch 分支进行试错和验证；等我确认效果无误、全部自测通过后，再帮我安全 Merge 合并回主线。'
       }
     ];
 
@@ -798,6 +825,10 @@
       g9: {
         tip: '不想背复杂命令、又想彻底告别满桌“最终版_v2”？直接复制下面口令，让 AI 替你当本地 Git 存档管家：',
         indices: [11]
+      },
+      g10: {
+        tip: '准备大改又怕把原来的好版本弄崩？直接复制下面口令，让 AI 先开独立 Branch 支线试错，验完再 Merge 合回主线：',
+        indices: [12, 11]
       }
     };
 
@@ -888,6 +919,7 @@
       if (id === 'g7' && typeof syncDPR7 === 'function') { syncDPR7(); draw7(); }
       if (id === 'g8' && typeof syncDPR8 === 'function') { syncDPR8(); draw8(); }
       if (id === 'g9' && typeof syncDPR9 === 'function') { syncDPR9(); draw9(); }
+      if (id === 'g10' && typeof syncDPR10 === 'function') { syncDPR10(); draw10(); }
     }
 
     window.selectStage = function(key) {
@@ -3602,7 +3634,235 @@
     btnReplay9.onclick = () => { setMode9(mode9); if (mode9 === 'good') ripple9 = 1; };
     verSlider9.addEventListener('input', (e) => setVer9(e.target.value));
 
-    // ================= 13. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 13. STAGE 5 LESSON 2 (GIT BRANCH & MERGE: PARALLEL SANDBOX RAILWAY) =================
+    const canvas10 = document.getElementById('c10');
+    const ctx10 = canvas10.getContext('2d');
+    const btnBad10 = document.getElementById('g10-bad');
+    const btnGood10 = document.getElementById('g10-good');
+    const btnReplay10 = document.getElementById('g10-replay');
+    const sliderWrap10 = document.getElementById('g10-slider-wrap');
+    const stepSlider10 = document.getElementById('g10-slider');
+    const stepTag10 = document.getElementById('g10-step-tag');
+    const hint10 = document.getElementById('g10-hint');
+    let mode10 = 'good', step10 = 1, tick10 = 0, ripple10 = 0, raf10 = null, hitZones10 = [];
+
+    const STEPS10 = [
+      { short: '①开平行轨', col: '#a78bfa' },
+      { short: '②支线改崩', col: '#fb7185' },
+      { short: '③验收合并', col: '#34d399' }
+    ];
+
+    function syncDPR10() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas10.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas10.width !== cw || canvas10.height !== ch) { canvas10.width = cw; canvas10.height = ch; }
+      ctx10.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr10(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx10.beginPath(); ctx10.moveTo(x + rad, y);
+      ctx10.arcTo(x + w, y, x + w, y + h, rad); ctx10.arcTo(x + w, y + h, x, y + h, rad);
+      ctx10.arcTo(x, y + h, x, y, rad); ctx10.arcTo(x, y, x + w, y, rad); ctx10.closePath();
+    }
+    function drawBg10() {
+      const g = ctx10.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx10.fillStyle = g; ctx10.fillRect(0, 0, W, H);
+      ctx10.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx10.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad10() {
+      drawBg10();
+      const ty = 166;
+      const crashX = 304;
+      const cycle = (tick10 % 120) / 120;
+      const impacted = cycle > 0.45;
+
+      ctx10.strokeStyle = impacted ? 'rgba(244,63,94,0.55)' : 'rgba(52,211,153,0.6)';
+      ctx10.lineWidth = 6;
+      ctx10.beginPath(); ctx10.moveTo(38, ty); ctx10.lineTo(522, ty); ctx10.stroke();
+
+      ctx10.fillStyle = '#94a3b8'; ctx10.font = 'bold 12px sans-serif';
+      ctx10.fillText('main 正式主线（只有 1 条轨）', 40, ty + 36);
+
+      const trainX = impacted ? crashX - 44 + Math.sin(tick10 * 0.9) * 4 : 74 + (cycle / 0.45) * (crashX - 118);
+      ctx10.save();
+      ctx10.shadowColor = impacted ? '#f43f5e' : '#34d399'; ctx10.shadowBlur = 16;
+      rr10(trainX - 44, ty - 26, 88, 42, 11);
+      ctx10.fillStyle = impacted ? '#4c0519' : '#064e3b'; ctx10.fill();
+      ctx10.strokeStyle = impacted ? '#fb7185' : '#34d399'; ctx10.lineWidth = 2.2; ctx10.stroke();
+      ctx10.restore();
+
+      ctx10.textAlign = 'center';
+      ctx10.fillStyle = '#f8fafc'; ctx10.font = 'bold 11.5px sans-serif';
+      ctx10.fillText(impacted ? '💥 正式版崩了' : '🚄 正式版运行', trainX, ty - 1);
+
+      const bombY = impacted ? ty - 14 : 40 + (cycle / 0.45) * (ty - 54);
+      if (!impacted) {
+        ctx10.save();
+        ctx10.shadowColor = '#f43f5e'; ctx10.shadowBlur = 14;
+        rr10(crashX - 44, bombY - 18, 88, 32, 9);
+        ctx10.fillStyle = 'rgba(159,18,57,0.85)'; ctx10.fill();
+        ctx10.strokeStyle = '#fb7185'; ctx10.lineWidth = 1.8; ctx10.stroke();
+        ctx10.fillStyle = '#ffe4e6'; ctx10.font = 'bold 11.5px sans-serif';
+        ctx10.fillText('🔧 直接大改', crashX, bombY + 2);
+        ctx10.restore();
+      } else {
+        for (let i = 0; i < 10; i++) {
+          const ang = (i / 10) * Math.PI * 2 + tick10 * 0.05;
+          const dist = 16 + ((cycle - 0.45) / 0.55) * 60;
+          const sx = crashX + Math.cos(ang) * dist;
+          const sy = ty - 10 + Math.sin(ang) * dist * 0.7;
+          ctx10.beginPath(); ctx10.arc(sx, sy, 3.5, 0, Math.PI * 2);
+          ctx10.fillStyle = i % 2 === 0 ? '#fb7185' : '#fbbf24'; ctx10.fill();
+        }
+        rr10(344, 58, 180, 52, 12);
+        ctx10.fillStyle = 'rgba(127,29,29,0.5)'; ctx10.fill();
+        ctx10.strokeStyle = '#fb7185'; ctx10.lineWidth = 1.8; ctx10.stroke();
+        ctx10.fillStyle = '#fecdd3'; ctx10.font = 'bold 13px sans-serif';
+        ctx10.fillText('🚨 主线直接停摆！', 434, 88);
+      }
+      ctx10.textAlign = 'left';
+    }
+    function drawGood10() {
+      drawBg10();
+      hitZones10 = [];
+      const mainY = 210;
+      const brY = 98;
+      const brCol = step10 === 1 ? '#fb7185' : (step10 === 2 ? '#34d399' : '#a78bfa');
+
+      ctx10.save();
+      ctx10.shadowColor = '#34d399'; ctx10.shadowBlur = 10;
+      ctx10.strokeStyle = '#34d399'; ctx10.lineWidth = 5;
+      ctx10.beginPath(); ctx10.moveTo(36, mainY); ctx10.lineTo(524, mainY); ctx10.stroke();
+      ctx10.restore();
+
+      const mainTrainX = 74 + ((tick10 * 1.6) % 404);
+      ctx10.save();
+      ctx10.shadowColor = '#34d399'; ctx10.shadowBlur = 14;
+      rr10(mainTrainX - 42, mainY - 22, 84, 34, 10);
+      ctx10.fillStyle = '#064e3b'; ctx10.fill();
+      ctx10.strokeStyle = '#6ee7b7'; ctx10.lineWidth = 2; ctx10.stroke();
+      ctx10.restore();
+      ctx10.textAlign = 'center';
+      ctx10.fillStyle = '#ecfdf5'; ctx10.font = 'bold 11px sans-serif';
+      ctx10.fillText('🚄 正式版稳跑', mainTrainX, mainY - 1);
+
+      ctx10.textAlign = 'left';
+      ctx10.fillStyle = '#6ee7b7'; ctx10.font = 'bold 12px sans-serif';
+      ctx10.fillText('🟢 main 正式主线（0 影响）', 38, mainY + 36);
+
+      ctx10.save();
+      ctx10.strokeStyle = brCol; ctx10.lineWidth = 4.5;
+      ctx10.beginPath();
+      ctx10.moveTo(122, mainY);
+      ctx10.bezierCurveTo(164, mainY, 164, brY, 204, brY);
+      ctx10.lineTo(368, brY);
+      if (step10 === 2) ctx10.bezierCurveTo(408, brY, 408, mainY, 450, mainY);
+      ctx10.stroke();
+      ctx10.restore();
+
+      if (step10 < 2) {
+        ctx10.save();
+        ctx10.strokeStyle = 'rgba(148,163,184,0.3)'; ctx10.lineWidth = 2.5; ctx10.setLineDash([6, 6]);
+        ctx10.beginPath();
+        ctx10.moveTo(368, brY);
+        ctx10.bezierCurveTo(408, brY, 408, mainY, 450, mainY);
+        ctx10.stroke();
+        ctx10.setLineDash([]);
+        ctx10.restore();
+      }
+
+      if (step10 === 1) {
+        const p = 0.5 + 0.5 * Math.sin(tick10 * 0.12);
+        ctx10.strokeStyle = `rgba(56,189,248,${(0.45 + p * 0.4).toFixed(2)})`;
+        ctx10.lineWidth = 2.5; ctx10.setLineDash([8, 5]);
+        ctx10.beginPath(); ctx10.moveTo(172, 158); ctx10.lineTo(402, 158); ctx10.stroke();
+        ctx10.setLineDash([]);
+        ctx10.textAlign = 'center';
+        ctx10.fillStyle = '#7dd3fc'; ctx10.font = 'bold 11px sans-serif';
+        ctx10.fillText('🛡️ 隔离护盾：支线崩了主线毫发无伤', 287, 150);
+      }
+
+      const cx = step10 === 0 ? 240 + Math.sin(tick10 * 0.06) * 24 : (step10 === 1 ? 287 + Math.sin(tick10 * 0.6) * 3 : 416);
+      const cy = step10 === 2 ? brY + ((tick10 % 50) / 50) * (mainY - brY) : brY;
+
+      ctx10.save();
+      ctx10.shadowColor = brCol; ctx10.shadowBlur = 16;
+      rr10(cx - 54, cy - 22, 108, 36, 10);
+      ctx10.fillStyle = step10 === 1 ? '#4c0519' : (step10 === 2 ? '#064e3b' : '#2e1065'); ctx10.fill();
+      ctx10.strokeStyle = brCol; ctx10.lineWidth = 2; ctx10.stroke();
+      ctx10.restore();
+
+      ctx10.textAlign = 'center';
+      ctx10.fillStyle = '#ffffff'; ctx10.font = 'bold 11px sans-serif';
+      const capsuleTxt = step10 === 0 ? '🧪 支线大胆改' : (step10 === 1 ? '💥 支线改崩了' : '✅ Merge 合主线');
+      ctx10.fillText(capsuleTxt, cx, cy);
+
+      if (step10 === 2 && ripple10 > 0) {
+        ctx10.beginPath(); ctx10.arc(450, mainY, (1 - ripple10) * 56 + 14, 0, Math.PI * 2);
+        ctx10.strokeStyle = '#34d399'; ctx10.globalAlpha = ripple10; ctx10.lineWidth = 3; ctx10.stroke();
+        ctx10.globalAlpha = 1;
+        ripple10 = Math.max(0, ripple10 - 0.035);
+      }
+
+      STEPS10.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 18, bw = 152, bh = 28;
+        const on = idx === step10;
+        rr10(bx, by, bw, bh, 8);
+        ctx10.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx10.fill();
+        ctx10.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx10.lineWidth = on ? 1.8 : 1; ctx10.stroke();
+        ctx10.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx10.font = on ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx10.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones10.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+      ctx10.textAlign = 'left';
+    }
+    function setStep10(next) {
+      step10 = Number(next);
+      stepSlider10.value = String(step10);
+      stepTag10.textContent = STEPS10[step10].short;
+      stepTag10.style.color = STEPS10[step10].col;
+      ripple10 = 1;
+    }
+    function draw10() { syncDPR10(); if (mode10 === 'bad') drawBad10(); else drawGood10(); }
+    function loop10() { tick10++; draw10(); raf10 = requestAnimationFrame(loop10); }
+    function setMode10(next) {
+      mode10 = next; tick10 = 0;
+      btnBad10.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood10.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap10.style.opacity = '0.35';
+        sliderWrap10.style.pointerEvents = 'none';
+        hint10.textContent = '🎬 切右侧体验开平行分支安全试错';
+      } else {
+        sliderWrap10.style.opacity = '1';
+        sliderWrap10.style.pointerEvents = 'auto';
+        hint10.textContent = '👆 拖滑块或点画布 ①②③ 切换阶段';
+        ripple10 = 1;
+      }
+      if (!raf10) raf10 = requestAnimationFrame(loop10);
+    }
+    function toCanvasXY10(e) { const r = canvas10.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas10.addEventListener('click', (e) => {
+      if (mode10 !== 'good') return;
+      const pt = toCanvasXY10(e);
+      for (const z of hitZones10) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep10(z.idx); break; }
+      }
+    });
+    canvas10.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY10(e);
+      canvas10.style.cursor = (mode10 === 'good' && hitZones10.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad10.onclick = () => setMode10('bad');
+    btnGood10.onclick = () => setMode10('good');
+    btnReplay10.onclick = () => { setMode10(mode10); if (mode10 === 'good') ripple10 = 1; };
+    stepSlider10.addEventListener('input', (e) => setStep10(e.target.value));
+
+    // ================= 14. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -3616,6 +3876,7 @@
     const stageHost7 = document.getElementById('stage-host-7');
     const stageHost8 = document.getElementById('stage-host-8');
     const stageHost9 = document.getElementById('stage-host-9');
+    const stageHost10 = document.getElementById('stage-host-10');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -3625,6 +3886,7 @@
     const fsOpen7 = document.getElementById('fs-open-7');
     const fsOpen8 = document.getElementById('fs-open-8');
     const fsOpen9 = document.getElementById('fs-open-9');
+    const fsOpen10 = document.getElementById('fs-open-10');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -3659,6 +3921,7 @@
     fsOpen7.onclick = () => openFs({ title: '阶段 4 · GitHub 信息雷达（刷热榜 + 捞平替 + 追新版）', canvas: canvas7, host: stageHost7, btn: fsOpen7, drawFn: draw7, replayFn: () => setMode7(mode7) });
     fsOpen8.onclick = () => openFs({ title: '阶段 4 · 模糊方向破冰（零词汇摸清整个赛道）', canvas: canvas8, host: stageHost8, btn: fsOpen8, drawFn: draw8, replayFn: () => setMode8(mode8) });
     fsOpen9.onclick = () => openFs({ title: '阶段 5 · 本地 Git 时光机（告别最终版_v2，随时一键读档）', canvas: canvas9, host: stageHost9, btn: fsOpen9, drawFn: draw9, replayFn: () => { setMode9(mode9); if (mode9 === 'good') ripple9 = 1; } });
+    fsOpen10.onclick = () => openFs({ title: '阶段 5 · Git 分支（开平行宇宙大胆试错，绝不改崩主线）', canvas: canvas10, host: stageHost10, btn: fsOpen10, drawFn: draw10, replayFn: () => { setMode10(mode10); if (mode10 === 'good') ripple10 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -3680,6 +3943,8 @@
     setMode8('good');
     setVer9(1);
     setMode9('good');
+    setStep10(1);
+    setMode10('good');
   </script>
 </body>
 </html>
