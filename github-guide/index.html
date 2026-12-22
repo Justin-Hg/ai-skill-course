@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 50 闪卡 + 25 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash/Revert 实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
+      <h1>7 大实战阶段 + 52 闪卡 + 26 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash/Revert/局部拼稿实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 50张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 25条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 52张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 26条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -897,6 +897,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 7 Lesson 3 (git restore --source & Cherry-Pick Surgical Assembly) -->
+    <div id="panel-g23" class="card panel">
+      <h2>⚙️ 阶段 7 · 局部穿越与摘樱桃（多稿拼终稿，绝不整盘回退）</h2>
+      <div class="sub">对比为了找回早期 1 个配色而整盘回退、抹掉后面所有心血的灾难，拖动拼稿滑块或点击画布 ①②③ 体验：各旧稿单捞所需局部，原样保留最新文案，拼完拍成全新终稿！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g23-bad" type="button" class="btn">😵 整盘一刀切回退</button>
+          <button id="g23-good" type="button" class="btn primary">😎 外科手术局部拼稿</button>
+          <button id="g23-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g23-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🍒 拼稿</span>
+          <input id="g23-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g23-tag" class="meter" style="min-width:74px;text-align:right;color:#a78bfa;">②再捞v4版式</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-23" style="background:#080d1a;">
+        <canvas id="c23"></canvas>
+        <button id="fs-open-23" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>restore --source</strong>（单文件精准穿越回某旧稿） · <strong>Cherry-Pick</strong>（单摘某次神来之笔拼进当前）</span>
+        <span id="g23-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换拼稿</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -907,7 +933,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 50 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 52 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1008,14 +1034,15 @@
         lessons: [
           { id: 'g21', label: '01 · 三区挑选与草稿箱：Stage + Stash' },
           { id: 'g22', label: '02 · 真后悔药：Reset vs Revert + Reflog' },
+          { id: 'g23', label: '03 · 局部拼稿：restore 单捞 + Cherry-Pick' },
           {
-            id: 'soon-prune', soon: true, label: '03 · 待开课：分支与 Worktree 拆工位收口',
+            id: 'soon-prune', soon: true, label: '04 · 待开课：分支与 Worktree 拆工位收口',
             title: '⚙️ 阶段 7 · 分支归并清理与拆除僵尸 Worktree（待开课）',
             sub: '防止迭代支线越堆越多、旧 Worktree 合并后残留在盘里锁分支：',
             body: '本课将拆解：合并后随手删旧分支、用 git worktree remove 与 prune 拆除僵尸工位，彻底告别分支堆积。'
           },
           {
-            id: 'soon-config', soon: true, label: '04 · 待开课：新机 Git 防呆配置',
+            id: 'soon-config', soon: true, label: '05 · 待开课：新机 Git 防呆配置',
             title: '⚙️ 阶段 7 · 新电脑 Git 防呆配置（中文不乱码 + 换行 + 默认 main）（待开课）',
             sub: '1 次配置永久解决中文文件名乱码、Windows 换行符警告和主分支名不统一：',
             body: '本课将拆解：quotepath 防中文转义、autocrlf 换行规范、init.defaultBranch 统一为 main 与推前安检门禁。'
@@ -1091,7 +1118,9 @@
       { en: 'Stage (git add)', cn: '暂存购物车（精准挑货）', desc: '改了一堆文件时先用 git add 只把已完成的相关文件装进暂存购物车单独拍干净 Commit，半成品留在桌面绝不混存。' },
       { en: 'Stash (git stash)', cn: '临时草稿抽屉（切分支救急）', desc: '改到一半突发要切分支处理急件时，用 git stash 一秒把半成品藏进抽屉，不用硬拍脏 WIP 存档，回来 pop 秒掏出续写。' },
       { en: 'Reset vs Revert', cn: '本机撕草稿 vs 云端补撤销单', desc: '没 Push 上云的本地错存档可用 git reset 直接回退；已推云端的提交严禁强推覆盖，必须用 git revert 新增一条留痕撤销提交。' },
-      { en: 'Git Reflog', cn: '30 天时光黑匣子（误删急救）', desc: 'Git 在本机默默记录每次指针移动轨迹；就算手滑 reset 删错了历史，30 天内都能靠 git reflog 找回原提交号一键捞回。' }
+      { en: 'Git Reflog', cn: '30 天时光黑匣子（误删急救）', desc: 'Git 在本机默默记录每次指针移动轨迹；就算手滑 reset 删错了历史，30 天内都能靠 git reflog 找回原提交号一键捞回。' },
+      { en: 'git restore --source', cn: '单文件精准穿越（局部捞旧稿）', desc: '不动当前其余最新文件，只把指定文件从早期某次提交里精准恢复到工作区，多稿拼满意后再拍一张全新 Commit。' },
+      { en: 'Cherry-Pick', cn: '摘樱桃（单摘某次神来之笔）', desc: '从早期记录或另一条分支里，只把最满意的那 1 次提交像摘樱桃一样单独贴进当前分支，绝不整盘合并覆盖。' }
     ];
 
     const PROMPTS = [
@@ -1194,6 +1223,10 @@
       {
         title: '💊 招式 25：安全撤回错提交与 Reflog 急救（Reset vs Revert）',
         text: '我想撤回刚才的一次错误提交。请先帮我检查这条提交是否已经 Push 到云端：① 如果还没推，用安全的方式在本地 Reset 回退；② 如果已经推上云端，严禁强推覆盖，请改用 git revert 生成一条干净的撤销提交；③ 若发生误删，请先用 git reflog 帮我找回原提交号。'
+      },
+      {
+        title: '🍒 招式 26：外科手术式多稿拼终稿（restore --source + Cherry-Pick）',
+        text: '我不想整盘回退丢掉最新心血，只想局部拼稿：请用 git restore --source 帮我把【文件 A】单独恢复到【早期版本/提交号】，把【文件 B】恢复到【另一版本/提交号】，其余文件保持最新不动；拼好确认效果后，再帮我拍成一张全新的干净 Commit。'
       }
     ];
 
@@ -1285,6 +1318,10 @@
       g22: {
         tip: '想撤回拍错的提交又怕把云端历史搞炸，或者手滑 Reset 误删想急救？直接复制下面口令让 AI 选对后悔药：',
         indices: [24, 11]
+      },
+      g23: {
+        tip: '既想要早期某稿的配色或版式，又舍不得丢掉最新一稿的心血？直接复制下面口令让 AI 做外科手术式局部拼稿：',
+        indices: [25, 24]
       }
     };
 
@@ -1388,6 +1425,7 @@
       if (id === 'g20' && typeof syncDPR20 === 'function') { syncDPR20(); draw20(); }
       if (id === 'g21' && typeof syncDPR21 === 'function') { syncDPR21(); draw21(); }
       if (id === 'g22' && typeof syncDPR22 === 'function') { syncDPR22(); draw22(); }
+      if (id === 'g23' && typeof syncDPR23 === 'function') { syncDPR23(); draw23(); }
     }
 
     window.selectStage = function(key) {
@@ -6862,7 +6900,207 @@
     btnReplay22.onclick = () => { setMode22(mode22); if (mode22 === 'good') ripple22 = 1; };
     rrSlider22.addEventListener('input', (e) => setStep22(e.target.value));
 
-    // ================= 26. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 26. STAGE 7 LESSON 3 (RESTORE --SOURCE & CHERRY-PICK SURGICAL ASSEMBLY) =================
+    const canvas23 = document.getElementById('c23');
+    const ctx23 = canvas23.getContext('2d');
+    const btnBad23 = document.getElementById('g23-bad');
+    const btnGood23 = document.getElementById('g23-good');
+    const btnReplay23 = document.getElementById('g23-replay');
+    const sliderWrap23 = document.getElementById('g23-slider-wrap');
+    const cpSlider23 = document.getElementById('g23-slider');
+    const cpTag23 = document.getElementById('g23-tag');
+    const hint23 = document.getElementById('g23-hint');
+    let mode23 = 'good', step23 = 1, tick23 = 0, ripple23 = 0, raf23 = null, hitZones23 = [];
+
+    const STEPS23 = [
+      { short: '①只捞v1配色', col: '#38bdf8' },
+      { short: '②再捞v4版式', col: '#a78bfa' },
+      { short: '③拼成v10终稿', col: '#34d399' }
+    ];
+
+    function syncDPR23() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas23.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas23.width !== cw || canvas23.height !== ch) { canvas23.width = cw; canvas23.height = ch; }
+      ctx23.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr23(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx23.beginPath(); ctx23.moveTo(x + rad, y);
+      ctx23.arcTo(x + w, y, x + w, y + h, rad); ctx23.arcTo(x + w, y + h, x, y + h, rad);
+      ctx23.arcTo(x, y + h, x, y, rad); ctx23.arcTo(x, y, x + w, y, rad); ctx23.closePath();
+    }
+    function drawBg23() {
+      const g = ctx23.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx23.fillStyle = g; ctx23.fillRect(0, 0, W, H);
+      ctx23.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx23.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad23() {
+      drawBg23();
+      const p = (tick23 % 90) / 90;
+      const wiped = p > 0.45;
+      const sh = wiped ? Math.sin(tick23 * 1.1) * 3 : 0;
+
+      rr23(24, 76, 148, 132, 14);
+      ctx23.fillStyle = 'rgba(14,116,144,0.34)'; ctx23.fill();
+      ctx23.strokeStyle = '#38bdf8'; ctx23.lineWidth = 2; ctx23.stroke();
+      ctx23.textAlign = 'center';
+      ctx23.font = '28px sans-serif'; ctx23.fillText('🎨', 98, 122);
+      ctx23.fillStyle = '#e0f2fe'; ctx23.font = 'bold 12px sans-serif'; ctx23.fillText('回到 v1 旧稿', 98, 152);
+      ctx23.fillStyle = '#7dd3fc'; ctx23.font = '10.8px sans-serif'; ctx23.fillText('配色找回来了', 98, 178);
+
+      ctx23.save();
+      ctx23.shadowColor = '#f43f5e'; ctx23.shadowBlur = wiped ? 18 : 6;
+      rr23(198 + sh, 76, 338, 132, 14);
+      ctx23.fillStyle = wiped ? 'rgba(127,29,29,0.48)' : 'rgba(30,41,59,0.75)'; ctx23.fill();
+      ctx23.strokeStyle = wiped ? '#fb7185' : '#64748b'; ctx23.lineWidth = 2; ctx23.stroke();
+      ctx23.restore();
+
+      ctx23.font = '30px sans-serif'; ctx23.fillText(wiped ? '💥' : '⏳', 367 + sh, 122);
+      ctx23.fillStyle = wiped ? '#fecdd3' : '#cbd5e1'; ctx23.font = 'bold 12.6px sans-serif';
+      ctx23.fillText(wiped ? 'v4 排版 + v9 新文案全被抹掉！' : '整盘一刀切退回 v1…', 367 + sh, 154);
+      ctx23.fillStyle = '#fda4af'; ctx23.font = '10.8px sans-serif';
+      ctx23.fillText('为了 1 个配色，丢掉后面 8 稿全部心血', 367 + sh, 180);
+
+      ctx23.fillStyle = '#fda4af'; ctx23.font = 'bold 11.8px sans-serif';
+      ctx23.fillText('多版本混拼千万别整盘回退，改用外科手术局部捞回！', 280, 260);
+      ctx23.textAlign = 'left';
+    }
+    function drawGood23() {
+      drawBg23();
+      hitZones23 = [];
+      const p = (tick23 % 60) / 60;
+
+      STEPS23.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step23;
+        rr23(bx, by, bw, bh, 8);
+        ctx23.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx23.fill();
+        ctx23.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx23.lineWidth = on ? 1.8 : 1; ctx23.stroke();
+        ctx23.textAlign = 'center';
+        ctx23.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx23.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx23.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones23.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      const shelf = [
+        { y: 62, ver: 'v1 旧稿', part: '🎨 绝美配色', col: '#38bdf8', active: step23 >= 0 },
+        { y: 128, ver: 'v4 旧稿', part: '📐 经典版式', col: '#a78bfa', active: step23 >= 1 },
+        { y: 194, ver: 'v9 最新', part: '📝 终版文案', col: '#34d399', active: true }
+      ];
+
+      shelf.forEach((s, idx) => {
+        ctx23.save();
+        if (s.active) { ctx23.shadowColor = s.col; ctx23.shadowBlur = 10; }
+        rr23(20, s.y, 186, 52, 11);
+        ctx23.fillStyle = s.active ? 'rgba(15,23,42,0.94)' : 'rgba(30,41,59,0.55)'; ctx23.fill();
+        ctx23.strokeStyle = s.active ? s.col : 'rgba(148,163,184,0.25)'; ctx23.lineWidth = s.active ? 2 : 1.2; ctx23.stroke();
+        ctx23.restore();
+
+        ctx23.textAlign = 'left';
+        ctx23.fillStyle = s.col; ctx23.font = 'bold 11.2px Consolas, monospace';
+        ctx23.fillText(s.ver, 32, s.y + 30);
+        ctx23.fillStyle = '#f8fafc'; ctx23.font = 'bold 11.8px sans-serif';
+        ctx23.fillText(s.part, 96, s.y + 30);
+
+        if (s.active) {
+          const targetY = 114 + idx * 44;
+          ctx23.strokeStyle = s.col; ctx23.globalAlpha = 0.65; ctx23.lineWidth = 2.6;
+          ctx23.beginPath(); ctx23.moveTo(208, s.y + 26); ctx23.quadraticCurveTo(256, s.y + 26, 304, targetY); ctx23.stroke();
+          ctx23.globalAlpha = 1;
+
+          const t = ((p + idx * 0.28) % 1);
+          const bx = (1 - t) * (1 - t) * 208 + 2 * (1 - t) * t * 256 + t * t * 304;
+          const by = (1 - t) * (1 - t) * (s.y + 26) + 2 * (1 - t) * t * (s.y + 26) + t * t * targetY;
+          ctx23.beginPath(); ctx23.arc(bx, by, 4.2, 0, Math.PI * 2); ctx23.fillStyle = '#ffffff'; ctx23.fill();
+        }
+      });
+
+      const done = step23 === 2;
+      ctx23.save();
+      ctx23.shadowColor = done ? '#34d399' : '#38bdf8';
+      ctx23.shadowBlur = done ? 20 : 10;
+      rr23(304, 62, 236, 184, 16);
+      ctx23.fillStyle = done ? 'rgba(6,78,59,0.44)' : 'rgba(15,23,42,0.92)'; ctx23.fill();
+      ctx23.strokeStyle = done ? '#34d399' : '#38bdf8'; ctx23.lineWidth = 2.2; ctx23.stroke();
+      ctx23.restore();
+
+      if (done && ripple23 > 0) {
+        ctx23.beginPath();
+        ctx23.arc(422, 154, (1 - ripple23) * 66 + 22, 0, Math.PI * 2);
+        ctx23.strokeStyle = '#34d399'; ctx23.globalAlpha = ripple23; ctx23.lineWidth = 2.5; ctx23.stroke();
+        ctx23.globalAlpha = 1;
+        ripple23 = Math.max(0, ripple23 - 0.035);
+      }
+
+      ctx23.textAlign = 'center';
+      ctx23.fillStyle = done ? '#6ee7b7' : '#e0f2fe'; ctx23.font = 'bold 12px sans-serif';
+      ctx23.fillText(done ? '📸 拍成全新 v10 完美终稿！' : '🧩 当前拼装工作台', 422, 88);
+
+      const slots = [
+        { y: 98, txt: '🎨 v1 绝美配色 · 已捞入', col: '#38bdf8', on: true },
+        { y: 142, txt: step23 >= 1 ? '📐 v4 经典版式 · 已捞入' : '📐 版式：待从 v4 捞取', col: '#a78bfa', on: step23 >= 1 },
+        { y: 186, txt: '📝 v9 最新文案 · 原样保留', col: '#34d399', on: true }
+      ];
+      slots.forEach(sl => {
+        rr23(320, sl.y, 204, 34, 8);
+        ctx23.fillStyle = sl.on ? 'rgba(30,41,59,0.9)' : 'rgba(30,41,59,0.4)'; ctx23.fill();
+        ctx23.strokeStyle = sl.on ? sl.col : 'rgba(148,163,184,0.25)'; ctx23.lineWidth = sl.on ? 1.6 : 1; ctx23.stroke();
+        ctx23.fillStyle = sl.on ? '#f8fafc' : '#64748b'; ctx23.font = 'bold 10.8px sans-serif';
+        ctx23.fillText(sl.txt, 422, sl.y + 21);
+      });
+
+      ctx23.fillStyle = '#94a3b8'; ctx23.font = 'bold 10.6px sans-serif';
+      ctx23.fillText('不同旧稿各挑所需局部，拼好再拍新存档——零丢稿！', 280, 281);
+      ctx23.textAlign = 'left';
+    }
+    function setStep23(next) {
+      step23 = Number(next);
+      cpSlider23.value = String(step23);
+      cpTag23.textContent = STEPS23[step23].short;
+      cpTag23.style.color = STEPS23[step23].col;
+      ripple23 = 1;
+    }
+    function draw23() { syncDPR23(); if (mode23 === 'bad') drawBad23(); else drawGood23(); }
+    function loop23() { tick23++; draw23(); raf23 = requestAnimationFrame(loop23); }
+    function setMode23(next) {
+      mode23 = next; tick23 = 0;
+      btnBad23.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood23.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap23.style.opacity = '0.35';
+        sliderWrap23.style.pointerEvents = 'none';
+        hint23.textContent = '🎬 切右侧体验外科手术局部拼稿';
+      } else {
+        sliderWrap23.style.opacity = '1';
+        sliderWrap23.style.pointerEvents = 'auto';
+        hint23.textContent = '👆 拖滑块或点画布 ①②③ 切换拼稿';
+        ripple23 = 1;
+      }
+      if (!raf23) raf23 = requestAnimationFrame(loop23);
+    }
+    function toCanvasXY23(e) { const r = canvas23.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas23.addEventListener('click', (e) => {
+      if (mode23 !== 'good') return;
+      const pt = toCanvasXY23(e);
+      for (const z of hitZones23) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep23(z.idx); break; }
+      }
+    });
+    canvas23.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY23(e);
+      canvas23.style.cursor = (mode23 === 'good' && hitZones23.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad23.onclick = () => setMode23('bad');
+    btnGood23.onclick = () => setMode23('good');
+    btnReplay23.onclick = () => { setMode23(mode23); if (mode23 === 'good') ripple23 = 1; };
+    cpSlider23.addEventListener('input', (e) => setStep23(e.target.value));
+
+    // ================= 27. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -6889,6 +7127,7 @@
     const stageHost20 = document.getElementById('stage-host-20');
     const stageHost21 = document.getElementById('stage-host-21');
     const stageHost22 = document.getElementById('stage-host-22');
+    const stageHost23 = document.getElementById('stage-host-23');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -6911,6 +7150,7 @@
     const fsOpen20 = document.getElementById('fs-open-20');
     const fsOpen21 = document.getElementById('fs-open-21');
     const fsOpen22 = document.getElementById('fs-open-22');
+    const fsOpen23 = document.getElementById('fs-open-23');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -6958,6 +7198,7 @@
     fsOpen20.onclick = () => openFs({ title: '阶段 6 · GitHub CLI (gh) 与安全门禁卡（一次授权让 AI 秒管仓库不卡登录）', canvas: canvas20, host: stageHost20, btn: fsOpen20, drawFn: draw20, replayFn: () => { setMode20(mode20); if (mode20 === 'good') ripple20 = 1; } });
     fsOpen21.onclick = () => openFs({ title: '阶段 7 · 三区挑选与临时草稿箱（Stage 购物车 + Stash 草稿抽屉）', canvas: canvas21, host: stageHost21, btn: fsOpen21, drawFn: draw21, replayFn: () => { setMode21(mode21); if (mode21 === 'good') ripple21 = 1; } });
     fsOpen22.onclick = () => openFs({ title: '阶段 7 · 真后悔药选型（Reset 硬删 vs Revert 留痕撤销 + Reflog 急救）', canvas: canvas22, host: stageHost22, btn: fsOpen22, drawFn: draw22, replayFn: () => { setMode22(mode22); if (mode22 === 'good') ripple22 = 1; } });
+    fsOpen23.onclick = () => openFs({ title: '阶段 7 · 局部穿越与摘樱桃（多稿拼终稿，绝不整盘回退）', canvas: canvas23, host: stageHost23, btn: fsOpen23, drawFn: draw23, replayFn: () => { setMode23(mode23); if (mode23 === 'good') ripple23 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -7003,6 +7244,8 @@
     setMode21('good');
     setStep22(1);
     setMode22('good');
+    setStep23(1);
+    setMode23('good');
   </script>
 </body>
 </html>
