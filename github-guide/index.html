@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>4 大实战阶段 + 20 闪卡 + 10 行话口令</h1>
+      <h1>4 大实战阶段 + 22 闪卡 + 11 行话口令</h1>
       <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包，到排雷避坑与 AI 联动；后续想深入 Git 协作或建站可随时按需拓展新阶段。</div>
 
       <!-- Level 1: Tools + 4 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 20张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 10条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 22张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 11条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -508,6 +508,28 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 4 Lesson 2 (Blind Exploration: AI Floor Map + Topics Portal + Author Stars) -->
+    <div id="panel-g8" class="card panel">
+      <h2>🟣 阶段 4 · 模糊方向破冰（零词汇也能摸清整个赛道）</h2>
+      <div class="sub">只有模糊大方向、连搜什么英文都不知道？亲手点画布里的 3 招：让 AI 先画楼层图、点蓝色 Topics 标签传送、偷看高手 Stars 抄作业！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g8-bad" type="button" class="btn">😵 新手：对着搜索框发呆</button>
+          <button id="g8-good" type="button" class="btn primary">😎 老手：零词汇 3 招摸清赛道</button>
+          <button id="g8-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <span id="g8-meter" class="meter">交互模式 · 点画布 ①②③</span>
+      </div>
+      <div class="stage-box" id="stage-host-8" style="background:#090f1d;">
+        <canvas id="c8"></canvas>
+        <button id="fs-open-8" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Landscape Mapping</strong>（赛道楼层图） · <strong>GitHub Topics</strong>（蓝色标签传送门） · <strong>Author Stars</strong>（抄高手作业）</span>
+        <span id="g8-hint" style="font-family:Consolas,monospace;">👆 点画布内按钮交互体验</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -518,7 +540,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 20 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 22 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -586,9 +608,10 @@
         ]
       },
       s4: {
-        desc: '🟣 阶段 4 · 挖宝与信息雷达：被动刷 Trending 热榜与 Awesome 清单，主动让 AI 捞免费平替并零打扰追更',
+        desc: '🟣 阶段 4 · 挖宝与信息雷达：被动刷 Trending 与 Awesome，零词汇用 AI 楼层图/Topics/高手 Stars 摸清整条赛道',
         lessons: [
-          { id: 'g7', label: '01 · 信息雷达：刷热榜 + 捞平替 + 追新版' }
+          { id: 'g7', label: '01 · 信息雷达：刷热榜 + 捞平替 + 追新版' },
+          { id: 'g8', label: '02 · 模糊方向破冰：零词汇摸清赛道' }
         ]
       },
       s5: {
@@ -636,7 +659,9 @@
       { en: 'MCP / skills/', cn: 'AI 联动彩蛋（万能插头）', desc: '在仓库根目录看到 skills/ 或 .mcp.json，说明这软件能直接接进 Antigravity / Codex，以后开口让 AI 替你操作它！' },
       { en: 'GitHub Trending', cn: '开源每日热搜榜（被动刷宝）', desc: '直达 github.com/trending，不用登录就能看全网今天/本周涨星最快的免费新神器，每周刷 2 分钟抢先半年。' },
       { en: 'Awesome List', cn: '全领域精选神仙清单', desc: '站内搜 awesome-ai / awesome-windows 等清单，全是网友人工筛好的精品工具导航，照单挑宝不踩雷。' },
-      { en: 'Watch (Releases Only)', cn: '仅订阅新版发布（零打扰追更）', desc: '在仓库右上角点 Watch → Custom → 只勾 Releases：平时零邮件轰炸，作者一发新安装包就第一时间通知你。' }
+      { en: 'Watch (Releases Only)', cn: '仅订阅新版发布（零打扰追更）', desc: '在仓库右上角点 Watch → Custom → 只勾 Releases：平时零邮件轰炸，作者一发新安装包就第一时间通知你。' },
+      { en: 'Landscape Mapping', cn: '赛道楼层图测绘（模糊破冰）', desc: '只有一个模糊大方向、连关键词都不会搜时，先让 AI 把这个领域拆成 3–4 个大白话子分类再挑楼层。' },
+      { en: 'GitHub Topics', cn: '蓝色标签传送门（免搜找同类）', desc: '仓库右侧 About 下的蓝色胶囊标签（如 #video-editor、#ai-agent），点一下直接进入该赛道高星货架。' }
     ];
 
     const PROMPTS = [
@@ -679,6 +704,10 @@
       {
         title: '📡 招式 10：每周 1 分钟刷开源热榜速递（GitHub Trending + Awesome List）',
         text: '请帮我按 GitHub Trending 和高星 Awesome List 的思路，盘点最近最值得非程序员日常提效或配合 AI 使用的 5 个热门免费开源工具（优先带现成 Windows 安装包或开箱即用的工具），每个只用 2 句大白话讲清“能解决什么痛点 + 怎么上手”，并附仓库直达链接。'
+      },
+      {
+        title: '🗺️ 招式 11：模糊方向零词汇破冰（GitHub Landscape Mapping 赛道楼层图）',
+        text: '我对【写你的模糊大方向，比如：AI 视频剪辑 / 自动化办公 / 本地免费 AI】很感兴趣，但我是纯小白，连应该搜什么关键词都不知道。别直接甩一堆看不懂的工具名！请先帮我做一次 GitHub Landscape Mapping（赛道楼层图测绘）：① 把这个大方向拆成 3–4 个大白话子方向（像商场楼层图一样）；② 每个子方向只举 1 个 GitHub 上最出名的免费代表项目 + 1 句人话解释；③ 最后结合新手最容易上手的原则，主动推荐 1 个最值得先试的方向问我确认。'
       }
     ];
 
@@ -710,6 +739,10 @@
       g7: {
         tip: '遇到收费软件痛点想找免费平替，或每周快速刷一遍最新热门开源神器？复制下面口令发给 AI：',
         indices: [8, 9]
+      },
+      g8: {
+        tip: '只有一个模糊大方向、完全不知道搜什么关键词？直接复制下面这句让 AI 先画赛道楼层图：',
+        indices: [10, 8]
       }
     };
 
@@ -798,6 +831,7 @@
       if (id === 'g5' && typeof syncDPR5 === 'function') { syncDPR5(); draw5(); }
       if (id === 'g6' && typeof syncDPR6 === 'function') { syncDPR6(); draw6(); }
       if (id === 'g7' && typeof syncDPR7 === 'function') { syncDPR7(); draw7(); }
+      if (id === 'g8' && typeof syncDPR8 === 'function') { syncDPR8(); draw8(); }
     }
 
     window.selectStage = function(key) {
@@ -3090,7 +3124,210 @@
     btnGood7.onclick = () => setMode7('good');
     btnReplay7.onclick = () => setMode7(mode7);
 
-    // ================= 11. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 11. STAGE 4 LESSON 2 (BLIND EXPLORATION: FLOOR MAP + TOPICS + AUTHOR STARS) =================
+    const canvas8 = document.getElementById('c8');
+    const ctx8 = canvas8.getContext('2d');
+    const meter8 = document.getElementById('g8-meter');
+    const hint8 = document.getElementById('g8-hint');
+    const btnBad8 = document.getElementById('g8-bad');
+    const btnGood8 = document.getElementById('g8-good');
+    const btnReplay8 = document.getElementById('g8-replay');
+    let mode8 = 'good', subTab8 = 0, vagueIdx8 = 0, topicIdx8 = 0, starVaultOpen8 = true, tick8 = 0, raf8 = null, hitBoxes8 = [];
+
+    function syncDPR8() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas8.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas8.width !== cw || canvas8.height !== ch) { canvas8.width = cw; canvas8.height = ch; }
+      ctx8.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr8(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx8.beginPath(); ctx8.moveTo(x + rad, y);
+      ctx8.arcTo(x + w, y, x + w, y + h, rad); ctx8.arcTo(x + w, y + h, x, y + h, rad);
+      ctx8.arcTo(x, y + h, x, y, rad); ctx8.arcTo(x, y, x + w, y, rad); ctx8.closePath();
+    }
+    function wrapText8(text, x, y, maxW, lineH) {
+      let line = '', cy = y;
+      for (let i = 0; i < text.length; i++) {
+        const test = line + text[i];
+        if (ctx8.measureText(test).width > maxW && line.length > 0) { ctx8.fillText(line, x, cy); line = text[i]; cy += lineH; }
+        else line = test;
+      }
+      if (line) { ctx8.fillText(line, x, cy); cy += lineH; }
+      return cy;
+    }
+    function drawBg8() {
+      const g = ctx8.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#090f1d'); g.addColorStop(1, '#111827');
+      ctx8.fillStyle = g; ctx8.fillRect(0, 0, W, H);
+      ctx8.fillStyle = 'rgba(148,163,184,0.11)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx8.fillRect(gx, gy, 1.2, 1.2);
+    }
+    function drawBad8() {
+      drawBg8();
+      meter8.textContent = '误区：空搜框硬凑词'; meter8.style.color = '#ef4444';
+      rr8(22, 18, 516, 40, 10); ctx8.fillStyle = 'rgba(15,23,42,0.92)'; ctx8.fill();
+      ctx8.strokeStyle = 'rgba(248,113,113,0.55)'; ctx8.lineWidth = 1.6; ctx8.stroke();
+      const phrases = ['想了解 AI 视频…该搜啥英文？', '好用的工具？', 'free ai tool ???'];
+      const curPhrase = phrases[Math.floor((tick8 / 75) % phrases.length)];
+      const blink = Math.floor(tick8 / 20) % 2 === 0 ? '|' : '';
+      ctx8.fillStyle = '#fca5a5'; ctx8.font = 'bold 12px Consolas, monospace'; ctx8.fillText('🔍  ' + curPhrase + blink, 36, 43);
+
+      rr8(22, 70, 294, 206, 12); ctx8.fillStyle = 'rgba(30,41,59,0.65)'; ctx8.fill();
+      ctx8.strokeStyle = 'rgba(148,163,184,0.24)'; ctx8.stroke();
+      ctx8.fillStyle = '#f87171'; ctx8.font = 'bold 11.5px sans-serif'; ctx8.fillText('💥 搜出 84,210 条乱七八糟的结果：', 36, 94);
+      [
+        '📄 test-ai-demo-123 (0 ⭐ · 空仓库)',
+        '📄 homework-video-2021 (3 ⭐ · 4年前停更)',
+        '📄 sdk-core-runtime-v0.0.1 (纯代码库)',
+        '📄 my-first-repo (1 ⭐ · 只有1行字)',
+        '📄 video-cli-wrapper (看不懂的英文)'
+      ].forEach((j, i) => {
+        const sh = Math.sin(tick8 * 0.08 + i) * 2;
+        rr8(36 + sh, 108 + i * 31, 266, 24, 6); ctx8.fillStyle = 'rgba(15,23,42,0.85)'; ctx8.fill();
+        ctx8.fillStyle = '#94a3b8'; ctx8.font = '10.5px Consolas, monospace'; ctx8.fillText(j, 44 + sh, 124 + i * 31);
+      });
+
+      rr8(328, 70, 210, 206, 12); ctx8.fillStyle = 'rgba(127,29,29,0.22)'; ctx8.fill();
+      ctx8.strokeStyle = 'rgba(248,113,113,0.45)'; ctx8.stroke();
+      ctx8.textAlign = 'center'; ctx8.font = '34px sans-serif'; ctx8.fillText('🤯', 433, 122);
+      ctx8.fillStyle = '#fca5a5'; ctx8.font = 'bold 12px sans-serif'; ctx8.fillText('不是你笨，是顺序反了！', 433, 150);
+      ctx8.textAlign = 'left'; ctx8.fillStyle = '#e2e8f0'; ctx8.font = '10.8px sans-serif';
+      wrapText8('还没见过“商场楼层图”就直接冲进去瞎逛，肯定连货架在哪都找不到！', 344, 174, 178, 16);
+      rr8(344, 234, 178, 26, 7); ctx8.fillStyle = 'rgba(56,189,248,0.2)'; ctx8.fill();
+      ctx8.fillStyle = '#7dd3fc'; ctx8.font = 'bold 10.5px sans-serif'; ctx8.fillText('👉 切右侧学「零词汇 3 招」', 356, 251);
+    }
+    function drawGood8() {
+      drawBg8();
+      [
+        { t: '① 让 AI 先画楼层图', col: '#38bdf8' },
+        { t: '② 点蓝色 Topics 传送', col: '#34d399' },
+        { t: '③ 偷看高手 Stars 抄作业', col: '#fbbf24' }
+      ].forEach((tb, i) => {
+        const x = 16 + i * 178, y = 14, w = 170, h = 30, on = i === subTab8;
+        ctx8.save(); if (on) { ctx8.shadowColor = tb.col; ctx8.shadowBlur = 10; }
+        rr8(x, y, w, h, 8); ctx8.fillStyle = on ? tb.col : 'rgba(30,41,59,0.85)'; ctx8.fill();
+        ctx8.strokeStyle = on ? tb.col : 'rgba(148,163,184,0.28)'; ctx8.lineWidth = on ? 1.8 : 1; ctx8.stroke(); ctx8.restore();
+        ctx8.textAlign = 'center'; ctx8.fillStyle = on ? '#090f1d' : '#e2e8f0';
+        ctx8.font = on ? 'bold 11px sans-serif' : '600 10.6px sans-serif'; ctx8.fillText(tb.t, x + w / 2, y + 19);
+        hitBoxes8.push({ x, y, w, h, fn: () => { subTab8 = i; } });
+      });
+      ctx8.textAlign = 'left';
+
+      if (subTab8 === 0) {
+        meter8.textContent = '① 先画楼层图 · 点左侧选 1 个模糊想法'; meter8.style.color = '#0284c7';
+        const ideas = [
+          { lbl: '🎬 “想了解 AI 视频”', floors: [{ f: '1F · 剪辑与字幕', ex: '如 OpenChatCut · 语音自动剪片' }, { f: '2F · 画面生成与动漫', ex: '如 ComfyUI · 节点出图出视频' }, { f: '3F · 配音与去背景', ex: '如 Whisper / TTS · 本地配音转字' }] },
+          { lbl: '📊 “想搞自动化办公”', floors: [{ f: '1F · 流程自动串联', ex: '如 n8n / Dify · 拖连线替你干活' }, { f: '2F · 文档与表格批处理', ex: '如 PDF 批量提取 / 格式互转工具' }, { f: '3F · 知识库与笔记', ex: '如 Obsidian 插件 · 个人第二大脑' }] },
+          { lbl: '🤖 “想玩本地免费 AI”', floors: [{ f: '1F · 一键跑大模型', ex: '如 Ollama / LM Studio · 断网也能聊' }, { f: '2F · 桌面 AI 助手外挂', ex: '如 MCP 插件 / Skills · 操控电脑软件' }, { f: '3F · 声音与图像离线版', ex: '本地语音转写、高清修复不花会员费' }] }
+        ];
+        rr8(16, 56, 166, 224, 12); ctx8.fillStyle = 'rgba(15,23,42,0.88)'; ctx8.fill();
+        ctx8.strokeStyle = 'rgba(56,189,248,0.4)'; ctx8.stroke();
+        ctx8.fillStyle = '#7dd3fc'; ctx8.font = 'bold 11px sans-serif'; ctx8.fillText('☁️ 你的模糊想法（点选）', 28, 78);
+        ideas.forEach((id, i) => {
+          const iy = 94 + i * 56, on = vagueIdx8 === i;
+          rr8(26, iy, 146, 46, 8); ctx8.fillStyle = on ? 'rgba(56,189,248,0.22)' : 'rgba(30,41,59,0.75)'; ctx8.fill();
+          ctx8.strokeStyle = on ? '#38bdf8' : 'rgba(148,163,184,0.25)'; ctx8.lineWidth = on ? 1.8 : 1; ctx8.stroke();
+          ctx8.fillStyle = on ? '#ffffff' : '#cbd5e1'; ctx8.font = on ? 'bold 11px sans-serif' : '10.5px sans-serif'; ctx8.fillText(id.lbl, 34, iy + 27);
+          hitBoxes8.push({ x: 26, y: iy, w: 146, h: 46, fn: () => { vagueIdx8 = i; } });
+        });
+        const p = (tick8 % 60) / 60;
+        ctx8.strokeStyle = 'rgba(56,189,248,0.5)'; ctx8.lineWidth = 2; ctx8.beginPath(); ctx8.moveTo(182, 168); ctx8.lineTo(212, 168); ctx8.stroke();
+        ctx8.beginPath(); ctx8.arc(182 + p * 30, 168, 3.8, 0, Math.PI * 2); ctx8.fillStyle = '#bae6fd'; ctx8.fill();
+
+        rr8(212, 56, 332, 224, 12); ctx8.fillStyle = 'rgba(15,23,42,0.88)'; ctx8.fill(); ctx8.strokeStyle = '#38bdf8'; ctx8.lineWidth = 1.5; ctx8.stroke();
+        ctx8.fillStyle = '#38bdf8'; ctx8.font = 'bold 12px sans-serif'; ctx8.fillText('🗺️ AI 秒画「商场楼层图」(Landscape Mapping)', 226, 78);
+        ideas[vagueIdx8].floors.forEach((fl, idx) => {
+          const fy = 92 + idx * 52;
+          rr8(226, fy, 304, 44, 8); ctx8.fillStyle = 'rgba(30,41,59,0.78)'; ctx8.fill(); ctx8.strokeStyle = 'rgba(56,189,248,0.35)'; ctx8.stroke();
+          ctx8.fillStyle = '#f8fafc'; ctx8.font = 'bold 11.2px sans-serif'; ctx8.fillText(fl.f, 238, fy + 18);
+          ctx8.fillStyle = '#94a3b8'; ctx8.font = '10.5px sans-serif'; ctx8.fillText(fl.ex, 238, fy + 35);
+        });
+        rr8(226, 250, 304, 22, 6); ctx8.fillStyle = 'rgba(56,189,248,0.16)'; ctx8.fill();
+        ctx8.fillStyle = '#bae6fd'; ctx8.font = 'bold 10.2px sans-serif'; ctx8.fillText('💡 先挑中 1 个楼层，再让 AI 帮你淘该层前 3 个神器！', 236, 265);
+      } else if (subTab8 === 1) {
+        meter8.textContent = '② 蓝色标签传送门 · 点下面蓝色标签试试'; meter8.style.color = '#059669';
+        const topics = [
+          { tag: '#video-editor', cn: '视频剪辑赛道', repos: ['🎬 OpenChatCut · 免费 AI 对话剪辑', '✂️ LosslessCut · 3万星无损秒切视频', '🎞️ Kdenlive · 开源全功能多轨剪辑'] },
+          { tag: '#ai-agent', cn: 'AI 助手与外挂赛道', repos: ['🔌 MCP Servers · 给 AI 装手脚合集', '🧠 Dify / n8n · 可视化搭建 AI 员工', '📚 awesome-ai-agents · 顶流工具总表'] },
+          { tag: '#self-hosted', cn: '本地私有部署神器', repos: ['📸 Immich · 开源免费本地相册平替', '📝 Stirling-PDF · 本地全能 PDF 工具箱', '☁️ LocalSend · 跨手机电脑极速传文件'] }
+        ];
+        rr8(16, 56, 208, 224, 12); ctx8.fillStyle = 'rgba(15,23,42,0.9)'; ctx8.fill(); ctx8.strokeStyle = 'rgba(52,211,153,0.45)'; ctx8.stroke();
+        ctx8.fillStyle = '#6ee7b7'; ctx8.font = 'bold 11.5px sans-serif'; ctx8.fillText('📌 任意项目右侧栏 About', 28, 78);
+        ctx8.fillStyle = '#94a3b8'; ctx8.font = '10.3px sans-serif'; wrapText8('不用记英文！看到 1 个喜欢的项目，直接点它右侧蓝色 Topics 标签：', 28, 96, 184, 15);
+        topics.forEach((tp, i) => {
+          const ty = 138 + i * 40, on = topicIdx8 === i;
+          rr8(28, ty, 184, 30, 15); ctx8.fillStyle = on ? '#059669' : 'rgba(56,189,248,0.16)'; ctx8.fill();
+          ctx8.strokeStyle = on ? '#34d399' : '#38bdf8'; ctx8.lineWidth = on ? 1.8 : 1; ctx8.stroke();
+          ctx8.fillStyle = on ? '#ffffff' : '#7dd3fc'; ctx8.font = 'bold 11px Consolas, monospace'; ctx8.fillText(tp.tag + (on ? '  ✓' : '  👆'), 42, ty + 19);
+          hitBoxes8.push({ x: 28, y: ty, w: 184, h: 30, fn: () => { topicIdx8 = i; } });
+        });
+        const p = (tick8 % 50) / 50;
+        ctx8.strokeStyle = 'rgba(52,211,153,0.5)'; ctx8.beginPath(); ctx8.moveTo(224, 168); ctx8.lineTo(250, 168); ctx8.stroke();
+        ctx8.beginPath(); ctx8.arc(224 + p * 26, 168, 3.5, 0, Math.PI * 2); ctx8.fillStyle = '#a7f3d0'; ctx8.fill();
+
+        const cur = topics[topicIdx8];
+        rr8(250, 56, 294, 224, 12); ctx8.fillStyle = 'rgba(15,23,42,0.9)'; ctx8.fill(); ctx8.strokeStyle = '#34d399'; ctx8.lineWidth = 1.5; ctx8.stroke();
+        ctx8.fillStyle = '#34d399'; ctx8.font = 'bold 12px sans-serif'; ctx8.fillText(`🚪 传送进「${cur.cn}」高星货架`, 264, 80);
+        cur.repos.forEach((rp, idx) => {
+          const ry = 96 + idx * 50;
+          rr8(264, ry, 266, 40, 8); ctx8.fillStyle = 'rgba(6,78,59,0.34)'; ctx8.fill(); ctx8.strokeStyle = 'rgba(52,211,153,0.4)'; ctx8.stroke();
+          ctx8.fillStyle = '#ecfdf5'; ctx8.font = 'bold 11px sans-serif'; ctx8.fillText(rp, 276, ry + 24);
+        });
+        ctx8.fillStyle = '#a7f3d0'; ctx8.font = 'bold 10.5px sans-serif'; ctx8.fillText('✨ 0 词汇输入！点 1 个标签炸出一整排同类好工具', 264, 264);
+      } else {
+        meter8.textContent = '③ 偷看高手收藏夹 · 点高手头像切换'; meter8.style.color = '#d97706';
+        rr8(16, 56, 204, 224, 12); ctx8.fillStyle = 'rgba(15,23,42,0.9)'; ctx8.fill(); ctx8.strokeStyle = '#fbbf24'; ctx8.lineWidth = 1.4; ctx8.stroke();
+        ctx8.textAlign = 'center'; ctx8.font = '32px sans-serif'; ctx8.fillText('🧑‍💻', 118, 104);
+        ctx8.fillStyle = '#fef3c7'; ctx8.font = 'bold 12px sans-serif'; ctx8.fillText('做出好工具的开源高手', 118, 126);
+        ctx8.fillStyle = '#94a3b8'; ctx8.font = '10.3px sans-serif'; ctx8.fillText('点他主页顶部的「⭐ Stars」', 118, 146);
+        const pulse = 0.5 + 0.5 * Math.sin(tick8 * 0.1);
+        rr8(36, 166, 164, 34, 9); ctx8.fillStyle = starVaultOpen8 ? `rgba(251,191,36,${(0.2 + pulse * 0.12).toFixed(2)})` : 'rgba(30,41,59,0.85)'; ctx8.fill();
+        ctx8.strokeStyle = '#fbbf24'; ctx8.lineWidth = 1.8; ctx8.stroke();
+        ctx8.fillStyle = '#fde68a'; ctx8.font = 'bold 11.2px sans-serif'; ctx8.fillText(starVaultOpen8 ? '⭐ 已打开他的私藏夹' : '👆 点我翻他 Stars 收藏夹', 118, 187);
+        hitBoxes8.push({ x: 36, y: 166, w: 164, h: 34, fn: () => { starVaultOpen8 = !starVaultOpen8; } });
+        ctx8.textAlign = 'left'; ctx8.fillStyle = '#cbd5e1'; ctx8.font = '10.3px sans-serif';
+        wrapText8('逻辑很简单：能做出你喜欢软件的人，他自己平时收藏的工具品味绝对极高！', 28, 220, 180, 15);
+
+        rr8(234, 56, 310, 224, 12); ctx8.fillStyle = 'rgba(15,23,42,0.9)'; ctx8.fill();
+        ctx8.strokeStyle = starVaultOpen8 ? '#fbbf24' : 'rgba(148,163,184,0.28)'; ctx8.lineWidth = starVaultOpen8 ? 1.6 : 1; ctx8.stroke();
+        if (starVaultOpen8) {
+          ctx8.fillStyle = '#fcd34d'; ctx8.font = 'bold 12px sans-serif'; ctx8.fillText('🏆 高手公开的 ⭐ Stars 宝藏列表（直接抄作业）', 248, 80);
+          [
+            { t: '🔥 刚收藏 · 轻量级录屏压缩工具', s: '⭐ 12.4k · Windows 直接装' },
+            { t: '🤖 刚收藏 · 开源 AI 提示词管家', s: '⭐ 8.9k · 配套 MCP 插头' },
+            { t: '⚡ 刚收藏 · 一键给视频加双语字幕', s: '⭐ 21.3k · 全免费无水印' }
+          ].forEach((gm, idx) => {
+            const gy = 96 + idx * 50;
+            rr8(248, gy, 282, 40, 8); ctx8.fillStyle = 'rgba(251,191,36,0.12)'; ctx8.fill(); ctx8.strokeStyle = 'rgba(251,191,36,0.38)'; ctx8.stroke();
+            ctx8.fillStyle = '#fef3c7'; ctx8.font = 'bold 10.8px sans-serif'; ctx8.fillText(gm.t, 258, gy + 17);
+            ctx8.fillStyle = '#cbd5e1'; ctx8.font = '10px sans-serif'; ctx8.fillText(gm.s, 258, gy + 33);
+          });
+          ctx8.fillStyle = '#fde68a'; ctx8.font = 'bold 10.5px sans-serif'; ctx8.fillText('💡 记住：发现 1 个好项目 → 顺藤摸瓜翻作者 Stars！', 248, 264);
+        } else {
+          ctx8.textAlign = 'center'; ctx8.fillStyle = '#94a3b8'; ctx8.font = 'bold 12px sans-serif';
+          ctx8.fillText('👆 点左侧按钮打开高手的 Stars 宝藏夹', 389, 170); ctx8.textAlign = 'left';
+        }
+      }
+    }
+    function draw8() { hitBoxes8 = []; syncDPR8(); if (mode8 === 'bad') drawBad8(); else drawGood8(); }
+    function loop8() { tick8++; draw8(); raf8 = requestAnimationFrame(loop8); }
+    function setMode8(next) {
+      mode8 = next; tick8 = 0;
+      btnBad8.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood8.className = next === 'good' ? 'btn primary' : 'btn';
+      hint8.textContent = next === 'bad' ? '🎬 切右侧看零词汇 3 招' : '👆 点画布内按钮交互体验';
+      if (!raf8) raf8 = requestAnimationFrame(loop8);
+    }
+    function toCanvasXY8(e) { const r = canvas8.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas8.addEventListener('click', (e) => { if (mode8 !== 'good') return; const pt = toCanvasXY8(e); for (const h of hitBoxes8) { if (pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h) { h.fn(); break; } } });
+    canvas8.addEventListener('mousemove', (e) => { const pt = toCanvasXY8(e); canvas8.style.cursor = (mode8 === 'good' && hitBoxes8.some(h => pt.x >= h.x && pt.x <= h.x + h.w && pt.y >= h.y && pt.y <= h.y + h.h)) ? 'pointer' : 'default'; });
+    btnBad8.onclick = () => setMode8('bad');
+    btnGood8.onclick = () => setMode8('good');
+    btnReplay8.onclick = () => setMode8(mode8);
+
+    // ================= 12. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -3102,6 +3339,7 @@
     const stageHost5 = document.getElementById('stage-host-5');
     const stageHost6 = document.getElementById('stage-host-6');
     const stageHost7 = document.getElementById('stage-host-7');
+    const stageHost8 = document.getElementById('stage-host-8');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -3109,6 +3347,7 @@
     const fsOpen5 = document.getElementById('fs-open-5');
     const fsOpen6 = document.getElementById('fs-open-6');
     const fsOpen7 = document.getElementById('fs-open-7');
+    const fsOpen8 = document.getElementById('fs-open-8');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -3141,6 +3380,7 @@
     fsOpen5.onclick = () => openFs({ title: '阶段 2 · 单平台 vs 跨平台 vs 命令行', canvas: canvas5, host: stageHost5, btn: fsOpen5, drawFn: draw5, replayFn: () => setMode5(mode5) });
     fsOpen6.onclick = () => openFs({ title: '阶段 3 · Issues 避坑验货 & AI 联动彩蛋', canvas: canvas6, host: stageHost6, btn: fsOpen6, drawFn: draw6, replayFn: () => setMode6(mode6) });
     fsOpen7.onclick = () => openFs({ title: '阶段 4 · GitHub 信息雷达（刷热榜 + 捞平替 + 追新版）', canvas: canvas7, host: stageHost7, btn: fsOpen7, drawFn: draw7, replayFn: () => setMode7(mode7) });
+    fsOpen8.onclick = () => openFs({ title: '阶段 4 · 模糊方向破冰（零词汇摸清整个赛道）', canvas: canvas8, host: stageHost8, btn: fsOpen8, drawFn: draw8, replayFn: () => setMode8(mode8) });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -3159,6 +3399,7 @@
     setMode5('good');
     setMode6('good');
     setMode7('good');
+    setMode8('good');
   </script>
 </body>
 </html>
