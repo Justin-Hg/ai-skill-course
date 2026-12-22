@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 56 闪卡 + 28 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash/Revert/拼稿/书签/拆工位实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
+      <h1>7 大实战阶段 + 58 闪卡 + 29 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与阶段 7 全套排雷收口（挑货、后悔药、拼稿、书签、拆工位与新机防呆），再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 56张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 28条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 58张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 29条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -975,6 +975,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 7 Lesson 6 (New Machine Git Global Config: quotepath / autocrlf / defaultBranch) -->
+    <div id="panel-g26" class="card panel">
+      <h2>⚙️ 阶段 7 · 新机 Git 防呆配置（中文不乱码 + 换行 + 默认 main）</h2>
+      <div class="sub">告别新电脑裸机默认撞中文八进制乱码、CRLF/LF 换行符假红和 master/main 主线打架！拖动防呆滑块或点击画布 ①②③ 体验 3 个全局开关一次配齐永久生效！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g26-bad" type="button" class="btn">😵 裸机默认全踩坑</button>
+          <button id="g26-good" type="button" class="btn primary">😎 3 开关一次防呆</button>
+          <button id="g26-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g26-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🛡️ 防呆</span>
+          <input id="g26-slider" type="range" min="0" max="2" step="1" value="0" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g26-tag" class="meter" style="min-width:78px;text-align:right;color:#38bdf8;">①中文不乱码</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-26" style="background:#080d1a;">
+        <canvas id="c26"></canvas>
+        <button id="fs-open-26" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>core.quotepath</strong>（关闭中文文件名乱码） · <strong>git config --global</strong>（整台电脑一次配好永久生效）</span>
+        <span id="g26-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换开关</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -985,7 +1011,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 56 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 58 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1089,12 +1115,7 @@
           { id: 'g23', label: '03 · 局部拼稿：restore 单捞 + Cherry-Pick' },
           { id: 'g24', label: '04 · 定稿书签与按词翻旧稿：Git Tag + git log' },
           { id: 'g25', label: '05 · 分支与 Worktree 拆工位收口' },
-          {
-            id: 'soon-config', soon: true, label: '06 · 待开课：新机 Git 防呆配置',
-            title: '⚙️ 阶段 7 · 新电脑 Git 防呆配置（中文不乱码 + 换行 + 默认 main）（待开课）',
-            sub: '1 次配置永久解决中文文件名乱码、Windows 换行符警告和主分支名不统一：',
-            body: '本课将拆解：quotepath 防中文转义、autocrlf 换行规范、init.defaultBranch 统一为 main 与推前安检门禁。'
-          }
+          { id: 'g26', label: '06 · 新机 Git 防呆配置' }
         ]
       },
       s8: {
@@ -1172,7 +1193,9 @@
       { en: 'Git Tag', cn: '定稿永久书签（拍板留痕）', desc: '遇到自己超满意或老板/甲方刚拍板定稿的交接节点，立刻贴 1 张大白话书签（如 approved-v1），以后按名直达不翻乱码。' },
       { en: 'git log -S', cn: '按关键词翻旧稿（模糊搜案）', desc: '忘了版本号、只记得改过某个词或配色时，按文件名、日期或关键词 3 秒筛出对应历史提交，精准定位再局部捞回。' },
       { en: 'git branch -d', cn: '安全删除已合并旧分支', desc: '支线成果合并进主线后随手清理旧分支；若尚未合并，小 -d 会自动拦截防误删。' },
-      { en: 'worktree remove / prune', cn: '拆旧工位并清幽灵残骸', desc: '任务做完用 git worktree remove 规范拆掉临时工位解锁分支；曾手删目录留下的幽灵记录用 prune 一秒清光。' }
+      { en: 'worktree remove / prune', cn: '拆旧工位并清幽灵残骸', desc: '任务做完用 git worktree remove 规范拆掉临时工位解锁分支；曾手删目录留下的幽灵记录用 prune 一秒清光。' },
+      { en: 'core.quotepath', cn: '关闭中文文件名乱码', desc: '设为 false 后，Git 查状态和日志会直接显示清晰中文文件名，不再变成八进制数字乱码。' },
+      { en: 'git config --global', cn: '整台电脑全局防呆配置', desc: '一次配好 core.quotepath=false、core.autocrlf 换行换算与 init.defaultBranch=main，本机所有仓库永久生效。' }
     ];
 
     const PROMPTS = [
@@ -1287,6 +1310,10 @@
       {
         title: '🧹 招式 28：合并完自动清旧分支、拆僵尸 Worktree 与 prune 扫尾',
         text: '这个阶段任务已经合并进主线了，请帮我做一次彻底收口：① 用 git branch -d 安全清理已合并完毕的旧分支（未合并的先汇报给我确认，别强删）；② 用 git worktree list 检查并 git worktree remove 拆掉不再使用的临时工位；③ 最后跑一遍 git worktree prune 清理所有幽灵残留。'
+      },
+      {
+        title: '🛡️ 招式 29：新电脑 10 秒配齐 Git 全局防呆（防中文乱码 + 换行 + 默认 main）',
+        text: '请帮我检查并一键配好这台电脑的 Git 全局防呆设置（git config --global）：① 把 core.quotepath 设为 false 彻底杜绝中文文件名乱码；② 按当前操作系统配好 core.autocrlf 防止跨系统换行符假冲突；③ 把 init.defaultBranch 统一设为 main，并顺便核对我的用户名与邮箱是否配齐。'
       }
     ];
 
@@ -1390,6 +1417,10 @@
       g25: {
         tip: '任务合并完准备收尾，不想留下成堆旧分支和僵尸 Worktree？直接复制下面口令让 AI 一键彻底收口：',
         indices: [27, 13]
+      },
+      g26: {
+        tip: '新电脑刚装好 Git，或者想彻底消灭中文乱码与换行符假红？直接复制下面口令让 AI 10 秒配齐全局防呆：',
+        indices: [28, 16]
       }
     };
 
@@ -1496,6 +1527,7 @@
       if (id === 'g23' && typeof syncDPR23 === 'function') { syncDPR23(); draw23(); }
       if (id === 'g24' && typeof syncDPR24 === 'function') { syncDPR24(); draw24(); }
       if (id === 'g25' && typeof syncDPR25 === 'function') { syncDPR25(); draw25(); }
+      if (id === 'g26' && typeof syncDPR26 === 'function') { syncDPR26(); draw26(); }
     }
 
     window.selectStage = function(key) {
@@ -7626,7 +7658,190 @@
     btnReplay25.onclick = () => { setMode25(mode25); if (mode25 === 'good') ripple25 = 1; };
     clSlider25.addEventListener('input', (e) => setStep25(e.target.value));
 
-    // ================= 29. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 29. STAGE 7 LESSON 6 (NEW MACHINE GIT GLOBAL CONFIG) =================
+    const canvas26 = document.getElementById('c26');
+    const ctx26 = canvas26.getContext('2d');
+    const btnBad26 = document.getElementById('g26-bad');
+    const btnGood26 = document.getElementById('g26-good');
+    const btnReplay26 = document.getElementById('g26-replay');
+    const sliderWrap26 = document.getElementById('g26-slider-wrap');
+    const cfgSlider26 = document.getElementById('g26-slider');
+    const cfgTag26 = document.getElementById('g26-tag');
+    const hint26 = document.getElementById('g26-hint');
+    let mode26 = 'good', step26 = 0, tick26 = 0, ripple26 = 0, raf26 = null, hitZones26 = [];
+
+    const STEPS26 = [
+      { short: '①中文不乱码', col: '#38bdf8', raw: '\\345\\255\\246\\351\\231\\242.md', sw: 'core.quotepath = false', out: '📄 学院.md', sub: '中文路径清晰直出' },
+      { short: '②换行不抽风', col: '#a78bfa', raw: 'CRLF ⚔ LF 满屏红', sw: 'core.autocrlf = true', out: '✅ 跨系统0假冲突', sub: '自动统一换行符' },
+      { short: '③默认主线main', col: '#34d399', raw: 'master ≠ main', sw: 'defaultBranch = main', out: '🏠 新库全默认 main', sub: '对齐 GitHub 云端' }
+    ];
+
+    function syncDPR26() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas26.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas26.width !== cw || canvas26.height !== ch) { canvas26.width = cw; canvas26.height = ch; }
+      ctx26.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr26(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx26.beginPath(); ctx26.moveTo(x + rad, y);
+      ctx26.arcTo(x + w, y, x + w, y + h, rad); ctx26.arcTo(x + w, y + h, x, y + h, rad);
+      ctx26.arcTo(x, y + h, x, y, rad); ctx26.arcTo(x, y, x + w, y, rad); ctx26.closePath();
+    }
+    function drawBg26() {
+      const g = ctx26.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx26.fillStyle = g; ctx26.fillRect(0, 0, W, H);
+      ctx26.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx26.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad26() {
+      drawBg26();
+      const sh = Math.sin(tick26 * 0.55) * 2.5;
+      const traps = [
+        { x: 24,  icon: '🔤', title: '中文全变乱码', detail: '\\344\\270\\255\\346\\226\\207.md' },
+        { x: 200, icon: '⚠️', title: '换行满屏假红', detail: 'CRLF 撞上 LF' },
+        { x: 376, icon: '🔀', title: '主分支叫法打架', detail: 'master ≠ main' }
+      ];
+
+      traps.forEach((t, i) => {
+        const y = 66 + Math.sin(tick26 * 0.1 + i * 2) * 3;
+        ctx26.save();
+        ctx26.shadowColor = '#f43f5e'; ctx26.shadowBlur = 12;
+        rr26(t.x + sh, y, 160, 144, 14);
+        ctx26.fillStyle = 'rgba(127,29,29,0.44)'; ctx26.fill();
+        ctx26.strokeStyle = '#fb7185'; ctx26.lineWidth = 1.8; ctx26.stroke();
+        ctx26.restore();
+
+        ctx26.textAlign = 'center';
+        ctx26.font = '28px sans-serif'; ctx26.fillText(t.icon, t.x + 80 + sh, y + 48);
+        ctx26.fillStyle = '#fecdd3'; ctx26.font = 'bold 12.6px sans-serif'; ctx26.fillText(t.title, t.x + 80 + sh, y + 84);
+        ctx26.fillStyle = '#fda4af'; ctx26.font = '10.2px Consolas, monospace'; ctx26.fillText(t.detail, t.x + 80 + sh, y + 114);
+      });
+
+      ctx26.fillStyle = '#fda4af'; ctx26.font = 'bold 11.8px sans-serif'; ctx26.textAlign = 'center';
+      ctx26.fillText('新电脑装完 Git 不配防呆开关，推送前天天撞这 3 个低级坑！', 280, 260);
+      ctx26.textAlign = 'left';
+    }
+    function drawGood26() {
+      drawBg26();
+      hitZones26 = [];
+      const st = STEPS26[step26];
+      const p = (tick26 % 76) / 76;
+
+      STEPS26.forEach((item, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step26;
+        rr26(bx, by, bw, bh, 8);
+        ctx26.fillStyle = on ? item.col : 'rgba(30,41,59,0.82)'; ctx26.fill();
+        ctx26.strokeStyle = on ? item.col : 'rgba(148,163,184,0.28)'; ctx26.lineWidth = on ? 1.8 : 1; ctx26.stroke();
+        ctx26.textAlign = 'center';
+        ctx26.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx26.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx26.fillText(item.short, bx + bw / 2, by + 18);
+        hitZones26.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      rr26(20, 82, 142, 132, 14);
+      ctx26.fillStyle = 'rgba(30,41,59,0.78)'; ctx26.fill();
+      ctx26.strokeStyle = 'rgba(248,113,113,0.55)'; ctx26.lineWidth = 1.6; ctx26.stroke();
+      ctx26.textAlign = 'center';
+      ctx26.fillStyle = '#fca5a5'; ctx26.font = 'bold 11px sans-serif'; ctx26.fillText('裸机默认踩坑', 91, 118);
+      ctx26.fillStyle = '#fecdd3'; ctx26.font = 'bold 10px Consolas, monospace'; ctx26.fillText(st.raw, 91, 158);
+
+      ctx26.save();
+      ctx26.shadowColor = st.col; ctx26.shadowBlur = 18;
+      rr26(188, 74, 184, 148, 16);
+      ctx26.fillStyle = 'rgba(15,23,42,0.95)'; ctx26.fill();
+      ctx26.strokeStyle = st.col; ctx26.lineWidth = 2.2; ctx26.stroke();
+      ctx26.restore();
+
+      if (ripple26 > 0) {
+        ctx26.beginPath();
+        ctx26.arc(280, 148, (1 - ripple26) * 56 + 22, 0, Math.PI * 2);
+        ctx26.strokeStyle = st.col; ctx26.globalAlpha = ripple26; ctx26.lineWidth = 2.2; ctx26.stroke();
+        ctx26.globalAlpha = 1;
+        ripple26 = Math.max(0, ripple26 - 0.032);
+      }
+
+      ctx26.fillStyle = st.col; ctx26.font = 'bold 10.5px Consolas, monospace'; ctx26.fillText('git config --global', 280, 108);
+
+      rr26(246, 122, 68, 28, 14);
+      ctx26.fillStyle = st.col; ctx26.fill();
+      ctx26.beginPath(); ctx26.arc(299, 136, 10, 0, Math.PI * 2); ctx26.fillStyle = '#070c18'; ctx26.fill();
+
+      ctx26.fillStyle = '#f8fafc'; ctx26.font = 'bold 11px Consolas, monospace'; ctx26.fillText(st.sw, 280, 184);
+
+      ctx26.save();
+      ctx26.shadowColor = '#34d399'; ctx26.shadowBlur = 14;
+      rr26(398, 82, 142, 132, 14);
+      ctx26.fillStyle = 'rgba(6,78,59,0.44)'; ctx26.fill();
+      ctx26.strokeStyle = '#34d399'; ctx26.lineWidth = 2; ctx26.stroke();
+      ctx26.restore();
+
+      ctx26.fillStyle = '#a7f3d0'; ctx26.font = 'bold 12px sans-serif'; ctx26.fillText(st.out, 469, 138);
+      ctx26.fillStyle = '#6ee7b7'; ctx26.font = '10.8px sans-serif'; ctx26.fillText(st.sub, 469, 170);
+
+      [[162, 188], [372, 398]].forEach(([x1, x2]) => {
+        ctx26.strokeStyle = st.col; ctx26.lineWidth = 2.2;
+        ctx26.beginPath(); ctx26.moveTo(x1, 148); ctx26.lineTo(x2, 148); ctx26.stroke();
+        ctx26.beginPath(); ctx26.arc(x1 + p * (x2 - x1), 148, 4, 0, Math.PI * 2); ctx26.fillStyle = '#ffffff'; ctx26.fill();
+      });
+
+      const captions = [
+        '关掉 quotepath 转义，以后看中文文档名再也不变数字乱码',
+        '打开 autocrlf 自动换算，Windows 与 Mac 切换零换行符假红',
+        '统一新仓库默认主分支叫 main，和 GitHub 云端彻底对齐！'
+      ];
+      ctx26.fillStyle = '#94a3b8'; ctx26.font = 'bold 10.6px sans-serif';
+      ctx26.fillText(captions[step26], 280, 276);
+      ctx26.textAlign = 'left';
+    }
+    function setStep26(next) {
+      step26 = Number(next);
+      cfgSlider26.value = String(step26);
+      cfgTag26.textContent = STEPS26[step26].short;
+      cfgTag26.style.color = STEPS26[step26].col;
+      ripple26 = 1;
+      tick26 = 0;
+    }
+    function draw26() { syncDPR26(); if (mode26 === 'bad') drawBad26(); else drawGood26(); }
+    function loop26() { tick26++; draw26(); raf26 = requestAnimationFrame(loop26); }
+    function setMode26(next) {
+      mode26 = next; tick26 = 0;
+      btnBad26.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood26.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap26.style.opacity = '0.35';
+        sliderWrap26.style.pointerEvents = 'none';
+        hint26.textContent = '🎬 切右侧体验 3 开关一次防呆';
+      } else {
+        sliderWrap26.style.opacity = '1';
+        sliderWrap26.style.pointerEvents = 'auto';
+        hint26.textContent = '👆 拖滑块或点画布 ①②③ 切换开关';
+        ripple26 = 1;
+      }
+      if (!raf26) raf26 = requestAnimationFrame(loop26);
+    }
+    function toCanvasXY26(e) { const r = canvas26.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas26.addEventListener('click', (e) => {
+      if (mode26 !== 'good') return;
+      const pt = toCanvasXY26(e);
+      for (const z of hitZones26) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep26(z.idx); break; }
+      }
+    });
+    canvas26.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY26(e);
+      canvas26.style.cursor = (mode26 === 'good' && hitZones26.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad26.onclick = () => setMode26('bad');
+    btnGood26.onclick = () => setMode26('good');
+    btnReplay26.onclick = () => { setMode26(mode26); if (mode26 === 'good') ripple26 = 1; };
+    cfgSlider26.addEventListener('input', (e) => setStep26(e.target.value));
+
+    // ================= 30. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -7656,6 +7871,7 @@
     const stageHost23 = document.getElementById('stage-host-23');
     const stageHost24 = document.getElementById('stage-host-24');
     const stageHost25 = document.getElementById('stage-host-25');
+    const stageHost26 = document.getElementById('stage-host-26');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -7681,6 +7897,7 @@
     const fsOpen23 = document.getElementById('fs-open-23');
     const fsOpen24 = document.getElementById('fs-open-24');
     const fsOpen25 = document.getElementById('fs-open-25');
+    const fsOpen26 = document.getElementById('fs-open-26');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -7731,6 +7948,7 @@
     fsOpen23.onclick = () => openFs({ title: '阶段 7 · 局部穿越与摘樱桃（多稿拼终稿，绝不整盘回退）', canvas: canvas23, host: stageHost23, btn: fsOpen23, drawFn: draw23, replayFn: () => { setMode23(mode23); if (mode23 === 'good') ripple23 = 1; } });
     fsOpen24.onclick = () => openFs({ title: '阶段 7 · 定稿书签与按词翻旧稿（Git Tag + git log -S）', canvas: canvas24, host: stageHost24, btn: fsOpen24, drawFn: draw24, replayFn: () => { setMode24(mode24); if (mode24 === 'good') ripple24 = 1; } });
     fsOpen25.onclick = () => openFs({ title: '阶段 7 · 分支与 Worktree 拆工位收口（告别僵尸分支与幽灵锁死）', canvas: canvas25, host: stageHost25, btn: fsOpen25, drawFn: draw25, replayFn: () => { setMode25(mode25); if (mode25 === 'good') ripple25 = 1; } });
+    fsOpen26.onclick = () => openFs({ title: '阶段 7 · 新机 Git 防呆配置（中文不乱码 + 换行 + 默认 main）', canvas: canvas26, host: stageHost26, btn: fsOpen26, drawFn: draw26, replayFn: () => { setMode26(mode26); if (mode26 === 'good') ripple26 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -7782,6 +8000,8 @@
     setMode24('good');
     setStep25(1);
     setMode25('good');
+    setStep26(0);
+    setMode26('good');
   </script>
 </body>
 </html>
