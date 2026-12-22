@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>5 大实战阶段 + 26 闪卡 + 13 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 时光机存档与分支平行试错进阶。</div>
+      <h1>5 大实战阶段 + 28 闪卡 + 14 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 存档、分支试错与 Worktree 多 AI 并行。</div>
 
       <!-- Level 1: Tools + 5 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 26张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 13条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 28张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 14条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -583,6 +583,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 5 Lesson 3 (Git Worktree & Parallel Agents: Isolated Desks + Shared Core) -->
+    <div id="panel-g11" class="card panel">
+      <h2>🔴 阶段 5 · Worktree 多开工位（多 AI 并行干活绝不打架）</h2>
+      <div class="sub">对比两个 AI 挤在同一文件夹抢切分支撞车的灾难，切到 Worktree 模式拖动滑块在 2 桌 / 3 桌间实时扩容，看清如何共享 1 份 Git 核心底座又完全物理隔离！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g11-bad" type="button" class="btn">😵 共用 1 张书桌</button>
+          <button id="g11-good" type="button" class="btn primary">😎 Worktree 独立工位</button>
+          <button id="g11-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g11-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🤖 并行工位</span>
+          <input id="g11-slider" type="range" min="2" max="3" step="1" value="2" style="width:74px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g11-desk-tag" class="meter" style="min-width:34px;text-align:right;color:#10b981;">2 桌</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-11" style="background:#080d1a;">
+        <canvas id="c11"></canvas>
+        <button id="fs-open-11" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Git Worktree</strong>（同一仓库多开独立工位） · <strong>Parallel Agents</strong>（多 AI 隔离并行）</span>
+        <span id="g11-hint" style="font-family:Consolas,monospace;">👆 拖动滑块在 2 桌 / 3 桌间实时切换</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -593,7 +619,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 26 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 28 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -672,12 +698,7 @@
         lessons: [
           { id: 'g9', label: '01 · 本地 Git 时光机：告别最终版_v2' },
           { id: 'g10', label: '02 · Git 分支：开平行宇宙大胆试错' },
-          {
-            id: 'soon-worktree', soon: true, label: '03 · 待开课：Worktree 多开工位（多 AI 并行）',
-            title: '🔴 阶段 5 · 03 · Worktree 多开工位（让多个 AI 同时干活互不打架）',
-            sub: '同一份项目既要修文案又要改页面，传统切分支一次只能干一件事：',
-            body: '本课将拆解：Git Worktree 怎么像给团队多开几张物理工位一样，让不同分支各自拥有独立文件夹同时开工，多个 AI 并发编辑零文件冲突。'
-          },
+          { id: 'g11', label: '03 · Worktree 多开工位：多 AI 并行不打架' },
           {
             id: 'soon-pr', soon: true, label: '04 · 待开课：云端同步与 PR 协作',
             title: '🔴 阶段 5 · 04 · 云端同步与 Pull Request（PR）协作',
@@ -731,7 +752,9 @@
       { en: 'Commit', cn: '本地游戏存档（快照节点）', desc: '只管维护 1 个主文件，每次改好拍一张存档并写清说明，改崩随时 1 秒读档，彻底告别满桌“最终版_v2”。' },
       { en: 'Git vs GitHub', cn: '本地存档机 vs 云端保险箱', desc: 'Git 是装在你电脑上的本地存档机，断网也能随时存档与读档；GitHub 是云端保险箱，帮你防丢备份、换电脑秒同步。' },
       { en: 'Branch', cn: '平行试错支线', desc: '大改前先从 main 正式主线分出一条独立支线，在支线上怎么折腾或改崩都不会波及正式版，不满意直接删掉零残留。' },
-      { en: 'Merge', cn: '验收合并回主线', desc: '在平行分支上把新改动自测到完全满意后，一键把支线成果安全合并回正式主线 main。' }
+      { en: 'Merge', cn: '验收合并回主线', desc: '在平行分支上把新改动自测到完全满意后，一键把支线成果安全合并回正式主线 main。' },
+      { en: 'Git Worktree', cn: '同一仓库多开独立工位', desc: '共享同一份 Git 仓库底座，但拆出多个独立文件夹，同时跑不同分支不撞车，也不用重复克隆占硬盘。' },
+      { en: 'Parallel Agents', cn: '多 AI 隔离并行协作', desc: '给每个并行干活的 AI 分配专属 Worktree 工位与独立分支，各自改完跑通验证后再合并，绝不互相覆盖。' }
     ];
 
     const PROMPTS = [
@@ -786,6 +809,10 @@
       {
         title: '🔀 招式 13：大改先开独立分支试错，验完再合并（Branch + Merge）',
         text: '准备做大改动前，严禁直接在正式主线（main）上动手！请先帮我新开一条独立 Branch 分支进行试错和验证；等我确认效果无误、全部自测通过后，再帮我安全 Merge 合并回主线。'
+      },
+      {
+        title: '🖥️ 招式 14：多任务并行开工防撞车（Git Worktree + Parallel Agents）',
+        text: '这次有两个任务要同时推进，严禁让两个 AI 共用同一个工作目录！请使用 Git Worktree 为每个任务各开一个独立分支和隔离目录（Parallel Agents），各自改完跑通验证后，再逐一合并回主线并清理临时工位。'
       }
     ];
 
@@ -829,6 +856,10 @@
       g10: {
         tip: '准备大改又怕把原来的好版本弄崩？直接复制下面口令，让 AI 先开独立 Branch 支线试错，验完再 Merge 合回主线：',
         indices: [12, 11]
+      },
+      g11: {
+        tip: '想让多个 AI 同时并行干活又不互相覆盖文件？直接复制下面口令，让 AI 用 Git Worktree 自动拆出独立工位：',
+        indices: [13, 12]
       }
     };
 
@@ -920,6 +951,7 @@
       if (id === 'g8' && typeof syncDPR8 === 'function') { syncDPR8(); draw8(); }
       if (id === 'g9' && typeof syncDPR9 === 'function') { syncDPR9(); draw9(); }
       if (id === 'g10' && typeof syncDPR10 === 'function') { syncDPR10(); draw10(); }
+      if (id === 'g11' && typeof syncDPR11 === 'function') { syncDPR11(); draw11(); }
     }
 
     window.selectStage = function(key) {
@@ -3862,7 +3894,167 @@
     btnReplay10.onclick = () => { setMode10(mode10); if (mode10 === 'good') ripple10 = 1; };
     stepSlider10.addEventListener('input', (e) => setStep10(e.target.value));
 
-    // ================= 14. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 14. STAGE 5 LESSON 3 (GIT WORKTREE & PARALLEL AGENTS) =================
+    const canvas11 = document.getElementById('c11');
+    const ctx11 = canvas11.getContext('2d');
+    const btnBad11 = document.getElementById('g11-bad');
+    const btnGood11 = document.getElementById('g11-good');
+    const btnReplay11 = document.getElementById('g11-replay');
+    const sliderWrap11 = document.getElementById('g11-slider-wrap');
+    const deskSlider11 = document.getElementById('g11-slider');
+    const deskTag11 = document.getElementById('g11-desk-tag');
+    const hint11 = document.getElementById('g11-hint');
+    let mode11 = 'good', desks11 = 2, tick11 = 0, raf11 = null;
+
+    function syncDPR11() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas11.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas11.width !== cw || canvas11.height !== ch) { canvas11.width = cw; canvas11.height = ch; }
+      ctx11.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr11(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx11.beginPath(); ctx11.moveTo(x + rad, y);
+      ctx11.arcTo(x + w, y, x + w, y + h, rad); ctx11.arcTo(x + w, y + h, x, y + h, rad);
+      ctx11.arcTo(x, y + h, x, y, rad); ctx11.arcTo(x, y, x + w, y, rad); ctx11.closePath();
+    }
+    function drawBg11() {
+      const g = ctx11.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx11.fillStyle = g; ctx11.fillRect(0, 0, W, H);
+      ctx11.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx11.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad11() {
+      drawBg11();
+      const cy = 156;
+      const cycle = (tick11 % 80) / 80;
+      const collide = cycle > 0.45 && cycle < 0.85;
+      const lunge = cycle <= 0.45 ? (cycle / 0.45) * 84 : (collide ? 84 : (1 - (cycle - 0.85) / 0.15) * 84);
+
+      const shake = collide ? Math.sin(tick11 * 1.4) * 4 : 0;
+      ctx11.save();
+      ctx11.shadowColor = collide ? '#f43f5e' : '#64748b'; ctx11.shadowBlur = collide ? 20 : 8;
+      rr11(202 + shake, 92, 156, 124, 16);
+      ctx11.fillStyle = collide ? 'rgba(127,29,29,0.42)' : 'rgba(30,41,59,0.85)'; ctx11.fill();
+      ctx11.strokeStyle = collide ? '#fb7185' : '#94a3b8'; ctx11.lineWidth = 2.2; ctx11.stroke();
+      ctx11.restore();
+
+      ctx11.textAlign = 'center';
+      ctx11.font = '32px sans-serif'; ctx11.fillText(collide ? '💥' : '📁', 280 + shake, 148);
+      ctx11.fillStyle = collide ? '#fecdd3' : '#e2e8f0'; ctx11.font = 'bold 12.5px sans-serif';
+      ctx11.fillText(collide ? '抢切分支 · 互相覆盖！' : '唯一 1 个工作文件夹', 280 + shake, 184);
+
+      const lx = 86 + lunge;
+      rr11(lx - 46, cy - 28, 92, 56, 12);
+      ctx11.fillStyle = '#1e1b4b'; ctx11.fill();
+      ctx11.strokeStyle = '#818cf8'; ctx11.lineWidth = 2; ctx11.stroke();
+      ctx11.fillStyle = '#e0e7ff'; ctx11.font = 'bold 12px sans-serif'; ctx11.fillText('🤖 AI-1', lx, cy - 4);
+      ctx11.fillStyle = '#a5b4fc'; ctx11.font = '10.5px sans-serif'; ctx11.fillText('改分支 A', lx, cy + 16);
+
+      const rx = 474 - lunge;
+      rr11(rx - 46, cy - 28, 92, 56, 12);
+      ctx11.fillStyle = '#3b0764'; ctx11.fill();
+      ctx11.strokeStyle = '#e879f9'; ctx11.lineWidth = 2; ctx11.stroke();
+      ctx11.fillStyle = '#fae8ff'; ctx11.font = 'bold 12px sans-serif'; ctx11.fillText('🤖 AI-2', rx, cy - 4);
+      ctx11.fillStyle = '#f0abfc'; ctx11.font = '10.5px sans-serif'; ctx11.fillText('切分支 B', rx, cy + 16);
+
+      if (collide) {
+        for (let i = 0; i < 10; i++) {
+          const ang = (i / 10) * Math.PI * 2 + tick11 * 0.08;
+          const dist = 20 + ((cycle - 0.45) / 0.4) * 56;
+          ctx11.beginPath();
+          ctx11.arc(280 + Math.cos(ang) * dist, 140 + Math.sin(ang) * dist * 0.7, 3.5, 0, Math.PI * 2);
+          ctx11.fillStyle = i % 2 === 0 ? '#fb7185' : '#fbbf24'; ctx11.fill();
+        }
+      }
+
+      ctx11.fillStyle = '#fda4af'; ctx11.font = 'bold 11.8px sans-serif';
+      ctx11.fillText('同一个目录只能停在 1 个分支，两拨人同时改必撞车', 280, 260);
+      ctx11.textAlign = 'left';
+    }
+    function drawGood11() {
+      drawBg11();
+      const coreX = 280, coreY = 232;
+      const items = desks11 === 2
+        ? [
+            { x: 154, col: '#38bdf8', bot: '🤖 AI-1', lbl: '独立工位 A · 分支1' },
+            { x: 406, col: '#34d399', bot: '🤖 AI-2', lbl: '独立工位 B · 分支2' }
+          ]
+        : [
+            { x: 100, col: '#38bdf8', bot: '🤖 AI-1', lbl: '工位 A · 分支1' },
+            { x: 280, col: '#34d399', bot: '🤖 AI-2', lbl: '工位 B · 分支2' },
+            { x: 460, col: '#c084fc', bot: '🤖 AI-3', lbl: '工位 C · 分支3' }
+          ];
+      const dw = desks11 === 2 ? 186 : 152;
+
+      items.forEach((it, idx) => {
+        ctx11.save();
+        ctx11.strokeStyle = it.col; ctx11.globalAlpha = 0.45; ctx11.lineWidth = 2.4;
+        ctx11.beginPath(); ctx11.moveTo(it.x, 128); ctx11.quadraticCurveTo(it.x, 186, coreX, coreY - 24); ctx11.stroke();
+        ctx11.restore();
+
+        const t = ((tick11 * 0.016 + idx * 0.33) % 1);
+        const bx = (1 - t) * (1 - t) * it.x + 2 * (1 - t) * t * it.x + t * t * coreX;
+        const by = (1 - t) * (1 - t) * 128 + 2 * (1 - t) * t * 186 + t * t * (coreY - 24);
+        ctx11.beginPath(); ctx11.arc(bx, by, 4, 0, Math.PI * 2); ctx11.fillStyle = '#ffffff'; ctx11.fill();
+      });
+
+      items.forEach((it, idx) => {
+        const bob = Math.sin(tick11 * 0.06 + idx * 1.4) * 2.5;
+        ctx11.save();
+        ctx11.shadowColor = it.col; ctx11.shadowBlur = 14;
+        rr11(it.x - dw / 2, 34 + bob, dw, 92, 14);
+        ctx11.fillStyle = '#0f172a'; ctx11.fill();
+        ctx11.strokeStyle = it.col; ctx11.lineWidth = 2; ctx11.stroke();
+        ctx11.restore();
+
+        ctx11.textAlign = 'center';
+        ctx11.font = '24px sans-serif'; ctx11.fillText('🖥️', it.x - 24, 74 + bob);
+        ctx11.fillStyle = '#f8fafc'; ctx11.font = 'bold 12.5px sans-serif'; ctx11.fillText(it.bot, it.x + 22, 71 + bob);
+        ctx11.fillStyle = it.col; ctx11.font = 'bold 11.2px sans-serif'; ctx11.fillText(it.lbl, it.x, 105 + bob);
+      });
+
+      const pulse = 0.5 + 0.5 * Math.sin(tick11 * 0.08);
+      ctx11.save();
+      ctx11.shadowColor = '#fbbf24'; ctx11.shadowBlur = 12 + pulse * 10;
+      rr11(coreX - 126, coreY - 24, 252, 54, 14);
+      ctx11.fillStyle = 'rgba(30,27,75,0.92)'; ctx11.fill();
+      ctx11.strokeStyle = '#fbbf24'; ctx11.lineWidth = 2.2; ctx11.stroke();
+      ctx11.restore();
+
+      ctx11.textAlign = 'center';
+      ctx11.fillStyle = '#fef3c7'; ctx11.font = 'bold 13px sans-serif'; ctx11.fillText('🫀 共享 1 份 Git 核心底座', coreX, coreY - 1);
+      ctx11.fillStyle = '#fcd34d'; ctx11.font = '11px sans-serif'; ctx11.fillText('各干各的互不打架 · 存档实时互通', coreX, coreY + 18);
+      ctx11.textAlign = 'left';
+    }
+    function draw11() { syncDPR11(); if (mode11 === 'bad') drawBad11(); else drawGood11(); }
+    function loop11() { tick11++; draw11(); raf11 = requestAnimationFrame(loop11); }
+    function setMode11(next) {
+      mode11 = next; tick11 = 0;
+      btnBad11.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood11.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap11.style.opacity = '0.35';
+        sliderWrap11.style.pointerEvents = 'none';
+        hint11.textContent = '🎬 切右侧体验 Worktree 多开独立工位';
+      } else {
+        sliderWrap11.style.opacity = '1';
+        sliderWrap11.style.pointerEvents = 'auto';
+        hint11.textContent = '👆 拖动滑块在 2 桌 / 3 桌间实时切换';
+      }
+      if (!raf11) raf11 = requestAnimationFrame(loop11);
+    }
+    btnBad11.onclick = () => setMode11('bad');
+    btnGood11.onclick = () => setMode11('good');
+    btnReplay11.onclick = () => setMode11(mode11);
+    deskSlider11.addEventListener('input', (e) => {
+      desks11 = Number(e.target.value);
+      deskTag11.textContent = desks11 + ' 桌';
+    });
+
+    // ================= 15. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -3877,6 +4069,7 @@
     const stageHost8 = document.getElementById('stage-host-8');
     const stageHost9 = document.getElementById('stage-host-9');
     const stageHost10 = document.getElementById('stage-host-10');
+    const stageHost11 = document.getElementById('stage-host-11');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -3887,6 +4080,7 @@
     const fsOpen8 = document.getElementById('fs-open-8');
     const fsOpen9 = document.getElementById('fs-open-9');
     const fsOpen10 = document.getElementById('fs-open-10');
+    const fsOpen11 = document.getElementById('fs-open-11');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -3922,6 +4116,7 @@
     fsOpen8.onclick = () => openFs({ title: '阶段 4 · 模糊方向破冰（零词汇摸清整个赛道）', canvas: canvas8, host: stageHost8, btn: fsOpen8, drawFn: draw8, replayFn: () => setMode8(mode8) });
     fsOpen9.onclick = () => openFs({ title: '阶段 5 · 本地 Git 时光机（告别最终版_v2，随时一键读档）', canvas: canvas9, host: stageHost9, btn: fsOpen9, drawFn: draw9, replayFn: () => { setMode9(mode9); if (mode9 === 'good') ripple9 = 1; } });
     fsOpen10.onclick = () => openFs({ title: '阶段 5 · Git 分支（开平行宇宙大胆试错，绝不改崩主线）', canvas: canvas10, host: stageHost10, btn: fsOpen10, drawFn: draw10, replayFn: () => { setMode10(mode10); if (mode10 === 'good') ripple10 = 1; } });
+    fsOpen11.onclick = () => openFs({ title: '阶段 5 · Worktree 多开工位（多 AI 并行干活绝不打架）', canvas: canvas11, host: stageHost11, btn: fsOpen11, drawFn: draw11, replayFn: () => setMode11(mode11) });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -3945,6 +4140,7 @@
     setMode9('good');
     setStep10(1);
     setMode10('good');
+    setMode11('good');
   </script>
 </body>
 </html>
