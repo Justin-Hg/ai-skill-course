@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 48 闪卡 + 24 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash 实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
+      <h1>7 大实战阶段 + 50 闪卡 + 25 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、Fork 个人备份、挑准安装包，到本地 Git 规范存档与 Stage/Stash/Revert 实战排雷，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 48张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 24条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 50张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 25条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -871,6 +871,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 7 Lesson 2 (Reset vs Revert & Reflog Black-Box Rescue) -->
+    <div id="panel-g22" class="card panel">
+      <h2>⚙️ 阶段 7 · 真后悔药选型（Reset 硬删 vs Revert 留痕撤销 + Reflog 急救）</h2>
+      <div class="sub">对比已推云端硬撕 Reset 被云端拒收甚至撞崩他机历史的事故，拖动选药滑块或点击画布 ①②③ 体验：没推用 Reset、已推用 Revert 补红字冲销单、误删靠 Reflog 黑匣子秒捞回！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g22-bad" type="button" class="btn">😵 已推云端硬 Reset</button>
+          <button id="g22-good" type="button" class="btn primary">😎 选对后悔药 + 黑匣子</button>
+          <button id="g22-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g22-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>💊 选药</span>
+          <input id="g22-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g22-tag" class="meter" style="min-width:72px;text-align:right;color:#34d399;">②云端Revert</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-22" style="background:#080d1a;">
+        <canvas id="c22"></canvas>
+        <button id="fs-open-22" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Reset vs Revert</strong>（本机撕草稿 vs 云端补撤销单） · <strong>Reflog</strong>（手滑误删的 30 天黑匣子）</span>
+        <span id="g22-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换选药</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -881,7 +907,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 48 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 50 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -981,12 +1007,7 @@
         desc: '⚙️ 阶段 7 · Git 实战排雷与收口：精准挑货打包、安全读档回退、拆僵尸工位与新机防呆配置',
         lessons: [
           { id: 'g21', label: '01 · 三区挑选与草稿箱：Stage + Stash' },
-          {
-            id: 'soon-revert', soon: true, label: '02 · 待开课：真后悔药 Reset vs Revert',
-            title: '⚙️ 阶段 7 · 真后悔药：Reset 硬删 vs Revert 留痕撤销 + Reflog 急救（待开课）',
-            sub: '想撤回改错的版本，怎么选才不会把已推送到云端的历史搞炸：',
-            body: '本课将拆解：本地没推可用 Reset、已推云端必须用 Revert 留痕撤销，以及误删提交后如何用 Reflog 时光黑匣子一键找回。'
-          },
+          { id: 'g22', label: '02 · 真后悔药：Reset vs Revert + Reflog' },
           {
             id: 'soon-prune', soon: true, label: '03 · 待开课：分支与 Worktree 拆工位收口',
             title: '⚙️ 阶段 7 · 分支归并清理与拆除僵尸 Worktree（待开课）',
@@ -1068,7 +1089,9 @@
       { en: 'GitHub CLI (gh)', cn: '官方命令行遥控器', desc: '网页点一次授权后，AI 直接用 gh 命令建库、提 PR、查状态，不再反复弹出密码框，比操作浏览器快 10 倍。' },
       { en: 'Token / SSH', cn: '替代密码的专属门禁卡', desc: 'GitHub 早就禁用明文密码推送；把专属 Token 或 SSH 门禁卡锁进本机系统凭证库，不留明文且换电脑随时可作废。' },
       { en: 'Stage (git add)', cn: '暂存购物车（精准挑货）', desc: '改了一堆文件时先用 git add 只把已完成的相关文件装进暂存购物车单独拍干净 Commit，半成品留在桌面绝不混存。' },
-      { en: 'Stash (git stash)', cn: '临时草稿抽屉（切分支救急）', desc: '改到一半突发要切分支处理急件时，用 git stash 一秒把半成品藏进抽屉，不用硬拍脏 WIP 存档，回来 pop 秒掏出续写。' }
+      { en: 'Stash (git stash)', cn: '临时草稿抽屉（切分支救急）', desc: '改到一半突发要切分支处理急件时，用 git stash 一秒把半成品藏进抽屉，不用硬拍脏 WIP 存档，回来 pop 秒掏出续写。' },
+      { en: 'Reset vs Revert', cn: '本机撕草稿 vs 云端补撤销单', desc: '没 Push 上云的本地错存档可用 git reset 直接回退；已推云端的提交严禁强推覆盖，必须用 git revert 新增一条留痕撤销提交。' },
+      { en: 'Git Reflog', cn: '30 天时光黑匣子（误删急救）', desc: 'Git 在本机默默记录每次指针移动轨迹；就算手滑 reset 删错了历史，30 天内都能靠 git reflog 找回原提交号一键捞回。' }
     ];
 
     const PROMPTS = [
@@ -1167,6 +1190,10 @@
       {
         title: '🛒 招式 24：精准挑文件打包 + 突发切分支藏草稿（Stage + Stash）',
         text: '我现在工作目录里同时有已改好的文件和没写完的半成品。请用 Git Stage（git add）只挑选本次已完成的相关文件单独拍干净 Commit；如果我要临时切去别的分支处理急事，请用 git stash 把半成品安全收进草稿抽屉，不要拍 WIP 临时脏存档。'
+      },
+      {
+        title: '💊 招式 25：安全撤回错提交与 Reflog 急救（Reset vs Revert）',
+        text: '我想撤回刚才的一次错误提交。请先帮我检查这条提交是否已经 Push 到云端：① 如果还没推，用安全的方式在本地 Reset 回退；② 如果已经推上云端，严禁强推覆盖，请改用 git revert 生成一条干净的撤销提交；③ 若发生误删，请先用 git reflog 帮我找回原提交号。'
       }
     ];
 
@@ -1254,6 +1281,10 @@
       g21: {
         tip: '工作台同时堆着成品和半成品、又突然要切分支改急件？直接复制下面口令让 AI 用 Stage 挑货打包、用 Stash 安全藏草稿：',
         indices: [23, 12]
+      },
+      g22: {
+        tip: '想撤回拍错的提交又怕把云端历史搞炸，或者手滑 Reset 误删想急救？直接复制下面口令让 AI 选对后悔药：',
+        indices: [24, 11]
       }
     };
 
@@ -1356,6 +1387,7 @@
       if (id === 'g19' && typeof syncDPR19 === 'function') { syncDPR19(); draw19(); }
       if (id === 'g20' && typeof syncDPR20 === 'function') { syncDPR20(); draw20(); }
       if (id === 'g21' && typeof syncDPR21 === 'function') { syncDPR21(); draw21(); }
+      if (id === 'g22' && typeof syncDPR22 === 'function') { syncDPR22(); draw22(); }
     }
 
     window.selectStage = function(key) {
@@ -6589,7 +6621,248 @@
     btnReplay21.onclick = () => { setMode21(mode21); if (mode21 === 'good') ripple21 = 1; };
     ssSlider21.addEventListener('input', (e) => setStep21(e.target.value));
 
-    // ================= 25. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 25. STAGE 7 LESSON 2 (RESET VS REVERT & REFLOG BLACK-BOX RESCUE) =================
+    const canvas22 = document.getElementById('c22');
+    const ctx22 = canvas22.getContext('2d');
+    const btnBad22 = document.getElementById('g22-bad');
+    const btnGood22 = document.getElementById('g22-good');
+    const btnReplay22 = document.getElementById('g22-replay');
+    const sliderWrap22 = document.getElementById('g22-slider-wrap');
+    const rrSlider22 = document.getElementById('g22-slider');
+    const rrTag22 = document.getElementById('g22-tag');
+    const hint22 = document.getElementById('g22-hint');
+    let mode22 = 'good', step22 = 1, tick22 = 0, ripple22 = 0, raf22 = null, hitZones22 = [];
+
+    const STEPS22 = [
+      { short: '①本机Reset', col: '#38bdf8' },
+      { short: '②云端Revert', col: '#34d399' },
+      { short: '③Reflog急救', col: '#fbbf24' }
+    ];
+
+    function syncDPR22() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas22.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas22.width !== cw || canvas22.height !== ch) { canvas22.width = cw; canvas22.height = ch; }
+      ctx22.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr22(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx22.beginPath(); ctx22.moveTo(x + rad, y);
+      ctx22.arcTo(x + w, y, x + w, y + h, rad); ctx22.arcTo(x + w, y + h, x, y + h, rad);
+      ctx22.arcTo(x, y + h, x, y, rad); ctx22.arcTo(x, y, x + w, y, rad); ctx22.closePath();
+    }
+    function drawBg22() {
+      const g = ctx22.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx22.fillStyle = g; ctx22.fillRect(0, 0, W, H);
+      ctx22.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx22.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawNode22(x, y, label, col, dashed) {
+      ctx22.save();
+      if (!dashed) { ctx22.shadowColor = col; ctx22.shadowBlur = 12; }
+      ctx22.beginPath(); ctx22.arc(x, y, 16, 0, Math.PI * 2);
+      ctx22.fillStyle = dashed ? 'rgba(15,23,42,0.5)' : '#0f172a'; ctx22.fill();
+      ctx22.strokeStyle = col; ctx22.lineWidth = 2.4;
+      if (dashed) ctx22.setLineDash([4, 4]);
+      ctx22.stroke();
+      ctx22.setLineDash([]);
+      ctx22.restore();
+      ctx22.textAlign = 'center';
+      ctx22.fillStyle = dashed ? '#94a3b8' : '#f8fafc';
+      ctx22.font = 'bold 11.2px sans-serif';
+      ctx22.fillText(label, x, y + 4);
+    }
+    function drawBad22() {
+      drawBg22();
+      const cycle = (tick22 % 90) / 90;
+      const bounce = cycle > 0.5;
+      const sh = bounce ? Math.sin(tick22 * 1.1) * 3 : 0;
+
+      ctx22.fillStyle = '#94a3b8'; ctx22.font = 'bold 11.2px sans-serif'; ctx22.textAlign = 'left';
+      ctx22.fillText('☁️ 云端历史', 24, 78);
+      ctx22.strokeStyle = '#60a5fa'; ctx22.lineWidth = 3.5;
+      ctx22.beginPath(); ctx22.moveTo(126, 74); ctx22.lineTo(326, 74); ctx22.stroke();
+      drawNode22(126, 74, '①', '#38bdf8', false);
+      drawNode22(226, 74, '②', '#38bdf8', false);
+      drawNode22(326, 74, '③', '#fbbf24', false);
+
+      ctx22.fillStyle = '#fca5a5'; ctx22.textAlign = 'left';
+      ctx22.fillText('💻 本机强撕', 24, 178);
+      ctx22.strokeStyle = '#fb7185'; ctx22.lineWidth = 3.5;
+      ctx22.beginPath(); ctx22.moveTo(126, 174); ctx22.lineTo(226, 174); ctx22.stroke();
+      drawNode22(126, 174, '①', '#38bdf8', false);
+      drawNode22(226, 174, '②', '#fb7185', false);
+      drawNode22(326, 174, '✕', '#64748b', true);
+
+      ctx22.save();
+      ctx22.shadowColor = '#f43f5e'; ctx22.shadowBlur = 16;
+      rr22(374 + sh, 66, 164, 122, 14);
+      ctx22.fillStyle = 'rgba(127,29,29,0.48)'; ctx22.fill();
+      ctx22.strokeStyle = '#fb7185'; ctx22.lineWidth = 2.2; ctx22.stroke();
+      ctx22.restore();
+
+      ctx22.textAlign = 'center';
+      ctx22.font = '30px sans-serif'; ctx22.fillText('🚫', 456 + sh, 114);
+      ctx22.fillStyle = '#fecdd3'; ctx22.font = 'bold 12.2px sans-serif'; ctx22.fillText('云端拒收推送！', 456 + sh, 144);
+      ctx22.fillStyle = '#fda4af'; ctx22.font = '10.6px sans-serif'; ctx22.fillText('强推会炸掉另一台电脑', 456 + sh, 168);
+
+      ctx22.fillStyle = '#fda4af'; ctx22.font = 'bold 11.8px sans-serif';
+      ctx22.fillText('已经推上云端的历史绝不能硬撕 Reset，改用 Revert 补单！', 280, 260);
+      ctx22.textAlign = 'left';
+    }
+    function drawGood22() {
+      drawBg22();
+      hitZones22 = [];
+      const ty = 124;
+
+      STEPS22.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step22;
+        rr22(bx, by, bw, bh, 8);
+        ctx22.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx22.fill();
+        ctx22.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx22.lineWidth = on ? 1.8 : 1; ctx22.stroke();
+        ctx22.textAlign = 'center';
+        ctx22.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx22.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx22.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones22.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      const p = (tick22 % 60) / 60;
+
+      if (step22 === 0) {
+        ctx22.strokeStyle = '#38bdf8'; ctx22.lineWidth = 4;
+        ctx22.beginPath(); ctx22.moveTo(110, ty); ctx22.lineTo(280, ty); ctx22.stroke();
+
+        ctx22.strokeStyle = 'rgba(248,113,113,0.4)'; ctx22.setLineDash([5, 5]);
+        ctx22.beginPath(); ctx22.moveTo(280, ty); ctx22.lineTo(450, ty); ctx22.stroke();
+        ctx22.setLineDash([]);
+
+        const rx = 450 - p * 170;
+        ctx22.beginPath(); ctx22.arc(rx, ty - 28, 4.5, 0, Math.PI * 2); ctx22.fillStyle = '#7dd3fc'; ctx22.fill();
+
+        drawNode22(110, ty, '①好', '#38bdf8', false);
+        drawNode22(280, ty, '②好', '#34d399', false);
+        drawNode22(450, ty, '③撕', '#fb7185', true);
+
+        rr22(56, 184, 448, 68, 12);
+        ctx22.fillStyle = 'rgba(14,116,144,0.26)'; ctx22.fill();
+        ctx22.strokeStyle = '#38bdf8'; ctx22.lineWidth = 1.6; ctx22.stroke();
+        ctx22.textAlign = 'center';
+        ctx22.fillStyle = '#e0f2fe'; ctx22.font = 'bold 12.6px sans-serif';
+        ctx22.fillText('✂️ 仅限「还没 Push 上云」的本机草稿', 280, 212);
+        ctx22.fillStyle = '#bae6fd'; ctx22.font = '10.8px sans-serif';
+        ctx22.fillText('直接 Reset 撕掉本机刚拍错的草稿，干净不留痕', 280, 236);
+      } else if (step22 === 1) {
+        ctx22.strokeStyle = '#34d399'; ctx22.lineWidth = 4;
+        ctx22.beginPath(); ctx22.moveTo(82, ty); ctx22.lineTo(478, ty); ctx22.stroke();
+
+        ctx22.strokeStyle = 'rgba(52,211,153,0.6)'; ctx22.lineWidth = 2;
+        ctx22.beginPath(); ctx22.moveTo(346, ty - 18); ctx22.quadraticCurveTo(412, ty - 62, 478, ty - 18); ctx22.stroke();
+        const bx = (1 - p) * (1 - p) * 346 + 2 * (1 - p) * p * 412 + p * p * 478;
+        const by = (1 - p) * (1 - p) * (ty - 18) + 2 * (1 - p) * p * (ty - 62) + p * p * (ty - 18);
+        ctx22.beginPath(); ctx22.arc(bx, by, 4.5, 0, Math.PI * 2); ctx22.fillStyle = '#a7f3d0'; ctx22.fill();
+
+        drawNode22(82, ty, '①好', '#38bdf8', false);
+        drawNode22(214, ty, '②好', '#38bdf8', false);
+        drawNode22(346, ty, '③错', '#fbbf24', false);
+        drawNode22(478, ty, '④撤', '#34d399', false);
+
+        rr22(56, 184, 448, 68, 12);
+        ctx22.fillStyle = 'rgba(6,78,59,0.42)'; ctx22.fill();
+        ctx22.strokeStyle = '#34d399'; ctx22.lineWidth = 1.8; ctx22.stroke();
+        ctx22.textAlign = 'center';
+        ctx22.fillStyle = '#ecfdf5'; ctx22.font = 'bold 12.6px sans-serif';
+        ctx22.fillText('🧾 已推上云端：用 Revert 补 1 张「红字冲销单」', 280, 212);
+        ctx22.fillStyle = '#6ee7b7'; ctx22.font = '10.8px sans-serif';
+        ctx22.fillText('不撕旧账、新增 ④ 抵消 ③，多电脑拉取 0 冲突！', 280, 236);
+      } else {
+        ctx22.strokeStyle = '#38bdf8'; ctx22.lineWidth = 4;
+        ctx22.beginPath(); ctx22.moveTo(110, 104); ctx22.lineTo(260, 104); ctx22.stroke();
+        ctx22.strokeStyle = '#fbbf24'; ctx22.lineWidth = 3; ctx22.setLineDash([5, 4]);
+        ctx22.beginPath(); ctx22.moveTo(260, 104); ctx22.lineTo(426, 104); ctx22.stroke();
+        ctx22.setLineDash([]);
+
+        drawNode22(110, 104, '①好', '#38bdf8', false);
+        drawNode22(260, 104, '②好', '#38bdf8', false);
+        drawNode22(426, 104, '③找回', '#fbbf24', false);
+
+        const pulse = 0.5 + 0.5 * Math.sin(tick22 * 0.1);
+        ctx22.save();
+        ctx22.shadowColor = '#fbbf24'; ctx22.shadowBlur = 14 + pulse * 8;
+        rr22(126, 178, 308, 76, 14);
+        ctx22.fillStyle = 'rgba(120,53,15,0.48)'; ctx22.fill();
+        ctx22.strokeStyle = '#fbbf24'; ctx22.lineWidth = 2.2; ctx22.stroke();
+        ctx22.restore();
+
+        ctx22.strokeStyle = 'rgba(251,191,36,0.75)'; ctx22.lineWidth = 2.5;
+        ctx22.beginPath(); ctx22.moveTo(374, 178); ctx22.lineTo(426, 122); ctx22.stroke();
+        ctx22.beginPath(); ctx22.arc(374 + p * 52, 178 - p * 56, 4.5, 0, Math.PI * 2); ctx22.fillStyle = '#fef3c7'; ctx22.fill();
+
+        ctx22.textAlign = 'center';
+        ctx22.fillStyle = '#fef3c7'; ctx22.font = 'bold 12.6px sans-serif';
+        ctx22.fillText('📦 Git Reflog 飞机黑匣子', 280, 208);
+        ctx22.fillStyle = '#fde68a'; ctx22.font = '10.8px sans-serif';
+        ctx22.fillText('哪怕手滑 Reset 删错了，30 天内都能一键捞回！', 280, 234);
+      }
+
+      if (ripple22 > 0) {
+        ctx22.beginPath();
+        ctx22.arc(280, 128, (1 - ripple22) * 56 + 20, 0, Math.PI * 2);
+        ctx22.strokeStyle = STEPS22[step22].col; ctx22.globalAlpha = ripple22; ctx22.lineWidth = 2.2; ctx22.stroke();
+        ctx22.globalAlpha = 1;
+        ripple22 = Math.max(0, ripple22 - 0.035);
+      }
+
+      ctx22.fillStyle = '#94a3b8'; ctx22.font = 'bold 10.6px sans-serif';
+      ctx22.fillText('本机没推可用 Reset，已推云端用 Revert，误删靠 Reflog 捞回！', 280, 281);
+      ctx22.textAlign = 'left';
+    }
+    function setStep22(next) {
+      step22 = Number(next);
+      rrSlider22.value = String(step22);
+      rrTag22.textContent = STEPS22[step22].short;
+      rrTag22.style.color = STEPS22[step22].col;
+      ripple22 = 1;
+    }
+    function draw22() { syncDPR22(); if (mode22 === 'bad') drawBad22(); else drawGood22(); }
+    function loop22() { tick22++; draw22(); raf22 = requestAnimationFrame(loop22); }
+    function setMode22(next) {
+      mode22 = next; tick22 = 0;
+      btnBad22.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood22.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap22.style.opacity = '0.35';
+        sliderWrap22.style.pointerEvents = 'none';
+        hint22.textContent = '🎬 切右侧体验选对后悔药 + Reflog 黑匣子';
+      } else {
+        sliderWrap22.style.opacity = '1';
+        sliderWrap22.style.pointerEvents = 'auto';
+        hint22.textContent = '👆 拖滑块或点画布 ①②③ 切换选药';
+        ripple22 = 1;
+      }
+      if (!raf22) raf22 = requestAnimationFrame(loop22);
+    }
+    function toCanvasXY22(e) { const r = canvas22.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas22.addEventListener('click', (e) => {
+      if (mode22 !== 'good') return;
+      const pt = toCanvasXY22(e);
+      for (const z of hitZones22) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep22(z.idx); break; }
+      }
+    });
+    canvas22.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY22(e);
+      canvas22.style.cursor = (mode22 === 'good' && hitZones22.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad22.onclick = () => setMode22('bad');
+    btnGood22.onclick = () => setMode22('good');
+    btnReplay22.onclick = () => { setMode22(mode22); if (mode22 === 'good') ripple22 = 1; };
+    rrSlider22.addEventListener('input', (e) => setStep22(e.target.value));
+
+    // ================= 26. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -6615,6 +6888,7 @@
     const stageHost19 = document.getElementById('stage-host-19');
     const stageHost20 = document.getElementById('stage-host-20');
     const stageHost21 = document.getElementById('stage-host-21');
+    const stageHost22 = document.getElementById('stage-host-22');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -6636,6 +6910,7 @@
     const fsOpen19 = document.getElementById('fs-open-19');
     const fsOpen20 = document.getElementById('fs-open-20');
     const fsOpen21 = document.getElementById('fs-open-21');
+    const fsOpen22 = document.getElementById('fs-open-22');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -6682,6 +6957,7 @@
     fsOpen19.onclick = () => openFs({ title: '阶段 6 · 公开库 vs 私有库（隐私边界与免费额度账）', canvas: canvas19, host: stageHost19, btn: fsOpen19, drawFn: draw19, replayFn: () => setMode19(mode19) });
     fsOpen20.onclick = () => openFs({ title: '阶段 6 · GitHub CLI (gh) 与安全门禁卡（一次授权让 AI 秒管仓库不卡登录）', canvas: canvas20, host: stageHost20, btn: fsOpen20, drawFn: draw20, replayFn: () => { setMode20(mode20); if (mode20 === 'good') ripple20 = 1; } });
     fsOpen21.onclick = () => openFs({ title: '阶段 7 · 三区挑选与临时草稿箱（Stage 购物车 + Stash 草稿抽屉）', canvas: canvas21, host: stageHost21, btn: fsOpen21, drawFn: draw21, replayFn: () => { setMode21(mode21); if (mode21 === 'good') ripple21 = 1; } });
+    fsOpen22.onclick = () => openFs({ title: '阶段 7 · 真后悔药选型（Reset 硬删 vs Revert 留痕撤销 + Reflog 急救）', canvas: canvas22, host: stageHost22, btn: fsOpen22, drawFn: draw22, replayFn: () => { setMode22(mode22); if (mode22 === 'good') ripple22 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -6725,6 +7001,8 @@
     setMode20('good');
     setStep21(0);
     setMode21('good');
+    setStep22(1);
+    setMode22('good');
   </script>
 </body>
 </html>
