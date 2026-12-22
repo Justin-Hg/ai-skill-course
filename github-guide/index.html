@@ -332,13 +332,13 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>5 大实战阶段 + 28 闪卡 + 14 行话口令</h1>
-      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 存档、分支试错与 Worktree 多 AI 并行。</div>
+      <h1>5 大实战阶段 + 30 闪卡 + 15 行话口令</h1>
+      <div class="sub">从挖宝信息雷达、看懂仓库门面、挑准安装包、排雷接 AI，到本地 Git 存档、分支试错、多 AI 并行与云端 PR 安检。</div>
 
       <!-- Level 1: Tools + 5 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 28张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 14条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 30张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 15条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -609,6 +609,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Stage 5 Lesson 4 (Cloud Sync & PR Security Gate: Push / Pull + Pull Request) -->
+    <div id="panel-g12" class="card panel">
+      <h2>🔴 阶段 5 · 云端同步与 PR 协作（合并前的云端安检口）</h2>
+      <div class="sub">对比跳过检查直接硬推把正式版撞崩的风险，拖动阶段滑块或点击画布 ①②③ 体验：本地支线 Push 交卷、PR 安检口核查差异、绿灯放行合并后再一键 Pull 同步！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g12-bad" type="button" class="btn">😵 直接硬推主线</button>
+          <button id="g12-good" type="button" class="btn primary">😎 发 PR 安检合并</button>
+          <button id="g12-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g12-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>🚦 安检阶段</span>
+          <input id="g12-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g12-stage-tag" class="meter" style="min-width:56px;text-align:right;color:#38bdf8;">②安检把关</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-12" style="background:#080d1a;">
+        <canvas id="c12"></canvas>
+        <button id="fs-open-12" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Push / Pull</strong>（上传存档 / 拉取最新） · <strong>Pull Request (PR)</strong>（合并前的云端安检申请）</span>
+        <span id="g12-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 切换阶段</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -619,7 +645,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 28 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 30 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -699,12 +725,7 @@
           { id: 'g9', label: '01 · 本地 Git 时光机：告别最终版_v2' },
           { id: 'g10', label: '02 · Git 分支：开平行宇宙大胆试错' },
           { id: 'g11', label: '03 · Worktree 多开工位：多 AI 并行不打架' },
-          {
-            id: 'soon-pr', soon: true, label: '04 · 待开课：云端同步与 PR 协作',
-            title: '🔴 阶段 5 · 04 · 云端同步与 Pull Request（PR）协作',
-            sub: '把本地 Git 存档机连上 GitHub 云端保险箱，换电脑秒同步或邀请队友审核合并：',
-            body: '本课将拆解：Push 推送与 Pull 拉取的日常节奏、怎么提一份清清爽爽的 Pull Request（PR）让他人或 AI 先验收再合入主线。'
-          }
+          { id: 'g12', label: '04 · 云端同步与 PR：合并前的云端安检' }
         ]
       },
       s6: {
@@ -754,7 +775,9 @@
       { en: 'Branch', cn: '平行试错支线', desc: '大改前先从 main 正式主线分出一条独立支线，在支线上怎么折腾或改崩都不会波及正式版，不满意直接删掉零残留。' },
       { en: 'Merge', cn: '验收合并回主线', desc: '在平行分支上把新改动自测到完全满意后，一键把支线成果安全合并回正式主线 main。' },
       { en: 'Git Worktree', cn: '同一仓库多开独立工位', desc: '共享同一份 Git 仓库底座，但拆出多个独立文件夹，同时跑不同分支不撞车，也不用重复克隆占硬盘。' },
-      { en: 'Parallel Agents', cn: '多 AI 隔离并行协作', desc: '给每个并行干活的 AI 分配专属 Worktree 工位与独立分支，各自改完跑通验证后再合并，绝不互相覆盖。' }
+      { en: 'Parallel Agents', cn: '多 AI 隔离并行协作', desc: '给每个并行干活的 AI 分配专属 Worktree 工位与独立分支，各自改完跑通验证后再合并，绝不互相覆盖。' },
+      { en: 'Push / Pull', cn: '上传存档 / 拉取最新', desc: 'Push 把本地新存档推送到云端 GitHub，Pull 把云端最新正式版一键拉回当前电脑，换设备无缝同步。' },
+      { en: 'Pull Request (PR)', cn: '合并前的云端安检口', desc: '把独立分支推上云端后，先发起一份清晰的 PR 对照改动并验收把关，确认无误再绿灯放行合并进正式主线。' }
     ];
 
     const PROMPTS = [
@@ -813,6 +836,10 @@
       {
         title: '🖥️ 招式 14：多任务并行开工防撞车（Git Worktree + Parallel Agents）',
         text: '这次有两个任务要同时推进，严禁让两个 AI 共用同一个工作目录！请使用 Git Worktree 为每个任务各开一个独立分支和隔离目录（Parallel Agents），各自改完跑通验证后，再逐一合并回主线并清理临时工位。'
+      },
+      {
+        title: '🛡️ 招式 15：推送支线并发起 PR 安检合并（Push + Pull Request）',
+        text: '请帮我把当前独立分支的改动 Push 推送到云端 GitHub，并直接发起一个清晰的 Pull Request（PR），用大白话写明改了什么、验证结果如何，等我过目确认后再安全合并进正式主线。'
       }
     ];
 
@@ -860,6 +887,10 @@
       g11: {
         tip: '想让多个 AI 同时并行干活又不互相覆盖文件？直接复制下面口令，让 AI 用 Git Worktree 自动拆出独立工位：',
         indices: [13, 12]
+      },
+      g12: {
+        tip: '支线改完准备上云端主线？直接复制下面口令，让 AI 推送并发起一份清晰易懂的 PR 安检单：',
+        indices: [14, 12]
       }
     };
 
@@ -952,6 +983,7 @@
       if (id === 'g9' && typeof syncDPR9 === 'function') { syncDPR9(); draw9(); }
       if (id === 'g10' && typeof syncDPR10 === 'function') { syncDPR10(); draw10(); }
       if (id === 'g11' && typeof syncDPR11 === 'function') { syncDPR11(); draw11(); }
+      if (id === 'g12' && typeof syncDPR12 === 'function') { syncDPR12(); draw12(); }
     }
 
     window.selectStage = function(key) {
@@ -4054,7 +4086,229 @@
       deskTag11.textContent = desks11 + ' 桌';
     });
 
-    // ================= 15. FULLSCREEN THEATER (MULTI-CANVAS) =================
+    // ================= 15. STAGE 5 LESSON 4 (CLOUD SYNC & PR SECURITY GATE) =================
+    const canvas12 = document.getElementById('c12');
+    const ctx12 = canvas12.getContext('2d');
+    const btnBad12 = document.getElementById('g12-bad');
+    const btnGood12 = document.getElementById('g12-good');
+    const btnReplay12 = document.getElementById('g12-replay');
+    const sliderWrap12 = document.getElementById('g12-slider-wrap');
+    const prSlider12 = document.getElementById('g12-slider');
+    const prTag12 = document.getElementById('g12-stage-tag');
+    const hint12 = document.getElementById('g12-hint');
+    let mode12 = 'good', stage12 = 1, tick12 = 0, ripple12 = 0, raf12 = null, hitZones12 = [];
+
+    const STAGES12 = [
+      { short: '①Push交卷', col: '#a78bfa' },
+      { short: '②安检把关', col: '#38bdf8' },
+      { short: '③绿灯合并', col: '#34d399' }
+    ];
+
+    function syncDPR12() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas12.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas12.width !== cw || canvas12.height !== ch) { canvas12.width = cw; canvas12.height = ch; }
+      ctx12.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr12(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx12.beginPath(); ctx12.moveTo(x + rad, y);
+      ctx12.arcTo(x + w, y, x + w, y + h, rad); ctx12.arcTo(x + w, y + h, x, y + h, rad);
+      ctx12.arcTo(x, y + h, x, y, rad); ctx12.arcTo(x, y, x + w, y, rad); ctx12.closePath();
+    }
+    function drawBg12() {
+      const g = ctx12.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx12.fillStyle = g; ctx12.fillRect(0, 0, W, H);
+      ctx12.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx12.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad12() {
+      drawBg12();
+      const cy = 156;
+      const cycle = (tick12 % 100) / 100;
+      const hit = cycle > 0.52;
+
+      ctx12.strokeStyle = 'rgba(244,63,94,0.45)'; ctx12.lineWidth = 4; ctx12.setLineDash([7, 5]);
+      ctx12.beginPath(); ctx12.moveTo(150, cy); ctx12.lineTo(392, cy); ctx12.stroke();
+      ctx12.setLineDash([]);
+
+      rr12(28, 102, 122, 108, 14);
+      ctx12.fillStyle = '#0f172a'; ctx12.fill();
+      ctx12.strokeStyle = '#94a3b8'; ctx12.lineWidth = 1.8; ctx12.stroke();
+      ctx12.textAlign = 'center';
+      ctx12.font = '28px sans-serif'; ctx12.fillText('💻', 89, 144);
+      ctx12.fillStyle = '#e2e8f0'; ctx12.font = 'bold 12px sans-serif'; ctx12.fillText('本地电脑', 89, 172);
+      ctx12.fillStyle = '#fca5a5'; ctx12.font = '11px sans-serif'; ctx12.fillText('未经检查硬推', 89, 192);
+
+      if (!hit) {
+        const px = 166 + (cycle / 0.52) * 210;
+        ctx12.save();
+        ctx12.shadowColor = '#f43f5e'; ctx12.shadowBlur = 14;
+        rr12(px - 36, cy - 16, 72, 32, 9);
+        ctx12.fillStyle = '#881337'; ctx12.fill();
+        ctx12.strokeStyle = '#fb7185'; ctx12.stroke();
+        ctx12.fillStyle = '#ffe4e6'; ctx12.font = 'bold 11px sans-serif';
+        ctx12.fillText('🐛 暗藏错', px, cy + 4);
+        ctx12.restore();
+      }
+
+      const sh = hit ? Math.sin(tick12 * 1.1) * 4 : 0;
+      ctx12.save();
+      ctx12.shadowColor = hit ? '#f43f5e' : '#34d399'; ctx12.shadowBlur = hit ? 20 : 10;
+      rr12(394 + sh, 98, 140, 116, 14);
+      ctx12.fillStyle = hit ? 'rgba(127,29,29,0.5)' : 'rgba(6,78,59,0.45)'; ctx12.fill();
+      ctx12.strokeStyle = hit ? '#fb7185' : '#34d399'; ctx12.lineWidth = 2.2; ctx12.stroke();
+      ctx12.restore();
+
+      ctx12.font = '30px sans-serif'; ctx12.fillText(hit ? '💥' : '☁️', 464 + sh, 144);
+      ctx12.fillStyle = hit ? '#fecdd3' : '#ecfdf5'; ctx12.font = 'bold 12px sans-serif';
+      ctx12.fillText(hit ? '正式主线当场崩坏' : 'GitHub 正式主线', 464 + sh, 174);
+      ctx12.fillStyle = hit ? '#fda4af' : '#6ee7b7'; ctx12.font = '11px sans-serif';
+      ctx12.fillText(hit ? '没安检直接上线！' : '等待同步', 464 + sh, 194);
+
+      ctx12.fillStyle = '#fda4af'; ctx12.font = 'bold 12px sans-serif';
+      ctx12.fillText('跳过安检直推主线 = 把半成品直接挂上正式版', 280, 260);
+      ctx12.textAlign = 'left';
+    }
+    function drawGood12() {
+      drawBg12();
+      hitZones12 = [];
+      const cy = 166;
+
+      STAGES12.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 18, bw = 152, bh = 28;
+        const on = idx === stage12;
+        rr12(bx, by, bw, bh, 8);
+        ctx12.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx12.fill();
+        ctx12.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx12.lineWidth = on ? 1.8 : 1; ctx12.stroke();
+        ctx12.textAlign = 'center';
+        ctx12.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx12.font = on ? 'bold 11.5px sans-serif' : '600 11px sans-serif';
+        ctx12.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones12.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      ctx12.strokeStyle = 'rgba(167,139,250,0.5)'; ctx12.lineWidth = 4;
+      ctx12.beginPath(); ctx12.moveTo(138, cy); ctx12.lineTo(206, cy); ctx12.stroke();
+
+      ctx12.strokeStyle = stage12 === 2 ? '#34d399' : 'rgba(148,163,184,0.3)'; ctx12.lineWidth = 4;
+      ctx12.beginPath(); ctx12.moveTo(354, cy); ctx12.lineTo(422, cy); ctx12.stroke();
+
+      rr12(24, 110, 114, 112, 14);
+      ctx12.fillStyle = '#0f172a'; ctx12.fill();
+      ctx12.strokeStyle = '#a78bfa'; ctx12.lineWidth = 2; ctx12.stroke();
+      ctx12.font = '26px sans-serif'; ctx12.fillText('💻', 81, 150);
+      ctx12.fillStyle = '#f3e8ff'; ctx12.font = 'bold 12px sans-serif'; ctx12.fillText('本地支线', 81, 178);
+      ctx12.fillStyle = '#c4b5fd'; ctx12.font = '10.5px sans-serif'; ctx12.fillText('Push 上传', 81, 198);
+
+      const gateCol = stage12 === 2 ? '#34d399' : (stage12 === 1 ? '#38bdf8' : '#a78bfa');
+      ctx12.save();
+      ctx12.shadowColor = gateCol; ctx12.shadowBlur = stage12 === 1 ? 18 : 10;
+      rr12(206, 94, 148, 144, 16);
+      ctx12.fillStyle = 'rgba(15,23,42,0.94)'; ctx12.fill();
+      ctx12.strokeStyle = gateCol; ctx12.lineWidth = 2.4; ctx12.stroke();
+      ctx12.restore();
+
+      ctx12.fillStyle = gateCol; ctx12.font = 'bold 12px sans-serif';
+      ctx12.fillText('🛡️ PR 云端安检口', 280, 118);
+
+      if (stage12 === 1) {
+        const sy = 136 + ((Math.sin(tick12 * 0.09) + 1) / 2) * 58;
+        ctx12.strokeStyle = '#38bdf8'; ctx12.lineWidth = 2.2;
+        ctx12.beginPath(); ctx12.moveTo(220, sy); ctx12.lineTo(340, sy); ctx12.stroke();
+        rr12(236, 148, 88, 36, 9);
+        ctx12.fillStyle = 'rgba(56,189,248,0.2)'; ctx12.fill();
+        ctx12.strokeStyle = '#7dd3fc'; ctx12.stroke();
+        ctx12.fillStyle = '#e0f2fe'; ctx12.font = 'bold 11px sans-serif';
+        ctx12.fillText('🔍 核查差异', 280, 170);
+      } else if (stage12 === 0) {
+        const p = (tick12 % 55) / 55;
+        const px = 138 + p * 68;
+        ctx12.beginPath(); ctx12.arc(px, cy, 5, 0, Math.PI * 2); ctx12.fillStyle = '#ddd6fe'; ctx12.fill();
+        ctx12.fillStyle = '#cbd5e1'; ctx12.font = '11px sans-serif';
+        ctx12.fillText('📦 接收新改动…', 280, 170);
+      } else {
+        const p = (tick12 % 55) / 55;
+        const px = 354 + p * 68;
+        ctx12.beginPath(); ctx12.arc(px, cy, 5, 0, Math.PI * 2); ctx12.fillStyle = '#6ee7b7'; ctx12.fill();
+        ctx12.fillStyle = '#6ee7b7'; ctx12.font = 'bold 12px sans-serif';
+        ctx12.fillText('✅ 绿灯放行！', 280, 170);
+      }
+
+      ctx12.fillStyle = '#94a3b8'; ctx12.font = '10.5px sans-serif';
+      ctx12.fillText(stage12 === 2 ? '审过再合零事故' : '先对照改动再合并', 280, 218);
+
+      ctx12.save();
+      ctx12.shadowColor = '#34d399'; ctx12.shadowBlur = stage12 === 2 ? 18 : 8;
+      rr12(422, 110, 114, 112, 14);
+      ctx12.fillStyle = stage12 === 2 ? 'rgba(6,78,59,0.55)' : '#0f172a'; ctx12.fill();
+      ctx12.strokeStyle = '#34d399'; ctx12.lineWidth = 2; ctx12.stroke();
+      ctx12.restore();
+
+      if (stage12 === 2 && ripple12 > 0) {
+        ctx12.beginPath(); ctx12.arc(479, cy, (1 - ripple12) * 50 + 24, 0, Math.PI * 2);
+        ctx12.strokeStyle = '#34d399'; ctx12.globalAlpha = ripple12; ctx12.lineWidth = 2.5; ctx12.stroke();
+        ctx12.globalAlpha = 1;
+        ripple12 = Math.max(0, ripple12 - 0.035);
+      }
+
+      ctx12.font = '26px sans-serif'; ctx12.fillText('☁️', 479, 150);
+      ctx12.fillStyle = '#ecfdf5'; ctx12.font = 'bold 12px sans-serif'; ctx12.fillText('云端正式主线', 479, 178);
+      ctx12.fillStyle = '#6ee7b7'; ctx12.font = '10.5px sans-serif';
+      ctx12.fillText(stage12 === 2 ? '已安全升级' : '稳如泰山', 479, 198);
+
+      ctx12.strokeStyle = 'rgba(148,163,184,0.3)'; ctx12.lineWidth = 1.6; ctx12.setLineDash([4, 4]);
+      ctx12.beginPath(); ctx12.moveTo(479, 226); ctx12.quadraticCurveTo(280, 280, 81, 226); ctx12.stroke();
+      ctx12.setLineDash([]);
+      ctx12.fillStyle = '#94a3b8'; ctx12.font = 'bold 10.5px sans-serif';
+      ctx12.fillText('⬅ Pull：其他电脑一键拉取最新正式版', 280, 272);
+      ctx12.textAlign = 'left';
+    }
+    function setStage12(next) {
+      stage12 = Number(next);
+      prSlider12.value = String(stage12);
+      prTag12.textContent = STAGES12[stage12].short;
+      prTag12.style.color = STAGES12[stage12].col;
+      ripple12 = 1;
+    }
+    function draw12() { syncDPR12(); if (mode12 === 'bad') drawBad12(); else drawGood12(); }
+    function loop12() { tick12++; draw12(); raf12 = requestAnimationFrame(loop12); }
+    function setMode12(next) {
+      mode12 = next; tick12 = 0;
+      btnBad12.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood12.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap12.style.opacity = '0.35';
+        sliderWrap12.style.pointerEvents = 'none';
+        hint12.textContent = '🎬 切右侧体验发 PR 云端安检合并';
+      } else {
+        sliderWrap12.style.opacity = '1';
+        sliderWrap12.style.pointerEvents = 'auto';
+        hint12.textContent = '👆 拖滑块或点画布 ①②③ 切换阶段';
+        ripple12 = 1;
+      }
+      if (!raf12) raf12 = requestAnimationFrame(loop12);
+    }
+    function toCanvasXY12(e) { const r = canvas12.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas12.addEventListener('click', (e) => {
+      if (mode12 !== 'good') return;
+      const pt = toCanvasXY12(e);
+      for (const z of hitZones12) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStage12(z.idx); break; }
+      }
+    });
+    canvas12.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY12(e);
+      canvas12.style.cursor = (mode12 === 'good' && hitZones12.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad12.onclick = () => setMode12('bad');
+    btnGood12.onclick = () => setMode12('good');
+    btnReplay12.onclick = () => { setMode12(mode12); if (mode12 === 'good') ripple12 = 1; };
+    prSlider12.addEventListener('input', (e) => setStage12(e.target.value));
+
+    // ================= 16. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
     const fsSlot = document.getElementById('fs-slot');
@@ -4070,6 +4324,7 @@
     const stageHost9 = document.getElementById('stage-host-9');
     const stageHost10 = document.getElementById('stage-host-10');
     const stageHost11 = document.getElementById('stage-host-11');
+    const stageHost12 = document.getElementById('stage-host-12');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -4081,6 +4336,7 @@
     const fsOpen9 = document.getElementById('fs-open-9');
     const fsOpen10 = document.getElementById('fs-open-10');
     const fsOpen11 = document.getElementById('fs-open-11');
+    const fsOpen12 = document.getElementById('fs-open-12');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -4117,6 +4373,7 @@
     fsOpen9.onclick = () => openFs({ title: '阶段 5 · 本地 Git 时光机（告别最终版_v2，随时一键读档）', canvas: canvas9, host: stageHost9, btn: fsOpen9, drawFn: draw9, replayFn: () => { setMode9(mode9); if (mode9 === 'good') ripple9 = 1; } });
     fsOpen10.onclick = () => openFs({ title: '阶段 5 · Git 分支（开平行宇宙大胆试错，绝不改崩主线）', canvas: canvas10, host: stageHost10, btn: fsOpen10, drawFn: draw10, replayFn: () => { setMode10(mode10); if (mode10 === 'good') ripple10 = 1; } });
     fsOpen11.onclick = () => openFs({ title: '阶段 5 · Worktree 多开工位（多 AI 并行干活绝不打架）', canvas: canvas11, host: stageHost11, btn: fsOpen11, drawFn: draw11, replayFn: () => setMode11(mode11) });
+    fsOpen12.onclick = () => openFs({ title: '阶段 5 · 云端同步与 PR 协作（合并前的云端安检口）', canvas: canvas12, host: stageHost12, btn: fsOpen12, drawFn: draw12, replayFn: () => { setMode12(mode12); if (mode12 === 'good') ripple12 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -4141,6 +4398,8 @@
     setStep10(1);
     setMode10('good');
     setMode11('good');
+    setStage12(1);
+    setMode12('good');
   </script>
 </body>
 </html>
