@@ -390,6 +390,41 @@
       canvas { aspect-ratio: 560 / 320; }
       .fs-btn { padding: 4px 9px; font-size: 11px; right: 6px; bottom: 6px; }
     }
+  
+    /* === 3 Dynamic UX Upgrades (Combo Chains / Search Filters / Prev-Next + Progress) === */
+    .combo-box { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid #dbeafe; background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); }
+    .combo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .combo-title { font-size: 13px; font-weight: 700; color: #1e3a8a; }
+    .combo-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .combo-pill { padding: 5px 11px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s; }
+    .combo-pill:hover { border-color: #2563eb; color: #1d4ed8; }
+    .combo-pill.active { background: #2563eb; border-color: #2563eb; color: #fff; box-shadow: 0 2px 8px rgba(37,99,235,.22); }
+    .combo-desc { font-size: 12px; color: #475569; margin-bottom: 10px; }
+    .combo-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .combo-node { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e40af; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; }
+    .combo-node:hover { transform: translateY(-1px); border-color: #2563eb; box-shadow: 0 3px 10px rgba(37,99,235,.15); }
+    .combo-node.done { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+    .combo-step { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 999px; background: #2563eb; color: #fff; font-size: 11px; font-weight: 700; }
+    .combo-node.done .combo-step { background: #10b981; }
+    .combo-arrow { color: #94a3b8; font-weight: 700; font-size: 13px; }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 12px; padding: 8px 10px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .filter-input { flex: 1 1 200px; min-width: 160px; padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12.5px; color: #0f172a; background: #fff; outline: none; }
+    .filter-input:focus { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,.12); }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .f-pill { padding: 4px 9px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #475569; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+    .f-pill.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    .filter-count { font-size: 11.5px; color: #64748b; font-weight: 600; white-space: nowrap; }
+    .lesson-nav-bar { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff; }
+    .lesson-nav-bar.open { display: flex; }
+    .nav-step-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; color: #1e293b; font-size: 12.5px; font-weight: 600; cursor: pointer; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-step-btn:hover:not(:disabled) { border-color: #2563eb; color: #1d4ed8; background: #eff6ff; }
+    .nav-step-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .done-toggle-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all .15s; }
+    .done-toggle-btn.is-done { background: #10b981; border-color: #10b981; color: #fff; }
+    .tab-btn.is-done { border-color: #6ee7b7; }
+    .tab-btn.is-done::after { content: ' ✓'; color: #10b981; font-weight: 700; }
+    .tab-btn.active.is-done::after { color: #d1fae5; }
+
   </style>
 </head>
 <body>
@@ -440,6 +475,14 @@
         <span><strong>动态总览地图</strong>（点击探索不乱跳） · 已点亮 <strong>33 课</strong> · 开放持续生长</span>
         <button id="pano-reset" class="link-btn">↻ 回到阶段1</button>
       </div>
+      <div id="combo-box" class="combo-box">
+        <div class="combo-head">
+          <span class="combo-title">🎯 实战组合拳（选 1 个真实场景，按顺序串联微课，点节点直达）</span>
+          <div id="combo-pills" class="combo-pills"></div>
+        </div>
+        <div id="combo-desc" class="combo-desc"></div>
+        <div id="combo-chain" class="combo-chain"></div>
+      </div>
     </div>
 
     <!-- TAB 1: FLASHCARDS -->
@@ -449,15 +492,31 @@
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达 29 条「大白话+行话双杀」口令 →</button>
       </div>
       <div class="sub">点击任意卡片翻转看大白话（已补齐全部 33 课术语）。想直接套用行话发给 AI，点右上角直达口令库！</div>
+      <div class="filter-bar">
+        <input id="fc-search" class="filter-input" type="search" placeholder="🔍 搜英文词、大白话或实战场景..." aria-label="搜索闪卡" />
+        <div id="fc-stage-pills" class="filter-pills">
+          <button type="button" class="f-pill active" data-fstage="all">全部</button>
+          <button type="button" class="f-pill" data-fstage="1">阶段1</button>
+          <button type="button" class="f-pill" data-fstage="2">阶段2</button>
+          <button type="button" class="f-pill" data-fstage="3">阶段3</button>
+          <button type="button" class="f-pill" data-fstage="4">阶段4</button>
+          <button type="button" class="f-pill" data-fstage="5">阶段5</button>
+        </div>
+        <span id="fc-count" class="filter-count">显示 93 / 93 张</span>
+      </div>
       <div id="flashcards" class="grid-cards"></div>
     </div>
 
     <!-- TAB 2: 2026 STANDARDS & TOOLS -->
     <div id="panel-std" class="card panel">
-      <h2>📋 27 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
+      <h2>📋 29 大场景一键复制口令（行话激活版） &amp; 2026 标准</h2>
       <div class="sub">每条口令已自然嵌入本课专业术语（激活 AI 高阶工程师模式的密码钥匙），新领域 2 招置顶，点一下直接复制发 AI！</div>
 
-      <h3>一、不用背书！27 个高频场景一键复制口令（已嵌专业词）</h3>
+      <h3>一、不用背书！29 个高频场景一键复制口令（已嵌专业词）</h3>
+      <div class="filter-bar">
+        <input id="pr-search" class="filter-input" type="search" placeholder="🔍 搜场景痛点或英文术语（如 Spec-First、回滚、同步）..." aria-label="搜索口令" />
+        <span id="pr-count" class="filter-count">显示 29 / 29 条</span>
+      </div>
       <div id="copy-prompts"></div>
 
       <h3>二、2026 必知标准与目录</h3>
@@ -1123,6 +1182,13 @@
       <div id="lc-list"></div>
     </div>
 
+    <div id="lesson-nav-bar" class="lesson-nav-bar">
+      <button id="btn-prev-lesson" type="button" class="nav-step-btn">← 上一课</button>
+      <button id="btn-toggle-done" type="button" class="done-toggle-btn">☆ 标记已吃透 (0/33)</button>
+      <button id="btn-next-lesson" type="button" class="nav-step-btn">下一课 →</button>
+    </div>
+
+
     <div class="footer">AI Agent Skill 实战入门课 · 手机/电脑自适应版 · 欢迎收藏与分享</div>
   </div>
 
@@ -1426,24 +1492,24 @@
         ]
       },
       s3: {
-        desc: '🟠 阶段 3 · 验真假与安全安检：看不懂代码也能 3 秒识破假脚本、破老好人敷衍、根治 AI 瞎编幻觉、X 光拦住越权与假命令',
+        desc: '🟠 阶段 3 · 验真假与安全安检：按真实做事先后——先立 3 行合同 → 防瞎编 → 埋雷验真 → 真试跑 → 安全安检 → 熔断兜底',
         lessons: [
+          { tab: 'l33', label: '📐 先立3行验收合同' },
+          { tab: 'l20', label: '⚓ 防AI胡说八道(幻觉)' },
           { tab: 'l7new', label: '埋雷验真假' },
           { tab: 'l8new', label: '防敷衍+真试跑' },
-          { tab: 'l20', label: '⚓ 防AI胡说八道(幻觉)' },
           { tab: 'l11', label: '🛡️ 安全X光安检' },
-          { tab: 'l24', label: '⚡ 防死循环熔断' },
-          { tab: 'l33', label: '📐 先立3行验收合同' }
+          { tab: 'l24', label: '⚡ 防死循环熔断' }
         ]
       },
       s4: {
-        desc: '🟣 阶段 4 · 长期记忆与零囤积：开新窗口自动读入不失忆、规矩限 20 行分抽屉、手机收件箱直投免U盘多端加密同步',
+        desc: '🟣 阶段 4 · 长期记忆与零囤积：前半段管好本机规矩（错题本→零囤积→防补丁→分抽屉），后半段打通跨端同步与分拣晋升闭环',
         lessons: [
           { tab: 'l9new', label: '错题本+铁闸机' },
           { tab: 'l10new', label: '零囤积与项目隔离' },
-          { tab: 'l25', label: '🌐 跨端记忆同步' },
           { tab: 'l26', label: '🧹 防补丁杂乱' },
           { tab: 'l27', label: '🗄️ 规矩分抽屉防爆' },
+          { tab: 'l25', label: '🌐 跨端记忆同步' },
           { tab: 'l30', label: '🔄 自动读入与多端同步' },
           { tab: 'l31', label: '📱 手机收件箱直投' },
           { tab: 'l32', label: '🗂️ 分拣升级活规矩' }
@@ -1466,13 +1532,69 @@
     const tabStripEl = document.getElementById('tab-strip');
     const panels = document.querySelectorAll('.panel');
 
+    const DONE_KEY = 'ai_academy_done_v1';
+    let doneSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(DONE_KEY) || '[]');
+      if (Array.isArray(saved)) doneSet = new Set(saved);
+    } catch (e) {}
+    function saveDone() {
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(Array.from(doneSet))); } catch (e) {}
+    }
+    const FLAT_LESSONS = [];
+    ['s1', 's2', 's3', 's4', 's5'].forEach(sk => {
+      STAGES[sk].lessons.forEach(ls => FLAT_LESSONS.push({ stage: sk, tab: ls.tab, label: ls.label }));
+    });
+    let activeLessonTab = null;
+
+    function updateLessonNavBar(tabId) {
+      const bar = document.getElementById('lesson-nav-bar');
+      const idx = FLAT_LESSONS.findIndex(x => x.tab === tabId);
+      if (!bar || idx === -1) {
+        if (bar) bar.classList.remove('open');
+        activeLessonTab = null;
+        return;
+      }
+      activeLessonTab = tabId;
+      bar.classList.add('open');
+      const prevBtn = document.getElementById('btn-prev-lesson');
+      const nextBtn = document.getElementById('btn-next-lesson');
+      const doneBtn = document.getElementById('btn-toggle-done');
+      const prev = idx > 0 ? FLAT_LESSONS[idx - 1] : null;
+      const next = idx < FLAT_LESSONS.length - 1 ? FLAT_LESSONS[idx + 1] : null;
+      prevBtn.disabled = !prev;
+      prevBtn.textContent = prev ? ('← 上一课：' + prev.label) : '← 已是第 1 课';
+      prevBtn.onclick = prev ? () => { selectStage(prev.stage, prev.tab); window.scrollTo({ top: 0, behavior: 'smooth' }); } : null;
+      nextBtn.disabled = !next;
+      nextBtn.textContent = next ? ('下一课：' + next.label + ' →') : '已是最新一课 ✓';
+      nextBtn.onclick = next ? () => { selectStage(next.stage, next.tab); window.scrollTo({ top: 0, behavior: 'smooth' }); } : null;
+      const isDone = doneSet.has(tabId);
+      doneBtn.classList.toggle('is-done', isDone);
+      doneBtn.textContent = (isDone ? '✅ 已吃透' : '☆ 标记已吃透') + ` (${doneSet.size}/${FLAT_LESSONS.length})`;
+      doneBtn.onclick = () => {
+        if (doneSet.has(tabId)) doneSet.delete(tabId); else doneSet.add(tabId);
+        saveDone();
+        updateLessonNavBar(tabId);
+        syncDoneBadges();
+      };
+    }
+
+    function syncDoneBadges() {
+      tabStripEl.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('is-done', doneSet.has(btn.dataset.tab));
+      });
+      if (typeof renderComboChain === 'function') renderComboChain();
+    }
+
     function showPanel(tabId) {
       panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabId));
       activateEmbedIfAny(tabId);
       renderCompanion(tabId);
       tabStripEl.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabId);
+        btn.classList.toggle('is-done', doneSet.has(btn.dataset.tab));
       });
+      updateLessonNavBar(tabId);
     }
 
     function selectStage(stageKey, preferredTab) {
@@ -1724,11 +1846,47 @@
       { en: 'Acceptance Criteria', cn: '硬验收线（3条可核对终点线）', desc: '阶段3｜开工前写死 3 条看得见测得准的合格标准，做完逐条打钩不靠感觉猜。' }
     ];
     const fc = document.getElementById('flashcards');
-    terms.forEach(t => {
-      const b = document.createElement('button'); b.className = 'mini-card'; let f = false;
-      const r = () => { b.innerHTML = !f ? `<div><div class="en">${t.en}</div><div class="cn">${t.cn}</div></div><div class="hint">点我翻转 →</div>` : `<div><div class="tag-ok">${t.cn}</div><div style="font-size:12px;line-height:1.45">${t.desc}</div></div><div class="hint">再点翻回</div>`; };
-      r(); b.onclick = () => { f = !f; r(); }; fc.appendChild(b);
+    function inferTermStage(desc) {
+      const ms = desc.match(/^阶段\s*([1-5])/);
+      if (ms) return ms[1];
+      const ml = desc.match(/^第\s*(\d+)\s*课/);
+      if (ml) {
+        const n = Number(ml[1]);
+        if (n <= 3 || n === 17 || n === 18) return '1';
+        if ((n >= 4 && n <= 6) || n === 16) return '2';
+        if (n === 7 || n === 8 || n === 11) return '3';
+        if (n === 9 || n === 10) return '4';
+        if (n >= 12 && n <= 15) return '5';
+      }
+      return '2';
+    }
+    let fcStageFilter = 'all';
+    const fcSearchEl = document.getElementById('fc-search');
+    const fcCountEl = document.getElementById('fc-count');
+    function renderFlashcards() {
+      const q = (fcSearchEl ? fcSearchEl.value : '').trim().toLowerCase();
+      fc.innerHTML = '';
+      let shown = 0;
+      terms.forEach(t => {
+        const st = inferTermStage(t.desc);
+        if (fcStageFilter !== 'all' && st !== fcStageFilter) return;
+        if (q && !(t.en.toLowerCase().includes(q) || t.cn.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q))) return;
+        shown++;
+        const b = document.createElement('button'); b.className = 'mini-card'; let f = false;
+        const r = () => { b.innerHTML = !f ? `<div><div class="en">${t.en}</div><div class="cn">${t.cn}</div></div><div class="hint">点我翻转 →</div>` : `<div><div class="tag-ok">${t.cn}</div><div style="font-size:12px;line-height:1.45">${t.desc}</div></div><div class="hint">再点翻回</div>`; };
+        r(); b.onclick = () => { f = !f; r(); }; fc.appendChild(b);
+      });
+      if (fcCountEl) fcCountEl.textContent = `显示 ${shown} / ${terms.length} 张`;
+    }
+    if (fcSearchEl) fcSearchEl.addEventListener('input', renderFlashcards);
+    document.querySelectorAll('#fc-stage-pills .f-pill').forEach(btn => {
+      btn.onclick = () => {
+        fcStageFilter = btn.dataset.fstage;
+        document.querySelectorAll('#fc-stage-pills .f-pill').forEach(x => x.classList.toggle('active', x === btn));
+        renderFlashcards();
+      };
     });
+    renderFlashcards();
 
     // ================= 14 COPY-PASTE PROMPTS (PRO-TERM ACTIVATED, ALL LESSONS 1-18) =================
     const prompts = [
@@ -1773,12 +1931,99 @@
       document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta); cb();
     }
-    prompts.forEach(p => {
-      const d = document.createElement('div'); d.className = 'copy-card';
-      d.innerHTML = `<div class="copy-head"><span class="copy-title">${p.title}</span><button type="button" class="copy-btn">📋 一键复制</button></div><div class="copy-txt">${p.text}</div>`;
-      d.querySelector('.copy-btn').onclick = (e) => copyText(p.text, e.target);
-      cpBox.appendChild(d);
-    });
+    const prSearchEl = document.getElementById('pr-search');
+    const prCountEl = document.getElementById('pr-count');
+    function renderPrompts() {
+      const q = (prSearchEl ? prSearchEl.value : '').trim().toLowerCase();
+      cpBox.innerHTML = '';
+      let shown = 0;
+      prompts.forEach(p => {
+        if (q && !(p.title.toLowerCase().includes(q) || p.text.toLowerCase().includes(q))) return;
+        shown++;
+        const d = document.createElement('div'); d.className = 'copy-card';
+        d.innerHTML = `<div class="copy-head"><span class="copy-title">${p.title}</span><button type="button" class="copy-btn">📋 一键复制</button></div><div class="copy-txt"></div>`;
+        d.querySelector('.copy-txt').textContent = p.text;
+        d.querySelector('.copy-btn').onclick = (e) => copyText(p.text, e.target);
+        cpBox.appendChild(d);
+      });
+      if (prCountEl) prCountEl.textContent = `显示 ${shown} / ${prompts.length} 条`;
+    }
+    if (prSearchEl) prSearchEl.addEventListener('input', renderPrompts);
+    renderPrompts();
+
+    // === Feature 1: Interactive Scenario Combo Chains ===
+    const COMBO_CHAINS = [
+      {
+        id: 'iter',
+        name: '🔧 复杂迭代防返工',
+        desc: '改工具、改网页、调流程时最稳的 4 步闭环：先说清边界 → 立 3 行合同 → 真试跑验真 → 遇错熔断不越改越烂。',
+        steps: [
+          { stage: 's1', tab: 'l17', label: '3句话清晰沟通' },
+          { stage: 's3', tab: 'l33', label: '先立3行验收合同' },
+          { stage: 's3', tab: 'l8new', label: '防敷衍+真试跑' },
+          { stage: 's3', tab: 'l24', label: '防死循环熔断' }
+        ]
+      },
+      {
+        id: 'memory',
+        name: '🌐 跨端私人记忆闭环',
+        desc: '彻底解决“写过就忘、多端不同步”：规矩分抽屉 → 开窗自动读入 → 手机收件箱直投 → 定期分拣晋升活规矩。',
+        steps: [
+          { stage: 's4', tab: 'l27', label: '规矩分抽屉防爆' },
+          { stage: 's4', tab: 'l30', label: '自动读入与多端同步' },
+          { stage: 's4', tab: 'l31', label: '手机收件箱直投' },
+          { stage: 's4', tab: 'l32', label: '分拣升级活规矩' }
+        ]
+      },
+      {
+        id: 'newtask',
+        name: '🚀 陌生大活从拆到验',
+        desc: '面对完全不懂的大乱麻：零门槛破冰 → 交给总导演拆步 → 按算力路由省钱 → 锚定真源防 AI 瞎编。',
+        steps: [
+          { stage: 's1', tab: 'l18', label: '新领域零门槛2招' },
+          { stage: 's1', tab: 'l29', label: '复杂乱麻AI自动拆' },
+          { stage: 's2', tab: 'l19', label: '模型分级与算力路由' },
+          { stage: 's3', tab: 'l20', label: '防AI胡说八道' }
+        ]
+      }
+    ];
+    let activeComboIdx = 0;
+    const comboPillsEl = document.getElementById('combo-pills');
+    const comboDescEl = document.getElementById('combo-desc');
+    const comboChainEl = document.getElementById('combo-chain');
+    function renderComboChain() {
+      if (!comboPillsEl || !comboChainEl) return;
+      comboPillsEl.innerHTML = '';
+      COMBO_CHAINS.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'combo-pill' + (i === activeComboIdx ? ' active' : '');
+        b.dataset.combo = c.id;
+        b.textContent = c.name;
+        b.onclick = () => { activeComboIdx = i; renderComboChain(); };
+        comboPillsEl.appendChild(b);
+      });
+      const cur = COMBO_CHAINS[activeComboIdx];
+      comboDescEl.textContent = cur.desc;
+      comboChainEl.innerHTML = '';
+      cur.steps.forEach((st, idx) => {
+        if (idx > 0) {
+          const ar = document.createElement('span');
+          ar.className = 'combo-arrow';
+          ar.textContent = '→';
+          comboChainEl.appendChild(ar);
+        }
+        const n = document.createElement('button');
+        n.type = 'button';
+        const isDone = doneSet.has(st.tab);
+        n.className = 'combo-node' + (isDone ? ' done' : '');
+        n.dataset.targetTab = st.tab;
+        n.innerHTML = `<span class="combo-step">${isDone ? '✓' : (idx + 1)}</span><span>${st.label}</span>`;
+        n.onclick = () => { selectStage(st.stage, st.tab); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        comboChainEl.appendChild(n);
+      });
+    }
+    renderComboChain();
 
     const BOOK_COLORS = ['#3b82f6', '#8b5cf6', '#0ea5e9', '#f59e0b', '#ec4899', '#10b981'];
     const BOOK_NAMES = ['剧本', '规范', '去重', '音色', '分镜', '校验'];
@@ -2818,8 +3063,8 @@
     const PANO_DATA = [
       { key: 's1', x: 68, y: 92, col: '#22c55e', short: '① 沟通', title: '🟢 阶段 1 · 上手与高效沟通', mission: '陌生领域会问、复杂大乱麻交 AI 自动拆、日常说话清晰、长文档防爆防漏', done: ['🚀 新领域2招', '🎬 乱麻AI自动拆', '💬 3句话沟通', '📚 案板vs书架', '🔁 4步接力单', '⚡ 物理分身', '💎 长文档防漏'], todo: [] },
       { key: 's2', x: 174, y: 92, col: '#38bdf8', short: '② 工具', title: '🔵 阶段 2 · 治偷懒与造工具', mission: '精准活交给小脚本、大小模型分层省钱、MCP 瘦身，需要填表时套硬模具零废话', done: ['🧠 大脑vs机器', '🔍 现成扫码枪', '👔 老板治懒', '🎯 Skill封面', '💰 模型分级', '🔌 MCP插头', '✂️ 治MCP臃肿', '⚙️ 格式模具'], todo: ['➕ 按需拓展'] },
-      { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['💣 埋雷验真', '🧪 防敷衍试跑', '⚓ 防AI瞎编', '🛡️ X光安检', '⚡ 防死循环熔断', '📐 先立验收合同'], todo: [] },
-      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗自动读入给回执、分抽屉防爆，手机直投收件箱免U盘多端加密同步', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '🌐 跨端记忆同步', '♻️ 防补丁杂乱', '🗄️ 规矩分抽屉', '🔄 自动读入同步', '📱 手机收件箱直投', '🗂️ 分拣升级活规矩'], todo: [] },
+      { key: 's3', x: 280, y: 92, col: '#f59e0b', short: '③ 验真', title: '🟠 阶段 3 · 验真假与安全安检', mission: '零代码也能 3 秒验穿假活、破老好人敷衍、锁死幻觉、越权与死循环熔断', done: ['📐 先立验收合同', '⚓ 防AI瞎编', '💣 埋雷验真', '🧪 防敷衍试跑', '🛡️ X光安检', '⚡ 防死循环熔断'], todo: [] },
+      { key: 's4', x: 386, y: 92, col: '#a855f7', short: '④ 记忆', title: '🟣 阶段 4 · 长期记忆与零囤积', mission: '开新窗自动读入给回执、分抽屉防爆，手机直投收件箱免U盘多端加密同步', done: ['📓 错题本+闸机', '🧹 零囤积隔离', '♻️ 防补丁杂乱', '🗄️ 规矩分抽屉', '🌐 跨端记忆同步', '🔄 自动读入同步', '📱 手机收件箱直投', '🗂️ 分拣升级活规矩'], todo: [] },
       { key: 's5', x: 492, y: 92, col: '#f43f5e', short: '⑤ 团队', title: '🔴 阶段 5 · 多 AI 协作与架构', mission: '从单兵进阶多 AI 团队——微内核热插拔、主动敲门唤醒、优雅退场', done: ['🔌 主板微内核', '📡 主动敲门', '🚦 防积压高速', '🏢 动态入驻封存'], todo: [] }
     ];
     const panoPulses = Array.from({ length: 6 }, (_, i) => ({ seg: i % 4, t: (i * 0.17) % 1 }));
