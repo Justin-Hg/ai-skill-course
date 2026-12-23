@@ -15,6 +15,7 @@
       --primary: #2563eb;
       --teal: #0d9488;
       --amber: #d97706;
+      --violet: #7c3aed;
       --ok: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -75,6 +76,8 @@
     .academy.github:hover { border-color: var(--teal); }
     .academy.anime { border-color: #fcd34d; }
     .academy.anime:hover { border-color: var(--amber); }
+    .academy.playbook { border-color: #c4b5fd; }
+    .academy.playbook:hover { border-color: var(--violet); }
     .academy.future { border-style: dashed; background: var(--soft); cursor: default; }
     .academy.future:hover { transform: none; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
 
@@ -84,6 +87,7 @@
     .ai .ac-pill { background: #dbeafe; color: #1d4ed8; }
     .github .ac-pill { background: #ccfbf1; color: #0f766e; }
     .anime .ac-pill { background: #fef3c7; color: #b45309; }
+    .playbook .ac-pill { background: #ede9fe; color: #6d28d9; }
     .future .ac-pill { background: #e2e8f0; color: #475569; }
 
     .ac-title { font-size: 18px; font-weight: 800; margin-top: 4px; }
@@ -112,6 +116,7 @@
     .ai .ac-cta { background: var(--primary); }
     .github .ac-cta { background: var(--teal); }
     .anime .ac-cta { background: var(--amber); }
+    .playbook .ac-cta { background: var(--violet); }
 
     .proto-card {
       background: var(--card);
@@ -221,6 +226,23 @@
           </div>
         </div>
         <div class="ac-cta">进入视听制作学院 →</div>
+      </a>
+
+      <a class="academy playbook" href="./playbook/index.html">
+        <div>
+          <div class="ac-top">
+            <span class="ac-icon">⚡</span>
+            <span class="ac-pill">实战剧本 · 8 大步骤</span>
+          </div>
+          <div class="ac-title">单人 + 多 AI · Git 工程化实战总剧本</div>
+          <div class="ac-desc">把跨两院的真实开工动作串成 Step 0 到 Step 7 标准作战手册：每步配矢量图解、照着做的操作清单、3 套极简 .github/ 成品模具与进度打钩追踪。</div>
+          <div class="ac-tags">
+            <span class="ac-tag">8 步矢量图解</span>
+            <span class="ac-tag">3 套成品模具</span>
+            <span class="ac-tag">9 条实战口令</span>
+          </div>
+        </div>
+        <div class="ac-cta">进入工程化实战总剧本 →</div>
       </a>
 
       <div class="academy future" style="grid-column: 1 / -1;">
