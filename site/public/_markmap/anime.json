@@ -1,0 +1,80 @@
+{
+  "id": "root",
+  "type": "heading",
+  "content": [
+    {
+      "type": "text",
+      "value": "动漫视听语言"
+    }
+  ],
+  "notes": [],
+  "data": {},
+  "children": [
+    {
+      "id": "06wqvbe",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/anime/storyboard-basics/",
+          "children": [
+            {
+              "type": "text",
+              "value": "分镜设计基础"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "06tbx69",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "拆解动漫分镜的景别、轴线与节奏控制方法，将文字剧本转化为清晰的视觉叙事。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "0ix9v2e",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/anime/camera-movement/",
+          "children": [
+            {
+              "type": "text",
+              "value": "镜头运镜语言"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0zsfclh",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "学习推、拉、摇、移、跟五类基础运镜的视听情绪表达，强化画面动态与空间引导。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    }
+  ]
+}

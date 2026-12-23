@@ -1,0 +1,242 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+interface Props {
+	subject?: string;
+	title?: string;
+	foldLevel?: number;
+}
+
+const {
+	subject = '_all',
+	title,
+	foldLevel = 2,
+} = Astro.props;
+
+const safeSubject = /^[a-z0-9_-]+$/i.test(subject) ? subject : '_all';
+const headingTitle = title ?? '课程导图';
+
+function resolveMindmapFile(id: string): string | null {
+	const candidates = [
+		path.join(fileURLToPath(new URL('../../public/_markmap', import.meta.url)), `${id}.json`),
+		path.join(process.cwd(), 'public', '_markmap', `${id}.json`),
+		path.join(process.cwd(), 'site', 'public', '_markmap', `${id}.json`),
+	];
+	for (const candidate of candidates) {
+		if (existsSync(candidate)) {
+			return candidate;
+		}
+	}
+	return null;
+}
+
+const fallbackTree = {
+	id: 'root',
+	type: 'heading',
+	content: [{ type: 'text', value: headingTitle }],
+	notes: [],
+	data: {},
+	children: [],
+};
+
+let tree = fallbackTree;
+const jsonFile = resolveMindmapFile(safeSubject);
+if (jsonFile) {
+	try {
+		tree = JSON.parse(readFileSync(jsonFile, 'utf8'));
+	} catch {
+		tree = fallbackTree;
+	}
+}
+
+const serializedTree = JSON.stringify(tree);
+const normalizedFoldLevel = Number.isFinite(foldLevel) && foldLevel >= 1 ? Math.floor(foldLevel) : 2;
+---
+
+<section
+	class="not-content mm-card"
+	data-subject-mindmap
+	data-tree={serializedTree}
+	data-fold-level={String(normalizedFoldLevel)}
+	aria-label={headingTitle}
+>
+	<div class="mm-toolbar">
+		<span class="mm-title">{headingTitle}</span>
+		<div class="mm-actions" role="group" aria-label="导图视图控制">
+			<button type="button" class="mm-btn" data-mm-action="reset">重置2级</button>
+			<button type="button" class="mm-btn" data-mm-action="expand">展开全部</button>
+			<button type="button" class="mm-btn" data-mm-action="fit">适应窗口</button>
+		</div>
+	</div>
+	<div class="mm-canvas">
+		<svg class="mm-svg" style="display:block;width:100%;height:clamp(320px,50vh,460px);"></svg>
+	</div>
+</section>
+
+<style>
+	.mm-card {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 12px;
+		background: var(--sl-color-bg-nav);
+		overflow: hidden;
+		margin: 1rem 0;
+	}
+
+	.mm-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 0.75rem;
+		padding: 0.65rem 0.9rem;
+		border-bottom: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg-sidebar, var(--sl-color-bg-nav));
+	}
+
+	.mm-title {
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--sl-color-text);
+		line-height: 1.4;
+	}
+
+	.mm-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.mm-btn {
+		appearance: none;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 6px;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		padding: 0.25rem 0.6rem;
+		font-size: 0.8rem;
+		font-weight: 500;
+		line-height: 1.3;
+		cursor: pointer;
+		transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+	}
+
+	.mm-btn:hover {
+		border-color: var(--sl-color-text-accent, var(--sl-color-accent));
+		color: var(--sl-color-text-accent, var(--sl-color-accent));
+	}
+
+	.mm-btn:focus-visible {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 2px;
+	}
+
+	.mm-canvas {
+		position: relative;
+		width: 100%;
+		background: var(--sl-color-bg-nav);
+	}
+</style>
+
+<script>
+	import { Markmap } from '@markmap/view';
+	import type { MarkmapNode } from '@markmap/core';
+
+	function getColorScheme(): 'dark' | 'light' {
+		return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+	}
+
+	function collectFoldIds(node: MarkmapNode, depth: number, foldLevel: number, out: string[]): void {
+		const children = Array.isArray(node.children) ? node.children : [];
+		if (depth >= foldLevel && children.length > 0 && node.id) {
+			out.push(node.id);
+		}
+		for (const child of children) {
+			collectFoldIds(child, depth + 1, foldLevel, out);
+		}
+	}
+
+	function mountMindmap(container: HTMLElement): void {
+		if (container.dataset.mmMounted === '1') return;
+
+		const svg = container.querySelector<SVGSVGElement>('svg.mm-svg');
+		const rawTree = container.dataset.tree;
+		if (!svg || !rawTree) return;
+
+		let tree: MarkmapNode;
+		try {
+			tree = JSON.parse(rawTree) as MarkmapNode;
+		} catch {
+			return;
+		}
+
+		const parsedFoldLevel = Number(container.dataset.foldLevel ?? '2');
+		const foldLevel = Number.isFinite(parsedFoldLevel) && parsedFoldLevel >= 1 ? Math.floor(parsedFoldLevel) : 2;
+
+		container.dataset.mmMounted = '1';
+
+		const mm = Markmap.create(svg, tree, {
+			foldLevel,
+			colorScheme: getColorScheme(),
+			fitPadding: 24,
+			duration: 200,
+			wrapWidth: 260,
+		});
+
+		const observer = new MutationObserver(() => {
+			const nextScheme = getColorScheme();
+			if (mm.options.colorScheme !== nextScheme) {
+				mm.setOptions({ ...mm.options, colorScheme: nextScheme });
+			}
+		});
+		observer.observe(document.documentElement, {
+			attributes: true,
+			attributeFilter: ['data-theme'],
+		});
+
+		const resetBtn = container.querySelector<HTMLButtonElement>('[data-mm-action="reset"]');
+		const expandBtn = container.querySelector<HTMLButtonElement>('[data-mm-action="expand"]');
+		const fitBtn = container.querySelector<HTMLButtonElement>('[data-mm-action="fit"]');
+
+		resetBtn?.addEventListener('click', () => {
+			const ids: string[] = [];
+			collectFoldIds(tree, 0, foldLevel, ids);
+			mm.setFoldedIds(ids, { animate: true });
+			mm.fit();
+		});
+
+		expandBtn?.addEventListener('click', () => {
+			mm.setFoldedIds([], { animate: true });
+			mm.fit();
+		});
+
+		fitBtn?.addEventListener('click', () => {
+			mm.fit();
+		});
+
+		svg.addEventListener('click', (e: MouseEvent) => {
+			if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+			const target = e.target;
+			if (!(target instanceof Element)) return;
+			const anchor = target.closest('a[href]');
+			if (!anchor) return;
+			const href = anchor.getAttribute('href');
+			if (href && href.startsWith('/')) {
+				e.preventDefault();
+				window.location.assign(href);
+			}
+		});
+	}
+
+	function initAllMindmaps(): void {
+		const nodes = document.querySelectorAll<HTMLElement>('[data-subject-mindmap]');
+		for (const el of nodes) {
+			mountMindmap(el);
+		}
+	}
+
+	initAllMindmaps();
+	document.addEventListener('astro:page-load', initAllMindmaps);
+</script>

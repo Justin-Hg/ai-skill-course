@@ -4,12 +4,15 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "check": "node scripts/check-and-llms.mjs",
-    "build": "node scripts/check-and-llms.mjs && astro build",
+    "gen:markmap": "node scripts/gen-markmap.mjs",
+    "check": "node scripts/gen-markmap.mjs && node scripts/check-and-llms.mjs",
+    "build": "node scripts/gen-markmap.mjs && node scripts/check-and-llms.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.4",
+    "@markmap/core": "1.1.2",
+    "@markmap/view": "1.1.2",
     "astro": "7.5.3"
   },
   "engines": {
