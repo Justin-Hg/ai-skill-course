@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红黄绿三车道权限分级闸机</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+  <header class="w-bar" role="toolbar" aria-label="权限分级模式">
+    <button class="w-btn is-warn" type="button" data-mode="fatigue" aria-pressed="false">全弹窗</button>
+    <button class="w-btn" type="button" data-mode="tiered" aria-pressed="true">三车道</button>
+    <span class="w-sep" aria-hidden="true"></span>
+    <button class="w-btn" type="button" id="btnRisk" aria-pressed="false">发高危单</button>
+    <span class="w-stat is-ok" id="stat">高危拦截 100%</span>
+  </header>
+  <section class="w-stage" aria-label="红黄绿权限分级闸机画布">
+    <canvas class="w-canvas" id="cv"></canvas>
+  </section>
+  <footer class="w-foot" id="foot">
+    <strong>Permission Tiering</strong>：绿灯直通、黄灯合批、红灯必拦，把注意力留给高危拍板。
+  </footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const LANES = [
+  { l: '绿灯直通', y: 44, c: '#34d399', r: '52,211,153' },
+  { l: '黄灯合批', y: 102, c: '#fbbf24', r: '251,191,36' },
+  { l: '红灯必拦', y: 160, c: '#fb7185', r: '251,113,133' },
+];
+
+const st = { mode: 'tiered', held: true, hovRed: false, speed: 0.92, focus: 0.95, pops: 32 };
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const riskBtn = document.getElementById('btnRisk');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const cv = document.getElementById('cv');
+
+const cars = Array.from({ length: 18 }, (_, i) => ({
+  ln: i % 6 === 5 ? 2 : i % 3 === 1 ? 1 : 0,
+  p: i / 18,
+  sp: 0.24 + (i % 4) * 0.03,
+}));
+
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col;
+  c.font = `${wt} ${sz}px ${F}`;
+  c.textAlign = al;
+  c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) {
+    b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  }
+  riskBtn.setAttribute('aria-pressed', st.mode === 'tiered' && st.held ? 'true' : 'false');
+  if (st.mode === 'fatigue') {
+    statEl.className = 'w-stat is-warn';
+    statEl.textContent = '连点麻木 · 误放雷';
+    footEl.innerHTML = '<strong>审批疲劳</strong>：小事狂弹窗把人点麻木，第 31 次夹带的删库/外发被闭眼放行。';
+  } else if (st.held) {
+    statEl.className = 'w-stat is-ok';
+    statEl.textContent = '红灯已拦 · 待拍板';
+    footEl.innerHTML = '<strong>三车道分级</strong>：绿灯只读直通、黄灯合批签，红灯高危已稳拦（点红闸放行测试）。';
+  } else {
+    statEl.className = 'w-stat is-ok';
+    statEl.textContent = '高危核验放行';
+    footEl.innerHTML = '<strong>人工已核验</strong>：高危动作经审阅后精准放行，点「发高危单」可再测拦截。';
+  }
+}
+
+for (const b of mBtns) {
+  b.addEventListener('click', () => {
+    st.mode = b.dataset.mode;
+    if (st.mode === 'tiered') st.held = true;
+    sync();
+  });
+}
+riskBtn.addEventListener('click', () => {
+  st.mode = 'tiered';
+  st.held = true;
+  sync();
+});
+sync();
+
+function drawBg(c, w, h) {
+  const g = c.createRadialGradient(310, 102, 20, 310, 102, 340);
+  g.addColorStop(0, '#13203d');
+  g.addColorStop(0.66, '#0c1326');
+  g.addColorStop(1, '#080c18');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)';
+  c.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  for (let y = 34; y < h; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+}
+
+function drawEntry(c) {
+  rr(c, 16, 46, 66, 112, 10);
+  c.fillStyle = 'rgba(15,23,42,0.92)';
+  c.fill();
+  c.lineWidth = 1.6;
+  c.strokeStyle = 'rgba(148,163,184,0.4)';
+  c.stroke();
+  txt(c, '操作流', 49, 106, '#e2e8f0', 11);
+}
+
+function drawPanel(c, t) {
+  const bad = st.mode === 'fatigue';
+  const col = bad ? '#fb7185' : '#34d399';
+  const x = 478, y = 30, w = 126, h = 144;
+
+  st.speed += ((bad ? 0.24 : 0.94) - st.speed) * 0.12;
+  st.focus += ((bad ? 0.14 : 0.96) - st.focus) * 0.12;
+
+  c.save();
+  if (bad) c.translate(Math.sin(t * 17) * 2, Math.cos(t * 13) * 1.4);
+  rr(c, x, y, w, h, 11);
+  c.fillStyle = 'rgba(15,23,42,0.95)';
+  c.fill();
+  c.lineWidth = 2;
+  c.strokeStyle = col;
+  c.stroke();
+
+  txt(c, bad ? '误放高危动作' : '快且零误放', x + w / 2, y + 24, col, 11);
+
+  txt(c, '推进速度', x + 14, y + 54, '#94a3b8', 9.5, 'left', 600);
+  rr(c, x + 14, y + 60, 98, 8, 4);
+  c.fillStyle = 'rgba(51,65,85,0.8)'; c.fill();
+  rr(c, x + 14, y + 60, 98 * st.speed, 8, 4);
+  c.fillStyle = bad ? '#fbbf24' : '#38bdf8'; c.fill();
+
+  txt(c, '人类警觉度', x + 14, y + 96, '#94a3b8', 9.5, 'left', 600);
+  rr(c, x + 14, y + 102, 98, 8, 4);
+  c.fillStyle = 'rgba(51,65,85,0.8)'; c.fill();
+  rr(c, x + 14, y + 102, 98 * st.focus, 8, 4);
+  c.fillStyle = col; c.fill();
+  c.restore();
+}
+
+function drawTiered(c, t) {
+  LANES.forEach((ln, i) => {
+    rr(c, 108, ln.y - 20, 344, 40, 9);
+    c.fillStyle = `rgba(${ln.r},0.10)`; c.fill();
+    c.lineWidth = 1.5; c.strokeStyle = `rgba(${ln.r},0.55)`; c.stroke();
+
+    c.beginPath(); c.moveTo(82, 102); c.bezierCurveTo(96, 102, 96, ln.y, 108, ln.y);
+    c.strokeStyle = `rgba(${ln.r},0.5)`; c.lineWidth = 1.8; c.stroke();
+
+    c.beginPath(); c.moveTo(452, ln.y); c.bezierCurveTo(466, ln.y, 466, 102, 478, 102);
+    c.stroke();
+
+    txt(c, ln.l, 150, ln.y + 4, ln.c, 10.5);
+
+    if (i === 1) {
+      rr(c, 326, ln.y - 12, 46, 24, 6);
+      c.fillStyle = 'rgba(251,191,36,0.22)'; c.fill();
+      c.strokeStyle = '#fbbf24'; c.lineWidth = 1.4; c.stroke();
+    } else if (i === 2) {
+      rr(c, 320, ln.y - 15, 118, 30, 7);
+      c.fillStyle = st.held ? 'rgba(244,63,94,0.28)' : 'rgba(52,211,153,0.20)'; c.fill();
+      c.lineWidth = st.hovRed ? 2.4 : 1.8;
+      c.strokeStyle = st.held ? '#fb7185' : '#34d399'; c.stroke();
+      txt(c, st.held ? '已拦!点此审阅' : '已审放行', 379, ln.y + 4, st.held ? '#fecdd3' : '#6ee7b7', 10);
+    }
+  });
+
+  for (const car of cars) {
+    const ln = LANES[car.ln];
+    let u = (car.p + t * (car.ln === 0 ? car.sp * 1.45 : car.sp * 0.85)) % 1;
+    let x = 196 + u * 252;
+    let y = ln.y;
+    if (car.ln === 2 && st.held && x > 306) {
+      x = 304 + Math.sin(t * 14) * 1.8;
+    }
+    c.fillStyle = ln.c;
+    c.beginPath(); c.arc(x, y, car.ln === 2 ? 4.4 : 3.2, 0, Math.PI * 2); c.fill();
+  }
+}
+
+function drawFatigue(c, t) {
+  c.beginPath(); c.moveTo(82, 102); c.lineTo(478, 102);
+  c.strokeStyle = 'rgba(251,113,133,0.48)'; c.lineWidth = 14; c.stroke();
+
+  const cx = 286, cy = 102;
+  for (let k = 2; k >= 0; k--) {
+    rr(c, cx - 78 + k * 7, cy - 42 - k * 6, 156, 84, 10);
+    c.fillStyle = k === 0 ? 'rgba(35,16,28,0.96)' : 'rgba(30,20,36,0.72)'; c.fill();
+    c.lineWidth = 1.8; c.strokeStyle = k === 0 ? '#fb7185' : 'rgba(251,113,133,0.45)'; c.stroke();
+  }
+  const cnt = 28 + Math.floor((t * 3) % 24);
+  txt(c, `狂弹窗 ×${cnt}`, cx, cy - 6, '#fecdd3', 13);
+  rr(c, cx - 44, cy + 8, 88, 22, 6);
+  c.fillStyle = Math.sin(t * 10) > 0 ? 'rgba(244,63,94,0.55)' : 'rgba(244,63,94,0.28)'; c.fill();
+  txt(c, '闭眼点允许', cx, cy + 23, '#fff1f2', 10.5);
+
+  for (const car of cars) {
+    const u = (car.p + t * 0.22) % 1;
+    const x = 90 + u * 384;
+    const y = 102 + Math.sin(t * 8 + car.p * 20) * 4;
+    c.fillStyle = car.ln === 2 ? '#fb7185' : car.ln === 1 ? '#fbbf24' : '#34d399';
+    c.beginPath(); c.arc(x, y, car.ln === 2 ? 4.6 : 2.8, 0, Math.PI * 2); c.fill();
+  }
+}
+
+initWidgetShell({
+  canvas: cv,
+  logicalWidth: 620,
+  logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    drawBg(c, width, height);
+    drawEntry(c);
+    if (st.mode === 'tiered') drawTiered(c, time);
+    else drawFatigue(c, time);
+    drawPanel(c, time);
+  },
+  onPointer(pt) {
+    const hit = st.mode === 'tiered' && pt.x >= 318 && pt.x <= 440 && Math.abs(pt.y - 160) <= 18;
+    st.hovRed = pt.type === 'pointerleave' ? false : hit;
+    cv.style.cursor = hit ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit) {
+      st.held = !st.held;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

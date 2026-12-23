@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多分身文件归属切分与隔离防覆盖台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+  <header class="w-bar" role="toolbar" aria-label="并行隔离模式">
+    <button class="w-btn is-warn" type="button" data-mode="clash" aria-pressed="false">抢写</button>
+    <button class="w-btn" type="button" data-mode="split" aria-pressed="true">切归属</button>
+    <button class="w-btn" type="button" data-mode="iso" aria-pressed="false">隔离区</button>
+    <span class="w-sep" aria-hidden="true"></span>
+    <button class="w-btn" type="button" id="btnSwap" aria-pressed="false">换分工</button>
+    <span class="w-stat is-ok" id="stat">0覆盖并行</span>
+  </header>
+  <section class="w-stage" aria-label="多智能体归属切分与隔离画布">
+    <canvas class="w-canvas" id="cv"></canvas>
+  </section>
+  <footer class="w-foot" id="foot">
+    <strong>Ownership Split</strong>：写文件前先按文件切死归属，只读共享目录，零锁工具不撞车。
+  </footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const AGENTS = [
+  { l: '分身A', y: 46, c: '#38bdf8', r: '56,189,248' },
+  { l: '分身B', y: 102, c: '#a78bfa', r: '167,139,250' },
+  { l: '只读C', y: 158, c: '#34d399', r: '52,211,153' },
+];
+
+const st = { mode: 'split', swap: false, hov: -1, hp: 1 };
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const swapBtn = document.getElementById('btnSwap');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const cv = document.getElementById('cv');
+const bits = Array.from({ length: 24 }, (_, i) => ({
+  ag: i % 3,
+  p: i / 24,
+  sp: 0.25 + (i % 4) * 0.03,
+  ph: i * 1.43,
+}));
+
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col;
+  c.font = `${wt} ${sz}px ${F}`;
+  c.textAlign = al;
+  c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) {
+    b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  }
+  swapBtn.setAttribute('aria-pressed', st.swap ? 'true' : 'false');
+  if (st.mode === 'clash') {
+    statEl.className = 'w-stat is-warn';
+    statEl.textContent = '抢写覆写 · 报错';
+    footEl.innerHTML = '<strong>裸奔抢写</strong>：分身 A 与 B 同时写同一份文件，后写直接盖掉前写导致报废。';
+  } else if (st.mode === 'split') {
+    statEl.className = 'w-stat is-ok';
+    statEl.textContent = '0覆盖 · 切归属';
+    footEl.innerHTML = '<strong>Ownership Split</strong>：写前切死独立文件归属，只读分身共享目录，点画布可换分配。';
+  } else {
+    statEl.className = 'w-stat is-ok';
+    statEl.textContent = '原生隔间 · 稳合并';
+    footEl.innerHTML = '<strong>Workspace Isolation</strong>：大改同仓核心代码直接开原生 Worktree 隔间，完工统一合并。';
+  }
+}
+
+for (const b of mBtns) {
+  b.addEventListener('click', () => {
+    st.mode = b.dataset.mode;
+    sync();
+  });
+}
+swapBtn.addEventListener('click', () => {
+  st.swap = !st.swap;
+  if (st.mode === 'clash') st.mode = 'split';
+  sync();
+});
+sync();
+
+function drawBg(c, w, h) {
+  const g = c.createRadialGradient(310, 102, 20, 310, 102, 340);
+  g.addColorStop(0, '#13203d');
+  g.addColorStop(0.66, '#0c1326');
+  g.addColorStop(1, '#080c18');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)';
+  c.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  for (let y = 34; y < h; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+}
+
+function drawAgents(c, t) {
+  AGENTS.forEach((a, i) => {
+    const x = 22, y = a.y - 17, w = 86, h = 34;
+    rr(c, x, y, w, h, 9);
+    c.fillStyle = `rgba(${a.r},0.16)`;
+    c.fill();
+    c.lineWidth = 1.8;
+    c.strokeStyle = a.c;
+    c.stroke();
+
+    const pulse = 3 + Math.sin(t * 4 + i) * 1;
+    c.fillStyle = a.c;
+    c.beginPath(); c.arc(x + 14, a.y, pulse, 0, Math.PI * 2); c.fill();
+    txt(c, a.l, x + 52, a.y + 4, '#f8fafc', 10.8);
+  });
+}
+
+function drawRepo(c, t) {
+  const bad = st.mode === 'clash';
+  const col = bad ? '#fb7185' : '#34d399';
+  const x = 480, y = 34, w = 122, h = 136;
+
+  c.save();
+  if (bad) c.translate(Math.sin(t * 20) * 2.2, Math.cos(t * 16) * 1.6);
+  rr(c, x, y, w, h, 11);
+  c.fillStyle = 'rgba(15,23,42,0.95)';
+  c.fill();
+  c.lineWidth = 2;
+  c.strokeStyle = col;
+  c.stroke();
+
+  txt(c, bad ? '覆写冲突报废' : st.mode === 'iso' ? '统一合并验收' : '零冲突直出', x + w / 2, y + 24, col, 11);
+
+  for (let r = 0; r < 4; r++) {
+    rr(c, x + 14, y + 40 + r * 18, bad ? 48 + (r % 2) * 26 : 94, 8, 4);
+    c.fillStyle = bad ? 'rgba(251,113,133,0.5)' : 'rgba(52,211,153,0.72)';
+    c.fill();
+  }
+
+  st.hp += ((bad ? 0.2 : 1) - st.hp) * 0.12;
+  rr(c, x + 14, y + 118, 94, 7, 3.5);
+  c.fillStyle = 'rgba(51,65,85,0.8)';
+  c.fill();
+  rr(c, x + 14, y + 118, 94 * st.hp, 7, 3.5);
+  c.fillStyle = col;
+  c.fill();
+  c.restore();
+}
+
+function drawClash(c, t) {
+  const bx = 210, by = 42, bw = 186, bh = 72;
+  [0, 1].forEach((i) => {
+    const a = AGENTS[i];
+    c.beginPath(); c.moveTo(108, a.y); c.bezierCurveTo(156, a.y, 170, 78, bx, 78);
+    c.strokeStyle = 'rgba(251,113,133,0.72)'; c.lineWidth = 2.4; c.stroke();
+  });
+  c.beginPath(); c.moveTo(108, 158); c.lineTo(480, 158);
+  c.strokeStyle = 'rgba(52,211,153,0.42)'; c.setLineDash([4, 4]); c.lineWidth = 1.6; c.stroke(); c.setLineDash([]);
+
+  c.save();
+  c.translate(Math.sin(t * 24) * 2.4, Math.cos(t * 19) * 1.8);
+  const g = c.createRadialGradient(303, 78, 8, 303, 78, 72);
+  g.addColorStop(0, 'rgba(244,63,94,0.36)'); g.addColorStop(1, 'rgba(244,63,94,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(303, 78, 72, 0, Math.PI * 2); c.fill();
+
+  rr(c, bx, by, bw, bh, 12);
+  c.fillStyle = 'rgba(35,16,28,0.94)'; c.fill();
+  c.lineWidth = 2.2; c.strokeStyle = '#fb7185'; c.stroke();
+  txt(c, '抢改同一份文件!', 303, 82, '#fecdd3', 12);
+  c.restore();
+
+  for (let i = 0; i < 12; i++) {
+    const ang = t * 5 + i * 0.52;
+    const rad = 14 + ((t * 48 + i * 9) % 34);
+    c.fillStyle = i % 2 ? '#fb7185' : '#fbbf24';
+    c.beginPath(); c.arc(303 + Math.cos(ang) * rad, 78 + Math.sin(ang) * rad * 0.65, 2.2, 0, Math.PI * 2); c.fill();
+  }
+  c.strokeStyle = 'rgba(251,113,133,0.65)'; c.setLineDash([5, 4]); c.lineWidth = 2;
+  c.beginPath(); c.moveTo(bx + bw, 78); c.lineTo(480, 102); c.stroke(); c.setLineDash([]);
+}
+
+function drawSafeLanes(c, t) {
+  const iso = st.mode === 'iso';
+  const labels = iso
+    ? [st.swap ? '隔间WT-2' : '隔间WT-1', st.swap ? '隔间WT-1' : '隔间WT-2', '只读共享仓']
+    : [st.swap ? '归属:模块B' : '归属:模块A', st.swap ? '归属:模块A' : '归属:模块B', '只读共享区'];
+
+  AGENTS.forEach((a, i) => {
+    const laneIdx = i < 2 && st.swap ? 1 - i : i;
+    const ty = AGENTS[laneIdx].y;
+    const bx = 204, bw = 200, bh = 38, by = ty - 19;
+
+    c.beginPath(); c.moveTo(108, a.y); c.bezierCurveTo(148, a.y, 162, ty, bx, ty);
+    c.strokeStyle = `rgba(${a.r},0.65)`; c.lineWidth = 2; c.stroke();
+
+    c.beginPath(); c.moveTo(bx + bw, ty); c.bezierCurveTo(438, ty, 454, 102, 480, 102);
+    c.strokeStyle = `rgba(${a.r},0.55)`; c.lineWidth = 2; c.stroke();
+
+    rr(c, bx, by, bw, bh, iso ? 12 : 8);
+    c.fillStyle = `rgba(${a.r},0.14)`; c.fill();
+    c.lineWidth = st.hov === laneIdx ? 2.4 : 1.8;
+    c.strokeStyle = a.c;
+    if (iso && i < 2) c.setLineDash([6, 3]);
+    c.stroke();
+    c.setLineDash([]);
+
+    txt(c, labels[laneIdx], bx + bw / 2, ty + 4, '#f8fafc', 11);
+  });
+
+  if (!iso) {
+    c.strokeStyle = 'rgba(148,163,184,0.22)';
+    c.setLineDash([4, 4]);
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(188, 74); c.lineTo(420, 74); c.moveTo(188, 130); c.lineTo(420, 130); c.stroke();
+    c.setLineDash([]);
+  }
+
+  for (const b of bits) {
+    const a = AGENTS[b.ag];
+    const laneIdx = b.ag < 2 && st.swap ? 1 - b.ag : b.ag;
+    const ty = AGENTS[laneIdx].y;
+    const u = (b.p + t * b.sp) % 1;
+    let x, y;
+    if (u < 0.25) {
+      const k = u / 0.25; x = 108 + k * 96; y = a.y + (ty - a.y) * (k * k * (3 - 2 * k));
+    } else if (u < 0.78) {
+      const k = (u - 0.25) / 0.53; x = 204 + k * 200; y = ty;
+    } else {
+      const k = (u - 0.78) / 0.22; x = 404 + k * 76; y = ty + (102 - ty) * k;
+    }
+    c.fillStyle = a.c;
+    c.beginPath(); c.arc(x, y, 2.5, 0, Math.PI * 2); c.fill();
+  }
+}
+
+initWidgetShell({
+  canvas: cv,
+  logicalWidth: 620,
+  logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    drawBg(c, width, height);
+    drawAgents(c, time);
+    if (st.mode === 'clash') drawClash(c, time);
+    else drawSafeLanes(c, time);
+    drawRepo(c, time);
+  },
+  onPointer(pt) {
+    let hit = -1;
+    if (st.mode !== 'clash') {
+      for (let i = 0; i < 2; i++) {
+        if (pt.x >= 202 && pt.x <= 406 && Math.abs(pt.y - AGENTS[i].y) <= 21) {
+          hit = i;
+          break;
+        }
+      }
+    }
+    st.hov = pt.type === 'pointerleave' ? -1 : hit;
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) {
+      st.swap = !st.swap;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>事实锚定与出处防幻觉检测台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+  <header class="w-bar" role="toolbar" aria-label="防幻觉三道闸">
+    <button class="w-btn is-warn" type="button" data-mode="free" aria-pressed="false">凭空答</button>
+    <button class="w-btn" type="button" data-mode="guard" aria-pressed="true">3招防幻觉</button>
+    <span class="w-sep" aria-hidden="true"></span>
+    <button class="w-btn" type="button" id="btnAll" aria-pressed="true">全开3招</button>
+    <span class="w-stat is-ok" id="stat">幻觉率 0%</span>
+  </header>
+  <section class="w-stage" aria-label="防幻觉光学过滤画布">
+    <canvas class="w-canvas" id="cv"></canvas>
+  </section>
+  <footer class="w-foot" id="foot">
+    <strong>幻觉根治</strong>：锚定真实文件 + 先贴出处 + 允许说“未查到”，把编造压到最低。
+  </footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const GATES = [
+  { k: 'gnd', lbl: '①事实锚定', x: 158, c: '#38bdf8', r: '56,189,248' },
+  { k: 'cit', lbl: '②先贴出处', x: 256, c: '#a78bfa', r: '167,139,250' },
+  { k: 'abs', lbl: '③许说不知', x: 354, c: '#34d399', r: '52,211,153' },
+];
+
+const st = { mode: 'guard', on: { gnd: 1, cit: 1, abs: 1 }, hov: -1, rate: 0 };
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const allBtn = document.getElementById('btnAll');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const cv = document.getElementById('cv');
+
+const pkts = Array.from({ length: 24 }, (_, i) => ({
+  p: i / 24,
+  sp: 0.21 + (i % 4) * 0.025,
+  fact: i % 2 === 0,
+  ph: i * 1.31,
+}));
+
+const activeCount = () => GATES.reduce((a, g) => a + (st.on[g.k] ? 1 : 0), 0);
+const targetRate = () => {
+  if (st.mode === 'free') return 78;
+  let r = 74;
+  if (st.on.gnd) r -= 30;
+  if (st.on.cit) r -= 22;
+  if (st.on.abs) r -= 22;
+  return Math.max(0, r);
+};
+
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col;
+  c.font = `${wt} ${sz}px ${F}`;
+  c.textAlign = al;
+  c.fillText(s, x, y);
+};
+
+function sync() {
+  const n = activeCount();
+  const r = targetRate();
+  for (const b of mBtns) {
+    b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  }
+  allBtn.setAttribute('aria-pressed', st.mode === 'guard' && n === 3 ? 'true' : 'false');
+  allBtn.textContent = st.mode === 'guard' && n === 3 ? '3招全开' : '全开3招';
+
+  if (st.mode === 'free') {
+    statEl.className = 'w-stat is-warn';
+    statEl.textContent = '幻觉率 78%';
+    footEl.innerHTML = '<strong>凭空背诵</strong>：脱离真实材料又怕冷场，AI 会语气 100% 自信地编造假数据。';
+  } else {
+    statEl.className = 'w-stat' + (r === 0 ? ' is-ok' : r >= 45 ? ' is-warn' : '');
+    statEl.textContent = `幻觉率 ${r}%`;
+    footEl.innerHTML = r === 0
+      ? '<strong>3招齐开</strong>：真实证据带出处直出，盲区直接分流到“未查到”安全舱，零瞎编。'
+      : '<strong>点击画布闸门</strong>：试试开关任意一招，观察盲区颗粒是否混进最终结论。';
+  }
+}
+
+for (const b of mBtns) {
+  b.addEventListener('click', () => {
+    st.mode = b.dataset.mode;
+    sync();
+  });
+}
+allBtn.addEventListener('click', () => {
+  st.mode = 'guard';
+  const v = activeCount() < 3 ? 1 : 0;
+  for (const g of GATES) st.on[g.k] = v;
+  sync();
+});
+sync();
+
+function drawBg(c, w, h) {
+  const g = c.createRadialGradient(310, 102, 20, 310, 102, 340);
+  g.addColorStop(0, '#13203d');
+  g.addColorStop(0.66, '#0c1326');
+  g.addColorStop(1, '#080c18');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)';
+  c.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  for (let y = 34; y < h; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+}
+
+function drawInputs(c) {
+  rr(c, 18, 34, 96, 46, 9);
+  c.fillStyle = 'rgba(56,189,248,0.14)';
+  c.fill();
+  c.lineWidth = 1.6;
+  c.strokeStyle = '#38bdf8';
+  c.stroke();
+  txt(c, '一手实证', 66, 61, '#e0f2fe', 10.5);
+
+  rr(c, 18, 114, 96, 46, 9);
+  c.fillStyle = 'rgba(251,113,133,0.14)';
+  c.fill();
+  c.strokeStyle = '#fb7185';
+  c.stroke();
+  txt(c, '知识盲区', 66, 141, '#fecdd3', 10.5);
+
+  c.strokeStyle = 'rgba(56,189,248,0.42)';
+  c.lineWidth = 2;
+  c.beginPath(); c.moveTo(114, 57); c.lineTo(466, 57); c.stroke();
+
+  c.strokeStyle = 'rgba(251,113,133,0.38)';
+  c.beginPath(); c.moveTo(114, 137); c.lineTo(392, 137); c.stroke();
+
+  const absOn = st.mode === 'guard' && st.on.abs;
+  c.beginPath();
+  c.moveTo(392, 137);
+  if (absOn) {
+    c.quadraticCurveTo(418, 137, 418, 174);
+    c.strokeStyle = 'rgba(52,211,153,0.65)';
+  } else {
+    c.lineTo(466, 137);
+    c.strokeStyle = 'rgba(251,113,133,0.55)';
+  }
+  c.stroke();
+}
+
+function drawGates(c, t) {
+  GATES.forEach((g, i) => {
+    const on = st.mode === 'guard' && st.on[g.k];
+    const x = g.x, y = 26, w = 78, h = 136;
+    rr(c, x, y, w, h, 10);
+    c.fillStyle = on ? `rgba(${g.r},0.14)` : 'rgba(15,23,42,0.72)';
+    c.fill();
+    c.lineWidth = st.hov === i ? 2.4 : on ? 1.8 : 1.1;
+    c.strokeStyle = on ? g.c : 'rgba(148,163,184,0.3)';
+    c.stroke();
+
+    txt(c, g.lbl, x + w / 2, y + 18, on ? '#f8fafc' : '#64748b', 10);
+
+    const cy = y + 74;
+    c.save();
+    c.translate(x + w / 2, cy);
+    c.strokeStyle = on ? g.c : '#475569';
+    c.lineWidth = 2;
+    if (i === 0) {
+      c.beginPath(); c.arc(0, -12, 5, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.moveTo(0, -7); c.lineTo(0, 14); c.stroke();
+      c.beginPath(); c.arc(0, 4, 12, 0.25 * Math.PI, 0.75 * Math.PI); c.stroke();
+    } else if (i === 1) {
+      rr(c, -16, -11, 32, 22, 5); c.stroke();
+      c.beginPath(); c.moveTo(-9, -2); c.lineTo(9, -2); c.moveTo(-9, 5); c.lineTo(4, 5); c.stroke();
+    } else {
+      c.beginPath(); c.moveTo(-14, 0); c.lineTo(4, 0); c.lineTo(14, on ? 12 : 0); c.stroke();
+      c.beginPath(); c.arc(4, 0, 4, 0, Math.PI * 2); c.fillStyle = on ? g.c : '#475569'; c.fill();
+    }
+    if (on) {
+      const sy = Math.sin(t * 3.2 + i) * 32;
+      c.strokeStyle = `rgba(${g.r},0.45)`;
+      c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(-26, sy); c.lineTo(26, sy); c.stroke();
+    }
+    c.restore();
+  });
+
+  const absOn = st.mode === 'guard' && st.on.abs;
+  rr(c, 354, 170, 102, 24, 7);
+  c.fillStyle = absOn ? 'rgba(52,211,153,0.18)' : 'rgba(30,41,59,0.55)';
+  c.fill();
+  c.lineWidth = 1.4;
+  c.strokeStyle = absOn ? '#34d399' : 'rgba(148,163,184,0.3)';
+  c.stroke();
+  txt(c, '安全拒答:未查到', 405, 185.5, absOn ? '#6ee7b7' : '#64748b', 9.5, 'center', 600);
+}
+
+function drawPackets(c, t) {
+  const guard = st.mode === 'guard';
+  for (const p of pkts) {
+    const u = (p.p + t * p.sp) % 1;
+    let x = 114 + u * 352;
+    let y = p.fact ? 57 : 137;
+    let col = p.fact ? '#38bdf8' : '#fb7185';
+
+    if (!p.fact) {
+      if (guard && st.on.abs && x > 382) {
+        const d = Math.min(1, (x - 382) / 52);
+        x = 382 + d * 24;
+        y = 137 + d * 36;
+        col = '#34d399';
+      } else if (guard && st.on.gnd && x > 194 && x < 236) {
+        y += Math.sin(t * 14 + p.ph) * 4;
+      } else if (!guard || !st.on.abs) {
+        y += Math.sin(t * 10 + p.ph) * 5;
+      }
+    } else if (guard && st.on.cit && x > 292) {
+      col = '#34d399';
+    }
+
+    c.fillStyle = col;
+    c.beginPath(); c.arc(x, y, p.fact ? 3 : 2.6, 0, Math.PI * 2); c.fill();
+  }
+}
+
+function drawMonitor(c, t) {
+  const target = targetRate();
+  st.rate += (target - st.rate) * 0.12;
+  const r = Math.round(st.rate);
+  const ok = r <= 5;
+  const mid = r > 5 && r < 45;
+  const col = ok ? '#34d399' : mid ? '#fbbf24' : '#fb7185';
+  const x = 468, y = 26, w = 134, h = 152;
+
+  c.save();
+  if (!ok && !mid) c.translate(Math.sin(t * 16) * 1.8, Math.cos(t * 13) * 1.4);
+  rr(c, x, y, w, h, 11);
+  c.fillStyle = 'rgba(15,23,42,0.95)';
+  c.fill();
+  c.lineWidth = 2;
+  c.strokeStyle = col;
+  c.stroke();
+
+  txt(c, ok ? '可溯源0幻觉' : mid ? '仍有瞎编风险' : '自信瞎编假数', x + w / 2, y + 24, col, 11);
+  txt(c, `${r}%`, x + w / 2, y + 76, col, 28, 'center', 800);
+
+  for (let i = 0; i < 3; i++) {
+    const clean = ok || (mid && i < 2);
+    rr(c, x + 14, y + 96 + i * 16, clean ? 106 : 58 + (i % 2) * 28, 7, 3.5);
+    c.fillStyle = clean ? 'rgba(52,211,153,0.72)' : 'rgba(251,113,133,0.52)';
+    c.fill();
+  }
+  c.restore();
+}
+
+initWidgetShell({
+  canvas: cv,
+  logicalWidth: 620,
+  logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    drawBg(c, width, height);
+    drawInputs(c);
+    drawGates(c, time);
+    drawPackets(c, time);
+    drawMonitor(c, time);
+  },
+  onPointer(pt) {
+    let hit = -1;
+    if (st.mode === 'guard') {
+      for (let i = 0; i < GATES.length; i++) {
+        const g = GATES[i];
+        if (pt.x >= g.x && pt.x <= g.x + 78 && pt.y >= 26 && pt.y <= 162) {
+          hit = i;
+          break;
+        }
+      }
+    }
+    st.hov = pt.type === 'pointerleave' ? -1 : hit;
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) {
+      const k = GATES[hit].k;
+      st.on[k] = st.on[k] ? 0 : 1;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

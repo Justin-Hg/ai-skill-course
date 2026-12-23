@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动漫原画 3 态线稿对口型与语音波形实验台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="对口型模式与语音控制">
+<button class="w-btn is-warn" type="button" data-mode="oval" aria-pressed="false">椭圆假嘴</button>
+<button class="w-btn" type="button" data-mode="pro" aria-pressed="true">原画3态</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="spdBtn" aria-pressed="false">常语速</button>
+<button class="w-btn" type="button" id="spkBtn" aria-pressed="true">发声中</button>
+<span class="w-stat is-ok" id="stat">5.5Hz · 3态贴合</span>
+</header>
+<section class="w-stage" aria-label="原画对口型与语音波形画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot">
+<strong>Kuchipaku · Viseme</strong>：原画 3 态线稿按 3–6Hz 跟随语音波形张合，句尾停顿立刻闭口，禁用椭圆假嘴鬼畜抖。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'pro', fast: false, spk: true, clk: 0, smp: new Array(72).fill(0), acc: 0, vis: 0, bt: 0, bd: 0 };
+const cv = document.getElementById('cv'), mBtns = [...document.querySelectorAll('.w-btn[data-mode]')];
+const spdBtn = document.getElementById('spdBtn'), spkBtn = document.getElementById('spkBtn'), statEl = document.getElementById('stat');
+const txt = (c, s, x, y, col, al = 'left') => { c.fillStyle = col; c.font = `700 10.5px ${F}`; c.textAlign = al; c.fillText(s, x, y); };
+const ell = (c, x, y, rx, ry, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 6.29); c.fill(); };
+const box = (c, x, y, w, h, r, fill, stk, lw = 1.2) => { rr(c, x, y, w, h, r); c.fillStyle = fill; c.fill(); c.strokeStyle = stk; c.lineWidth = lw; c.stroke(); };
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const pro = st.mode === 'pro';
+  const hz = pro ? (st.fast ? '6.0Hz' : '5.5Hz') : (st.fast ? '15.2Hz' : '13.9Hz');
+  spdBtn.textContent = st.fast ? '快语速' : '常语速';
+  spdBtn.setAttribute('aria-pressed', st.fast ? 'true' : 'false');
+  spkBtn.textContent = st.spk ? '发声中' : '停顿闭口';
+  spkBtn.setAttribute('aria-pressed', st.spk ? 'true' : 'false');
+  statEl.className = 'w-stat ' + (pro ? 'is-ok' : 'is-warn');
+  statEl.textContent = pro ? `${hz} · 3态贴合` : `${hz} · 假嘴鬼畜`;
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+spdBtn.addEventListener('click', () => { st.fast = !st.fast; sync(); });
+spkBtn.addEventListener('click', () => { st.spk = !st.spk; sync(); });
+sync();
+
+function phraseAmp(t) {
+  if (!st.spk) return 0;
+  const cyc = (t * (st.fast ? 1.32 : 1)) % 3.2;
+  if (cyc > 2.25) return 0;
+  const env = Math.sin(Math.min(1, cyc / 2.25) * Math.PI);
+  const syl = 0.52 + 0.48 * Math.sin(cyc * Math.PI * 5.5) + 0.22 * Math.sin(cyc * Math.PI * 11 + 0.8);
+  return Math.max(0, Math.min(1, env * (0.28 + 0.72 * Math.max(0, syl))));
+}
+
+function drawMouth(c, x, y, sc, v) {
+  c.save(); c.translate(x, y); c.scale(sc, sc); c.lineCap = 'round'; c.lineJoin = 'round';
+  if (v === 0) {
+    c.strokeStyle = '#3b2430'; c.lineWidth = 2.3;
+    c.beginPath(); c.moveTo(-13, 0); c.quadraticCurveTo(0, 5, 13, -1); c.stroke();
+    c.strokeStyle = 'rgba(219,120,130,0.42)'; c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(-5, 6.5); c.quadraticCurveTo(0, 8, 5, 6.5); c.stroke();
+  } else {
+    const big = v === 2, w = big ? 16 : 14, top = big ? -4 : -2, bot = big ? 17.5 : 10.5;
+    c.beginPath(); c.moveTo(-w, top); c.quadraticCurveTo(0, top - (big ? 4 : 3), w, top);
+    c.quadraticCurveTo(w - 2, bot - 2, 0, bot); c.quadraticCurveTo(-w + 2, bot - 2, -w, top); c.closePath();
+    c.fillStyle = big ? '#7b1e3a' : '#8b2942'; c.fill();
+    c.save(); c.clip();
+    if (big) ell(c, 0, 14.5, 11, 7.5, '#e86a82');
+    c.fillStyle = '#fff5f7'; c.fillRect(-w + 3, top - 3, (w - 3) * 2, big ? 4.8 : 3.4);
+    c.restore();
+    c.strokeStyle = '#3b2430'; c.lineWidth = 2.1; c.stroke();
+  }
+  c.restore();
+}
+
+function drawPortrait(c, t) {
+  const x = 14, y = 12, w = 232, h = 181, pro = st.mode === 'pro';
+  rr(c, x, y, w, h, 10);
+  const bg = c.createLinearGradient(x, y, x, y + h);
+  bg.addColorStop(0, '#131d38'); bg.addColorStop(1, '#1d2b4f');
+  c.fillStyle = bg; c.fill();
+  c.strokeStyle = pro ? 'rgba(56,189,248,0.45)' : 'rgba(251,113,133,0.65)';
+  c.lineWidth = 1.4; c.stroke();
+
+  c.save(); rr(c, x + 2, y + 2, w - 4, h - 4, 8); c.clip();
+  const cx = x + w * 0.5, cy = y + 98, jaw = pro ? st.vis * 1.6 : 0;
+  ell(c, cx, cy + 4, 72, 82, '#1e293b');
+  ell(c, cx, cy + 92, 62, 34, '#334155');
+  c.fillStyle = '#f3cbb8'; c.fillRect(cx - 14, cy + 44, 28, 30);
+  ell(c, cx, cy + 52, 16, 8, 'rgba(190,120,110,0.34)');
+
+  c.beginPath(); c.moveTo(cx - 46, cy - 26);
+  c.quadraticCurveTo(cx - 46, cy + 28, cx, cy + 54 + jaw);
+  c.quadraticCurveTo(cx + 46, cy + 28, cx + 46, cy - 26);
+  c.quadraticCurveTo(cx + 42, cy - 64, cx, cy - 64);
+  c.quadraticCurveTo(cx - 42, cy - 64, cx - 46, cy - 26);
+  c.closePath(); c.fillStyle = '#fde6d8'; c.fill();
+  c.strokeStyle = '#332234'; c.lineWidth = 2; c.stroke();
+
+  for (const s of [-1, 1]) ell(c, cx + s * 26, cy + 12, 9, 4.5, 'rgba(244,114,182,0.22)');
+  c.strokeStyle = '#9c6b64'; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(cx - 1, cy + 6); c.lineTo(cx + 1.5, cy + 13); c.stroke();
+
+  const ba = st.bd > 0 ? Math.sin((1 - st.bd / 0.18) * Math.PI) : 0;
+  for (const s of [-1, 1]) {
+    const ex = cx + s * 22, ey = cy - 4;
+    if (ba > 0.72) {
+      c.strokeStyle = '#251a2e'; c.lineWidth = 2.6;
+      c.beginPath(); c.moveTo(ex - 11, ey + 2); c.quadraticCurveTo(ex, ey - 2, ex + 11, ey + 2); c.stroke();
+    } else {
+      const k = 1 - ba * 0.75;
+      ell(c, ex, ey, 11, 9.5 * k, '#fff');
+      ell(c, ex, ey + 0.5, 6.8, 7.6 * k, '#2563eb');
+      ell(c, ex, ey + 1, 3.2, 3.2, '#0f172a');
+      ell(c, ex - 2.6, ey - 2.8, 2.2, 2.2, '#fff');
+      c.strokeStyle = '#1e1b2e'; c.lineWidth = 2.8;
+      c.beginPath(); c.moveTo(ex - 12, ey - 4); c.quadraticCurveTo(ex, ey - 11, ex + 12, ey - 4); c.stroke();
+    }
+  }
+
+  c.fillStyle = '#1e293b'; c.beginPath();
+  c.moveTo(cx - 56, cy - 16); c.quadraticCurveTo(cx - 48, cy - 72, cx, cy - 72);
+  c.quadraticCurveTo(cx + 48, cy - 72, cx + 56, cy - 16);
+  for (const [dx, dy] of [[38,-34],[22,-14],[8,-36],[-6,-15],[-24,-35],[-40,-16]]) c.lineTo(cx + dx, cy + dy);
+  c.closePath(); c.fill();
+
+  const mx = cx, my = cy + 28;
+  if (pro) drawMouth(c, mx, my, 1, st.vis);
+  else {
+    const j = Math.abs(Math.sin(t * Math.PI * (st.fast ? 15.2 : 13.9)));
+    ell(c, mx + Math.sin(t * 53) * 1.4, my + 2, 11 + j * 7, 2.5 + (st.spk ? j * 12 : j * 3.8), '#f43f8e');
+    c.strokeStyle = 'rgba(251,113,133,0.9)'; c.setLineDash([3, 3]); c.lineWidth = 1.2;
+    c.strokeRect(mx - 22, my - 13, 44, 30); c.setLineDash([]);
+  }
+  c.restore();
+  txt(c, pro ? '原画线稿 · 3态' : '代码椭圆 · 鬼畜', x + 10, y + 19, pro ? '#7dd3fc' : '#fda4af');
+}
+
+function drawRight(c, t) {
+  const x = 258, w = 348, pro = st.mode === 'pro';
+  box(c, x, 12, w, 84, 10, '#0c1428', 'rgba(148,163,184,0.25)');
+  ['闭口', '半张', '大张'].forEach((nm, i) => {
+    const bx = x + 10 + i * 113, on = pro && st.vis === i;
+    box(c, bx, 22, 102, 64, 8, on ? 'rgba(56,189,248,0.18)' : 'rgba(30,41,59,0.55)', on ? '#38bdf8' : 'rgba(148,163,184,0.22)', on ? 1.8 : 1);
+    c.save(); if (!pro) c.globalAlpha = 0.28; drawMouth(c, bx + 51, 46, 0.88, i); c.restore();
+    txt(c, nm, bx + 51, 78, on ? '#f0f9ff' : '#94a3b8', 'center');
+  });
+  if (!pro) { c.strokeStyle = 'rgba(251,113,133,0.75)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 22, 30); c.lineTo(x + w - 22, 78); c.stroke(); }
+
+  box(c, x, 104, w, 89, 10, '#0c1428', 'rgba(148,163,184,0.25)');
+  const gx = x + 12, gy = 130, gw = w - 24, gh = 53, mid = gy + gh * 0.5;
+  if (pro) {
+    c.strokeStyle = 'rgba(56,189,248,0.28)'; c.setLineDash([4, 4]); c.lineWidth = 1;
+    for (const th of [0.22, 0.62]) { const ty = gy + gh * (1 - th); c.beginPath(); c.moveTo(gx, ty); c.lineTo(gx + gw, ty); c.stroke(); }
+    c.setLineDash([]);
+  }
+  const n = st.smp.length, step = gw / (n - 1);
+  for (let i = 0; i < n; i++) {
+    const a = st.smp[i], bh = pro ? Math.max(2, a * gh * 0.92) : Math.max(5, (0.35 + 0.65 * Math.abs(Math.sin(t * 44 + i * 0.9))) * gh * 0.9);
+    c.fillStyle = pro ? (a > 0.62 ? '#34d399' : a > 0.22 ? '#38bdf8' : 'rgba(148,163,184,0.45)') : '#fb7185';
+    c.fillRect(gx + i * step - 1.4, mid - bh * 0.5, 2.8, bh);
+  }
+  txt(c, '实时语音波形', x + 12, 122, '#cbd5e1');
+  txt(c, pro ? (st.vis === 0 ? '停顿闭口' : st.vis === 1 ? '半张音素' : '大张畅张') : '无视波形 · 狂抖', x + w - 12, 122, pro ? (st.vis ? '#34d399' : '#94a3b8') : '#fda4af', 'right');
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    const bg = c.createLinearGradient(0, 0, width, height);
+    bg.addColorStop(0, '#091022'); bg.addColorStop(1, '#101830');
+    c.fillStyle = bg; c.fillRect(0, 0, width, height);
+    st.clk += dt; st.bt += dt;
+    if (st.bt > 3.1) { st.bt = 0; st.bd = 0.18; }
+    if (st.bd > 0) st.bd = Math.max(0, st.bd - dt);
+    const a = phraseAmp(st.clk);
+    st.vis = a > 0.62 ? 2 : a > 0.22 ? 1 : 0;
+    st.acc += dt;
+    if (st.acc >= 0.035) { st.acc = 0; st.smp.shift(); st.smp.push(a); }
+    drawPortrait(c, time); drawRight(c, time);
+  },
+  onPointer(pt) {
+    const f = pt.x >= 14 && pt.x <= 246 && pt.y >= 12 && pt.y <= 193;
+    const w = pt.x >= 258 && pt.x <= 606 && pt.y >= 104 && pt.y <= 193;
+    cv.style.cursor = (f || w) ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown') {
+      if (f) { st.mode = st.mode === 'pro' ? 'oval' : 'pro'; sync(); }
+      else if (w) { st.spk = !st.spk; sync(); }
+    }
+  },
+});
+</script>
+</body>
+</html>

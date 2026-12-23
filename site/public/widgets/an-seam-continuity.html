@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S01→S02 跨镜拼缝连续性扫描仪</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="跨镜拼缝连续性对比控制">
+<button class="w-btn is-warn" type="button" data-seam="broken" aria-pressed="false">拼缝割裂</button>
+<button class="w-btn" type="button" data-seam="locked" aria-pressed="true">跨镜锁死</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="viewBtn" aria-pressed="false">切镜演播</button>
+<span class="w-stat is-ok" id="stat">Δ0.3 LU · 同调连续</span>
+</header>
+<section class="w-stage" aria-label="S01与S02跨镜拼缝扫描画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot">
+<strong>Seam Continuity · Match Cut</strong>：锁死色温、雨向与 ±0.5 LU 响度差，拖动扫描线比对拼缝，切镜浑然一体。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { locked: true, play: false, sx: 310, drag: false, clk: 0, shot: 0, flash: 0 };
+const cv = document.getElementById('cv');
+const sBtns = [...document.querySelectorAll('.w-btn[data-seam]')];
+const vBtn = document.getElementById('viewBtn');
+const statEl = document.getElementById('stat');
+
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left') => {
+  c.fillStyle = col; c.font = `700 ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of sBtns) b.setAttribute('aria-pressed', (b.dataset.seam === 'locked') === st.locked ? 'true' : 'false');
+  vBtn.setAttribute('aria-pressed', st.play ? 'true' : 'false');
+  vBtn.textContent = st.play ? '返回扫描' : '切镜演播';
+  statEl.className = 'w-stat ' + (st.locked ? 'is-ok' : 'is-warn');
+  statEl.textContent = st.locked ? 'Δ0.3 LU · 同调连续' : 'Δ4.8 LU · 跳戏穿帮';
+}
+
+for (const b of sBtns) b.addEventListener('click', () => { st.locked = b.dataset.seam === 'locked'; sync(); });
+vBtn.addEventListener('click', () => { st.play = !st.play; st.clk = 0; st.shot = 0; sync(); });
+sync();
+
+const BLD = [[18,46,56],[82,58,74],[150,42,48],[202,64,82],[280,52,62],[344,68,86],[424,48,54],[486,58,72],[552,46,58]];
+
+function drawScene(c, x, y, w, h, shot, broken, t) {
+  const warm = shot === 1 && broken;
+  const hor = y + h * (warm ? 0.56 : 0.72);
+  const sky = c.createLinearGradient(0, y, 0, y + h);
+  if (warm) { sky.addColorStop(0, '#3a1d14'); sky.addColorStop(0.65, '#6b321c'); sky.addColorStop(1, '#2d140e'); }
+  else { sky.addColorStop(0, '#0a142e'); sky.addColorStop(0.65, '#13284d'); sky.addColorStop(1, '#091124'); }
+  c.fillStyle = sky; c.fillRect(x, y, w, h);
+
+  const sc = shot === 0 ? 1 : 1.16;
+  c.fillStyle = warm ? 'rgba(54,23,15,0.88)' : 'rgba(12,24,48,0.9)';
+  for (const [bx, bw, bh] of BLD) {
+    const sh = bh * (shot === 1 ? 1.08 : 0.92);
+    c.fillRect(x + bx * sc - (shot === 1 ? 38 : 0), hor - sh, bw, sh);
+  }
+
+  const neon = warm ? '#fb923c' : '#38bdf8', rim = warm ? '#facc15' : '#e879f9';
+  for (const [nx, nw, ny] of [[116,22,26],[362,28,34],[492,20,22]]) {
+    const px = x + nx - (shot === 1 ? 16 : 0);
+    c.fillStyle = neon; c.globalAlpha = 0.78; c.fillRect(px, hor - ny, nw, 4);
+    c.globalAlpha = 0.16; c.fillRect(px - 6, hor + 4, nw + 12, 24);
+  }
+  c.globalAlpha = 1;
+
+  c.fillStyle = warm ? '#26120c' : '#081022'; c.fillRect(x, hor, w, y + h - hor);
+  c.strokeStyle = warm ? 'rgba(251,113,133,0.55)' : 'rgba(56,189,248,0.45)';
+  c.setLineDash([5, 4]); c.lineWidth = 1.2;
+  c.beginPath(); c.moveTo(x, hor); c.lineTo(x + w, hor); c.stroke(); c.setLineDash([]);
+
+  const px = x + (shot === 0 ? 156 : 448), py = hor + (shot === 0 ? 10 : 6), ps = shot === 0 ? 0.85 : 1.15;
+  c.save(); c.translate(px, py); c.scale(ps, ps);
+  c.fillStyle = warm ? '#1c0d09' : '#070d1c';
+  c.beginPath(); c.arc(0, -28, 12, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(0, 6, 22, 24, 0, Math.PI, Math.PI * 2); c.fillRect(-22, 6, 44, 24); c.fill();
+  c.strokeStyle = rim; c.lineWidth = 1.8;
+  c.beginPath(); c.arc(0, -28, 12, -0.7, 0.9); c.stroke();
+  c.restore();
+
+  const ang = warm ? 0.42 : -0.28, spd = warm ? 240 : 155, len = warm ? 17 : 13;
+  const dx = Math.sin(ang) * len, dy = Math.cos(ang) * len;
+  c.strokeStyle = warm ? 'rgba(253,186,116,0.52)' : 'rgba(125,211,252,0.48)';
+  c.lineWidth = 1.2; c.beginPath();
+  for (let i = 0; i < 42; i++) {
+    const s = i * 97.3;
+    const rx = x + ((s * 1.7 + t * spd * Math.sin(ang) + w * 4) % w);
+    const ry = y + ((s * 2.3 + t * spd * Math.cos(ang)) % h);
+    c.moveTo(rx, ry); c.lineTo(rx + dx, ry + dy);
+  }
+  c.stroke();
+}
+
+function drawView(c, t) {
+  const x = 14, y = 12, w = 592, h = 132, ok = st.locked;
+  rr(c, x, y, w, h, 10); c.save(); c.clip();
+  if (st.play) {
+    drawScene(c, x, y, w, h, st.shot, !ok, t);
+    if (st.flash > 0) {
+      c.fillStyle = ok ? `rgba(52,211,153,${st.flash * 0.25})` : `rgba(251,113,133,${st.flash * 0.45})`;
+      c.fillRect(x, y, w, h);
+    }
+  } else {
+    const sx = Math.max(x + 64, Math.min(x + w - 64, st.sx));
+    c.save(); c.beginPath(); c.rect(x, y, sx - x, h); c.clip(); drawScene(c, x, y, w, h, 0, false, t); c.restore();
+    c.save(); c.beginPath(); c.rect(sx, y, x + w - sx, h); c.clip(); drawScene(c, x, y, w, h, 1, !ok, t); c.restore();
+
+    const col = ok ? '#34d399' : '#fb7185';
+    const gl = c.createLinearGradient(sx - 12, 0, sx + 12, 0);
+    gl.addColorStop(0, 'rgba(0,0,0,0)');
+    gl.addColorStop(0.5, ok ? 'rgba(52,211,153,0.34)' : 'rgba(251,113,133,0.45)');
+    gl.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = gl; c.fillRect(sx - 12, y, 24, h);
+    c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.moveTo(sx, y); c.lineTo(sx, y + h); c.stroke();
+    rr(c, sx - 10, y + h * 0.5 - 12, 20, 24, 6);
+    c.fillStyle = '#0b1020'; c.fill(); c.strokeStyle = col; c.lineWidth = 1.6; c.stroke();
+    c.fillStyle = col; c.fillRect(sx - 3, y + h * 0.5 - 5, 2, 10); c.fillRect(sx + 1, y + h * 0.5 - 5, 2, 10);
+  }
+  c.restore();
+
+  rr(c, x, y, w, h, 10); c.strokeStyle = ok ? 'rgba(52,211,153,0.48)' : 'rgba(251,113,133,0.72)'; c.lineWidth = 1.4; c.stroke();
+  if (st.play) txt(c, st.shot === 0 ? 'S01 尾帧' : 'S02 首帧', x + 12, y + 20, '#f8fafc');
+  else {
+    txt(c, 'S01 尾帧', x + 12, y + 20, '#7dd3fc');
+    txt(c, 'S02 首帧', x + w - 12, y + 20, ok ? '#6ee7b7' : '#fda4af', 10.5, 'right');
+  }
+  txt(c, ok ? '无缝 Match Cut' : '拼缝割裂跳戏', x + w * 0.5, y + 20, ok ? '#6ee7b7' : '#fda4af', 10.5, 'center');
+}
+
+function drawBars(c, t) {
+  const x = 14, y = 152, w = 592, h = 41, ok = st.locked, col = ok ? '#34d399' : '#fb7185';
+  rr(c, x, y, w, h, 8); c.fillStyle = '#0c1428'; c.fill();
+  c.strokeStyle = 'rgba(148,163,184,0.24)'; c.lineWidth = 1.1; c.stroke();
+
+  const items = [
+    [ok ? '色温 5600K 锁定' : '色温 5600K→3200K', ok ? 0.94 : 0.32],
+    [ok ? '雨向 -16° 同速' : '雨向 -16°→+24°', ok ? 0.96 : 0.24],
+    [ok ? '响度 Δ0.3 LU · C#m9' : '响度 Δ4.8 LU · 跳调', ok ? 0.92 : 0.2],
+  ];
+  const cw = (w - 28) / 3;
+  items.forEach(([lb, r], i) => {
+    const ix = x + 14 + i * (cw + 4), bw = cw - 12;
+    txt(c, lb, ix, y + 16, ok ? '#cbd5e1' : '#fda4af', 10);
+    rr(c, ix, y + 23, bw, 7, 3.5); c.fillStyle = 'rgba(30,41,59,0.92)'; c.fill();
+    rr(c, ix, y + 23, Math.max(10, bw * (r + (ok ? 0 : Math.sin(t * 14 + i) * 0.05))), 7, 3.5);
+    c.fillStyle = col; c.fill();
+  });
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    const bg = c.createLinearGradient(0, 0, width, height);
+    bg.addColorStop(0, '#091022'); bg.addColorStop(1, '#101830');
+    c.fillStyle = bg; c.fillRect(0, 0, width, height);
+    if (st.play) {
+      st.clk += dt;
+      if (st.clk >= 1.55) { st.clk = 0; st.shot = 1 - st.shot; st.flash = 1; }
+      st.flash = Math.max(0, st.flash - dt * 4.5);
+    } else if (!st.drag) st.sx = 310 + Math.sin(time * 0.9) * 95;
+    drawView(c, time); drawBars(c, time);
+  },
+  onPointer(pt) {
+    const v = pt.x >= 14 && pt.x <= 606 && pt.y >= 12 && pt.y <= 144;
+    cv.style.cursor = v ? (st.play ? 'pointer' : 'ew-resize') : 'default';
+    if (pt.type === 'pointerdown' && v) {
+      if (st.play) { st.shot = 1 - st.shot; st.clk = 0; st.flash = 1; }
+      else { st.drag = true; st.sx = Math.max(78, Math.min(542, pt.x)); }
+    } else if (pt.type === 'pointermove' && st.drag) st.sx = Math.max(78, Math.min(542, pt.x));
+    else if (pt.type === 'pointerup' || pt.type === 'pointerleave' || pt.type === 'pointercancel') st.drag = false;
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+---
+title: 四轨分轨与 1–4kHz 动态侧链让位
+summary: 用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。
+sidebar:
+  order: 1
+widgets: ['an-sidechain-ducking']
+legacy_source: 'anime/index.html#lesson=a7'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+配完高燃 BGM 后，戴耳机听着挺震撼，一发到手机外放却发现角色台词全被音乐盖住了；可要是把配乐整体音量拉低，画面又立刻冷清没气势。症结在于配乐和人声挤在同一个频段里互相打架。
+
+在下面的混音台切换 `四轨糊成团` 与 `1-4kHz闪避`，点击 `触发台词` 或直接点画布，观察金色人声区里配乐如何自动让位：
+
+<WidgetEmbed id="an-sidechain-ducking" title="四轨分轨与 1–4kHz 人声动态侧链混音台" />
+
+## 两个核心词白话拆解
+
+- **四轨分轨（Multi-Track Stem）**：混音前把对白（VO）、配乐（BGM）、音效（SFX）和环境声（AMB）彻底拆成独立轨道，绝不混成一条死音轨。只有分开轨道，后期才能精准动刀而不误伤其他声音。
+- **动态侧链闪避（Dynamic Sidechain EQ）**：用人声作为触发开关——角色一开口，系统只把配乐里最抢人声的 `1–4kHz` 频段动态压低约 8–10dB，同时完好保留低音鼓点的温暖氛围，保证人声清晰度稳超 `+6dB` 标准。
+
+## 实战口令
+
+```text
+声音必须按 Multi-Track Stem 独立输出 vo_stem / bgm_stem / sfx_stem / master.wav 四轨精修：角色开口说话时，BGM 必须触发 1–4kHz Dynamic Sidechain EQ 动态闪避让位（保住低音温暖，只压人声冲突频段），确保 1–4kHz 对白信噪比 SNR ≥ +6dB（Netflix 标准），手机外放也字字清晰。
+```

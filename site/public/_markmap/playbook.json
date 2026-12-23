@@ -1,0 +1,47 @@
+{
+  "id": "root",
+  "type": "heading",
+  "content": [
+    {
+      "type": "text",
+      "value": "AI 工程标准工作流"
+    }
+  ],
+  "notes": [],
+  "data": {},
+  "children": [
+    {
+      "id": "0d7yfv8",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/playbook/four-workflows-and-conflicts/",
+          "children": [
+            {
+              "type": "text",
+              "value": "4 大场景标准工作流与冲突规避"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0akebh0",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "将单点技巧按场景串成 4 套标准工作流，并用 5 条组合冲突规避规则防止过度叠加，一套分诊盘配齐定方向、动工、验收与沉淀。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    }
+  ]
+}

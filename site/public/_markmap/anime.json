@@ -11,167 +11,289 @@
   "data": {},
   "children": [
     {
-      "id": "06wqvbe",
-      "type": "listItem",
+      "id": "14tjly1",
+      "type": "heading",
       "content": [
         {
-          "type": "link",
-          "url": "/ai-skill-course/learn/anime/storyboard-basics/",
-          "children": [
-            {
-              "type": "text",
-              "value": "分镜设计基础"
-            }
-          ]
+          "type": "text",
+          "value": "阶段 1 · 分镜运镜与摄影光影"
         }
       ],
       "notes": [],
       "data": {},
       "children": [
         {
-          "id": "0sx67tc",
+          "id": "1fd3351",
           "type": "listItem",
           "content": [
             {
-              "type": "text",
-              "value": "拆解动漫分镜的景别递进与 180 度轴线法则，告别监控录像式平铺与跳轴错乱，把剧本转成连贯视听画面。"
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/storyboard-basics/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "分镜设计基础"
+                }
+              ]
             }
           ],
           "notes": [],
           "data": {},
-          "children": []
+          "children": [
+            {
+              "id": "1s3dwdw",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "拆解动漫分镜的景别递进与 180 度轴线法则，告别监控录像式平铺与跳轴错乱，把剧本转成连贯视听画面。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0v2al4h",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/camera-movement/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "镜头运镜语言"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1gd6nbp",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "掌握推、拉、跟等基础运镜的视听情绪表达，并用动作与情绪驱动起落幅节奏，告别无目的乱晃镜头与生硬跳戏。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0v7vagi",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/ones-twos-hitstop/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "一拍一、一拍二与打击顿帧（Hit-Stop）"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "12a4sa2",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "拆解日漫顺滑一拍一、高潮局部一拍二与 2–3 帧打击顿帧的节拍控制，让挥击爆发充满力量感。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1y4i6fe",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/satsuei-light-wrap/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "日漫摄影透过光与边缘融光（Light Wrap）"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0cdl7ho",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用日漫 Satsuei 摄影透过光让强背光自然渗入人物发丝与肩袖轮廓，彻底告别抠像硬边贴纸感。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
     {
-      "id": "0ix9v2e",
-      "type": "listItem",
+      "id": "0j37651",
+      "type": "heading",
       "content": [
         {
-          "type": "link",
-          "url": "/ai-skill-course/learn/anime/camera-movement/",
-          "children": [
-            {
-              "type": "text",
-              "value": "镜头运镜语言"
-            }
-          ]
+          "type": "text",
+          "value": "阶段 2 · 角色表演与口型细节"
         }
       ],
       "notes": [],
       "data": {},
       "children": [
         {
-          "id": "07h9caz",
+          "id": "0wqgrm5",
           "type": "listItem",
           "content": [
             {
-              "type": "text",
-              "value": "掌握推、拉、跟等基础运镜的视听情绪表达，并用动作与情绪驱动起落幅节奏，告别无目的乱晃镜头与生硬跳戏。"
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/02-character-acting/kuchipaku-lip-sync/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "动漫原画对口型：Kuchipaku 与 Viseme"
+                }
+              ]
             }
           ],
           "notes": [],
           "data": {},
-          "children": []
+          "children": [
+            {
+              "id": "1kq236u",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用同画风闭口、半张、大张 3 态原画线稿跟随语音波形 3–6Hz 呼吸张合，彻底告别鬼畜粉红椭圆假嘴。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
     {
-      "id": "11wga6p",
-      "type": "listItem",
+      "id": "0p0wig3",
+      "type": "heading",
       "content": [
         {
-          "type": "link",
-          "url": "/ai-skill-course/learn/anime/ones-twos-hitstop/",
-          "children": [
-            {
-              "type": "text",
-              "value": "一拍一、一拍二与打击顿帧（Hit-Stop）"
-            }
-          ]
+          "type": "text",
+          "value": "阶段 3 · 四轨分轨与人声混音"
         }
       ],
       "notes": [],
       "data": {},
       "children": [
         {
-          "id": "02n1ttd",
+          "id": "04ijhrh",
           "type": "listItem",
           "content": [
             {
-              "type": "text",
-              "value": "拆解日漫顺滑一拍一、高潮局部一拍二与 2–3 帧打击顿帧的节拍控制，让挥击爆发充满力量感。"
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/03-audio-mixing/four-track-sidechain/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "四轨分轨与 1–4kHz 动态侧链让位"
+                }
+              ]
             }
           ],
           "notes": [],
           "data": {},
-          "children": []
+          "children": [
+            {
+              "id": "0404fo7",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
     {
-      "id": "1wn5xk9",
-      "type": "listItem",
+      "id": "073ywim",
+      "type": "heading",
       "content": [
         {
-          "type": "link",
-          "url": "/ai-skill-course/learn/anime/satsuei-light-wrap/",
-          "children": [
-            {
-              "type": "text",
-              "value": "日漫摄影透过光与边缘融光（Light Wrap）"
-            }
-          ]
+          "type": "text",
+          "value": "阶段 4 · 跨镜拼缝与成片收口"
         }
       ],
       "notes": [],
       "data": {},
       "children": [
         {
-          "id": "06si1ab",
+          "id": "11d21zk",
           "type": "listItem",
           "content": [
             {
-              "type": "text",
-              "value": "用日漫 Satsuei 摄影透过光让强背光自然渗入人物发丝与肩袖轮廓，彻底告别抠像硬边贴纸感。"
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/04-seam-continuity/seam-continuity/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "S01→S02 跨镜拼缝连续性与匹配剪辑"
+                }
+              ]
             }
           ],
           "notes": [],
           "data": {},
-          "children": []
-        }
-      ]
-    },
-    {
-      "id": "0cc6evh",
-      "type": "listItem",
-      "content": [
-        {
-          "type": "link",
-          "url": "/ai-skill-course/learn/anime/four-track-sidechain/",
           "children": [
             {
-              "type": "text",
-              "value": "四轨分轨与 1–4kHz 动态侧链让位"
+              "id": "0occ1t8",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
             }
           ]
-        }
-      ],
-      "notes": [],
-      "data": {},
-      "children": [
-        {
-          "id": "0b7n6j5",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "text",
-              "value": "用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。"
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": []
         }
       ]
     }

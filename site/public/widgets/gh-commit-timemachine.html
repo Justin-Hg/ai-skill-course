@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>本地 Git 时光机拍存档与一键读档台</title>
+	<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+	<main class="w-root">
+		<header class="w-bar" role="toolbar" aria-label="Git 时光机模式与存档控制">
+			<button class="w-btn is-warn" type="button" data-mode="mess" aria-pressed="false">乱存v2</button>
+			<button class="w-btn" type="button" data-mode="git" aria-pressed="true">时光机</button>
+			<button class="w-btn" type="button" data-action="snap">拍存档</button>
+			<button class="w-btn" type="button" data-action="load">读档</button>
+			<span class="w-stat is-ok" id="stat">单文件 · HEAD c3</span>
+		</header>
+		<section class="w-stage" aria-label="本地 Git 时光机交互画布">
+			<canvas class="w-canvas" id="cv"></canvas>
+		</section>
+		<footer class="w-foot">
+			<strong>Commit / Git</strong>：本地永远只留 1 个主文件，每次改好拍一张快照，改崩随时 1 秒无损读档。
+		</footer>
+	</main>
+	<script type="module">
+		import { initWidgetShell, rr } from './_shell/shell.js';
+
+		const LABELS = ['c1 初稿', 'c2 排版', 'c3 精修', 'c4 定稿'];
+		const MONO = '700 11px ui-monospace,SFMono-Regular,Consolas,monospace';
+		const SANS = '700 11px ui-sans-serif,system-ui,sans-serif';
+		const state = { mode: 'git', commits: 3, head: 2, headX: 432, flash: 0, flashKind: 'snap' };
+		const modeBtns = [...document.querySelectorAll('.w-btn[data-mode]')];
+		const snapBtn = document.querySelector('.w-btn[data-action="snap"]');
+		const loadBtn = document.querySelector('.w-btn[data-action="load"]');
+		const statEl = document.getElementById('stat');
+		const pulses = Array.from({ length: 16 }, (_, i) => ({ phase: i / 16, speed: 0.42 + (i % 3) * 0.08 }));
+		const nodeX = (idx) => 240 + idx * 96;
+
+		function syncUI() {
+			for (const b of modeBtns) b.setAttribute('aria-pressed', b.dataset.mode === state.mode ? 'true' : 'false');
+			if (state.mode === 'mess') {
+				statEl.className = 'w-stat is-warn';
+				statEl.textContent = '5 份副本 · 无法读档';
+			} else {
+				statEl.className = 'w-stat is-ok';
+				statEl.textContent = state.flashKind === 'load' && state.flash > 0.05
+					? `已读档 → c${state.head + 1}` : `单文件 · HEAD c${state.head + 1}`;
+			}
+		}
+
+		for (const b of modeBtns) b.addEventListener('click', () => { state.mode = b.dataset.mode; syncUI(); });
+		snapBtn.addEventListener('click', () => {
+			state.mode = 'git';
+			if (state.commits < 4) { state.commits += 1; state.head = state.commits - 1; }
+			else state.head = (state.head + 1) % state.commits;
+			state.flash = 1; state.flashKind = 'snap'; syncUI();
+		});
+		loadBtn.addEventListener('click', () => {
+			state.mode = 'git';
+			state.head = state.head > 0 ? state.head - 1 : state.commits - 1;
+			state.flash = 1; state.flashKind = 'load'; syncUI();
+		});
+		syncUI();
+
+		function drawBackdrop(ctx, w, h) {
+			const bg = ctx.createRadialGradient(310, 102, 24, 310, 102, 345);
+			bg.addColorStop(0, '#131d3a'); bg.addColorStop(0.65, '#0c1327'); bg.addColorStop(1, '#080d1a');
+			ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+			ctx.strokeStyle = 'rgba(148,163,184,0.07)'; ctx.lineWidth = 1;
+			for (let gx = 40; gx < w; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+			for (let gy = 34; gy < h; gy += 34) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+		}
+
+		function drawMessMode(ctx, t) {
+			const files = [
+				[46, 42, -0.09, '方案_v1.md'], [146, 74, 0.08, '最终版.md'],
+				[256, 36, -0.06, '最终版_v2.md'], [368, 78, 0.1, '真最终版.md'], [472, 44, -0.08, '打死不改.md'],
+			];
+			files.forEach(([x, y, rot, name], idx) => {
+				ctx.save();
+				ctx.translate(x + 54 + Math.sin(t * 9 + idx * 1.7) * 1.8, y + 40 + Math.cos(t * 8 + idx * 2.1) * 1.5);
+				ctx.rotate(rot + Math.sin(t * 3 + idx) * 0.02);
+				ctx.shadowColor = 'rgba(251,113,133,0.38)'; ctx.shadowBlur = 12;
+				rr(ctx, -54, -40, 108, 80, 9);
+				ctx.fillStyle = 'rgba(42,16,30,0.92)'; ctx.fill();
+				ctx.lineWidth = 1.6; ctx.strokeStyle = idx % 2 === 0 ? '#fb7185' : '#f59e0b'; ctx.stroke();
+				ctx.shadowBlur = 0;
+				for (let r = 0; r < 3; r += 1) {
+					rr(ctx, -38, -22 + r * 12, 76 - r * 14, 5, 2.5);
+					ctx.fillStyle = 'rgba(251,113,133,0.28)'; ctx.fill();
+				}
+				ctx.fillStyle = '#fecdd3'; ctx.font = MONO; ctx.textAlign = 'center'; ctx.fillText(name, 0, 29);
+				ctx.restore();
+			});
+			rr(ctx, 186, 162, 248, 28, 14);
+			ctx.fillStyle = 'rgba(244,63,94,0.22)'; ctx.fill();
+			ctx.lineWidth = 1.4; ctx.strokeStyle = '#fb7185'; ctx.stroke();
+			ctx.fillStyle = '#fda4af'; ctx.font = SANS; ctx.textAlign = 'center';
+			ctx.fillText('副本互相覆盖 · 改崩找不到原版!', 310, 180);
+		}
+
+		function drawGitMode(ctx, t) {
+			const fx = 28, fy = 44, fw = 128, fh = 116;
+			const isLoad = state.flashKind === 'load' && state.flash > 0.05;
+			const glowRgb = isLoad ? '167,139,250' : '56,189,248';
+			ctx.save();
+			ctx.shadowColor = `rgba(${glowRgb},${(0.32 + state.flash * 0.45).toFixed(2)})`;
+			ctx.shadowBlur = 14 + state.flash * 12;
+			rr(ctx, fx, fy, fw, fh, 12);
+			ctx.fillStyle = 'rgba(15,23,42,0.95)'; ctx.fill();
+			ctx.lineWidth = 2; ctx.strokeStyle = isLoad ? '#a78bfa' : '#38bdf8'; ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = '#f8fafc'; ctx.font = MONO; ctx.textAlign = 'center';
+			ctx.fillText('方案.md (1份)', fx + fw / 2, fy + 28);
+			const ratio = [0.52, 0.72, 0.88, 1.0][state.head] || 0.7;
+			for (let r = 0; r < 3; r += 1) {
+				rr(ctx, fx + 16, fy + 44 + r * 14, 96, 7, 3.5);
+				ctx.fillStyle = 'rgba(51,65,85,0.7)'; ctx.fill();
+				rr(ctx, fx + 16, fy + 44 + r * 14, 96 * Math.min(1, ratio - r * 0.1 + 0.12), 7, 3.5);
+				ctx.fillStyle = isLoad ? '#a78bfa' : '#34d399'; ctx.fill();
+			}
+			rr(ctx, fx + 24, fy + 88, 80, 18, 9);
+			ctx.fillStyle = isLoad ? 'rgba(167,139,250,0.22)' : 'rgba(52,211,153,0.2)'; ctx.fill();
+			ctx.fillStyle = isLoad ? '#ddd6fe' : '#34d399'; ctx.font = SANS;
+			ctx.fillText(isLoad ? '已秒速读档' : '干净主文件', fx + fw / 2, fy + 101);
+			ctx.restore();
+
+			const railY = 118, lastX = nodeX(state.commits - 1);
+			ctx.save();
+			ctx.beginPath(); ctx.moveTo(fx + fw, 102); ctx.bezierCurveTo(192, 102, 196, railY, 224, railY);
+			ctx.strokeStyle = `rgba(${glowRgb},0.55)`; ctx.lineWidth = 2.4; ctx.stroke();
+			ctx.beginPath(); ctx.moveTo(224, railY); ctx.lineTo(lastX, railY);
+			ctx.strokeStyle = 'rgba(56,189,248,0.48)'; ctx.lineWidth = 4; ctx.stroke();
+			ctx.restore();
+
+			for (const p of pulses) {
+				const raw = (p.phase + t * p.speed) % 1;
+				const px = 224 + (isLoad ? 1 - raw : raw) * Math.max(20, state.headX - 224);
+				ctx.fillStyle = isLoad ? 'rgba(167,139,250,0.85)' : 'rgba(56,189,248,0.85)';
+				ctx.beginPath(); ctx.arc(px, railY, 2.2, 0, Math.PI * 2); ctx.fill();
+			}
+
+			for (let i = 0; i < state.commits; i += 1) {
+				const cx = nodeX(i), active = i === state.head, past = i <= state.head;
+				ctx.save();
+				if (active) { ctx.shadowColor = isLoad ? 'rgba(167,139,250,0.7)' : 'rgba(52,211,153,0.7)'; ctx.shadowBlur = 16 + Math.sin(t * 4) * 3; }
+				ctx.beginPath(); ctx.arc(cx, railY, active ? 16 : 12, 0, Math.PI * 2);
+				ctx.fillStyle = active ? (isLoad ? '#7c3aed' : '#059669') : past ? '#0f172a' : 'rgba(15,23,42,0.6)'; ctx.fill();
+				ctx.lineWidth = active ? 2.5 : 1.8;
+				ctx.strokeStyle = active ? (isLoad ? '#ddd6fe' : '#34d399') : past ? '#38bdf8' : '#475569'; ctx.stroke();
+				ctx.shadowBlur = 0;
+				ctx.fillStyle = active ? '#ffffff' : past ? '#cbd5e1' : '#64748b';
+				ctx.font = MONO; ctx.textAlign = 'center'; ctx.fillText(LABELS[i], cx, railY + 34);
+				ctx.restore();
+			}
+
+			const hx = state.headX;
+			ctx.save();
+			rr(ctx, hx - 30, 44, 60, 24, 12);
+			ctx.fillStyle = isLoad ? 'rgba(167,139,250,0.28)' : 'rgba(56,189,248,0.24)'; ctx.fill();
+			ctx.lineWidth = 1.6; ctx.strokeStyle = isLoad ? '#c4b5fd' : '#38bdf8'; ctx.stroke();
+			ctx.fillStyle = '#f8fafc'; ctx.font = MONO; ctx.textAlign = 'center'; ctx.fillText('HEAD', hx, 60);
+			ctx.beginPath(); ctx.moveTo(hx, 68); ctx.lineTo(hx, 94);
+			ctx.strokeStyle = isLoad ? '#c4b5fd' : '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+			ctx.restore();
+
+			ctx.fillStyle = '#94a3b8'; ctx.font = SANS; ctx.textAlign = 'left';
+			ctx.fillText('点击任意存档点直接读档', 216, 184);
+		}
+
+		initWidgetShell({
+			canvas: document.getElementById('cv'),
+			logicalWidth: 620,
+			logicalHeight: 205,
+			draw(ctx, { width, height, time, dt }) {
+				const targetX = nodeX(state.head);
+				state.headX += (targetX - state.headX) * Math.min(1, dt * 10);
+				if (state.flash > 0) state.flash = Math.max(0, state.flash - dt * 1.4);
+				drawBackdrop(ctx, width, height);
+				if (state.mode === 'mess') drawMessMode(ctx, time);
+				else drawGitMode(ctx, time);
+			},
+			onPointer(pt) {
+				const cv = document.getElementById('cv');
+				let hitNode = -1;
+				if (state.mode === 'git') {
+					for (let i = 0; i < state.commits; i += 1) {
+						if (Math.hypot(pt.x - nodeX(i), pt.y - 118) <= 26) { hitNode = i; break; }
+					}
+				}
+				const overMess = state.mode === 'mess' && pt.x >= 40 && pt.x <= 580 && pt.y >= 30 && pt.y <= 185;
+				cv.style.cursor = hitNode >= 0 || overMess ? 'pointer' : 'default';
+				if (pt.type === 'pointerdown') {
+					if (hitNode >= 0) {
+						state.flashKind = hitNode < state.head ? 'load' : 'snap';
+						state.head = hitNode;
+						state.flash = 1;
+						syncUI();
+					} else if (overMess) {
+						state.mode = 'git';
+						syncUI();
+					}
+				}
+			},
+		});
+	</script>
+</body>
+</html>

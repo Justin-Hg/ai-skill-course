@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 行验收合同对表仪</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+  <header class="w-bar" role="toolbar" aria-label="验收合同开关">
+    <button class="w-btn is-warn" type="button" data-mode="raw" aria-pressed="false">裸奔改</button>
+    <button class="w-btn" type="button" data-mode="spec" aria-pressed="true">先签合同</button>
+    <span class="w-sep" aria-hidden="true"></span>
+    <button class="w-btn" type="button" id="btnAll" aria-pressed="true">全签3行</button>
+    <span class="w-stat is-ok" id="stat">合同 3/3 · 零返工</span>
+  </header>
+  <section class="w-stage" aria-label="3行验收合同对表画布">
+    <canvas class="w-canvas" id="cv"></canvas>
+  </section>
+  <footer class="w-foot" id="foot">
+    <strong>Spec-First</strong>：开工前签死输入、产出与禁区 3 行合同，完工逐条打钩不靠猜。
+  </footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const ROWS = [
+  { k: 'in', lbl: '①输入锁', tag: '明确原始材料', y: 46, c: '#38bdf8', r: '56,189,248' },
+  { k: 'out', lbl: '②产出尺', tag: '可客观核对', y: 102, c: '#34d399', r: '52,211,153' },
+  { k: 'ban', lbl: '③禁区盾', tag: '不动已有功能', y: 158, c: '#fbbf24', r: '251,191,36' },
+];
+const st = { mode: 'spec', on: { in: 1, out: 1, ban: 1 }, hov: -1, sm: 1 };
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const allBtn = document.getElementById('btnAll');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const cv = document.getElementById('cv');
+const rays = Array.from({ length: 27 }, (_, i) => ({ ln: i % 3, p: i / 27, sp: 0.24 + (i % 4) * 0.03, ph: i * 1.71 }));
+const signed = () => ROWS.reduce((a, r) => a + (st.on[r.k] ? 1 : 0), 0);
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  const n = signed();
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  allBtn.setAttribute('aria-pressed', st.mode === 'spec' && n === 3 ? 'true' : 'false');
+  allBtn.textContent = st.mode === 'spec' && n === 3 ? '已签齐' : '全签3行';
+  if (st.mode === 'raw') {
+    statEl.className = 'w-stat is-warn'; statEl.textContent = '无合同 · 五轮返工';
+    footEl.innerHTML = '<strong>裸奔开干</strong>：没有硬验收线，AI 凭感觉改一头坏一头，反复返工。';
+  } else if (n === 3) {
+    statEl.className = 'w-stat is-ok'; statEl.textContent = '合同 3/3 · 稳交付';
+    footEl.innerHTML = '<strong>Spec-First</strong>：3 行合同齐备，输入、产出与禁区全部锁死，逐条打钩交付。';
+  } else {
+    statEl.className = 'w-stat' + (n === 0 ? ' is-warn' : ''); statEl.textContent = `合同 ${n}/3 · 有缺口`;
+    footEl.innerHTML = '<strong>点击画布条款</strong>：缺哪一行就会漏哪一道口子，补齐 3 行才能稳收。';
+  }
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+allBtn.addEventListener('click', () => { st.mode = 'spec'; const v = signed() < 3 ? 1 : 0; for (const r of ROWS) st.on[r.k] = v; sync(); });
+sync();
+
+function drawBg(c, w, h) {
+  const g = c.createRadialGradient(310, 102, 20, 310, 102, 340);
+  g.addColorStop(0, '#13203d'); g.addColorStop(0.66, '#0c1326'); g.addColorStop(1, '#080c18');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)'; c.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  for (let y = 34; y < h; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+}
+
+function drawOrigin(c, t, isRaw) {
+  const cx = 62, cy = 102, col = isRaw ? '#fb7185' : '#38bdf8';
+  const g = c.createRadialGradient(cx, cy, 4, cx, cy, 42);
+  g.addColorStop(0, isRaw ? 'rgba(251,113,133,0.42)' : 'rgba(56,189,248,0.38)'); g.addColorStop(1, 'rgba(15,23,42,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 42, 0, Math.PI * 2); c.fill();
+  c.save(); c.translate(cx, cy);
+  if (isRaw) c.translate(Math.sin(t * 14) * 2, Math.cos(t * 11) * 2);
+  rr(c, -28, -28, 56, 56, 14); c.fillStyle = 'rgba(15,23,42,0.94)'; c.fill();
+  c.lineWidth = 2; c.strokeStyle = col; c.stroke();
+  for (let i = 0; i < 3; i++) {
+    rr(c, -16, -12 + i * 10, isRaw ? 22 + (i % 2) * 10 : 32, 4, 2);
+    c.fillStyle = isRaw ? 'rgba(251,113,133,0.65)' : 'rgba(56,189,248,0.75)'; c.fill();
+  }
+  c.restore();
+  txt(c, isRaw ? '口头模糊提' : '改前先对表', cx, 150, '#e2e8f0', 10.5, 'center', 600);
+}
+
+function drawScore(c, t, lv, n) {
+  const x = 474, y = 32, w = 128, h = 140, j = lv === 'bad' ? 2.2 : lv === 'mid' ? 0.6 : 0;
+  const col = lv === 'ok' ? '#34d399' : lv === 'mid' ? '#fbbf24' : '#fb7185';
+  c.save(); c.translate(Math.sin(t * 17) * j, Math.cos(t * 13) * j);
+  if (lv === 'ok') { c.shadowColor = 'rgba(52,211,153,0.4)'; c.shadowBlur = 14; }
+  rr(c, x, y, w, h, 11); c.fillStyle = 'rgba(15,23,42,0.95)'; c.fill();
+  c.lineWidth = 2; c.strokeStyle = col; c.stroke(); c.shadowBlur = 0;
+  txt(c, lv === 'ok' ? '逐条打钩交付' : lv === 'mid' ? '缺项易跑偏' : '跑偏返工×5', x + w / 2, y + 24, col, 11);
+  ROWS.forEach((row, i) => {
+    const ok = st.mode === 'spec' && st.on[row.k], ry = y + 40 + i * 26;
+    rr(c, x + 12, ry, w - 24, 18, 5);
+    c.fillStyle = ok ? 'rgba(52,211,153,0.18)' : 'rgba(244,63,94,0.16)'; c.fill();
+    c.strokeStyle = ok ? '#34d399' : 'rgba(251,113,133,0.6)'; c.lineWidth = 1.2; c.stroke();
+    c.beginPath();
+    if (ok) { c.moveTo(x + 20, ry + 9); c.lineTo(x + 24, ry + 13); c.lineTo(x + 31, ry + 5); }
+    else { c.moveTo(x + 21, ry + 5); c.lineTo(x + 29, ry + 13); c.moveTo(x + 29, ry + 5); c.lineTo(x + 21, ry + 13); }
+    c.strokeStyle = ok ? '#34d399' : '#fb7185'; c.lineWidth = 1.8; c.stroke();
+    rr(c, x + 38, ry + 6, ok ? 64 : 34 + (i % 2) * 16, 6, 3);
+    c.fillStyle = ok ? 'rgba(52,211,153,0.75)' : 'rgba(251,113,133,0.48)'; c.fill();
+  });
+  st.sm += ((st.mode === 'raw' ? 0.16 : 0.12 + (n / 3) * 0.88) - st.sm) * 0.12;
+  rr(c, x + 12, y + 122, w - 24, 7, 3.5); c.fillStyle = 'rgba(51,65,85,0.8)'; c.fill();
+  rr(c, x + 12, y + 122, (w - 24) * st.sm, 7, 3.5); c.fillStyle = col; c.fill();
+  c.restore();
+}
+
+function drawSpec(c, t, n) {
+  const bx = 152, bw = 274, bh = 38;
+  ROWS.forEach((row, i) => {
+    const on = st.on[row.k], by = row.y - bh / 2;
+    c.beginPath(); c.moveTo(92, 102); c.bezierCurveTo(120, 102, bx - 24, row.y, bx, row.y);
+    c.strokeStyle = on ? `rgba(${row.r},0.55)` : 'rgba(148,163,184,0.22)'; c.lineWidth = on ? 2 : 1.2; c.stroke();
+    c.beginPath(); c.moveTo(bx + bw, row.y); c.bezierCurveTo(bx + bw + 22, row.y, 452, 102, 474, 102);
+    c.strokeStyle = on ? `rgba(${row.r},0.52)` : 'rgba(251,113,133,0.34)'; c.lineWidth = on ? 2 : 1.2;
+    if (!on) c.setLineDash([4, 4]); c.stroke(); c.setLineDash([]);
+    rr(c, bx, by, bw, bh, 9);
+    c.fillStyle = on ? `rgba(${row.r},0.14)` : 'rgba(15,23,42,0.75)'; c.fill();
+    c.lineWidth = st.hov === i ? 2.4 : on ? 1.8 : 1.1; c.strokeStyle = on ? row.c : 'rgba(148,163,184,0.35)'; c.stroke();
+    txt(c, row.lbl, bx + 14, row.y + 4, on ? '#f8fafc' : '#64748b', 11, 'left');
+    rr(c, bx + 132, by + 8, 128, 22, 6);
+    c.fillStyle = on ? `rgba(${row.r},0.25)` : 'rgba(30,41,59,0.75)'; c.fill();
+    txt(c, on ? row.tag : '点此签字锁死', bx + 196, row.y + 3.5, on ? row.c : '#64748b', 10, 'center', 600);
+  });
+  for (const r of rays) {
+    const row = ROWS[r.ln], on = st.on[row.k], p = (r.p + t * (on ? r.sp : r.sp * 0.6)) % 1;
+    let x, y;
+    if (p < 0.2) { const u = p / 0.2; x = 92 + u * 60; y = 102 + (row.y - 102) * u; }
+    else if (p < 0.8) { x = 152 + ((p - 0.2) / 0.6) * 274; y = row.y + (on ? 0 : Math.sin(t * 14 + r.ph) * 10); }
+    else { const u = (p - 0.8) / 0.2; x = 426 + u * 48; y = row.y + (102 - row.y) * u + (on ? 0 : Math.sin(t * 12 + r.ph) * 12); }
+    c.fillStyle = on ? row.c : '#fb7185';
+    c.beginPath(); c.arc(x, y, on ? 2.5 : 2.1, 0, Math.PI * 2); c.fill();
+  }
+  drawScore(c, t, n === 3 ? 'ok' : 'mid', n);
+}
+
+function drawRaw(c, t) {
+  for (let k = 0; k < 5; k++) {
+    const amp = 32 + (k % 3) * 16, d = k % 2 ? 1 : -1;
+    c.beginPath(); c.moveTo(92, 102);
+    c.bezierCurveTo(180, 102 + d * Math.sin(t * 3 + k) * amp, 340, 102 - d * Math.cos(t * 2.5 + k) * amp, 474, 102 + (k - 2) * 14);
+    c.strokeStyle = k % 2 ? 'rgba(251,113,133,0.52)' : 'rgba(251,191,36,0.42)'; c.lineWidth = 1.7; c.stroke();
+  }
+  c.save(); c.translate(286 + Math.sin(t * 18) * 2.2, 102 + Math.cos(t * 15) * 1.8);
+  rr(c, -84, -36, 168, 72, 12); c.fillStyle = 'rgba(35,16,28,0.92)'; c.fill();
+  c.lineWidth = 2; c.strokeStyle = '#fb7185'; c.stroke();
+  txt(c, '边改边猜 · 越改越偏', 0, 4, '#fecdd3', 11.5); c.restore();
+  drawScore(c, t, 'bad', 0);
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    drawBg(c, width, height); drawOrigin(c, time, st.mode === 'raw');
+    if (st.mode === 'spec') drawSpec(c, time, signed()); else drawRaw(c, time);
+  },
+  onPointer(pt) {
+    let hit = -1;
+    if (st.mode === 'spec') for (let i = 0; i < 3; i++) if (pt.x >= 150 && pt.x <= 428 && Math.abs(pt.y - ROWS[i].y) <= 21) { hit = i; break; }
+    st.hov = pt.type === 'pointerleave' ? -1 : hit;
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) { const k = ROWS[hit].k; st.on[k] = st.on[k] ? 0 : 1; sync(); }
+  },
+});
+</script>
+</body>
+</html>
