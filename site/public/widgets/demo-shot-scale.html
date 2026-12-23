@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分镜景别与180度轴线取景器</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="分镜景别与轴线控制">
+<button class="w-btn" type="button" data-scale="long" aria-pressed="false">远景</button>
+<button class="w-btn" type="button" data-scale="medium" aria-pressed="true">中景</button>
+<button class="w-btn" type="button" data-scale="close" aria-pressed="false">特写</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn is-warn" type="button" id="crossBtn" aria-pressed="false">越轴</button>
+<span class="w-stat is-ok" id="stat">安全区 · 视线连贯</span>
+</header>
+<section class="w-stage" aria-label="机位轴线与取景器画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot">
+<strong>景别与轴线</strong>：远景定空间、中景承互动、特写抓情绪；守住 180° 轴线防视线跳反。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const PRESETS = {
+	long: { label: '远景', dist: 80, fov: 0.78, targetX: 185 },
+	medium: { label: '中景', dist: 58, fov: 0.56, targetX: 185 },
+	close: { label: '特写', dist: 40, fov: 0.34, targetX: 132 },
+};
+
+const st = {
+	scale: 'medium',
+	crossed: false,
+	dist: 58,
+	fov: 0.56,
+	tx: 185,
+	side: 1,
+};
+
+const cv = document.getElementById('cv');
+const scaleBtns = [...document.querySelectorAll('.w-btn[data-scale]')];
+const crossBtn = document.getElementById('crossBtn');
+const statEl = document.getElementById('stat');
+
+function syncUI() {
+	for (const b of scaleBtns) b.setAttribute('aria-pressed', b.dataset.scale === st.scale ? 'true' : 'false');
+	crossBtn.setAttribute('aria-pressed', st.crossed ? 'true' : 'false');
+	statEl.className = 'w-stat ' + (st.crossed ? 'is-warn' : 'is-ok');
+	statEl.textContent = st.crossed ? '越轴警告 · 视线翻转' : '安全区 · 视线连贯';
+}
+
+for (const b of scaleBtns) {
+	b.addEventListener('click', () => { st.scale = b.dataset.scale; syncUI(); });
+}
+crossBtn.addEventListener('click', () => { st.crossed = !st.crossed; syncUI(); });
+syncUI();
+
+function drawGrid(ctx, w, h) {
+	const bg = ctx.createLinearGradient(0, 0, w, h);
+	bg.addColorStop(0, '#0a1224');
+	bg.addColorStop(1, '#101933');
+	ctx.fillStyle = bg;
+	ctx.fillRect(0, 0, w, h);
+	ctx.strokeStyle = 'rgba(148,163,184,0.08)';
+	ctx.lineWidth = 1;
+	for (let x = 28; x < 372; x += 32) {
+		ctx.beginPath(); ctx.moveTo(x, 8); ctx.lineTo(x, h - 8); ctx.stroke();
+	}
+	for (let y = 24; y < h; y += 32) {
+		ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(368, y); ctx.stroke();
+	}
+}
+
+function drawFloor(ctx, t) {
+	const ay = 102, midX = 185, r = 108;
+	ctx.save();
+	ctx.beginPath();
+	ctx.arc(midX, ay, r, 0, Math.PI, false);
+	ctx.closePath();
+	ctx.fillStyle = st.crossed ? 'rgba(56,189,248,0.05)' : 'rgba(52,211,153,0.11)';
+	ctx.fill();
+
+	ctx.beginPath();
+	ctx.arc(midX, ay, r, Math.PI, Math.PI * 2, false);
+	ctx.closePath();
+	ctx.fillStyle = st.crossed ? 'rgba(251,113,133,0.15)' : 'rgba(251,113,133,0.04)';
+	ctx.fill();
+
+	ctx.strokeStyle = st.crossed ? '#fb7185' : '#38bdf8';
+	ctx.lineWidth = 1.6;
+	ctx.setLineDash([6, 5]);
+	ctx.beginPath(); ctx.moveTo(22, ay); ctx.lineTo(356, ay); ctx.stroke();
+	ctx.setLineDash([]);
+
+	const camX = st.tx + (st.scale === 'close' ? 14 : 0);
+	const camY = ay + st.side * st.dist;
+	const ang = Math.atan2(ay - camY, st.tx - camX);
+	const len = st.dist + 56;
+	const cone = ctx.createRadialGradient(camX, camY, 4, camX, camY, len);
+	const cRgb = st.crossed ? '251,113,133' : '56,189,248';
+	cone.addColorStop(0, `rgba(${cRgb},0.43)`);
+	cone.addColorStop(1, `rgba(${cRgb},0.04)`);
+	ctx.fillStyle = cone;
+	ctx.beginPath();
+	ctx.moveTo(camX, camY);
+	ctx.lineTo(camX + Math.cos(ang - st.fov) * len, camY + Math.sin(ang - st.fov) * len);
+	ctx.lineTo(camX + Math.cos(ang + st.fov) * len, camY + Math.sin(ang + st.fov) * len);
+	ctx.closePath();
+	ctx.fill();
+	ctx.strokeStyle = `rgba(${cRgb},0.7)`;
+	ctx.lineWidth = 1.2;
+	ctx.stroke();
+
+	for (const a of [
+		{ x: 128, name: '角色A', col: '#38bdf8', dir: 1 },
+		{ x: 242, name: '角色B', col: '#fbbf24', dir: -1 },
+	]) {
+		ctx.fillStyle = a.col;
+		ctx.beginPath(); ctx.arc(a.x, ay, 8.5, 0, Math.PI * 2); ctx.fill();
+		ctx.beginPath();
+		ctx.moveTo(a.x + a.dir * 11, ay - 4);
+		ctx.lineTo(a.x + a.dir * 18, ay);
+		ctx.lineTo(a.x + a.dir * 11, ay + 4);
+		ctx.closePath();
+		ctx.fill();
+		ctx.fillStyle = '#e2e8f0';
+		ctx.font = '600 10.5px ui-sans-serif,system-ui,sans-serif';
+		ctx.textAlign = 'center';
+		ctx.fillText(a.name, a.x, ay - 15);
+	}
+
+	ctx.save();
+	ctx.translate(camX, camY);
+	ctx.rotate(ang);
+	rr(ctx, -10, -7, 16, 14, 3);
+	ctx.fillStyle = st.crossed ? '#fb7185' : '#34d399';
+	ctx.fill();
+	ctx.beginPath();
+	ctx.moveTo(6, -4); ctx.lineTo(13, -7); ctx.lineTo(13, 7); ctx.lineTo(6, 4);
+	ctx.closePath();
+	ctx.fill();
+	ctx.restore();
+
+	ctx.font = '600 10.5px ui-sans-serif,system-ui,sans-serif';
+	ctx.textAlign = 'left';
+	ctx.fillStyle = st.crossed ? '#fda4af' : '#7dd3fc';
+	ctx.fillText('180° 轴线', 20, ay - 7);
+	ctx.textAlign = 'right';
+	ctx.fillStyle = st.crossed ? '#fb7185' : 'rgba(251,113,133,0.6)';
+	ctx.fillText('越轴区', 356, 24);
+	ctx.fillStyle = st.crossed ? 'rgba(52,211,153,0.55)' : '#34d399';
+	ctx.fillText('安全区', 356, 192);
+
+	ctx.strokeStyle = st.crossed ? 'rgba(251,113,133,0.45)' : 'rgba(52,211,153,0.45)';
+	ctx.lineWidth = 1.2;
+	ctx.beginPath();
+	ctx.arc(camX, camY, 11 + Math.sin(t * 4) * 2.5, 0, Math.PI * 2);
+	ctx.stroke();
+	ctx.restore();
+}
+
+function drawActor(ctx, cx, by, sc, col, dir) {
+	ctx.save();
+	ctx.translate(cx, by);
+	ctx.scale(sc, sc);
+	ctx.fillStyle = col;
+	ctx.beginPath();
+	ctx.ellipse(0, 20, 18, 22, 0, Math.PI, Math.PI * 2);
+	ctx.fillRect(-18, 20, 36, 36);
+	ctx.fill();
+	ctx.beginPath(); ctx.arc(0, -10, 12.5, 0, Math.PI * 2); ctx.fill();
+	ctx.fillStyle = '#0b1020';
+	ctx.beginPath(); ctx.arc(dir * 5.5, -11, 2.3, 0, Math.PI * 2); ctx.fill();
+	ctx.strokeStyle = col;
+	ctx.lineWidth = 2;
+	ctx.beginPath();
+	ctx.moveTo(dir * 16, -11); ctx.lineTo(dir * 30, -11); ctx.lineTo(dir * 25, -15);
+	ctx.moveTo(dir * 30, -11); ctx.lineTo(dir * 25, -7);
+	ctx.stroke();
+	ctx.restore();
+}
+
+function drawMonitor(ctx) {
+	const x = 378, y = 18, w = 226, h = 169;
+	rr(ctx, x, y, w, h, 10);
+	ctx.fillStyle = '#090f1f';
+	ctx.fill();
+	ctx.lineWidth = 1.6;
+	ctx.strokeStyle = st.crossed ? '#fb7185' : '#38bdf8';
+	ctx.stroke();
+
+	ctx.save();
+	rr(ctx, x + 2, y + 2, w - 4, h - 4, 8);
+	ctx.clip();
+
+	const horY = st.scale === 'long' ? y + 116 : st.scale === 'medium' ? y + 128 : y + 144;
+	ctx.fillStyle = 'rgba(30,41,59,0.55)';
+	ctx.fillRect(x, horY, w, h);
+	ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+	ctx.beginPath(); ctx.moveTo(x, horY); ctx.lineTo(x + w, horY); ctx.stroke();
+
+	const f = st.crossed;
+	const L = f ? { col: '#fbbf24', tag: 'B→', dir: 1 } : { col: '#38bdf8', tag: 'A→', dir: 1 };
+	const R = f ? { col: '#38bdf8', tag: '←A', dir: -1 } : { col: '#fbbf24', tag: '←B', dir: -1 };
+
+	if (st.scale === 'long') {
+		drawActor(ctx, x + 70, y + 118, 0.72, L.col, L.dir);
+		drawActor(ctx, x + 156, y + 118, 0.72, R.col, R.dir);
+	} else if (st.scale === 'medium') {
+		drawActor(ctx, x + 64, y + 132, 1.12, L.col, L.dir);
+		drawActor(ctx, x + 162, y + 132, 1.12, R.col, R.dir);
+	} else {
+		drawActor(ctx, x + 113, y + 148, 2.05, '#38bdf8', f ? -1 : 1);
+	}
+
+	ctx.strokeStyle = 'rgba(226,232,240,0.45)';
+	ctx.lineWidth = 1.4;
+	for (const [cx, cy, dx, dy] of [
+		[x + 10, y + 10, 1, 1], [x + w - 10, y + 10, -1, 1],
+		[x + 10, y + h - 10, 1, -1], [x + w - 10, y + h - 10, -1, -1],
+	]) {
+		ctx.beginPath();
+		ctx.moveTo(cx + dx * 10, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy + dy * 10);
+		ctx.stroke();
+	}
+
+	ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+	ctx.textAlign = 'left';
+	ctx.fillStyle = '#f8fafc';
+	ctx.fillText(`取景器 · ${PRESETS[st.scale].label}`, x + 14, y + 26);
+	ctx.textAlign = 'right';
+	ctx.fillStyle = st.crossed ? '#fb7185' : '#34d399';
+	const hint = st.scale === 'close' ? (f ? '←A 朝向翻转' : 'A→ 视线稳定') : `${L.tag}  ${R.tag}`;
+	ctx.fillText(hint, x + w - 14, y + h - 14);
+	ctx.restore();
+}
+
+initWidgetShell({
+	canvas: cv,
+	logicalWidth: 620,
+	logicalHeight: 205,
+	draw(ctx, { width, height, time, dt }) {
+		const p = PRESETS[st.scale];
+		const k = Math.min(1, dt * 9);
+		st.dist += (p.dist - st.dist) * k;
+		st.fov += (p.fov - st.fov) * k;
+		st.tx += (p.targetX - st.tx) * k;
+		st.side += ((st.crossed ? -1 : 1) - st.side) * k;
+		drawGrid(ctx, width, height);
+		drawFloor(ctx, time);
+		drawMonitor(ctx);
+	},
+	onPointer(pt) {
+		const ok = pt.x >= 20 && pt.x <= 360 && pt.y >= 12 && pt.y <= 194;
+		cv.style.cursor = ok ? 'pointer' : 'default';
+		if (pt.type === 'pointerdown' && ok) { st.crossed = pt.y < 102; syncUI(); }
+	},
+});
+</script>
+</body>
+</html>
