@@ -6,19 +6,20 @@
   <title>⚡ 单人 + 多 AI · Git 工程化实战总剧本（8 步体系化专科手册）</title>
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f6f3ea;
+      --paper: #f8f4e8;
       --card: #ffffff;
-      --soft: #f8fafc;
-      --border: #dde5f0;
+      --soft: #faf8f2;
+      --border: #d6d0c0;
+      --ink: #1e293b;
       --fg: #0f172a;
-      --muted: #64748b;
+      --muted: #475569;
       --primary: #2563eb;
-      --violet: #7c3aed;
-      --teal: #0d9488;
-      --ok: #10b981;
-      --warn: #d97706;
-      --danger: #e11d48;
-      --dark: #080d1a;
+      --violet: #6d28d9;
+      --teal: #0f766e;
+      --ok: #059669;
+      --warn: #b45309;
+      --danger: #be123c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
@@ -30,15 +31,15 @@
       line-height: 1.62;
       padding: 18px 14px 56px;
     }
-    .wrap { width: 100%; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .wrap { width: 100%; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
 
-    /* Hero & Sticky Progress Bar */
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #ffffff 0%, #f5f3ff 55%, #eff6ff 100%);
-      border: 1.5px solid #c4b5fd;
-      border-radius: 20px;
+      background: linear-gradient(135deg, #fffdf7 0%, #f5f3ff 52%, #eff6ff 100%);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
       padding: 20px 22px;
-      box-shadow: 0 6px 24px rgba(124, 58, 237, 0.08);
+      box-shadow: 4px 4px 0 var(--ink);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -50,64 +51,65 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 800;
-      color: #6d28d9;
+      color: #4c1d95;
       background: #ede9fe;
-      padding: 4px 11px;
+      border: 1.5px solid var(--ink);
+      padding: 3px 11px;
       border-radius: 999px;
     }
     .back-link {
       font-size: 12px;
       font-weight: 800;
-      color: var(--primary);
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
+      color: #0f172a;
+      background: #dbeafe;
+      border: 1.5px solid var(--ink);
       padding: 4px 11px;
       border-radius: 999px;
       text-decoration: none;
     }
-    .back-link:hover { background: #dbeafe; }
-    h1 { font-size: 23px; font-weight: 900; line-height: 1.3; letter-spacing: -0.01em; }
+    .back-link:hover { background: #bfdbfe; }
+    h1 { font-size: 23px; font-weight: 900; line-height: 1.3; letter-spacing: -0.01em; color: var(--fg); }
     .sub { font-size: 13.5px; color: var(--muted); }
 
-    /* Progress & Jump Nav */
+    /* Tracker & Jump Nav */
     .tracker {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: 16px;
       padding: 14px 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      box-shadow: 3px 3px 0 var(--ink);
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
     .tracker-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .tracker-title { font-size: 13.5px; font-weight: 800; color: var(--fg); display: flex; align-items: center; gap: 8px; }
+    .tracker-title { font-size: 13.5px; font-weight: 800; color: var(--fg); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pct-pill {
       font-family: Consolas, monospace;
       font-size: 12px;
       font-weight: 800;
-      color: #047857;
+      color: #065f46;
       background: #d1fae5;
-      padding: 2px 9px;
+      border: 1.5px solid var(--ink);
+      padding: 1px 9px;
       border-radius: 999px;
     }
     .reset-btn {
       font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--soft);
-      border: 1px solid var(--border);
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
       padding: 4px 10px;
       border-radius: 8px;
       cursor: pointer;
     }
-    .reset-btn:hover { color: var(--danger); border-color: #fda4af; background: #fff1f2; }
-    .prog-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .reset-btn:hover { color: var(--danger); background: #ffe4e6; }
+    .prog-track { width: 100%; height: 11px; background: #e2e8f0; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
     .prog-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #7c3aed 0%, #2563eb 55%, #10b981 100%);
-      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #a78bfa 50%, #34d399 100%);
       transition: width 0.25s ease;
     }
     .jump-nav { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -116,24 +118,24 @@
       align-items: center;
       gap: 4px;
       font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      padding: 4px 10px;
       border-radius: 999px;
       text-decoration: none;
-      transition: all 0.15s;
+      transition: transform 0.12s, background 0.15s;
     }
-    .jump-pill:hover { border-color: var(--violet); color: var(--violet); background: #f5f3ff; }
-    .jump-pill.done { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+    .jump-pill:hover { background: #ede9fe; transform: translateY(-1px); }
+    .jump-pill.done { background: #d1fae5; color: #065f46; }
 
     /* Master Kickoff Prompt */
     .master-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-      border: 1.5px solid #93c5fd;
-      border-radius: 16px;
-      padding: 15px 18px;
+      background: #fefce8;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -142,65 +144,67 @@
     /* Step Card */
     .step-card {
       background: var(--card);
-      border: 1.5px solid var(--border);
+      border: 2px solid var(--ink);
       border-radius: 18px;
       padding: 20px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045);
+      box-shadow: 4px 4px 0 var(--ink);
       display: flex;
       flex-direction: column;
       gap: 14px;
       scroll-margin-top: 14px;
-      transition: border-color 0.2s;
     }
-    .step-card.is-done { border-color: #6ee7b7; }
+    .step-card.is-done { background: #fafffd; }
     .step-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .step-title-wrap { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 220px; }
     .step-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .step-badge {
       font-family: Consolas, monospace;
       font-size: 11.5px;
-      font-weight: 800;
-      color: #fff;
-      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      font-weight: 900;
+      color: #0f172a;
+      background: #fde047;
+      border: 1.5px solid var(--ink);
       padding: 2px 9px;
       border-radius: 999px;
     }
     .step-phase {
       font-size: 11.5px;
-      font-weight: 700;
-      color: #475569;
+      font-weight: 800;
+      color: #334155;
       background: #f1f5f9;
+      border: 1px solid #cbd5e1;
       padding: 2px 8px;
       border-radius: 999px;
     }
-    .step-card h2 { font-size: 18px; font-weight: 850; color: var(--fg); line-height: 1.35; }
+    .step-card h2 { font-size: 18px; font-weight: 900; color: var(--fg); line-height: 1.35; }
     .step-goal { font-size: 13px; color: var(--muted); }
 
     .check-label {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1.5px solid #cbd5e1;
-      background: var(--soft);
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
       font-size: 12.5px;
       font-weight: 800;
-      color: #334155;
+      color: var(--ink);
       cursor: pointer;
       user-select: none;
       flex-shrink: 0;
     }
     .check-label input { width: 15px; height: 15px; accent-color: var(--ok); cursor: pointer; }
-    .step-card.is-done .check-label { background: #ecfdf5; border-color: #34d399; color: #047857; }
+    .step-card.is-done .check-label { background: #d1fae5; color: #065f46; }
 
-    /* SVG Diagram Stage */
+    /* Warm Cream Hand-Drawn Tactile SVG Stage */
     .diagram-stage {
       width: 100%;
-      background: var(--dark);
-      border: 1px solid #1e293b;
+      background: var(--paper);
+      border: 2px solid var(--ink);
       border-radius: 14px;
-      padding: 10px;
+      padding: 8px;
+      box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.16);
       overflow: hidden;
     }
     .diagram-stage svg {
@@ -210,17 +214,64 @@
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
     }
 
+    /* Per-Step Term Pills */
+    .term-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 11px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+    }
+    .term-row-title { font-size: 11.5px; font-weight: 800; color: var(--ink); margin-right: 2px; }
+    .term-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1.2px solid #94a3b8;
+      border-radius: 999px;
+      padding: 2px 9px;
+      line-height: 1.45;
+    }
+    .term-pill strong { font-family: Consolas, monospace; color: #1d4ed8; font-size: 11.5px; }
+
+    /* Pitfall / Highlight Callout */
+    .pitfall-box {
+      background: #fff1f2;
+      border: 1.5px solid #e11d48;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: #881337;
+      line-height: 1.6;
+    }
+    .pitfall-box strong { color: #9f1239; }
+    .tip-box {
+      background: #eff6ff;
+      border: 1.5px solid #2563eb;
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: #1e3a8a;
+      line-height: 1.6;
+    }
+
     /* Action Steps Box */
     .ops-box {
       background: var(--soft);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 13px 15px;
     }
     .sec-label {
       font-size: 12.5px;
-      font-weight: 800;
-      color: #1e293b;
+      font-weight: 900;
+      color: var(--ink);
       margin-bottom: 8px;
       display: flex;
       align-items: center;
@@ -230,22 +281,23 @@
     .ops-list li {
       font-size: 13px;
       color: #1e293b;
-      padding-left: 22px;
+      padding-left: 23px;
       position: relative;
-      line-height: 1.58;
+      line-height: 1.6;
     }
     .ops-list li::before {
       content: attr(data-n);
       position: absolute;
       left: 0;
-      top: 1px;
+      top: 2px;
       width: 17px;
       height: 17px;
       border-radius: 999px;
       background: #dbeafe;
-      color: #1d4ed8;
-      font-size: 10.5px;
-      font-weight: 800;
+      border: 1.2px solid var(--ink);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -253,42 +305,53 @@
     }
     code {
       font-family: Consolas, "SFMono-Regular", Menlo, monospace;
-      font-size: 12px;
+      font-size: 11.8px;
       background: #e2e8f0;
       color: #0f172a;
       padding: 1px 5px;
       border-radius: 5px;
     }
 
-    /* Finished Templates Grid (Step 3) */
+    /* Mini Command Strip */
+    .cmd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cmd-item {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12px;
+    }
+    .cmd-item .c-head { font-family: Consolas, monospace; font-weight: 800; color: #1d4ed8; font-size: 12px; margin-bottom: 2px; }
+    .cmd-item .c-desc { color: #334155; font-size: 12px; }
+
+    /* Finished Templates Grid */
     .tpl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .tpl-card {
-      background: #0f172a;
-      border: 1px solid #334155;
+      background: var(--paper);
+      border: 1.8px solid var(--ink);
       border-radius: 12px;
-      padding: 11px 12px;
+      padding: 10px 11px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      color: #e2e8f0;
+      gap: 7px;
     }
     .tpl-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .tpl-path {
       font-family: Consolas, monospace;
       font-size: 11px;
-      font-weight: 700;
-      color: #7dd3fc;
+      font-weight: 800;
+      color: #4c1d95;
       overflow-wrap: anywhere;
     }
     .tpl-pre {
       font-family: Consolas, monospace;
       font-size: 11px;
       line-height: 1.5;
-      color: #e2e8f0;
+      color: #0f172a;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      background: #080d1a;
-      border: 1px solid #1e293b;
+      background: #ffffff;
+      border: 1.2px solid #cbd5e1;
       border-radius: 8px;
       padding: 8px 9px;
       flex: 1;
@@ -296,8 +359,8 @@
 
     /* Prompt Copy Card */
     .prompt-card {
-      background: #f8fbff;
-      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      border: 1.8px solid var(--ink);
       border-radius: 12px;
       padding: 12px 14px;
       display: flex;
@@ -305,27 +368,27 @@
       gap: 7px;
     }
     .prompt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .prompt-title { font-size: 13px; font-weight: 800; color: #1d4ed8; }
+    .prompt-title { font-size: 13px; font-weight: 900; color: #1e3a8a; }
     .copy-btn {
       padding: 5px 11px;
       border-radius: 8px;
-      border: 1px solid var(--primary);
-      background: var(--primary);
-      color: #fff;
+      border: 1.5px solid var(--ink);
+      background: #fde047;
+      color: var(--ink);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .copy-btn:hover { opacity: 0.92; }
-    .copy-btn.copied { background: var(--ok); border-color: var(--ok); }
-    .copy-btn.sm { padding: 3px 8px; font-size: 11px; background: #1e293b; border-color: #475569; }
-    .copy-btn.sm.copied { background: var(--ok); border-color: var(--ok); }
+    .copy-btn:hover { background: #facc15; }
+    .copy-btn.copied { background: #34d399; color: #064e3b; }
+    .copy-btn.sm { padding: 3px 8px; font-size: 11px; background: #ede9fe; }
+    .copy-btn.sm.copied { background: #34d399; }
     .prompt-txt {
       font-size: 12.5px;
-      color: #1e293b;
+      color: #0f172a;
       background: #ffffff;
-      border: 1px solid #dbeafe;
+      border: 1.2px solid #94a3b8;
       border-radius: 8px;
       padding: 9px 11px;
       white-space: pre-wrap;
@@ -339,8 +402,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 7px;
-      padding-top: 4px;
-      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+      border-top: 1.5px dashed #cbd5e1;
       font-size: 12px;
       color: var(--muted);
     }
@@ -349,28 +412,71 @@
       align-items: center;
       gap: 4px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       text-decoration: none;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--soft);
-      color: #334155;
+      border: 1.2px solid var(--ink);
+      color: var(--ink);
     }
-    .rev-link.gh { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
-    .rev-link.ai { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
-    .rev-link:hover { filter: brightness(0.96); }
+    .rev-link.gh { background: #d1fae5; }
+    .rev-link.ai { background: #dbeafe; }
+    .rev-link:hover { filter: brightness(0.95); }
 
-    .footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 8px; }
+    /* Searchable Glossary Card */
+    .glossary-card {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .glossary-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .glossary-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.8px solid var(--ink);
+      background: var(--paper);
+      font-size: 13px;
+      color: var(--fg);
+      outline: none;
+    }
+    .glossary-input:focus { background: #ffffff; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
+    .glossary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .g-card {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 11px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .g-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .g-en { font-family: Consolas, monospace; font-size: 12px; font-weight: 900; color: #1d4ed8; }
+    .g-step { font-size: 10px; font-weight: 800; background: #ede9fe; color: #4c1d95; padding: 1px 6px; border-radius: 999px; border: 1px solid #c4b5fd; flex-shrink: 0; }
+    .g-cn { font-size: 12.5px; font-weight: 800; color: var(--fg); }
+    .g-desc { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .g-empty { grid-column: 1 / -1; text-align: center; padding: 14px; font-size: 12.5px; color: var(--muted); }
 
-    @media (max-width: 760px) {
-      .tpl-grid { grid-template-columns: 1fr; }
+    .footer { text-align: center; font-size: 12px; color: var(--muted); padding-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .footer a { color: var(--primary); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .tpl-grid, .glossary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       body { padding: 12px 10px 40px; }
-      .hero, .step-card { padding: 15px 13px; border-radius: 15px; }
+      .hero, .step-card, .glossary-card { padding: 15px 13px; border-radius: 15px; }
       h1 { font-size: 19px; }
       .step-card h2 { font-size: 16px; }
+      .tpl-grid, .glossary-grid, .cmd-grid { grid-template-columns: 1fr; }
       .jump-nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
       .jump-nav::-webkit-scrollbar { display: none; }
       .jump-pill { white-space: nowrap; }
@@ -382,11 +488,11 @@
     <!-- TOP HERO -->
     <section class="hero">
       <div class="hero-top">
-        <span class="eyebrow">⚡ 体系化专科实战总剧本 · 8 步标准作战链</span>
+        <span class="eyebrow">⚡ 体系化专科实战总剧本 · 清爽分格图解版</span>
         <a class="back-link" href="../index.html">← 返回学习大厅</a>
       </div>
       <h1>⚡ 单人 + 多 AI · Git 工程化实战总剧本</h1>
-      <div class="sub">原 3 所学院保留随时查动画与原理；本页专治“学完单招、真开项目不知按什么顺序下手”——按 <strong>Step 0 → Step 7</strong> 顺序推进，每步配有矢量图解、照着做的操作清单、成品模板与一键复制实战口令，支持边做边打钩追踪进度。</div>
+      <div class="sub">原 3 所学院保留随时看动画；本页专把真开工必走的 <strong>Step 0 → Step 7</strong> 串成一本米白手绘分格作战手册——每步配高清矢量图解、照着做的清单、避坑红线、成品模具、中英专业词胶囊与一键复制口令，支持边做边打钩追踪。</div>
 
       <!-- MASTER KICKOFF PROMPT -->
       <div class="master-card">
@@ -397,7 +503,7 @@
         <div id="prompt-master" class="prompt-txt">现在启动一个新项目，请全程严格按以下 2 行「单人 + 多 AI」工程化总控公式推进，并先把基础护栏铺好：
 Flow: Idea → ColdSpec(1x,P0) → Freeze(Tag) → Issue+WT → Smoke → Polish → Release
 Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧ Cleanup
-请先完成 3 件开局准备：① 核对本地 Git 防呆配置、.gitignore 与 0.1 秒 Pre-Commit 铁闸；② 先别写业务代码，帮我做反向拦截与主流查证后压出 2 行需求公式；③ 规格冻结后再生成极简 .github/ 需求单与 PR 交卷模具按单开工。</div>
+请先完成 3 件开局准备：① 核对 Git 安装（打印 git --version）、全局防呆配置、.gitignore（只追加不删本地文件）、AGENTS.md 提交流程习惯与 0.1 秒 Pre-Commit 铁闸；② 先别写业务代码，帮我做反向拦截与主流查证后压出 2 行需求公式；③ 规格冻结后再生成极简 .github/ 需求单与 PR 交卷模具按单开工。</div>
       </div>
     </section>
 
@@ -412,14 +518,15 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
       </div>
       <div class="prog-track"><div id="prog-fill" class="prog-fill"></div></div>
       <nav class="jump-nav" id="jump-nav">
-        <a class="jump-pill" data-step-pill="0" href="#step-0">Step 0 · 防呆初始化</a>
+        <a class="jump-pill" data-step-pill="0" href="#step-0">Step 0 · 初始化与AGENTS.md</a>
         <a class="jump-pill" data-step-pill="1" href="#step-1">Step 1 · 磨需求公式</a>
         <a class="jump-pill" data-step-pill="2" href="#step-2">Step 2 · 冷审冻规格</a>
-        <a class="jump-pill" data-step-pill="3" href="#step-3">Step 3 · 模具与看板</a>
-        <a class="jump-pill" data-step-pill="4" href="#step-4">Step 4 · 并行与存档</a>
-        <a class="jump-pill" data-step-pill="5" href="#step-5">Step 5 · 交卷与批复</a>
+        <a class="jump-pill" data-step-pill="3" href="#step-3">Step 3 · 模具与父子看板</a>
+        <a class="jump-pill" data-step-pill="4" href="#step-4">Step 4 · 四格存档与并行</a>
+        <a class="jump-pill" data-step-pill="5" href="#step-5">Step 5 · 红绿审PR与批复</a>
         <a class="jump-pill" data-step-pill="6" href="#step-6">Step 6 · 10秒急救箱</a>
         <a class="jump-pill" data-step-pill="7" href="#step-7">Step 7 · 打磨与发版</a>
+        <a class="jump-pill" href="#glossary">🏷️ 专业词速查</a>
       </nav>
     </section>
 
@@ -431,71 +538,130 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
             <span class="step-badge">Step 0</span>
             <span class="step-phase">开局底座 · 1 次配好永久防呆</span>
           </div>
-          <h2>新机防呆与仓库初始化（防乱码 + 门禁卡 + 铁闸）</h2>
-          <div class="step-goal">写第一行代码前先搭好“防乱码、免弹窗、禁泄密”三件套，后面哪怕同时开 3 个 AI 也不会把密钥或大文件误推进历史。</div>
+          <h2>新机防呆、仓库初始化与 <code>AGENTS.md</code> 习惯固化</h2>
+          <div class="step-goal">不必自己背命令装环境：让 AI 代装 Git / <code>gh</code> 并打印版本号验货；初始化前先检旧历史，配齐 <code>.gitignore</code>、<code>AGENTS.md</code> 与 0.1 秒提交铁闸。</div>
         </div>
         <label class="check-label"><input type="checkbox" class="step-check" data-step="0" /><span>完成本步</span></label>
       </div>
 
       <div class="diagram-stage">
-        <svg viewBox="0 0 760 210" role="img" aria-label="Step 0 新机防呆与仓库初始化结构图">
-          <defs>
-            <linearGradient id="bg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070c18"/><stop offset="100%" stop-color="#10182b"/></linearGradient>
-          </defs>
-          <rect width="760" height="210" rx="10" fill="url(#bg0)"/>
-          <text x="380" y="26" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="800">Step 0 · 新机防呆 3 开关 + 门禁卡 + 0.1 秒提交铁闸</text>
+        <svg viewBox="0 0 760 250" role="img" aria-label="Step 0 新机防呆、隐藏.git、.gitignore 四宫格与 AGENTS.md 图解">
+          <rect width="760" height="250" rx="10" fill="#f8f4e8"/>
+          <rect x="14" y="10" width="732" height="24" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="380" y="26" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Step 0 · 新机起步四件套（AI 代装验货 → 隐藏 .git 接管 → .gitignore 挡杂项 → AGENTS.md 定习惯）</text>
 
-          <rect x="24" y="44" width="214" height="122" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-          <text x="131" y="68" text-anchor="middle" fill="#38bdf8" font-size="12.5" font-weight="800">① 本地 Git 3 个防呆开关</text>
-          <text x="38" y="94" fill="#e2e8f0" font-size="11.5" font-family="Consolas,monospace">core.quotepath = false</text>
-          <text x="38" y="114" fill="#94a3b8" font-size="10.5">→ 中文文件名告别八进制乱码</text>
-          <text x="38" y="136" fill="#e2e8f0" font-size="11.5" font-family="Consolas,monospace">core.autocrlf / main</text>
-          <text x="38" y="154" fill="#94a3b8" font-size="10.5">→ 换行统一 + 默认主线 main</text>
+          <!-- Box 1: Blue -->
+          <rect x="14" y="44" width="166" height="156" rx="11" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="14" y="44" width="166" height="36" rx="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="97" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">① AI 代装 + 防呆</text>
+          <rect x="24" y="88" width="146" height="24" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="97" y="104" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800" font-family="Consolas,monospace">git --version ✓</text>
+          <text x="24" y="130" fill="#0f172a" font-size="10.2" font-weight="700">· quotepath=false 防乱码</text>
+          <text x="24" y="148" fill="#0f172a" font-size="10.2" font-weight="700">· defaultBranch = main</text>
+          <text x="24" y="166" fill="#0f172a" font-size="10.2" font-weight="700">· gh auth login 一次授权</text>
+          <text x="24" y="186" fill="#475569" font-size="9.5">连不上网先配本地加速/代理</text>
 
-          <line x1="238" y1="105" x2="274" y2="105" stroke="#38bdf8" stroke-width="2.2"/>
-          <polygon points="274,105 266,100 266,110" fill="#38bdf8"/>
+          <!-- Arrow 1 -->
+          <polygon points="182,116 196,116 196,111 204,122 196,133 196,128 182,128" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="276" y="44" width="206" height="122" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
-          <text x="379" y="68" text-anchor="middle" fill="#c4b5fd" font-size="12.5" font-weight="800">② gh CLI 一次授权免密码</text>
-          <rect x="294" y="84" width="170" height="30" rx="7" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.2"/>
-          <text x="379" y="103" text-anchor="middle" fill="#e0e7ff" font-size="11.5" font-family="Consolas,monospace">gh auth login</text>
-          <text x="379" y="136" text-anchor="middle" fill="#cbd5e1" font-size="11">系统凭证库托管门禁卡</text>
-          <text x="379" y="154" text-anchor="middle" fill="#94a3b8" font-size="10.5">AI 建库/提 PR 零明文密码</text>
+          <!-- Box 2: Yellow -->
+          <rect x="206" y="44" width="166" height="156" rx="11" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+          <rect x="206" y="44" width="166" height="36" rx="11" fill="#fcd34d" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="289" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">② 隐藏 .git 仓库</text>
+          <rect x="216" y="88" width="146" height="44" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="289" y="106" text-anchor="middle" fill="#0f172a" font-size="10.8" font-weight="800">📁 项目目录 / .git/</text>
+          <text x="289" y="123" text-anchor="middle" fill="#92400e" font-size="9.8">装全部历史与分支的黑匣子</text>
+          <rect x="216" y="142" width="146" height="46" rx="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.3"/>
+          <text x="289" y="160" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">先查有无旧 .git！</text>
+          <text x="289" y="177" text-anchor="middle" fill="#0f172a" font-size="9.6">已有保留，无才 git init</text>
 
-          <line x1="482" y1="105" x2="518" y2="105" stroke="#fbbf24" stroke-width="2.2"/>
-          <polygon points="518,105 510,100 510,110" fill="#fbbf24"/>
+          <!-- Arrow 2 -->
+          <polygon points="374,116 388,116 388,111 396,122 388,133 388,128 374,128" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="520" y="44" width="216" height="122" rx="12" fill="#1c1917" stroke="#fbbf24" stroke-width="2"/>
-          <text x="628" y="68" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="800">③ 双门禁防泄密防撑爆</text>
-          <rect x="536" y="82" width="184" height="32" rx="7" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
-          <text x="628" y="102" text-anchor="middle" fill="#a7f3d0" font-size="11">.gitignore 拦 .env / 缓存 / 大包</text>
-          <rect x="536" y="122" width="184" height="32" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.4"/>
-          <text x="628" y="142" text-anchor="middle" fill="#fef3c7" font-size="11">Pre-Commit 0.1s 扫密钥/路径</text>
+          <!-- Box 3: Green -->
+          <rect x="398" y="44" width="170" height="156" rx="11" fill="#d1fae5" stroke="#1e293b" stroke-width="2"/>
+          <rect x="398" y="44" width="170" height="36" rx="11" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="483" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">③ .gitignore 四宫格</text>
+          <rect x="406" y="88" width="74" height="30" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="443" y="107" text-anchor="middle" fill="#be123c" font-size="9.8" font-weight="800">🔐 .env 密钥</text>
+          <rect x="486" y="88" width="74" height="30" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="523" y="107" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">🎬 大视频包</text>
+          <rect x="406" y="124" width="74" height="30" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="443" y="143" text-anchor="middle" fill="#0f172a" font-size="9.6" font-weight="800">📦 node_mods</text>
+          <rect x="486" y="124" width="74" height="30" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="523" y="143" text-anchor="middle" fill="#0f172a" font-size="9.8" font-weight="800">🗑️ 系统杂项</text>
+          <rect x="406" y="160" width="154" height="32" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.3"/>
+          <text x="483" y="174" text-anchor="middle" fill="#9f1239" font-size="9.2" font-weight="800">⚠️ 仅拦 Untracked 未跟踪！</text>
+          <text x="483" y="187" text-anchor="middle" fill="#9f1239" font-size="9">已跟踪须 git rm --cached</text>
 
-          <text x="380" y="192" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">底线：真钥匙只进本机 .env，仓库只放 .env.example 空模板，脏提交 0.1 秒本地拦截</text>
+          <!-- Arrow 3 -->
+          <polygon points="570,116 584,116 584,111 592,122 584,133 584,128 570,128" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
+
+          <!-- Box 4: Purple -->
+          <rect x="594" y="44" width="152" height="156" rx="11" fill="#ede9fe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="594" y="44" width="152" height="36" rx="11" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="670" y="67" text-anchor="middle" fill="#0f172a" font-size="11.8" font-weight="900">④ AGENTS.md+铁闸</text>
+          <rect x="603" y="88" width="134" height="48" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="670" y="106" text-anchor="middle" fill="#4c1d95" font-size="10.2" font-weight="800" font-family="Consolas,monospace">AGENTS.md</text>
+          <text x="670" y="124" text-anchor="middle" fill="#0f172a" font-size="9.5">触发词 + Push 前问不问</text>
+          <rect x="603" y="144" width="134" height="46" rx="7" fill="#fef3c7" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="670" y="162" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="800">🚧 Pre-Commit 铁闸</text>
+          <text x="670" y="179" text-anchor="middle" fill="#0f172a" font-size="9.5">0.1s 硬拦明文密钥与大包</text>
+
+          <!-- Bottom Dark Ink Strip -->
+          <rect x="14" y="210" width="732" height="28" rx="8" fill="#1e293b"/>
+          <text x="380" y="228" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800" font-family="Consolas,sans-serif">底线：无项目可先让 AI 在空目录造练手小项目；真密码只进本机 .env，仓库只放 .env.example</text>
         </svg>
       </div>
 
+      <div class="term-row">
+        <span class="term-row-title">🏷️ 本步专业术语：</span>
+        <span class="term-pill"><strong>Repository (repo)</strong> 项目大本营</span>
+        <span class="term-pill"><strong>.git</strong> 本地隐藏历史库</span>
+        <span class="term-pill"><strong>.gitignore</strong> 免存档黑名单</span>
+        <span class="term-pill"><strong>Untracked files</strong> 尚未纳入跟踪的文件</span>
+        <span class="term-pill"><strong>AGENTS.md</strong> 项目级 AI 习惯说明书</span>
+        <span class="term-pill"><strong>GitHub CLI (gh)</strong> 官方命令行遥控器</span>
+        <span class="term-pill"><strong>Pre-Commit Hook</strong> 提交前 0.1 秒安检铁闸</span>
+      </div>
+
+      <div class="pitfall-box">
+        <strong>🚨 高频红线（必看）：</strong><code>.gitignore</code> <strong>只对未跟踪（<code>Untracked</code>）文件生效</strong>！如果某个敏感文件以前已经 <code>git commit</code> 过，光写进 <code>.gitignore</code> 根本拦不住——必须执行 <code>git rm --cached 文件名</code> 解除跟踪（不会删本地文件），再提交才生效。国内网络若连不上 GitHub 或 <code>gh auth login</code> 超时，先检查本地网络代理或加速工具后再重试。
+      </div>
+
       <div class="ops-box">
-        <div class="sec-label">🛠️ 具体做法（照着做 4 步）</div>
+        <div class="sec-label">🛠️ 具体做法（照着做 5 步）</div>
         <ol class="ops-list">
-          <li data-n="1"><strong>一次配好本机全局防呆</strong>：执行 <code>git config --global core.quotepath false</code>、<code>init.defaultBranch main</code> 与跨系统换行设置，消除中文文件名乱码。</li>
-          <li data-n="2"><strong>一次性签发 <code>gh</code> 遥控门禁卡</strong>：用 <code>gh auth login</code> 走浏览器授权，密钥交由本机系统凭证库保管，禁止在命令或文件里写明文 Token。</li>
-          <li data-n="3"><strong>第一时间补齐 <code>.gitignore</code> + <code>.env.example</code></strong>：把 <code>.env</code>、大体积素材、临时缓存全写进门禁黑名单，只把空壳字段模板提交进仓库。</li>
-          <li data-n="4"><strong>挂上零依赖 <code>.git/hooks/pre-commit</code> 铁闸</strong>：每次提交前 0.1 秒自动扫描疑似密钥、本机绝对路径和超过 5 MB 的大文件，并用 1 条假密钥实测能抓红拦截。</li>
+          <li data-n="1"><strong>零基础无项目先热身</strong>：如果手头还没正式项目，建 1 个空文件夹直接让 AI 现造个可玩的练手小项目（如单页小工具/小游戏）跟着走一遍流程。</li>
+          <li data-n="2"><strong>让 AI 代装并验货</strong>：别自己满网找安装包，直接让 AI 检查并安装 Git 与 <code>gh</code>，打印 <code>git --version</code> 与全局防呆（<code>core.quotepath=false</code>、默认主线 <code>main</code>）。</li>
+          <li data-n="3"><strong>先检历史再初始化</strong>：让 AI 先查目录里有没有现成 <code>.git</code>——已有就保留原历史，没有才跑 <code>git init</code>；随即补齐 <code>.gitignore</code> 与不含真密码的 <code>.env.example</code>。</li>
+          <li data-n="4"><strong>用 <code>AGENTS.md</code> 固化个人提交偏好</strong>：在仓库根目录放一份 <code>AGENTS.md</code>，写死你的专属提交触发词（如“存一版”）与“推送上 GitHub 前是否先问我”开关，换任何 AI 工具都能秒懂。</li>
+          <li data-n="5"><strong>挂上 <code>Pre-Commit Hook</code> 本地铁闸</strong>：每次提交前 0.1 秒自动扫明文密钥、本机绝对路径与超 5 MB 大文件，并用 1 条假密钥实测抓红验收。</li>
         </ol>
+      </div>
+
+      <div class="tpl-card">
+        <div class="tpl-head">
+          <span class="tpl-path">📄 根目录成品片段：AGENTS.md（固化 AI 提交与推送习惯）</span>
+          <button type="button" class="copy-btn sm" data-copy-target="tpl-agents">📋 复制</button>
+        </div>
+        <pre id="tpl-agents" class="tpl-pre"># 项目级 AI 协作习惯（AGENTS.md）
+- 当我说「存一版 / 拍个档」时：先检查 git diff 确认无密码/API Key，再按模块提交 1 条清晰中文 Commit。
+- 推送到 GitHub（git push）前：【先问我确认 / 检查全绿后直接推】。
+- 修改 .gitignore 时：必须保留原规则、严禁删除本地文件；若目标已被跟踪先用 git rm --cached 解除跟踪。
+- 任何会覆盖未提交文件或改写 Git 历史的高危操作，执行前必须先向我说明影响并等确认。</pre>
       </div>
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span class="prompt-title">📋 口令 1 · 新机与新仓库初始化防呆</span>
+          <span class="prompt-title">📋 口令 1 · 新机代装验货 + 防呆初始化 + AGENTS.md 与 .gitignore 护栏</span>
           <button type="button" class="copy-btn" data-copy-target="prompt-s0">📋 一键复制</button>
         </div>
-        <div id="prompt-s0" class="prompt-txt">请帮我完成这个新仓库的开局防呆初始化：① 检查并配好全局 git config（core.quotepath=false、默认分支 main、合适换行设置）与 gh auth 登录状态；② 生成干净的 .gitignore（屏蔽 .env、缓存与 >5MB 大文件）和不含真密码的 .env.example；③ 安装零依赖本地 Pre-Commit Hook（提交前 0.1 秒拦截明文密钥、本机绝对路径与超大文件），并用 1 条假密钥实测验证能抓红报错。</div>
+        <div id="prompt-s0" class="prompt-txt">请帮我完成这个项目的开局防呆初始化：① 检查本机是否已装 Git 与 gh（没装请代装），打印 git --version 并配好 core.quotepath=false 与默认分支 main；② 先检测当前目录是否已有 .git（有则保留原历史，无再 git init）；③ 把【.env / 大素材 / 临时缓存】安全加入 .gitignore（务必保留原规则、绝不删本地文件，若已被跟踪请先 git rm --cached 解除跟踪）；④ 在根目录写一份 AGENTS.md：以后我说「存一版」就检查改动并提交，推送到 GitHub 前【先问我/不用问我】；⑤ 安装 0.1 秒本地 Pre-Commit 铁闸并用假密钥实测抓红。</div>
       </div>
 
       <div class="review-bar">
-        <span>📚 忘了原理？回学院看动画（顶栏 1 秒搜关键词）：</span>
+        <span>📚 回学院看交互动画（顶栏 1 秒搜词）：</span>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「防呆」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「门禁卡」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Pre-Commit」</a>
@@ -511,52 +677,68 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
             <span class="step-phase">0 → 0.5 发散定方向 · 暂不碰 Git</span>
           </div>
           <h2>磨需求与 2 行工程公式（反向拦截 + 查主流 + 锁边界）</h2>
-          <div class="step-goal">想法还模糊时千万别急着建分支写代码！先让 AI 泼冷水排查盲区、查清主流方案，再把口语需求压成零歧义的 2 行公式。</div>
+          <div class="step-goal">想法还模糊时千万别急着建分支写代码！先让 AI 泼冷水排盲区、查清主流解法，再把大段口语压成零歧义的 2 行公式。</div>
         </div>
         <label class="check-label"><input type="checkbox" class="step-check" data-step="1" /><span>完成本步</span></label>
       </div>
 
       <div class="diagram-stage">
-        <svg viewBox="0 0 760 210" role="img" aria-label="Step 1 磨需求与 2 行工程公式图解">
-          <rect width="760" height="210" rx="10" fill="url(#bg0)"/>
-          <text x="380" y="26" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">Step 1 · 0→0.5 发散期绝不急着碰 Git：拦截 → 查证 → 压成 2 行公式</text>
+        <svg viewBox="0 0 760 228" role="img" aria-label="Step 1 磨需求与 2 行工程公式米白手绘图解">
+          <rect width="760" height="228" rx="10" fill="#f8f4e8"/>
+          <rect x="14" y="10" width="732" height="24" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="380" y="26" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Step 1 · 0→0.5 发散探索期先不碰 Git：反向拦截 → 查主流打小样 → 压成 2 行公式</text>
 
-          <rect x="24" y="46" width="186" height="118" rx="12" fill="#0f172a" stroke="#fb7185" stroke-width="1.8"/>
-          <text x="117" y="72" text-anchor="middle" fill="#fda4af" font-size="12.5" font-weight="800">① 反向拦截 + 问诊</text>
-          <text x="117" y="98" text-anchor="middle" fill="#e2e8f0" font-size="11">Pushback Guard</text>
-          <text x="117" y="120" text-anchor="middle" fill="#cbd5e1" font-size="10.8">先挑前提漏洞与过度工程</text>
-          <text x="117" y="142" text-anchor="middle" fill="#94a3b8" font-size="10.5">出 3–5 道白话选择题拍板</text>
+          <!-- Zone 1 -->
+          <rect x="18" y="44" width="212" height="134" rx="11" fill="#ffe4e6" stroke="#1e293b" stroke-width="2"/>
+          <rect x="18" y="44" width="212" height="36" rx="11" fill="#fda4af" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="124" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">① 反向拦截 + 出选择题</text>
+          <text x="124" y="102" text-anchor="middle" fill="#9f1239" font-size="11" font-weight="800">Pushback Guard</text>
+          <text x="124" y="124" text-anchor="middle" fill="#0f172a" font-size="10.8">先挑前提漏洞与过度工程</text>
+          <text x="124" y="145" text-anchor="middle" fill="#334155" font-size="10.5">把盲区做成 3 道选择题给点选</text>
+          <text x="124" y="166" text-anchor="middle" fill="#64748b" font-size="9.8">（还没定型前绝不建一堆分支）</text>
 
-          <line x1="210" y1="105" x2="246" y2="105" stroke="#38bdf8" stroke-width="2.2"/>
-          <polygon points="246,105 238,100 238,110" fill="#38bdf8"/>
+          <polygon points="234,104 252,104 252,99 262,111 252,123 252,118 234,118" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="248" y="46" width="194" height="118" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-          <text x="345" y="72" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="800">② 技术雷达选主流</text>
-          <text x="345" y="98" text-anchor="middle" fill="#e2e8f0" font-size="11">Tech Radar + YAGNI</text>
-          <text x="345" y="120" text-anchor="middle" fill="#cbd5e1" font-size="10.8">查一手主流生态，筛掉噱头</text>
-          <text x="345" y="142" text-anchor="middle" fill="#94a3b8" font-size="10.5">先出 10% 小样给眼睛挑</text>
+          <!-- Zone 2 -->
+          <rect x="266" y="44" width="212" height="134" rx="11" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="266" y="44" width="212" height="36" rx="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="372" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">② 查主流 + 10% 小样试吃</text>
+          <text x="372" y="102" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="800">Tech Radar + YAGNI</text>
+          <text x="372" y="124" text-anchor="middle" fill="#0f172a" font-size="10.8">核查一手主流，筛掉脆皮噱头</text>
+          <text x="372" y="145" text-anchor="middle" fill="#334155" font-size="10.5">出 2 个 10% 小样给眼睛挑风格</text>
+          <text x="372" y="166" text-anchor="middle" fill="#64748b" font-size="9.8">用不到就不写，绝不小事造航母</text>
 
-          <line x1="442" y1="105" x2="478" y2="105" stroke="#34d399" stroke-width="2.2"/>
-          <polygon points="478,105 470,100 470,110" fill="#34d399"/>
+          <polygon points="482,104 500,104 500,99 510,111 500,123 500,118 482,118" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="480" y="46" width="256" height="118" rx="12" fill="#052e16" stroke="#34d399" stroke-width="2"/>
-          <text x="608" y="70" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="800">③ 压成 2 行工程伪公式</text>
-          <rect x="494" y="82" width="228" height="32" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-          <text x="608" y="102" text-anchor="middle" fill="#e0f2fe" font-size="10.8" font-family="Consolas,monospace">Flow: StepA → StepB → Verify</text>
-          <rect x="494" y="120" width="228" height="32" rx="7" fill="#0f172a" stroke="#34d399" stroke-width="1.2"/>
-          <text x="608" y="140" text-anchor="middle" fill="#a7f3d0" font-size="10.8" font-family="Consolas,monospace">Guard: YAGNI ∧ Diff≤Scope</text>
+          <!-- Zone 3 -->
+          <rect x="514" y="44" width="228" height="134" rx="11" fill="#d1fae5" stroke="#1e293b" stroke-width="2"/>
+          <rect x="514" y="44" width="228" height="36" rx="11" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="628" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">③ 压成 2 行工程伪公式</text>
+          <rect x="525" y="90" width="206" height="32" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="628" y="110" text-anchor="middle" fill="#1d4ed8" font-size="10.2" font-weight="800" font-family="Consolas,monospace">Flow: StepA → StepB → Smoke</text>
+          <rect x="525" y="130" width="206" height="32" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="628" y="150" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800" font-family="Consolas,monospace">Guard: YAGNI ∧ Diff≤Scope</text>
 
-          <text x="380" y="192" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">口诀：方向没定死前绝不建一堆分支与目录，先拿 2 行公式锁死“做啥 + 不做啥”</text>
+          <rect x="14" y="188" width="732" height="28" rx="8" fill="#1e293b"/>
+          <text x="380" y="206" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">口诀：方向没定死前别折腾 Git，先拿 2 行 Compact Invariant 锁清“做啥 + 不做啥”</text>
         </svg>
+      </div>
+
+      <div class="term-row">
+        <span class="term-row-title">🏷️ 本步专业术语：</span>
+        <span class="term-pill"><strong>Pushback Guard</strong> 反向拦截权</span>
+        <span class="term-pill"><strong>Tech Radar</strong> 主流生态查证</span>
+        <span class="term-pill"><strong>Compact Invariant</strong> 2 行工程伪公式</span>
+        <span class="term-pill"><strong>YAGNI</strong> 用不到就不写</span>
       </div>
 
       <div class="ops-box">
         <div class="sec-label">🛠️ 具体做法（照着做 4 步）</div>
         <ol class="ops-list">
-          <li data-n="1"><strong>先给 AI 泼冷水权</strong>：把模糊想法扔给 AI 时，强制开启 <code>Pushback Guard</code>，先挑出前提漏洞、过度工程或更轻量的现成替代方案。</li>
-          <li data-n="2"><strong>查一手主流生态</strong>：用 <code>Tech Radar</code> 核对要选的工具或技术路线是不是当前稳妥主流，避免刚开工就选进过时老坑。</li>
-          <li data-n="3"><strong>先打 10% 小样试吃</strong>：拿不准界面风格或交互方式时，先让 AI 出 2 个极轻小样给眼睛挑，绝不一口气做完再整盘返工。</li>
-          <li data-n="4"><strong>收口成 2 行工程公式</strong>：把聊清的结论压缩成 1 行 <code>Flow</code>（先后动线）+ 1 行 <code>Guard</code>（最小改动边界与禁区），省 80% 篇幅且零歧义。</li>
+          <li data-n="1"><strong>给 AI 泼冷水权</strong>：先把模糊想法发给 AI，要求用 <code>Pushback Guard</code> 指出最容易过度工程的坑，把盲区化成 3 道白话选择题。</li>
+          <li data-n="2"><strong>查一手主流解法</strong>：用 <code>Tech Radar</code> 核验当前最稳妥主流的方案，跳过过时框架和复杂依赖。</li>
+          <li data-n="3"><strong>10% 小样给眼睛挑</strong>：拿不准界面风格或结构时，先出 2 个 10% 体量小样确认方向再放大。</li>
+          <li data-n="4"><strong>收口成 2 行公式</strong>：把定好的目标压成 1 行 <code>Flow</code>（动线）+ 1 行 <code>Guard</code>（边界与红线），省 80% 篇幅防跑偏。</li>
         </ol>
       </div>
 
@@ -569,7 +751,7 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
       </div>
 
       <div class="review-bar">
-        <span>📚 忘了原理？回学院看动画（顶栏 1 秒搜关键词）：</span>
+        <span>📚 回学院看交互动画（顶栏 1 秒搜词）：</span>
         <a class="rev-link ai" href="../ai-agent/index.html">🤖 AI 学院 · 搜「2行公式」</a>
         <a class="rev-link ai" href="../ai-agent/index.html">🤖 AI 学院 · 搜「反向拦截」</a>
         <a class="rev-link ai" href="../ai-agent/index.html">🤖 AI 学院 · 搜「选主流」</a>
@@ -584,55 +766,66 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
             <span class="step-badge">Step 2</span>
             <span class="step-phase">0.5 蓝图冻结 · 跨 AI 唯一真相源</span>
           </div>
-          <h2>1 轮空房间冷审与规格冻结（SPEC.md + spec-v1）</h2>
-          <div class="step-goal">需求聊完最怕各自脑补：把结论压成独立 <code>SPEC.md</code>，附 3 行不做清单送进 0 记忆空房间只冷审 1 轮（仅拦 P0），补完直接冻结贴 Tag。</div>
+          <h2>1 轮空房间冷审与规格冻结（<code>SPEC.md</code> + <code>spec-v1</code>）</h2>
+          <div class="step-goal">把结论压成 1 页独立 <code>SPEC.md</code>，顶部写死 3 行 <code>Out-of-Scope</code>，送进 0 记忆空房间只冷审 1 轮（仅拦 P0 致命歧义），补完直接冻结贴 Tag 开工。</div>
         </div>
         <label class="check-label"><input type="checkbox" class="step-check" data-step="2" /><span>完成本步</span></label>
       </div>
 
       <div class="diagram-stage">
-        <svg viewBox="0 0 760 210" role="img" aria-label="Step 2 空房间冷审与规格冻结图解">
-          <rect width="760" height="210" rx="10" fill="url(#bg0)"/>
-          <text x="380" y="26" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="800">Step 2 · 3 把防卡锁：不做清单 + 只拦 P0 + 硬顶 1 轮直接冻结</text>
+        <svg viewBox="0 0 760 228" role="img" aria-label="Step 2 空房间冷审与规格冻结米白手绘图解">
+          <rect width="760" height="228" rx="10" fill="#f8f4e8"/>
+          <rect x="14" y="10" width="732" height="24" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="380" y="26" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Step 2 · 3 把防卡锁：附不做清单 → 0 记忆冷审只拦 P0 → 硬顶 1 轮直接冻结贴 Tag</text>
 
-          <rect x="24" y="46" width="210" height="118" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
-          <text x="129" y="70" text-anchor="middle" fill="#c4b5fd" font-size="12.5" font-weight="800">① 独立 SPEC.md + 屏蔽盾</text>
-          <text x="40" y="96" fill="#e2e8f0" font-size="11">✓ 核心目标 &amp; 3 行硬验收</text>
-          <rect x="38" y="108" width="182" height="42" rx="7" fill="#451a03" stroke="#fbbf24" stroke-width="1.3"/>
-          <text x="129" y="126" text-anchor="middle" fill="#fde68a" font-size="10.8" font-weight="700">🛡️ Out-of-Scope（必写）</text>
-          <text x="129" y="142" text-anchor="middle" fill="#fef3c7" font-size="10">写死本期故意不做的 3 件事</text>
+          <rect x="18" y="44" width="218" height="134" rx="11" fill="#ede9fe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="18" y="44" width="218" height="36" rx="11" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="127" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">① 锁 1：SPEC.md + 屏蔽盾</text>
+          <text x="30" y="100" fill="#0f172a" font-size="10.8" font-weight="700">📄 核心目标 + 3 行验收标准</text>
+          <rect x="28" y="112" width="198" height="54" rx="7" fill="#fef3c7" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="127" y="132" text-anchor="middle" fill="#92400e" font-size="10.8" font-weight="900">🛡️ Out-of-Scope（必写 3 行）</text>
+          <text x="127" y="152" text-anchor="middle" fill="#0f172a" font-size="10">堵死冷审拿“未来扩展”卡单</text>
 
-          <line x1="234" y1="105" x2="270" y2="105" stroke="#a78bfa" stroke-width="2.2"/>
-          <polygon points="270,105 262,100 262,110" fill="#a78bfa"/>
+          <polygon points="240,104 258,104 258,99 268,111 258,123 258,118 240,118" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="272" y="46" width="216" height="118" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-          <text x="380" y="70" text-anchor="middle" fill="#7dd3fc" font-size="12.5" font-weight="800">② 空房间冷审（仅 1 轮）</text>
-          <rect x="288" y="84" width="184" height="28" rx="7" fill="#4c0519" stroke="#fb7185" stroke-width="1.3"/>
-          <text x="380" y="102" text-anchor="middle" fill="#fecdd3" font-size="10.8" font-weight="700">🔴 只拦 P0 致命歧义（必补）</text>
-          <rect x="288" y="120" width="184" height="28" rx="7" fill="#064e3b" stroke="#34d399" stroke-width="1.3"/>
-          <text x="380" y="138" text-anchor="middle" fill="#a7f3d0" font-size="10.8">✅ P1/P2 风格建议直接放过</text>
+          <rect x="272" y="44" width="218" height="134" rx="11" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="272" y="44" width="218" height="36" rx="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="381" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">② 锁 2：空房间只拦 P0</text>
+          <rect x="284" y="90" width="194" height="34" rx="7" fill="#ffe4e6" stroke="#be123c" stroke-width="1.4"/>
+          <text x="381" y="111" text-anchor="middle" fill="#9f1239" font-size="10.5" font-weight="800">🔴 P0 致命歧义：当场补 1 行</text>
+          <rect x="284" y="132" width="194" height="34" rx="7" fill="#d1fae5" stroke="#065f46" stroke-width="1.4"/>
+          <text x="381" y="153" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">✅ P1/P2 风格建议：直接放过</text>
 
-          <line x1="488" y1="105" x2="524" y2="105" stroke="#34d399" stroke-width="2.2"/>
-          <polygon points="524,105 516,100 516,110" fill="#34d399"/>
+          <polygon points="494,104 512,104 512,99 522,111 512,123 512,118 494,118" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="526" y="46" width="210" height="118" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
-          <text x="631" y="72" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="800">③ 冻结入库贴 Tag</text>
-          <rect x="546" y="88" width="170" height="30" rx="7" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
-          <text x="631" y="107" text-anchor="middle" fill="#a7f3d0" font-size="11.5" font-family="Consolas,monospace">git tag spec-v1</text>
-          <text x="631" y="140" text-anchor="middle" fill="#d1fae5" font-size="10.8">严禁二审三审，由人放行</text>
-          <text x="631" y="155" text-anchor="middle" fill="#a7f3d0" font-size="10.2">后续多 AI 全员只认此蓝图</text>
+          <rect x="526" y="44" width="216" height="134" rx="11" fill="#d1fae5" stroke="#1e293b" stroke-width="2"/>
+          <rect x="526" y="44" width="216" height="36" rx="11" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="634" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">③ 锁 3：1 轮冻结贴 Tag</text>
+          <rect x="540" y="90" width="188" height="32" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="634" y="110" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="900" font-family="Consolas,monospace">git tag spec-v1</text>
+          <text x="634" y="142" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="700">严禁二审三审，由人放行</text>
+          <text x="634" y="162" text-anchor="middle" fill="#334155" font-size="10">后续所有 AI 全员只认此蓝图</text>
 
-          <text x="380" y="192" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">核心：把聊天留在门外，用冻结 SPEC.md 实现跨 AI 零跑偏交接（Zero-Drift Handoff）</text>
+          <rect x="14" y="188" width="732" height="28" rx="8" fill="#1e293b"/>
+          <text x="380" y="206" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">核心：把聊天留在门外，用冻结 SPEC.md 与 Acceptance Criteria 实现零跑偏交接</text>
         </svg>
+      </div>
+
+      <div class="term-row">
+        <span class="term-row-title">🏷️ 本步专业术语：</span>
+        <span class="term-pill"><strong>Cold Spec Review</strong> 空房间 0 记忆冷审</span>
+        <span class="term-pill"><strong>Out-of-Scope</strong> 本期不做清单</span>
+        <span class="term-pill"><strong>Acceptance Criteria</strong> 可核对硬验收标准</span>
+        <span class="term-pill"><strong>Spec Freeze / Git Tag</strong> 蓝图冻结书签</span>
       </div>
 
       <div class="ops-box">
         <div class="sec-label">🛠️ 具体做法（照着做 4 步）</div>
         <ol class="ops-list">
-          <li data-n="1"><strong>浓缩 1 页 <code>SPEC.md</code></strong>：只写清楚目标、核心输入输出、验收标准，以及顶部强制 3 行 <code>Out-of-Scope</code>（本期故意不做清单）。</li>
-          <li data-n="2"><strong>开 0 记忆空房间冷审</strong>：把独立 <code>SPEC.md</code> 丢给没看过前文的新分身（屏蔽聊天记录），专找不改就会做歪的隐藏漏洞。</li>
-          <li data-n="3"><strong>死守 <code>Blocker-Only</code> + <code>1-Round Cap</code></strong>：冷审只准拦 P0 致命歧义，命名或扩展建议一律放过，且最多只审 1 轮防止无限拉扯卡死。</li>
-          <li data-n="4"><strong>提交并贴 <code>spec-v1</code> 书签</strong>：补齐 P0 后立刻提交入库并执行 <code>git tag spec-v1</code>，后续所有分支与 AI 只照这份冻结蓝图施工。</li>
+          <li data-n="1"><strong>浓缩 1 页 <code>SPEC.md</code></strong>：只写清目标、输入输出、可核对的 <code>Acceptance Criteria</code>（验收标准），以及顶部 3 行 <code>Out-of-Scope</code>。</li>
+          <li data-n="2"><strong>开 0 记忆空房间冷审</strong>：把 <code>SPEC.md</code> 丢给没看过前文的新分身，专抓不补就会做歪的隐藏漏洞。</li>
+          <li data-n="3"><strong>死守 <code>Blocker-Only</code> + <code>1-Round Cap</code></strong>：只拦 P0 致命歧义，命名/风格建议一律放过，最多只审 1 轮防止无限拉扯。</li>
+          <li data-n="4"><strong>提交并贴 <code>spec-v1</code> 书签</strong>：补齐 P0 后立刻提交并运行 <code>git tag spec-v1</code>，后续所有 AI 按冻结蓝图推进。</li>
         </ol>
       </div>
 
@@ -641,11 +834,11 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
           <span class="prompt-title">📋 口令 3 · 防卡死版空房间冷审 + 规格冻结</span>
           <button type="button" class="copy-btn" data-copy-target="prompt-s2">📋 一键复制</button>
         </div>
-        <div id="prompt-s2" class="prompt-txt">需求讨论到此先停！请执行防卡死版 Cold Spec Review（空房间冷审）与 Spec Freeze（规格冻结）：① 把定好的结论压成 1 份独立 SPEC.md，顶部必写 3 行 Out-of-Scope（本期故意不做清单）；② 派 1 个 0 记忆空房间分身只冷审 1 轮，严格执行 Blocker-Only——只拦不改必做歪的 P0 致命歧义，P1/P2 一律放行；③ 我补完 P0 后严禁二审，直接提交进 Git 并贴 spec-v1 书签开工。</div>
+        <div id="prompt-s2" class="prompt-txt">需求讨论到此先停！请执行防卡死版 Cold Spec Review（空房间冷审）与 Spec Freeze（规格冻结）：① 把定好的结论压成 1 份独立 SPEC.md，顶部必写 3 行 Out-of-Scope（本期故意不做清单）与 3 条 Acceptance Criteria；② 派 1 个 0 记忆空房间分身只冷审 1 轮，严格执行 Blocker-Only——只拦不改必做歪的 P0 致命歧义，P1/P2 一律放行；③ 我补完 P0 后严禁二审，直接提交进 Git 并贴 spec-v1 书签开工。</div>
       </div>
 
       <div class="review-bar">
-        <span>📚 忘了原理？回学院看动画（顶栏 1 秒搜关键词）：</span>
+        <span>📚 回学院看交互动画（顶栏 1 秒搜词）：</span>
         <a class="rev-link ai" href="../ai-agent/index.html">🤖 AI 学院 · 搜「空房间冷审」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Tag」</a>
       </div>
@@ -659,64 +852,84 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
             <span class="step-badge">Step 3</span>
             <span class="step-phase">工程化排兵布阵 · 3 套成品模具直取</span>
           </div>
-          <h2><code>.github/</code> 工程化模具与看板派单（Template + Assignees + Projects）</h2>
-          <div class="step-goal">把 3 份极简填空模具放进 <code>.github/</code> 目录，再按模块拆成带编号工单：每张单只锁 1 个责任人，自动汇入 <code>GitHub Projects</code> 三列看板盯全局。</div>
+          <h2><code>.github/</code> 模具、父子 <code>Sub-issue</code> 与 <code>Projects</code> 看板派单</h2>
+          <div class="step-goal">把 3 份极简填空模具放进 <code>.github/</code>，大计划拆成父单 + <code>Sub-issue</code> 子单，跨 AI 方案直接在评论区沉淀共识，每张单锁死 1 个责任人自动进看板。</div>
         </div>
         <label class="check-label"><input type="checkbox" class="step-check" data-step="3" /><span>完成本步</span></label>
       </div>
 
       <div class="diagram-stage">
-        <svg viewBox="0 0 760 220" role="img" aria-label="Step 3 .github 模具与 GitHub Projects 看板图解">
-          <rect width="760" height="220" rx="10" fill="url(#bg0)"/>
-          <text x="380" y="25" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="800">Step 3 · .github/ 目录树 → 自动弹出标准单 → Projects 三列看板自动推进</text>
+        <svg viewBox="0 0 760 242" role="img" aria-label="Step 3 .github 模具、父子 Sub-issue 与三列看板米白手绘图解">
+          <rect width="760" height="242" rx="10" fill="#f8f4e8"/>
+          <rect x="14" y="10" width="732" height="24" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="380" y="26" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Step 3 · .github/ 目录树 → 父单拆 Sub-issue（评论区定共识）→ Projects 三列看板自动推</text>
 
           <!-- Left: .github tree -->
-          <rect x="20" y="42" width="218" height="140" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-          <text x="34" y="65" fill="#7dd3fc" font-size="12" font-weight="800" font-family="Consolas,monospace">📁 .github/</text>
-          <text x="42" y="92" fill="#e2e8f0" font-size="10.8" font-family="Consolas,monospace">├── ISSUE_TEMPLATE/</text>
-          <text x="58" y="111" fill="#38bdf8" font-size="10.8" font-family="Consolas,monospace">│   └── task.md</text>
-          <text x="42" y="134" fill="#c4b5fd" font-size="10.8" font-family="Consolas,monospace">├── PULL_REQUEST_TEMPLATE.md</text>
-          <text x="42" y="158" fill="#fde68a" font-size="10.8" font-family="Consolas,monospace">└── CODEOWNERS</text>
+          <rect x="14" y="44" width="194" height="148" rx="11" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="14" y="44" width="194" height="34" rx="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="111" y="65" text-anchor="middle" fill="#0f172a" font-size="11.8" font-weight="900">📁 .github/ 模具箱</text>
+          <rect x="22" y="86" width="178" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="30" y="103" fill="#1d4ed8" font-size="9.8" font-weight="800" font-family="Consolas,monospace">ISSUE_TEMPLATE/task.md</text>
+          <rect x="22" y="118" width="178" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="30" y="135" fill="#6d28d9" font-size="9.6" font-weight="800" font-family="Consolas,monospace">PULL_REQUEST_TEMPLATE.md</text>
+          <rect x="22" y="150" width="178" height="26" rx="6" fill="#fef3c7" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="30" y="167" fill="#92400e" font-size="10" font-weight="800" font-family="Consolas,monospace">CODEOWNERS (按目录签字)</text>
 
-          <line x1="238" y1="112" x2="270" y2="112" stroke="#a78bfa" stroke-width="2.2"/>
-          <polygon points="270,112 262,107 262,117" fill="#a78bfa"/>
+          <polygon points="210,111 224,111 224,106 232,118 224,130 224,125 210,125" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
+
+          <!-- Middle: Parent + Sub-issue -->
+          <rect x="234" y="44" width="154" height="148" rx="11" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+          <rect x="234" y="44" width="154" height="34" rx="11" fill="#fcd34d" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="311" y="65" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="900">🎫 父子任务拆单</text>
+          <rect x="242" y="86" width="138" height="26" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="311" y="103" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">Parent #10 v1.0计划</text>
+          <text x="252" y="130" fill="#92400e" font-size="9.8" font-weight="800">├─ Sub #11 首页 @小王</text>
+          <text x="252" y="148" fill="#92400e" font-size="9.8" font-weight="800">├─ Sub #12 接口 @AI-1</text>
+          <text x="252" y="166" fill="#92400e" font-size="9.8" font-weight="800">└─ Sub #13 验真 @AI-2</text>
+          <text x="311" y="184" text-anchor="middle" fill="#475569" font-size="9">评论区沉淀跨 AI 方案共识</text>
+
+          <polygon points="390,111 404,111 404,106 412,118 404,130 404,125 390,125" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
           <!-- Right: 3-column Projects Kanban -->
-          <rect x="274" y="42" width="466" height="140" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
-          <text x="507" y="63" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="800">📋 GitHub Projects 看板 · Milestone: v1.0</text>
+          <rect x="414" y="44" width="332" height="148" rx="11" fill="#ede9fe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="414" y="44" width="332" height="34" rx="11" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="580" y="65" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="900">📋 GitHub Projects 自动看板 · Milestone v1.0</text>
 
-          <rect x="288" y="74" width="138" height="96" rx="9" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
-          <text x="357" y="92" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="800">📌 待办 Todo</text>
-          <rect x="296" y="102" width="122" height="26" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
-          <text x="303" y="119" fill="#f8fafc" font-size="10">#14 文档</text>
-          <text x="411" y="119" text-anchor="end" fill="#7dd3fc" font-size="9.5">🤖@AI-2</text>
+          <rect x="422" y="86" width="100" height="96" rx="8" fill="#dbeafe" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="472" y="103" text-anchor="middle" fill="#1e3a8a" font-size="10.2" font-weight="800">📌 Todo</text>
+          <rect x="428" y="112" width="88" height="28" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+          <text x="472" y="130" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">#13 验真</text>
 
-          <rect x="438" y="74" width="138" height="96" rx="9" fill="#1e293b" stroke="#a78bfa" stroke-width="1.2"/>
-          <text x="507" y="92" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="800">⚙️ 进行中 Doing</text>
-          <rect x="446" y="102" width="122" height="26" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
-          <text x="453" y="119" fill="#f8fafc" font-size="10">#12 接口</text>
-          <text x="561" y="119" text-anchor="end" fill="#c4b5fd" font-size="9.5">👤@小李</text>
-          <rect x="446" y="134" width="122" height="26" rx="6" fill="#0f172a" stroke="#a78bfa" stroke-width="1"/>
-          <text x="453" y="151" fill="#f8fafc" font-size="10">#13 测试</text>
-          <text x="561" y="151" text-anchor="end" fill="#c4b5fd" font-size="9.5">🤖@AI-1</text>
+          <rect x="530" y="86" width="100" height="96" rx="8" fill="#fef3c7" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="580" y="103" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="800">⚙️ Doing</text>
+          <rect x="536" y="112" width="88" height="28" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+          <text x="580" y="130" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="700">#12 接口</text>
 
-          <rect x="588" y="74" width="138" height="96" rx="9" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
-          <text x="657" y="92" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">✅ 已完成 Done</text>
-          <rect x="596" y="102" width="122" height="26" rx="6" fill="#022c22" stroke="#34d399" stroke-width="1"/>
-          <text x="603" y="119" fill="#ecfdf5" font-size="10">#11 首页</text>
-          <text x="711" y="119" text-anchor="end" fill="#6ee7b7" font-size="9.5">PR 自动推</text>
+          <rect x="638" y="86" width="100" height="96" rx="8" fill="#d1fae5" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="688" y="103" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="800">✅ Done</text>
+          <rect x="644" y="112" width="88" height="28" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.2"/>
+          <text x="688" y="130" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">#11 PR自动推</text>
 
-          <text x="380" y="203" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">每张单只锁 1 个 Assignee（真人或指定 AI），PR 写 Closes #N 合并自动推卡进 Done</text>
+          <rect x="14" y="202" width="732" height="28" rx="8" fill="#1e293b"/>
+          <text x="380" y="220" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">每张单锁死 1 个唯一 Assignee，合并 PR 写 Closes #单号 自动销单并刷新看板进度</text>
         </svg>
+      </div>
+
+      <div class="term-row">
+        <span class="term-row-title">🏷️ 本步专业术语：</span>
+        <span class="term-pill"><strong>Issue / Sub-issue</strong> 父子任务工单</span>
+        <span class="term-pill"><strong>Issue / PR Template</strong> 仓库自动填空模具</span>
+        <span class="term-pill"><strong>Assignees</strong> 工单唯一责任人</span>
+        <span class="term-pill"><strong>GitHub Projects</strong> 自动推进度看板</span>
       </div>
 
       <div class="ops-box">
         <div class="sec-label">🛠️ 具体做法（照着做 4 步）</div>
         <ol class="ops-list">
           <li data-n="1"><strong>落地 3 份极简模板</strong>：把下方 3 个现成文件放进仓库 <code>.github/</code>，每份控制在 8 行内、拒绝官僚长表。</li>
-          <li data-n="2"><strong>按模块拆最小可执行工单</strong>：对照 <code>SPEC.md</code> 用 <code>gh issue create</code> 拆单，每张工单必须自带 1 句目标、不做项和 3 条可验标准。</li>
-          <li data-n="3"><strong>1 单只锁 1 个 <code>Assignee</code></strong>：明确指派到唯一真人同事或指定 AI 角色，彻底杜绝群聊口头派活互相推诿。</li>
-          <li data-n="4"><strong>统一挂进 <code>Milestone</code> + <code>Projects</code></strong>：所有当期工单挂进同一个发版里程碑（如 <code>v1.0</code>）与三列看板，一眼盯清谁在进行、谁卡壳。</li>
+          <li data-n="2"><strong>大计划拆成父单 + <code>Sub-issue</code></strong>：先建 1 张总览父 Issue，再按模块拆出最小可验收子单（<code>Sub-issue</code>），每单附带 3 条硬验收标准。</li>
+          <li data-n="3"><strong>跨 AI 互审方案沉淀进评论区</strong>：遇到拿不准的子方案，让另一 AI 直接在对应 Issue 评论区补齐评审意见，彻底告别聊天记录翻不到。</li>
+          <li data-n="4"><strong>1 单只锁 1 个 <code>Assignee</code> 挂看板</strong>：全部挂进同一个发版 <code>Milestone</code>（如 <code>v1.0</code>）与 <code>GitHub Projects</code> 看板，0 催活一眼盯全局。</li>
         </ol>
       </div>
 
@@ -776,14 +989,14 @@ Closes #单号
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span class="prompt-title">📋 口令 4 · 装好 .github 模具并一键拆单挂看板</span>
+          <span class="prompt-title">📋 口令 4 · 装好 .github 模具 + 拆父子 Sub-issue 挂看板</span>
           <button type="button" class="copy-btn" data-copy-target="prompt-s3">📋 一键复制</button>
         </div>
-        <div id="prompt-s3" class="prompt-txt">规格 SPEC.md 已冻结，请帮我做好工程化排兵布阵：① 在 .github/ 下生成极简的 ISSUE_TEMPLATE/task.md、PULL_REQUEST_TEMPLATE.md 与 CODEOWNERS（指定核心目录由 @我的用户名 签字）；② 用 gh issue create 按模块拆成最小可执行工单，每张锁死 1 个唯一 Assignee、标明 P0/P1 并挂入同一个 Milestone（v1.0）与 GitHub Projects 看板；③ 输出 1 屏分工总表供各 AI 认领。</div>
+        <div id="prompt-s3" class="prompt-txt">规格 SPEC.md 已冻结，请帮我做好工程化排兵布阵：① 在 .github/ 下生成极简的 ISSUE_TEMPLATE/task.md、PULL_REQUEST_TEMPLATE.md 与 CODEOWNERS（核心目录由 @我的用户名 签字）；② 用 gh issue create 建 1 张总览父 Issue 并拆出最小可执行 Sub-issue，每张锁死 1 个唯一 Assignee、写清 3 行验收标准并挂入 Milestone（v1.0）与 GitHub Projects 看板；③ 把关键设计决策直接写进对应 Issue 评论区沉淀共识。</div>
       </div>
 
       <div class="review-bar">
-        <span>📚 忘了原理？回学院看动画（顶栏 1 秒搜关键词）：</span>
+        <span>📚 回学院看交互动画（顶栏 1 秒搜词）：</span>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Template」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Projects」</a>
       </div>
@@ -795,77 +1008,151 @@ Closes #单号
         <div class="step-title-wrap">
           <div class="step-meta">
             <span class="step-badge">Step 4</span>
-            <span class="step-phase">0.5 → 0.8 隔离施工 · 多 AI 并行零撞车</span>
+            <span class="step-phase">0.5 → 0.8 核心施工 · 四格流转 + 并行防坑</span>
           </div>
-          <h2>分支、Worktree 并行与日常规范存档（Stage / Stash / Ref-Only）</h2>
-          <div class="step-goal">1 张工单配 1 条独立分支或 <code>git worktree</code> 工位并行干活；干完用 <code>Stage</code> 精准挑货存档，遇急件用 <code>Stash</code> 暂存，多 AI 互通只写变量名不贴明文。</div>
+          <h2>四格存档流、<code>gh</code> 上云、<code>Clone vs Pull</code> 与 <code>Worktree</code> 并行</h2>
+          <div class="step-goal">一张四格大图彻底看懂“本地改文件 → 打包台 → 快照历史 → GitHub 云端”怎么流转，同时吃透换机 <code>clone</code>、<code>Fast-forward</code> 假动作避坑与多 AI 隔离并行。</div>
         </div>
         <label class="check-label"><input type="checkbox" class="step-check" data-step="4" /><span>完成本步</span></label>
       </div>
 
+      <!-- HERO 4-BOX TACTILE DIAGRAM -->
       <div class="diagram-stage">
-        <svg viewBox="0 0 760 215" role="img" aria-label="Step 4 Worktree 并行与日常存档图解">
-          <rect width="760" height="215" rx="10" fill="url(#bg0)"/>
-          <text x="380" y="25" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="800">Step 4 · 1 单 1 分支/Worktree 隔间 + Stage 挑货 + Stash 抽屉 + Ref-Only</text>
+        <svg viewBox="0 0 760 278" role="img" aria-label="Step 4 Git 四格递进存档流与 Snapshot 快照透视米白大图">
+          <rect width="760" height="278" rx="10" fill="#f8f4e8"/>
 
-          <!-- Main Repo Hub -->
-          <rect x="20" y="64" width="136" height="86" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
-          <text x="88" y="96" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="800">🏛️ 主仓库底座</text>
-          <text x="88" y="118" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-family="Consolas,monospace">main (锁定不动)</text>
-          <text x="88" y="136" text-anchor="middle" fill="#94a3b8" font-size="10">共享 .git 零重复克隆</text>
+          <!-- Scope brackets -->
+          <rect x="14" y="10" width="538" height="24" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="283" y="26" text-anchor="middle" fill="#0f172a" font-size="11.2" font-weight="900">💻 本地电脑 · Git（三格本地流转，断网照样随时拍档与读档）</text>
+          <rect x="572" y="10" width="174" height="24" rx="7" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.6"/>
+          <text x="659" y="26" text-anchor="middle" fill="#4c1d95" font-size="11.2" font-weight="900">☁️ GitHub 云端备份</text>
 
-          <!-- Branching lines to 2 Worktrees -->
-          <path d="M 156 96 C 188 96, 188 68, 220 68" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
-          <path d="M 156 118 C 188 118, 188 148, 220 148" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+          <!-- Zone 1: Working Directory (Blue) -->
+          <rect x="14" y="44" width="164" height="182" rx="11" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="14" y="44" width="164" height="42" rx="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="96" y="60" text-anchor="middle" fill="#1e3a8a" font-size="9.5" font-weight="800">第一格 · Working Dir</text>
+          <text x="96" y="78" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">工作区（本地目录）</text>
+          <rect x="24" y="94" width="144" height="24" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="32" y="110" fill="#0f172a" font-size="10.2" font-weight="800" font-family="Consolas,monospace">AGENTS.md</text>
+          <rect x="24" y="123" width="144" height="24" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="32" y="139" fill="#0f172a" font-size="10.2" font-weight="800" font-family="Consolas,monospace">index.html</text>
+          <text x="160" y="139" text-anchor="end" fill="#dc2626" font-size="9" font-weight="800">已改</text>
+          <rect x="24" y="152" width="144" height="24" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+          <text x="32" y="168" fill="#0f172a" font-size="10.2" font-weight="800" font-family="Consolas,monospace">game.js</text>
+          <text x="160" y="168" text-anchor="end" fill="#dc2626" font-size="9" font-weight="800">已改</text>
+          <rect x="24" y="181" width="144" height="24" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="1.2"/>
+          <text x="32" y="197" fill="#9f1239" font-size="10" font-weight="800" font-family="Consolas,monospace">.env (被忽略)</text>
 
-          <!-- Worktree 1 -->
-          <rect x="222" y="42" width="214" height="54" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-          <text x="234" y="64" fill="#7dd3fc" font-size="11.5" font-weight="800">🤖 AI-1 · Worktree 工位 A</text>
-          <text x="234" y="84" fill="#cbd5e1" font-size="10.5" font-family="Consolas,monospace">feat/issue-12 · 互不踩文件</text>
+          <!-- Arrow 1 -> 2: git add -->
+          <polygon points="178,128 196,128 196,122 206,135 196,148 196,142 178,142" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="192" y="118" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="900" font-family="Consolas,monospace">git add</text>
 
-          <!-- Worktree 2 -->
-          <rect x="222" y="120" width="214" height="54" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.6"/>
-          <text x="234" y="142" fill="#c4b5fd" font-size="11.5" font-weight="800">🤖 AI-2 · Worktree 工位 B</text>
-          <text x="234" y="162" fill="#cbd5e1" font-size="10.5" font-family="Consolas,monospace">feat/issue-13 · 互不踩文件</text>
+          <!-- Zone 2: Staging Area (Yellow) -->
+          <rect x="206" y="44" width="154" height="182" rx="11" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+          <rect x="206" y="44" width="154" height="42" rx="11" fill="#fcd34d" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="283" y="60" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">第二格 · Staging Area</text>
+          <text x="283" y="78" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">暂存区（打包台）</text>
+          <rect x="218" y="98" width="130" height="28" rx="7" fill="#fde047" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="283" y="116" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="900" font-family="Consolas,monospace">index.html ✓</text>
+          <rect x="218" y="134" width="130" height="28" rx="7" fill="#fde047" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="283" y="152" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="900" font-family="Consolas,monospace">game.js ✓</text>
+          <rect x="218" y="172" width="130" height="40" rx="7" fill="#ffffff" stroke="#92400e" stroke-width="1.2"/>
+          <text x="283" y="189" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="800">🛒 只挑同组改完的</text>
+          <text x="283" y="204" text-anchor="middle" fill="#475569" font-size="9">半成品走 git stash 暂存</text>
 
-          <!-- Arrows to Daily Pack -->
-          <line x1="436" y1="69" x2="472" y2="88" stroke="#38bdf8" stroke-width="2"/>
-          <line x1="436" y1="147" x2="472" y2="128" stroke="#a78bfa" stroke-width="2"/>
+          <!-- Arrow 2 -> 3: git commit -->
+          <polygon points="360,128 378,128 378,122 388,135 378,148 378,142 360,142" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="374" y="118" text-anchor="middle" fill="#065f46" font-size="9.2" font-weight="900" font-family="Consolas,monospace">commit</text>
 
-          <!-- Right: 3 Daily Discipline Pills -->
-          <rect x="474" y="42" width="264" height="134" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
-          <text x="606" y="64" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">日常存档 3 条铁律</text>
-          <rect x="488" y="74" width="236" height="26" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
-          <text x="500" y="91" fill="#e0f2fe" font-size="10.6">🛒 Stage (git add)：只挑成品拍干净存档</text>
-          <rect x="488" y="106" width="236" height="26" rx="6" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
-          <text x="500" y="123" fill="#ede9fe" font-size="10.6">🗄️ Stash：切急件藏半成品，不拍脏 WIP</text>
-          <rect x="488" y="138" width="236" height="26" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="1"/>
-          <text x="500" y="155" fill="#fef3c7" font-size="10.6">🔑 Ref-Only：黑板只写 $API_KEY 不贴明文</text>
+          <!-- Zone 3: Commit History / Snapshot (Green, active shadow) -->
+          <rect x="391" y="47" width="164" height="182" rx="11" fill="#1e293b"/>
+          <rect x="388" y="44" width="164" height="182" rx="11" fill="#d1fae5" stroke="#1e293b" stroke-width="2.2"/>
+          <rect x="388" y="44" width="164" height="42" rx="11" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="470" y="60" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">第三格 · Snapshot</text>
+          <text x="470" y="78" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">提交历史（本地库）</text>
+          <rect x="398" y="94" width="144" height="44" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="1.4"/>
+          <text x="470" y="111" text-anchor="middle" fill="#065f46" font-size="10" font-weight="900" font-family="Consolas,monospace">📸 0c18a90 · 初始版</text>
+          <text x="470" y="128" text-anchor="middle" fill="#475569" font-size="9.2">记：文件+提交人+时间</text>
+          <rect x="398" y="146" width="144" height="68" rx="8" fill="#34d399" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="470" y="164" text-anchor="middle" fill="#064e3b" font-size="10.2" font-weight="900" font-family="Consolas,monospace">📸 a4e87c2 · 新功能</text>
+          <text x="470" y="182" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="800">7 位 Commit ID 永久定格</text>
+          <text x="470" y="200" text-anchor="middle" fill="#064e3b" font-size="9.2">含 index.html + game.js</text>
 
-          <text x="380" y="198" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">核心：切死文件归属或用独立 Worktree，绝不让 2 个 AI 在同一目录互相覆盖</text>
+          <!-- Arrow 3 -> 4: git push -->
+          <polygon points="552,128 564,128 564,122 574,135 564,148 564,142 552,142" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.5"/>
+          <text x="563" y="118" text-anchor="middle" fill="#4c1d95" font-size="9.2" font-weight="900" font-family="Consolas,monospace">push</text>
+
+          <!-- Zone 4: GitHub Remote (Purple) -->
+          <rect x="574" y="44" width="172" height="182" rx="11" fill="#ede9fe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="574" y="44" width="172" height="42" rx="11" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="660" y="60" text-anchor="middle" fill="#4c1d95" font-size="9.5" font-weight="800">第四格 · Remote Repo</text>
+          <text x="660" y="78" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">GitHub 远端仓库</text>
+          <rect x="584" y="94" width="152" height="48" rx="8" fill="#ffffff" stroke="#5b21b6" stroke-width="1.4"/>
+          <text x="660" y="113" text-anchor="middle" fill="#4c1d95" font-size="10.2" font-weight="900">☁️ 0c18a90 + a4e87c2</text>
+          <text x="660" y="132" text-anchor="middle" fill="#059669" font-size="10" font-weight="800">✅ 云端备份已同步</text>
+          <rect x="584" y="150" width="152" height="64" rx="8" fill="#d1fae5" stroke="#065f46" stroke-width="1.4"/>
+          <text x="660" y="169" text-anchor="middle" fill="#065f46" font-size="10.2" font-weight="900">本地删文件夹也不丢！</text>
+          <text x="660" y="187" text-anchor="middle" fill="#0f172a" font-size="9.6" font-weight="700">新电脑 git clone 1秒复活</text>
+          <text x="660" y="204" text-anchor="middle" fill="#065f46" font-size="9.4">日常更新用 git pull</text>
+
+          <!-- Bottom Warning Bar -->
+          <rect x="14" y="238" width="732" height="28" rx="8" fill="#1e293b"/>
+          <text x="380" y="256" text-anchor="middle" fill="#fde68a" font-size="10.8" font-weight="800">⚠️ 提醒：未提交（Commit）的改动 &amp; .gitignore 忽略文件不会随 push 上云！多 AI 并行配 Worktree + Ref-Only</text>
         </svg>
+      </div>
+
+      <div class="term-row">
+        <span class="term-row-title">🏷️ 本步专业术语：</span>
+        <span class="term-pill"><strong>Working Directory</strong> 工作区</span>
+        <span class="term-pill"><strong>Staging Area</strong> 暂存区打包台</span>
+        <span class="term-pill"><strong>Commit / Snapshot</strong> 永久快照</span>
+        <span class="term-pill"><strong>Commit ID (7位)</strong> 版本身份证号</span>
+        <span class="term-pill"><strong>Remote</strong> 远端云仓</span>
+        <span class="term-pill"><strong>git clone vs pull</strong> 新机首拉 vs 日常更新</span>
+        <span class="term-pill"><strong>Fast-forward</strong> 快进合并</span>
+        <span class="term-pill"><strong>Worktree</strong> 多 AI 独立工位</span>
+      </div>
+
+      <!-- gh & Clone vs Pull Quick Reference -->
+      <div class="cmd-grid">
+        <div class="cmd-item">
+          <div class="c-head">gh repo create --source=. --private --push</div>
+          <div class="c-desc">首次把本地项目一键建成 GitHub 私有库并推送上云</div>
+        </div>
+        <div class="cmd-item">
+          <div class="c-head">gh repo view --web / gh pr list</div>
+          <div class="c-desc">浏览器秒开云端仓库核对最新 Commit ID / 查待合并 PR</div>
+        </div>
+        <div class="cmd-item">
+          <div class="c-head">git clone &lt;url&gt;（首次） vs git pull（日常）</div>
+          <div class="c-desc">换新电脑或删目录重拉用 <code>clone</code>；已有本地仓拉最新用 <code>pull</code></div>
+        </div>
+        <div class="cmd-item">
+          <div class="c-head">Fast-forward（快进合并）防假动作！</div>
+          <div class="c-desc">AI 报“可快进无冲突”可能只是<strong>预检</strong>，务必确认已真执行完同步</div>
+        </div>
       </div>
 
       <div class="ops-box">
         <div class="sec-label">🛠️ 具体做法（照着做 4 步）</div>
         <ol class="ops-list">
-          <li data-n="1"><strong>1 单配 1 独立分支 / Worktree</strong>：单人串行开独立分支；多 AI 并行改核心代码时用 <code>git worktree add</code> 给每个 AI 独立工位，互不打架。</li>
-          <li data-n="2"><strong>按模块 <code>Stage</code> 精准挑货</strong>：一次改了多个文件时，用 <code>git add</code> 只把同一小步相关文件装进购物车拍 1 张干净 Commit，方便事后单步撤回。</li>
-          <li data-n="3"><strong>突发切分支走 <code>git stash</code></strong>：半成品先一秒收进草稿抽屉，切去修急件回来再 <code>stash pop</code> 续写，绝不硬拍半截报错存档。</li>
-          <li data-n="4"><strong>多 AI 互通严守 <code>Ref-Only</code></strong>：交接单和共享黑板只写环境变量名（如“读取 <code>$API_KEY</code>”），绝不贴明文密码，并严守 <code>Diff ≤ TaskScope</code>。</li>
+          <li data-n="1"><strong>1 单配 1 分支或 <code>Worktree</code> 工位</strong>：单人试改切新分支；多 AI 并行用 <code>git worktree add</code> 按任务后缀拆独立文件夹，互不踩踏。</li>
+          <li data-n="2"><strong>四格流转干净存档</strong>：<code>git add</code> 挑同组改完文件上打包台 → <code>git commit</code> 拍 7 位编号快照 → <code>git push</code> 推上云端（突发切急件先 <code>git stash</code>）。</li>
+          <li data-n="3"><strong>上云后用 <code>gh repo view --web</code> 验货</strong>：核对网页最新 7 位 Commit ID 是否与本地一致；牢记未提交改动和被 <code>.gitignore</code> 忽略的 <code>.env</code> 不会随 push 备份。</li>
+          <li data-n="4"><strong>跨 AI 严守 <code>Ref-Only</code> + 同步确认</strong>：黑板与交接单只写环境变量名（如 <code>$API_KEY</code>）绝不贴明文；分支同步 <code>main</code> 时若 AI 报 <code>Fast-forward</code>，确认真跑完再继续。</li>
         </ol>
       </div>
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span class="prompt-title">📋 口令 5 · 多 AI 隔离并行与干净存档</span>
+          <span class="prompt-title">📋 口令 5 · 多 AI 隔离并行 + 四格干净存档 + 上云验货</span>
           <button type="button" class="copy-btn" data-copy-target="prompt-s4">📋 一键复制</button>
         </div>
-        <div id="prompt-s4" class="prompt-txt">请认领工单 #【单号】开始施工：① 严禁在 main 分支直接修改，请切出独立分支（并行施工时用 git worktree add 开独立工位）并严守 Diff ≤ TaskScope 最小补丁边界；② 改完用 git add 精准挑选相关文件拍干净 Commit（半成品切分支走 git stash）；③ 跨 AI 交接一律 Ref-Only（只写环境变量名，绝不贴明文密钥）。</div>
+        <div id="prompt-s4" class="prompt-txt">请认领工单 #【单号】开始施工：① 严禁在 main 直改，切出独立分支（多 AI 并行用 git worktree add 开独立工位）并严守 Diff ≤ TaskScope；② 改完按四格流用 git add 精准挑货、提交带清晰说明的 Commit，若需要同步 main 请明确执行完成（别只报可 Fast-forward 预检）；③ 首次建库用 gh repo create --source=. --private --push，推完提醒我核对最新 7 位 Commit ID；④ 跨 AI 交接一律 Ref-Only 不贴明文密钥。</div>
       </div>
 
       <div class="review-bar">
-        <span>📚 忘了原理？回学院看动画（顶栏 1 秒搜关键词）：</span>
+        <span>📚 回学院看交互动画（顶栏 1 秒搜词）：</span>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Worktree」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Stage」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Stash」</a>
@@ -878,75 +1165,98 @@ Closes #单号
         <div class="step-title-wrap">
           <div class="step-meta">
             <span class="step-badge">Step 5</span>
-            <span class="step-phase">0.8 → 0.9 云端安检 · 放权不改崩</span>
+            <span class="step-phase">0.8 → 0.9 云端安检 · 看懂红绿 Diff 再拍板</span>
           </div>
-          <h2>PR 标准化交卷与 3 档规范批复（Branch Protection + CODEOWNERS）</h2>
-          <div class="step-goal">任何改动想进 <code>main</code> 必须走 PR 交卷单：带 <code>Closes #N</code> 自动销单 + 实测证据，触发主分支锁与 <code>CODEOWNERS</code> 签字，按三档规范批复安全合入。</div>
+          <h2>PR 交卷、<code>Files changed</code> 红绿审阅与 3 档规范批复</h2>
+          <div class="step-goal">PR 交卷附 <code>Closes #N</code> 与实测证据，打开 <code>Files changed</code> 看清绿增红删；牢记聊天框写“通过”不等于正式 <code>Approve</code>，按需选准 3 种合并策略。</div>
         </div>
         <label class="check-label"><input type="checkbox" class="step-check" data-step="5" /><span>完成本步</span></label>
       </div>
 
       <div class="diagram-stage">
-        <svg viewBox="0 0 760 215" role="img" aria-label="Step 5 PR 交卷与三档规范批复图解">
-          <rect width="760" height="215" rx="10" fill="url(#bg0)"/>
-          <text x="380" y="25" text-anchor="middle" fill="#34d399" font-size="13" font-weight="800">Step 5 · 证据交卷 → 主分支锁 + CODEOWNERS 签字 → 三档清晰批复</text>
+        <svg viewBox="0 0 760 250" role="img" aria-label="Step 5 PR Files changed 红绿 Diff、放权双锁与三档批复米白手绘图解">
+          <rect width="760" height="250" rx="10" fill="#f8f4e8"/>
+          <rect x="14" y="10" width="732" height="24" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="380" y="26" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Step 5 · Files changed 红绿审阅 → 主分支锁 + CODEOWNERS 签字 → 正式 Approve 合入</text>
 
-          <!-- Left: Standard PR -->
-          <rect x="20" y="44" width="212" height="132" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
-          <text x="126" y="68" text-anchor="middle" fill="#c4b5fd" font-size="12" font-weight="800">① 标准 PR 交卷单</text>
-          <text x="34" y="94" fill="#7dd3fc" font-size="11" font-family="Consolas,monospace">Closes #12（自动销单）</text>
-          <text x="34" y="118" fill="#e2e8f0" font-size="11">✂️ 仅改 2 个文件（最小补丁）</text>
-          <text x="34" y="142" fill="#6ee7b7" font-size="11">🧪 真实冒烟 0 错 + 截图</text>
-          <text x="34" y="164" fill="#94a3b8" font-size="10">杜绝口头一句“改好了”</text>
+          <!-- Box 1: Files changed red/green Diff -->
+          <rect x="14" y="44" width="234" height="156" rx="11" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="14" y="44" width="234" height="34" rx="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="131" y="65" text-anchor="middle" fill="#0f172a" font-size="11.8" font-weight="900">① PR · Files changed (Diff)</text>
+          <rect x="24" y="86" width="214" height="24" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-width="1.2"/>
+          <text x="32" y="102" fill="#9f1239" font-size="10.2" font-weight="800" font-family="Consolas,monospace">- timeout = 1000;  // 红=删除</text>
+          <rect x="24" y="114" width="214" height="24" rx="5" fill="#d1fae5" stroke="#065f46" stroke-width="1.2"/>
+          <text x="32" y="130" fill="#065f46" font-size="10.2" font-weight="800" font-family="Consolas,monospace">+ timeout = 5000;  // 绿=新增</text>
+          <rect x="24" y="144" width="214" height="46" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+          <text x="32" y="162" fill="#1d4ed8" font-size="10" font-weight="800" font-family="Consolas,monospace">Closes #12 · 冒烟 0 错 ✓</text>
+          <text x="32" y="180" fill="#475569" font-size="9.5">改意见返工：更新原 PR 且先不合并</text>
 
-          <line x1="232" y1="110" x2="264" y2="110" stroke="#fbbf24" stroke-width="2.2"/>
-          <polygon points="264,110 256,105 256,115" fill="#fbbf24"/>
+          <polygon points="250,115 264,115 264,110 272,122 264,134 264,129 250,129" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
-          <!-- Middle: Double Lock -->
-          <rect x="266" y="44" width="206" height="132" rx="12" fill="#1c1917" stroke="#fbbf24" stroke-width="2"/>
-          <text x="369" y="68" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">② 放权双保险门禁</text>
-          <rect x="280" y="82" width="178" height="36" rx="7" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
-          <text x="369" y="104" text-anchor="middle" fill="#fef3c7" font-size="10.8">🔒 Branch Protection 禁直推</text>
-          <rect x="280" y="126" width="178" height="36" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-          <text x="369" y="148" text-anchor="middle" fill="#bae6fd" font-size="10.8">🔔 CODEOWNERS 动核心@你</text>
+          <!-- Box 2: Double Lock -->
+          <rect x="274" y="44" width="206" height="156" rx="11" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+          <rect x="274" y="44" width="206" height="34" rx="11" fill="#fcd34d" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="377" y="65" text-anchor="middle" fill="#0f172a" font-size="11.8" font-weight="900">② 放权双保险门禁</text>
+          <rect x="284" y="88" width="186" height="44" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="377" y="106" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="900">🔒 Branch Protection</text>
+          <text x="377" y="123" text-anchor="middle" fill="#0f172a" font-size="9.5">锁死 main 禁直推，必走 PR</text>
+          <rect x="284" y="140" width="186" height="48" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.3"/>
+          <text x="377" y="159" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="900">🔔 CODEOWNERS</text>
+          <text x="377" y="177" text-anchor="middle" fill="#0f172a" font-size="9.5">动核心目录自动 @你 签字</text>
 
-          <line x1="472" y1="110" x2="504" y2="110" stroke="#34d399" stroke-width="2.2"/>
-          <polygon points="504,110 496,105 496,115" fill="#34d399"/>
+          <polygon points="482,115 496,115 496,110 504,122 496,134 496,129 482,129" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.5"/>
 
-          <!-- Right: 3-tier Review -->
-          <rect x="506" y="44" width="234" height="132" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-          <text x="623" y="68" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800">③ 三档标准审批批复</text>
-          <rect x="520" y="80" width="206" height="25" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="1"/>
-          <text x="530" y="97" fill="#a7f3d0" font-size="10.6" font-weight="700">✅ Approve：0 P0 → 绿灯合入</text>
-          <rect x="520" y="111" width="206" height="25" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1"/>
-          <text x="530" y="128" fill="#fecdd3" font-size="10.6" font-weight="700">🔴 Request Changes：仅 P0 打回</text>
-          <rect x="520" y="142" width="206" height="25" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
-          <text x="530" y="159" fill="#bae6fd" font-size="10.6" font-weight="700">💬 Comment：小建议不拦合并</text>
+          <!-- Box 3: 3-tier review + Merge Strategy -->
+          <rect x="506" y="44" width="240" height="156" rx="11" fill="#d1fae5" stroke="#1e293b" stroke-width="2"/>
+          <rect x="506" y="44" width="240" height="34" rx="11" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="626" y="65" text-anchor="middle" fill="#0f172a" font-size="11.8" font-weight="900">③ 三档批复 &amp; 合并方式</text>
+          <rect x="516" y="86" width="220" height="24" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.3"/>
+          <text x="524" y="102" fill="#065f46" font-size="10" font-weight="800">✅ Approve（GitHub 正式批准）</text>
+          <rect x="516" y="114" width="220" height="24" rx="6" fill="#ffe4e6" stroke="#be123c" stroke-width="1.3"/>
+          <text x="524" y="130" fill="#9f1239" font-size="10" font-weight="800">🔴 Request Changes（仅 P0 打回）</text>
+          <rect x="516" y="142" width="220" height="24" rx="6" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.2"/>
+          <text x="524" y="158" fill="#4c1d95" font-size="10" font-weight="800">💬 Comment（小建议不拦合并）</text>
+          <text x="626" y="186" text-anchor="middle" fill="#0f172a" font-size="9.2" font-weight="800">合并策略：Merge留史 | Squash压1条 | Rebase线性</text>
 
-          <text x="380" y="198" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">主线 main 锁死禁直推，合并即自动关闭对应 Issue 并推动 Projects 看板进 Done</text>
+          <rect x="14" y="210" width="732" height="28" rx="8" fill="#1e293b"/>
+          <text x="380" y="228" text-anchor="middle" fill="#fde68a" font-size="10.8" font-weight="800">🚨 避坑：AI 在聊天框里写“审核通过” ≠ 在 GitHub 正式点 Approve！点完批准再合并</text>
         </svg>
+      </div>
+
+      <div class="term-row">
+        <span class="term-row-title">🏷️ 本步专业术语：</span>
+        <span class="term-pill"><strong>Pull Request (PR)</strong> 合并审核申请单</span>
+        <span class="term-pill"><strong>Files changed (Diff)</strong> 绿增红删对比页</span>
+        <span class="term-pill"><strong>Approve</strong> GitHub 正式批准</span>
+        <span class="term-pill"><strong>Merge Strategy</strong> Merge/Squash/Rebase 选型</span>
+        <span class="term-pill"><strong>Branch Protection</strong> 主分支保护锁</span>
+        <span class="term-pill"><strong>CODEOWNERS</strong> 目录负责人自动签字</span>
+      </div>
+
+      <div class="pitfall-box">
+        <strong>🚨 PR 审阅 3 条实战避坑：</strong>① <strong>AI 在聊天框里说“通过”不算数</strong>，必须在 GitHub PR 页面正式提交 <code>Approve</code>；② 提修改意见让 AI 返工时，必须明确写「<strong>更新原 PR，先不要合并</strong>」，防止 AI 改完直接替你点了合并；③ 合并按钮旁有 3 种 <code>Merge Strategy</code>：普通 <strong>Merge</strong> 保留每条小提交、<strong>Squash</strong> 把分支零碎提交压成 1 条干净记录（个人与多 AI 最常用）、<strong>Rebase</strong> 整理成笔直单线历史。
       </div>
 
       <div class="ops-box">
         <div class="sec-label">🛠️ 具体做法（照着做 4 步）</div>
         <ol class="ops-list">
-          <li data-n="1"><strong>先在本地跑通真实冒烟</strong>：改完代码或网页后，必须先过语法校验、真实环境试跑（<code>End-to-End Smoke Test</code>）与 5 题黄金回归再提 PR。</li>
-          <li data-n="2"><strong>按 PR 模具交实测证据</strong>：发起 PR 时正文写上 <code>Closes #单号</code>、最小改动清单与原始退出码/截图，绝不交“改好了请看”。</li>
-          <li data-n="3"><strong>给 <code>main</code> 开启保护锁</strong>：在仓库设置开启 <code>Branch Protection</code>（禁止直接推送、必须走 PR 且需要 <code>CODEOWNERS</code> 批准）。</li>
-          <li data-n="4"><strong>按 3 档清晰签批</strong>：无致命问题直接点 <code>Approve</code> 合并；只有 P0 阻断才点 <code>Request Changes</code> 并给明确改法；小美化只留 <code>Comment</code> 不拦合并。</li>
+          <li data-n="1"><strong>本地真冒烟再交卷</strong>：先过语法校验、真实软件/浏览器冒烟实测（<code>End-to-End Smoke Test</code>）与回归底线，全绿再按模具提 PR。</li>
+          <li data-n="2"><strong>点开 <code>Files changed</code> 扫红绿行</strong>：绿色 <code>+</code> 是新增、红色 <code>-</code> 是删除，30 秒就能看清 AI 有没有顺手乱动无关文件；用 <code>gh pr list</code> 一眼看所有待合并单。</li>
+          <li data-n="3"><strong>给 <code>main</code> 挂好双保险</strong>：开启 <code>Branch Protection</code>（禁直推、必走 PR）与 <code>CODEOWNERS</code>，核心目录没你点批准绝不放行。</li>
+          <li data-n="4"><strong>三档规范批复 + 选对合并方式</strong>：0 个 P0 直接正式点 <code>Approve</code> 合并（推荐 Squash 保持主线整洁）；只有 P0 才点 <code>Request Changes</code> 返工更新原 PR。</li>
         </ol>
       </div>
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span class="prompt-title">📋 口令 6 · 标准化 PR 交卷与 3 档审批验收</span>
+          <span class="prompt-title">📋 口令 6 · 标准化 PR 交卷 + 按意见返工禁擅自合并</span>
           <button type="button" class="copy-btn" data-copy-target="prompt-s5">📋 一键复制</button>
         </div>
-        <div id="prompt-s5" class="prompt-txt">请先对当前分支做一次真实环境 End-to-End Smoke Test（端到端冒烟实测）与回归检查；全绿后按 .github/PULL_REQUEST_TEMPLATE.md 帮我创建 PR（正文写清 Closes #单号、改动文件清单与实测退出码）。如果你负责代码审查，请严格按 Standardized Review 三档批复：0 个 P0 直接 Approve、仅 P0 致命缺陷给 Request Changes、其余优化放 Comment 绝不卡合并。</div>
+        <div id="prompt-s5" class="prompt-txt">请先跑完真实环境 End-to-End Smoke Test，全绿后按 .github/PULL_REQUEST_TEMPLATE.md 发起 PR（写清 Closes #单号、改动清单与退出码）。若是按审核意见返工：请直接根据这份 PR 审核意见修改并更新原 PR，先不要合并；涉及功能取舍先问我；最后帮我说明该 PR 适合用 Merge / Squash 还是 Rebase 合并。</div>
       </div>
 
       <div class="review-bar">
-        <span>📚 忘了原理？回学院看动画（顶栏 1 秒搜关键词）：</span>
+        <span>📚 回学院看交互动画（顶栏 1 秒搜词）：</span>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「CODEOWNERS」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「PR」</a>
         <a class="rev-link ai" href="../ai-agent/index.html">🤖 AI 学院 · 搜「真试跑」</a>
@@ -959,67 +1269,78 @@ Closes #单号
         <div class="step-title-wrap">
           <div class="step-meta">
             <span class="step-badge">Step 6</span>
-            <span class="step-phase">随时备查 · 4 大翻车场景 10 秒急救</span>
+            <span class="step-phase">随时备查 · 4 格 10 秒急救矩阵</span>
           </div>
-          <h2>线上线下排雷与 10 秒急救箱（后悔药 / 拼稿 / 查真凶 / 洗史）</h2>
-          <div class="step-goal">遇到改坏、误删、几十条提交冒 Bug 或手滑误传密钥时千万别慌，直接按下面 4 格矩阵对号入座，10 秒选准唯一正确命令。</div>
+          <h2>线上线下排雷与 10 秒急救箱（7 位 ID / 防改写历史红线）</h2>
+          <div class="step-goal">遇到改坏、误删、几十条提交冒 Bug 或误传密钥千万别慌！按 4 格矩阵对号入座，并始终要求 AI 在覆盖文件或改写历史前先汇报影响等你拍板。</div>
         </div>
         <label class="check-label"><input type="checkbox" class="step-check" data-step="6" /><span>完成本步</span></label>
       </div>
 
       <div class="diagram-stage">
-        <svg viewBox="0 0 760 220" role="img" aria-label="Step 6 四格 10 秒急救矩阵图解">
-          <rect width="760" height="220" rx="10" fill="url(#bg0)"/>
-          <text x="380" y="25" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="800">Step 6 · 遇到意外别硬改！4 格 10 秒精准急救矩阵</text>
+        <svg viewBox="0 0 760 242" role="img" aria-label="Step 6 四格 10 秒急救矩阵米白手绘图解">
+          <rect width="760" height="242" rx="10" fill="#f8f4e8"/>
+          <rect x="14" y="10" width="732" height="24" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="380" y="26" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Step 6 · 4 大意外 10 秒精准急救矩阵（动高危命令前必让 AI 先评估未提交改动）</text>
 
-          <!-- Q1 -->
-          <rect x="20" y="42" width="352" height="72" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-          <text x="34" y="64" fill="#7dd3fc" font-size="12" font-weight="800">① 撤销错存档（先问推没推上云）</text>
-          <text x="34" y="86" fill="#e2e8f0" font-size="10.8">未推云端 → git reset ｜ 已推云端 → git revert（禁强推）</text>
-          <text x="34" y="104" fill="#94a3b8" font-size="10.5">手滑删错历史？30 天内靠 git reflog 黑匣子秒捞回</text>
+          <!-- Q1 Blue -->
+          <rect x="16" y="44" width="356" height="76" rx="11" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <text x="30" y="66" fill="#1e3a8a" font-size="12" font-weight="900">① 撤销错存档（先问：推没推上云？）</text>
+          <text x="30" y="87" fill="#0f172a" font-size="10.8" font-weight="700">未推云端 → git reset ｜ 已推云端 → git revert（禁强推）</text>
+          <text x="30" y="107" fill="#334155" font-size="10.2">对照 7 位 Commit ID（如 0c18a90）；误删靠 git reflog 30天捞回</text>
 
-          <!-- Q2 -->
-          <rect x="388" y="42" width="352" height="72" rx="11" fill="#0f172a" stroke="#a78bfa" stroke-width="1.6"/>
-          <text x="402" y="64" fill="#c4b5fd" font-size="12" font-weight="800">② 多稿局部拼终稿（绝不整盘回退）</text>
-          <text x="402" y="86" fill="#e2e8f0" font-size="10.8">只要旧版某 1 文件 → git restore --source=旧号 文件</text>
-          <text x="402" y="104" fill="#94a3b8" font-size="10.5">只摘别分支某 1 次好提交 → git cherry-pick 提交号</text>
+          <!-- Q2 Purple -->
+          <rect x="388" y="44" width="356" height="76" rx="11" fill="#ede9fe" stroke="#1e293b" stroke-width="2"/>
+          <text x="402" y="66" fill="#4c1d95" font-size="12" font-weight="900">② 多稿局部拼终稿（绝不整盘回退）</text>
+          <text x="402" y="87" fill="#0f172a" font-size="10.8" font-weight="700">单文件穿越 → git restore --source=0c18a90 文件</text>
+          <text x="402" y="107" fill="#334155" font-size="10.2">只摘别分支 1 次好改动 → git cherry-pick 提交号</text>
 
-          <!-- Q3 -->
-          <rect x="20" y="124" width="352" height="72" rx="11" fill="#0f172a" stroke="#34d399" stroke-width="1.6"/>
-          <text x="34" y="146" fill="#6ee7b7" font-size="12" font-weight="800">③ 翻旧稿 + 5 步抓 Bug 真凶</text>
-          <text x="34" y="168" fill="#e2e8f0" font-size="10.8">按词搜历史 → git log -S "词" ｜ 折半抓凶 → git bisect</text>
-          <text x="34" y="186" fill="#94a3b8" font-size="10.5">怪代码不敢删？git blame 1 秒看清当初为啥写</text>
+          <!-- Q3 Green -->
+          <rect x="16" y="130" width="356" height="76" rx="11" fill="#d1fae5" stroke="#1e293b" stroke-width="2"/>
+          <text x="30" y="152" fill="#065f46" font-size="12" font-weight="900">③ 按词找旧稿 + 折半 5 步查真凶</text>
+          <text x="30" y="173" fill="#0f172a" font-size="10.8" font-weight="700">忘编号 → git log -S "词" ｜ 查凶 → git bisect（5步锁死）</text>
+          <text x="30" y="193" fill="#334155" font-size="10.2">怪代码不敢删？git blame 1 秒查清它是哪次提交为啥写</text>
 
-          <!-- Q4 -->
-          <rect x="388" y="124" width="352" height="72" rx="11" fill="#2b0c16" stroke="#fb7185" stroke-width="1.8"/>
-          <text x="402" y="146" fill="#fecdd3" font-size="12" font-weight="800">④ 误传密钥/大文件急救（顺序绝不错）</text>
-          <text x="402" y="168" fill="#ffe4e6" font-size="10.8">第 1 秒去官网吊销换新（Secret Rotation）</text>
-          <text x="402" y="186" fill="#fda4af" font-size="10.5">再用 git filter-repo 洗净全历史 + 补 .gitignore</text>
+          <!-- Q4 Rose -->
+          <rect x="388" y="130" width="356" height="76" rx="11" fill="#ffe4e6" stroke="#be123c" stroke-width="2"/>
+          <text x="402" y="152" fill="#9f1239" font-size="12" font-weight="900">④ 误传密钥/大文件急救（顺序绝不错）</text>
+          <text x="402" y="173" fill="#0f172a" font-size="10.8" font-weight="800">第 1 秒先去官网吊销换新（Secret Rotation）</text>
+          <text x="402" y="193" fill="#881337" font-size="10.2">再用 git filter-repo 洗净全历史 + 补 .gitignore 防复发</text>
 
-          <text x="380" y="212" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">铁律：同一错试 3 次仍红立刻三振熔断（Circuit Breaker），退回干净存档换思路</text>
+          <rect x="14" y="214" width="732" height="22" rx="6" fill="#1e293b"/>
+          <text x="380" y="229" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="800">🛡️ 护栏：同一错试 3 次仍红立刻三振熔断；涉及覆盖文件或改写历史（Rewrite history）先问我！</text>
         </svg>
+      </div>
+
+      <div class="term-row">
+        <span class="term-row-title">🏷️ 本步专业术语：</span>
+        <span class="term-pill"><strong>Reset vs Revert</strong> 本地回退 vs 云端留痕撤</span>
+        <span class="term-pill"><strong>Reflog</strong> 30 天误删黑匣子</span>
+        <span class="term-pill"><strong>Rewrite history</strong> 高危改写历史（须确认）</span>
+        <span class="term-pill"><strong>git bisect / blame</strong> 折半查凶与单行溯源</span>
+        <span class="term-pill"><strong>Secret Rotation</strong> 密钥吊销换新</span>
       </div>
 
       <div class="ops-box">
         <div class="sec-label">🛠️ 具体做法（对号入座 4 招）</div>
         <ol class="ops-list">
-          <li data-n="1"><strong>分清真后悔药</strong>：没推送的本地错误用 <code>git reset</code>；已推上云的严禁强推覆盖，用 <code>git revert</code> 留痕撤销；误删提交立刻用 <code>git reflog</code> 救回。</li>
-          <li data-n="2"><strong>多稿拼终稿不整盘回退</strong>：想要第 2 版样式配第 5 版逻辑时，用 <code>git restore --source</code> 单文件穿越或 <code>cherry-pick</code> 摘樱桃拼合。</li>
-          <li data-n="3"><strong>几十次提交冒 Bug 走二分破案</strong>：先用 <code>git bisect</code> 折半 5 步锁死首次改坏的那 1 次提交，再配 <code>git blame</code> 看清代码前因后果，忘号则用 <code>git log -S</code> 按词秒捞。</li>
-          <li data-n="4"><strong>误传密钥先吊销再洗史</strong>：一旦密钥上云立刻先去官网作废换新钥匙，再用 <code>git filter-repo</code> 抹净全历史，最后补牢 <code>.gitignore</code> 与铁闸。</li>
+          <li data-n="1"><strong>先列 7 位 Commit ID 对照表再动手</strong>：回滚或找旧版前，先让 AI 列出近期 7 位 Commit ID 与改动摘要，并评估是否会冲掉当前未提交修改。</li>
+          <li data-n="2"><strong>分清后悔药 + 局部拼稿</strong>：未推用 <code>reset</code>、已推用 <code>revert</code>、误删用 <code>reflog</code>；只想捞旧版某 1 文件用 <code>git restore --source</code>，绝不整盘倒车。</li>
+          <li data-n="3"><strong>几十次提交冒 Bug 走二分破案</strong>：标出“哪版好、哪版坏”，用 <code>git bisect</code> 折半 5 步锁死首次改坏的那 1 次提交，再配 <code>git blame</code> 看清动机。</li>
+          <li data-n="4"><strong>误传密钥第 1 秒先吊销</strong>：哪怕推上去 10 秒就删也视为已泄漏——先去官网作废换新钥匙，再用 <code>git filter-repo</code> 彻底洗史。</li>
         </ol>
       </div>
 
       <div class="prompt-card">
         <div class="prompt-head">
-          <span class="prompt-title">📋 口令 7 · 通用 10 秒排雷与急救口令</span>
+          <span class="prompt-title">📋 口令 7 · 排错急救防破坏护栏口令（覆盖/改写历史先问我）</span>
           <button type="button" class="copy-btn" data-copy-target="prompt-s6">📋 一键复制</button>
         </div>
-        <div id="prompt-s6" class="prompt-txt">我现在遇到一个 Git 突发状况：【写具体情况，如：已推错提交 / 要捞回旧版某 1 文件 / 几十次提交里突然报错 / 误传密钥】。先别瞎猜覆盖历史！请按最小破坏原则给我选唯一安全招式（未推 reset / 已推 revert / 误删 reflog / 单文件 restore / 查真凶 bisect+blame / 误传密钥先吊销再 filter-repo），先列出将执行的命令和回滚退路，我确认后再执行。</div>
+        <div id="prompt-s6" class="prompt-txt">我在【写具体步骤】遇到【写报错或回滚需求，如：找回 0c18a90 旧版 / 几十次提交里突然报错 / 误传密钥】，请帮我排查并选出唯一安全招式（未推 reset / 已推 revert / 误删 reflog / 单文件 restore / 查凶 bisect+blame / 误传先吊销再 filter-repo）。动手前请先评估对当前未提交改动的影响；如果会覆盖文件或改写历史（Rewrite history），务必先问我并给回滚退路！</div>
       </div>
 
       <div class="review-bar">
-        <span>📚 忘了原理？回学院看动画（顶栏 1 秒搜关键词）：</span>
+        <span>📚 回学院看交互动画（顶栏 1 秒搜词）：</span>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Reset」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「拼稿」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「bisect」</a>
@@ -1035,65 +1356,83 @@ Closes #单号
             <span class="step-badge">Step 7</span>
             <span class="step-phase">0.9 → 1.0 稳步上线 · 干净收口</span>
           </div>
-          <h2>单维打磨、正式发版与拆工位收口（Scoped Polish + Ship Gate + Release）</h2>
-          <div class="step-goal">最后 20% 打磨绝不全面开花：每轮只磨 1 个维度并跑回归拍档，踩到 0 个 P0 缺陷停手线立刻贴 <code>SemVer</code> 正式发版，最后清旧分支拆旧工位。</div>
+          <h2>单维打磨、<code>Ship Gate</code> 停手发版与拆旧工位收口</h2>
+          <div class="step-goal">最后 20% 打磨每轮只锁 1 个维度并跑回归拍档，满足 0 个 P0 缺陷立刻踩 <code>Ship Gate</code> 贴 <code>SemVer</code> 发正式 Release，最后顺手清理旧分支与旧 Worktree。</div>
         </div>
         <label class="check-label"><input type="checkbox" class="step-check" data-step="7" /><span>完成本步</span></label>
       </div>
 
       <div class="diagram-stage">
-        <svg viewBox="0 0 760 215" role="img" aria-label="Step 7 单维打磨、正式发版与拆工位收口图解">
-          <rect width="760" height="215" rx="10" fill="url(#bg0)"/>
-          <text x="380" y="25" text-anchor="middle" fill="#34d399" font-size="13" font-weight="800">Step 7 · 1 轮只磨 1 维 → 踩 Ship Gate 停手 → Release 发版 → 拆旧工位</text>
+        <svg viewBox="0 0 760 236" role="img" aria-label="Step 7 单维打磨、Ship Gate、Release 发版与拆旧工位米白手绘图解">
+          <rect width="760" height="236" rx="10" fill="#f8f4e8"/>
+          <rect x="14" y="10" width="732" height="24" rx="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="380" y="26" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">Step 7 · 单维打磨不改崩 → 踩停手线发版 → 挂永久 Release 包 → 拆旧工位轻装进下版</text>
 
-          <rect x="20" y="46" width="166" height="124" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-          <text x="103" y="72" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="800">① 单维聚焦打磨</text>
-          <text x="103" y="96" text-anchor="middle" fill="#e2e8f0" font-size="10.8">Scoped Polish</text>
-          <text x="103" y="118" text-anchor="middle" fill="#cbd5e1" font-size="10.4">本轮只磨排版或文案</text>
-          <text x="103" y="138" text-anchor="middle" fill="#fde68a" font-size="10.4">🔒 锁死核心业务逻辑</text>
-          <text x="103" y="158" text-anchor="middle" fill="#94a3b8" font-size="10">每轮回归全绿拍 1 档</text>
+          <!-- Box 1: Blue -->
+          <rect x="14" y="44" width="166" height="142" rx="11" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="14" y="44" width="166" height="36" rx="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="97" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">① 单维聚焦打磨</text>
+          <text x="97" y="100" text-anchor="middle" fill="#1d4ed8" font-size="10.8" font-weight="800">Scoped Polish</text>
+          <text x="97" y="121" text-anchor="middle" fill="#0f172a" font-size="10.2">1 轮只磨排版或文案</text>
+          <text x="97" y="142" text-anchor="middle" fill="#92400e" font-size="10.2" font-weight="800">🔒 锁死核心业务逻辑</text>
+          <text x="97" y="164" text-anchor="middle" fill="#334155" font-size="9.8">回归全绿即拍 1 档</text>
 
-          <line x1="186" y1="108" x2="210" y2="108" stroke="#fbbf24" stroke-width="2.2"/>
-          <polygon points="210,108 202,103 202,113" fill="#fbbf24"/>
+          <polygon points="182,108 196,108 196,103 204,115 196,127 196,122 182,122" fill="#fde047" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="212" y="46" width="166" height="124" rx="12" fill="#1c1917" stroke="#fbbf24" stroke-width="2"/>
-          <text x="295" y="72" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="800">② 踩停手发版线</text>
-          <text x="295" y="96" text-anchor="middle" fill="#fef3c7" font-size="10.8">Ship Gate</text>
-          <text x="295" y="118" text-anchor="middle" fill="#a7f3d0" font-size="10.5">0 个 P0 + 回归全绿</text>
-          <text x="295" y="138" text-anchor="middle" fill="#cbd5e1" font-size="10.4">立刻冻结，告别 98%</text>
-          <text x="295" y="158" text-anchor="middle" fill="#7dd3fc" font-size="10">小美化丢进 v1.1 池</text>
+          <!-- Box 2: Yellow -->
+          <rect x="206" y="44" width="166" height="142" rx="11" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+          <rect x="206" y="44" width="166" height="36" rx="11" fill="#fcd34d" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="289" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">② 踩停手发版线</text>
+          <text x="289" y="100" text-anchor="middle" fill="#92400e" font-size="10.8" font-weight="800">Ship Gate</text>
+          <text x="289" y="121" text-anchor="middle" fill="#065f46" font-size="10.4" font-weight="800">0 个 P0 + 回归全绿</text>
+          <text x="289" y="142" text-anchor="middle" fill="#0f172a" font-size="10.2">果断冻结告别 98%</text>
+          <text x="289" y="164" text-anchor="middle" fill="#1d4ed8" font-size="9.8">零散美化丢进 v1.1 池</text>
 
-          <line x1="378" y1="108" x2="402" y2="108" stroke="#34d399" stroke-width="2.2"/>
-          <polygon points="402,108 394,103 394,113" fill="#34d399"/>
+          <polygon points="374,108 388,108 388,103 396,115 388,127 388,122 374,122" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="404" y="46" width="166" height="124" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
-          <text x="487" y="72" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800">③ 正式发版上架</text>
-          <text x="487" y="96" text-anchor="middle" fill="#ecfdf5" font-size="11" font-family="Consolas,monospace">SemVer v1.0.0</text>
-          <text x="487" y="118" text-anchor="middle" fill="#a7f3d0" font-size="10.4">gh release create</text>
-          <text x="487" y="138" text-anchor="middle" fill="#d1fae5" font-size="10.4">自动生成日志 + 成品包</text>
-          <text x="487" y="158" text-anchor="middle" fill="#6ee7b7" font-size="9.8">/releases/latest 永不失效</text>
+          <!-- Box 3: Green -->
+          <rect x="398" y="44" width="170" height="142" rx="11" fill="#d1fae5" stroke="#1e293b" stroke-width="2"/>
+          <rect x="398" y="44" width="170" height="36" rx="11" fill="#6ee7b7" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="483" y="67" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="900">③ 正式发版上架</text>
+          <rect x="410" y="88" width="146" height="26" rx="6" fill="#ffffff" stroke="#065f46" stroke-width="1.3"/>
+          <text x="483" y="105" text-anchor="middle" fill="#065f46" font-size="10.8" font-weight="900" font-family="Consolas,monospace">SemVer v1.0.0</text>
+          <text x="483" y="134" text-anchor="middle" fill="#0f172a" font-size="10.2" font-weight="700">gh release create</text>
+          <text x="483" y="153" text-anchor="middle" fill="#334155" font-size="9.8">带更新日志 + 成品包</text>
+          <text x="483" y="172" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="800">/releases/latest 永直达</text>
 
-          <line x1="570" y1="108" x2="594" y2="108" stroke="#a78bfa" stroke-width="2.2"/>
-          <polygon points="594,108 586,103 586,113" fill="#a78bfa"/>
+          <polygon points="570,108 584,108 584,103 592,115 584,127 584,122 570,122" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.5"/>
 
-          <rect x="596" y="46" width="144" height="124" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.8"/>
-          <text x="668" y="72" text-anchor="middle" fill="#c4b5fd" font-size="12" font-weight="800">④ 拆旧工位收口</text>
-          <text x="668" y="98" text-anchor="middle" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">git branch -d</text>
-          <text x="668" y="120" text-anchor="middle" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">worktree remove</text>
-          <text x="668" y="142" text-anchor="middle" fill="#e2e8f0" font-size="10.4" font-family="Consolas,monospace">worktree prune</text>
-          <text x="668" y="161" text-anchor="middle" fill="#94a3b8" font-size="9.8">清零僵尸分支与锁</text>
+          <!-- Box 4: Purple -->
+          <rect x="594" y="44" width="152" height="142" rx="11" fill="#ede9fe" stroke="#1e293b" stroke-width="2"/>
+          <rect x="594" y="44" width="152" height="36" rx="11" fill="#c4b5fd" stroke="#1e293b" stroke-width="1.6"/>
+          <text x="670" y="67" text-anchor="middle" fill="#0f172a" font-size="11.8" font-weight="900">④ 拆旧工位收口</text>
+          <rect x="604" y="88" width="132" height="24" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+          <text x="670" y="104" text-anchor="middle" fill="#4c1d95" font-size="10" font-weight="800" font-family="Consolas,monospace">git branch -d</text>
+          <rect x="604" y="118" width="132" height="24" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+          <text x="670" y="134" text-anchor="middle" fill="#4c1d95" font-size="9.8" font-weight="800" font-family="Consolas,monospace">worktree remove</text>
+          <rect x="604" y="148" width="132" height="24" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+          <text x="670" y="164" text-anchor="middle" fill="#4c1d95" font-size="9.8" font-weight="800" font-family="Consolas,monospace">worktree prune</text>
 
-          <text x="380" y="198" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-weight="700">每轮小步发版、打扫干净现场，再轻装进入下一个迭代周期</text>
+          <rect x="14" y="196" width="732" height="28" rx="8" fill="#1e293b"/>
+          <text x="380" y="214" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="800">每轮小步发版、打扫干净现场，再轻装进入下一轮迭代升级</text>
         </svg>
+      </div>
+
+      <div class="term-row">
+        <span class="term-row-title">🏷️ 本步专业术语：</span>
+        <span class="term-pill"><strong>Scoped Polish</strong> 单维聚焦打磨</span>
+        <span class="term-pill"><strong>Ship Gate</strong> 0 P0 停手发版线</span>
+        <span class="term-pill"><strong>SemVer / Release</strong> 三段版本号与正式发版</span>
+        <span class="term-pill"><strong>worktree prune</strong> 清理僵尸工位</span>
       </div>
 
       <div class="ops-box">
         <div class="sec-label">🛠️ 具体做法（照着做 4 步）</div>
         <ol class="ops-list">
-          <li data-n="1"><strong>执行 <code>Scoped Polish</code> 单维打磨</strong>：最后 20% 每轮只锁定 1 类细节（如排版或提示文案），严禁 AI 顺手重构核心业务逻辑；改完立刻跑回归并拍档。</li>
-          <li data-n="2"><strong>果断踩 <code>Ship Gate</code> 停手线</strong>：只要确认 0 个致命 P0 缺陷且核心全绿，立刻冻结进入发版，把零散小美化放进 <code>v1.1</code> 待办池。</li>
-          <li data-n="3"><strong>贴 <code>SemVer</code> 版本号发正式 Release</strong>：按 <code>大改.新功能.修Bug</code> 命名（如 <code>v1.0.0</code>），用 <code>gh release create</code> 生成更新日志与永久下载直链 <code>/releases/latest</code>。</li>
-          <li data-n="4"><strong>拆旧分支与旧 Worktree 打扫现场</strong>：发版后执行 <code>git branch -d</code> 与 <code>git worktree remove / prune</code> 清理已合并分支和临时工位，不留幽灵残骸。</li>
+          <li data-n="1"><strong>执行 <code>Scoped Polish</code> 单维打磨</strong>：最后 20% 每轮只锁 1 类细节（如排版间距或提示文案），禁改核心业务逻辑，每轮回归全绿拍 1 档。</li>
+          <li data-n="2"><strong>果断踩 <code>Ship Gate</code> 停手</strong>：只要确认 0 个 P0 致命缺陷且核心全绿，立刻冻结发版，零散小美化丢进 <code>v1.1</code> 待办池。</li>
+          <li data-n="3"><strong>贴 <code>SemVer</code> 版本号发正式 Release</strong>：按 <code>大改.新功能.修Bug</code> 命名（如 <code>v1.0.0</code>），用 <code>gh release create</code> 生成更新日志与永久链接 <code>/releases/latest</code>。</li>
+          <li data-n="4"><strong>拆旧分支与旧 Worktree 打扫现场</strong>：发版后执行 <code>git branch -d</code> 与 <code>git worktree remove / prune</code> 清理已合并旧分支和临时工位。</li>
         </ol>
       </div>
 
@@ -1106,14 +1445,31 @@ Closes #单号
       </div>
 
       <div class="review-bar">
-        <span>📚 忘了原理？回学院看动画（顶栏 1 秒搜关键词）：</span>
+        <span>📚 回学院看交互动画（顶栏 1 秒搜词）：</span>
         <a class="rev-link ai" href="../ai-agent/index.html">🤖 AI 学院 · 搜「单维打磨」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「Release」</a>
         <a class="rev-link gh" href="../github-guide/index.html">🐙 GitHub 学院 · 搜「拆工位」</a>
       </div>
     </article>
 
-    <div class="footer">⚡ 单人 + 多 AI · Git 工程化实战总剧本 · 零 CDN 离线与手机在线同步可用 · 按需持续演进</div>
+    <!-- ================= SEARCHABLE GLOSSARY ================= -->
+    <section id="glossary" class="glossary-card" aria-label="全链路专业术语速查卡">
+      <div class="step-meta">
+        <span class="step-badge">术语速查</span>
+        <span class="step-phase">边做项目边查 · 1 秒过滤中英对照</span>
+      </div>
+      <h2>⚡ 全链路专业术语速查卡（中英对照 · 32 词）</h2>
+      <div class="glossary-bar">
+        <input id="term-search" class="glossary-input" type="search" placeholder="🔍 输入英文词或大白话 1 秒过滤（如：Untracked、AGENTS、Fast-forward、Files changed、Clone）..." aria-label="搜索专业术语" />
+        <span id="term-count" class="pct-pill">显示 32 / 32 词</span>
+      </div>
+      <div id="glossary-grid" class="glossary-grid"></div>
+    </section>
+
+    <div class="footer">
+      <div>⚡ 单人 + 多 AI · Git 工程化实战总剧本 · 零 CDN 离线与手机在线同步可用 · 按需持续演进</div>
+      <div>参考启发：综合学院既有实战方法与《50分钟全面掌握 AI 时代 GitHub》（<a href="https://app.luzi.top/kb/oqFUy99gvCIEYcxV?from=fwh" target="_blank" rel="noopener noreferrer">官方公开配套文档</a>）一线避坑经验提炼整理</div>
+    </div>
   </div>
 
   <script>
@@ -1204,7 +1560,75 @@ Closes #单号
         });
       });
 
+      const TERMS = [
+        { en: 'Repository (repo)', cn: '代码仓库（私有/公开）', step: 'Step 0', desc: '一个项目的完整大本营，包含文件正文、历史快照、工单区与发版柜台。' },
+        { en: '.git', cn: '本地隐藏版本库', step: 'Step 0', desc: 'git init 生成的隐藏目录，存着全部历史快照与分支；初始化前先查已有无 .git 防重复。' },
+        { en: '.gitignore', cn: '免存档黑名单', step: 'Step 0', desc: '写进名单的 .env 密钥、视频大素材与依赖缓存会被自动挡在提交之外。' },
+        { en: 'Untracked files', cn: '未跟踪文件', step: 'Step 0', desc: '.gitignore 只对未跟踪文件生效！已被跟踪的旧文件须先 git rm --cached 解除跟踪。' },
+        { en: 'AGENTS.md', cn: '项目级 AI 习惯说明书', step: 'Step 0', desc: '放项目根目录，固化你的提交触发词与“Push 前先问我/不用问我”规则，换 AI 通用。' },
+        { en: 'GitHub CLI (gh)', cn: '官方命令行遥控器', step: 'Step 0', desc: 'gh auth login 一次授权后，AI 直接建库、看网页（gh repo view --web）、列 PR（gh pr list）。' },
+        { en: 'Pre-Commit Hook', cn: '提交前 0.1 秒铁闸', step: 'Step 0', desc: '挂在本地仓库的自动安检脚本，任何 AI 往正文误贴密钥或大文件立刻硬拦拒收。' },
+        { en: 'Compact Invariant', cn: '2 行工程伪公式', step: 'Step 1', desc: '把大段口语需求压成 1 行 Flow（动线）+ 1 行 Guard（边界），省 80% 篇幅零歧义。' },
+        { en: 'Cold Spec Review', cn: '空房间 0 记忆冷审', step: 'Step 2', desc: '把独立 SPEC.md + 3 行不做清单交给无前文的新分身只审 1 轮，仅拦 P0 致命歧义。' },
+        { en: 'Acceptance Criteria', cn: '硬验收条件', step: 'Step 2', desc: '开工前写死 3 条看得见测得准的过关标准，完工逐条核对不靠感觉猜。' },
+        { en: 'Git Tag', cn: '永久里程碑书签', step: 'Step 2', desc: '给冻结蓝图（spec-v1）或定稿发版（v1.0.0）贴大白话书签，随时按名直达。' },
+        { en: 'Issue / Sub-issue', cn: '任务工单与父子拆单', step: 'Step 3', desc: '大计划建父单再拆可执行 Sub-issue 子单，跨 AI 评审共识直接沉淀进评论区。' },
+        { en: 'Issue / PR Template', cn: '仓库自动填空模具', step: 'Step 3', desc: '把 5 行需求单与 PR 交卷表放进 .github/，人或 AI 提单交卷强制带齐边界与实测证据。' },
+        { en: 'Assignees', cn: '工单唯一责任人', step: 'Step 3', desc: '每张工单只锁死 1 个具体负责人（真人或指定 AI），彻底消除群聊推诿。' },
+        { en: 'GitHub Projects', cn: '自动推进度看板', step: 'Step 3', desc: '把工单与发版 Milestone 汇成三列看板，合并 PR 写 Closes #N 自动推卡进 Done。' },
+        { en: 'Working Directory', cn: '第一格·工作区', step: 'Step 4', desc: '电脑里平时肉眼看见、直接编辑修改的项目文件夹。' },
+        { en: 'Staging Area', cn: '第二格·暂存区（打包台）', step: 'Step 4', desc: '用 git add 精准挑出同一小步改完的文件放上打包台，半成品留桌面或走 git stash。' },
+        { en: 'Commit / Snapshot', cn: '第三格·提交快照', step: 'Step 4', desc: 'git commit 把打包台定格成永久快照，记录改动文件、提交人、时间与 7 位编号。' },
+        { en: 'Commit ID (7位)', cn: '7 位版本身份证号', step: 'Step 4', desc: '如 0c18a90 / a4e87c2，用来在历史记录、云端验货和精准回滚时唯一锁定某版快照。' },
+        { en: 'Remote', cn: '第四格·远端仓库', step: 'Step 4', desc: 'GitHub 云端备份仓；git push 推上云后哪怕本地误删目录也能 1 秒 clone 复活。' },
+        { en: 'git clone vs pull', cn: '首次克隆 vs 日常拉取', step: 'Step 4', desc: '换新电脑首次把整座仓库取回本地用 clone；本地已有仓库拉最新改动用 pull。' },
+        { en: 'Fast-forward', cn: '快进合并（防假动作）', step: 'Step 4', desc: '主线未分叉时指针直接前移；注意区分 AI 仅报“可快进预检”还是已真完成同步。' },
+        { en: 'git worktree', cn: '多开独立工位', step: 'Step 4', desc: '共享同一 .git 底座拆出多个独立目录，让多个 AI 并行干不同分支绝不互相覆盖。' },
+        { en: 'Ref-Only Handoff', cn: '只传变量名交接', step: 'Step 4', desc: '多 AI 通过黑板或交接单互通时只写环境变量名（如 $API_KEY），严禁贴明文密码。' },
+        { en: 'Pull Request (PR)', cn: '合并审核申请单', step: 'Step 5', desc: '分支改动进 main 前的云端安检单，附 Closes #N 与冒烟证据；返工更新原 PR 且先不合并。' },
+        { en: 'Files changed (Diff)', cn: 'PR 红绿文件变更页', step: 'Step 5', desc: '审 PR 必看视图：绿色 + 为新增、红色 - 为删除，30 秒核清 AI 有没有乱改无关处。' },
+        { en: 'Approve', cn: 'GitHub 正式批准', step: 'Step 5', desc: '在 PR 页面正式点击批准审核；注意 AI 在聊天框里口头说通过不等于正式 Approve。' },
+        { en: 'Merge Strategy', cn: 'PR 合并策略选型', step: 'Step 5', desc: 'Merge 保留全部小提交、Squash 压成 1 条干净记录（常用）、Rebase 整理成线性历史。' },
+        { en: 'Branch Protection', cn: '主分支保护锁', step: 'Step 5', desc: '锁死 main 彻底禁止任何人或 AI 直接推送，强制走 PR 且检查全绿才放行。' },
+        { en: 'CODEOWNERS', cn: '目录负责人自动签字', step: 'Step 5', desc: '在 .github/CODEOWNERS 写清核心目录归属，有人改到自动 @你 审核批准才能合并。' },
+        { en: 'Rewrite history', cn: '改写历史（高危确认）', step: 'Step 6', desc: '如硬重置、强推或 filter-repo 洗史会改变既有提交树，执行前必须先让 AI 评估影响并获确认。' },
+        { en: 'Scoped Polish & Ship Gate', cn: '单维打磨与停手发版线', step: 'Step 7', desc: '每轮只磨 1 类细节锁死主逻辑，0 个 P0 缺陷立刻踩停手线发 SemVer Release 并清理旧工位。' }
+      ];
+
+      const gGrid = document.getElementById('glossary-grid');
+      const gInput = document.getElementById('term-search');
+      const gCount = document.getElementById('term-count');
+
+      function renderGlossary() {
+        const q = (gInput ? gInput.value : '').trim().toLowerCase();
+        const toks = q ? q.split(/\s+/).filter(Boolean) : [];
+        const hits = toks.length
+          ? TERMS.filter(function (t) {
+              const hay = (t.en + ' ' + t.cn + ' ' + t.step + ' ' + t.desc).toLowerCase();
+              return toks.every(function (tk) { return hay.includes(tk); });
+            })
+          : TERMS;
+
+        gGrid.innerHTML = '';
+        if (!hits.length) {
+          gGrid.innerHTML = '<div class="g-empty">未找到匹配术语，可换个关键词（如：Untracked、AGENTS、Clone、Diff）</div>';
+        } else {
+          hits.forEach(function (t) {
+            const d = document.createElement('div');
+            d.className = 'g-card';
+            d.innerHTML =
+              '<div class="g-top"><span class="g-en">' + t.en + '</span><span class="g-step">' + t.step + '</span></div>' +
+              '<div class="g-cn">' + t.cn + '</div>' +
+              '<div class="g-desc">' + t.desc + '</div>';
+            gGrid.appendChild(d);
+          });
+        }
+        if (gCount) gCount.textContent = '显示 ' + hits.length + ' / ' + TERMS.length + ' 词';
+      }
+
+      if (gInput) gInput.addEventListener('input', renderGlossary);
       renderProgress();
+      renderGlossary();
     })();
   </script>
 </body>
