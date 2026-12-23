@@ -16,13 +16,15 @@ export function rr(ctx, x, y, w, h, r = 0) {
 }
 
 function readParentTheme() {
-	try {
-		const parentTheme = window.parent?.document?.documentElement?.dataset?.theme;
-		if (parentTheme === 'light' || parentTheme === 'dark') {
-			return parentTheme;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
 		}
-	} catch {
-		// Cross-origin or standalone fallback.
 	}
 	const localTheme = document.documentElement.dataset.theme;
 	if (localTheme === 'light' || localTheme === 'dark') {
@@ -33,7 +35,9 @@ function readParentTheme() {
 
 function syncTheme() {
 	const theme = readParentTheme();
-	document.documentElement.dataset.theme = theme;
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
 	return theme;
 }
 
@@ -156,37 +160,54 @@ export function initWidgetShell({
 	window.addEventListener('resize', updateMetrics);
 
 	let parentObserver = null;
-	try {
-		const parentRoot = window.parent?.document?.documentElement;
-		if (parentRoot && typeof MutationObserver === 'function') {
-			parentObserver = new MutationObserver(() => {
-				theme = syncTheme();
-			});
-			parentObserver.observe(parentRoot, {
-				attributes: true,
-				attributeFilter: ['data-theme'],
-			});
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
 		}
-	} catch {
-		// Cross-origin parent: ignore observer.
 	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
 
 	updateMetrics();
 	rafId = window.requestAnimationFrame(renderFrame);
 
 	return {
 		getTheme: () => theme,
-		destroy: () => {
-			destroyed = true;
-			if (rafId) window.cancelAnimationFrame(rafId);
-			if (ro) ro.disconnect();
-			if (parentObserver) parentObserver.disconnect();
-			window.removeEventListener('resize', updateMetrics);
-			if (typeof onPointer === 'function') {
-				for (const evt of pointerEvents) {
-					canvas.removeEventListener(evt, pointerHandler);
-				}
-			}
-		},
+		destroy,
 	};
 }
