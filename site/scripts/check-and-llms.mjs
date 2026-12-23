@@ -746,8 +746,7 @@ function check3FrontmatterAndMdx() {
 			sidebarOrder = data.sidebar.order;
 		}
 
-		const bodyWithoutFences = stripFencedCodeBlocks(body);
-		const hasDeepDive = /<details\b[^>]*class=["'][^"']*\bdeep-dive\b/i.test(bodyWithoutFences);
+		const hasDeepDive = /<details\b[^>]*class=["'][^"']*\bdeep-dive\b/i.test(strippedBody);
 
 		docs.push({
 			filePath,

@@ -8,6 +8,7 @@ const SITE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST_ROOT = path.join(SITE_ROOT, 'dist');
 const DOCS_ROOT = path.join(SITE_ROOT, 'src', 'content', 'docs');
 const WIDGETS_ROOT = path.join(SITE_ROOT, 'public', 'widgets');
+const ROADMAP_JSON = path.join(SITE_ROOT, 'public', '_roadmap', 'roadmap.json');
 const BASE_PREFIX = '/ai-skill-course/learn';
 
 const MIME_TYPES = {
@@ -685,6 +686,22 @@ async function main() {
 		let roadmapCounts = { lit: 0, pending: 0, total: 0 };
 		let deepDiveToggleCount = 0;
 
+		let expectedRoadmap = null;
+		if (!existsSync(ROADMAP_JSON)) {
+			roadmapFailures.push('missing public/_roadmap/roadmap.json');
+		} else {
+			try {
+				const parsed = JSON.parse(readFileSync(ROADMAP_JSON, 'utf8'));
+				expectedRoadmap = {
+					lit: Number(parsed?.lit ?? 0),
+					pending: Number(parsed?.pending ?? 0),
+					total: Number(parsed?.total ?? 0),
+				};
+			} catch (err) {
+				roadmapFailures.push(`failed to parse public/_roadmap/roadmap.json: ${err.message}`);
+			}
+		}
+
 		for (const vp of VIEWPORTS) {
 			activeRoute = `${BASE_PREFIX}/ [roadmap:${vp.name}]`;
 			await page.setViewportSize({ width: vp.width, height: vp.height });
@@ -695,6 +712,15 @@ async function main() {
 
 			const homeAudit = await page.evaluate(() => {
 				const root = document.querySelector('[data-curriculum-roadmap]');
+				const emptyEl = root ? root.querySelector('.cr-empty') : null;
+				const emptyStyle = emptyEl ? getComputedStyle(emptyEl) : null;
+				const emptyVisible = Boolean(
+					emptyEl &&
+						!emptyEl.hidden &&
+						emptyStyle &&
+						emptyStyle.display !== 'none' &&
+						emptyStyle.visibility !== 'hidden',
+				);
 				const outerScrollW = document.documentElement.scrollWidth;
 				const innerW = window.innerWidth;
 				const pres = Array.from(document.querySelectorAll('.expressive-code pre')).map((pre, idx) => ({
@@ -716,6 +742,7 @@ async function main() {
 				);
 				return {
 					hasRoot: Boolean(root),
+					emptyVisible,
 					total: root ? Number(root.getAttribute('data-total') || '0') : 0,
 					lit: root ? Number(root.getAttribute('data-lit') || '0') : 0,
 					pending: root ? Number(root.getAttribute('data-pending') || '0') : 0,
@@ -730,13 +757,35 @@ async function main() {
 				roadmapFailures.push(`home [${vp.name}]: missing [data-curriculum-roadmap]`);
 			} else {
 				roadmapCounts = { lit: homeAudit.lit, pending: homeAudit.pending, total: homeAudit.total };
-				if (lessonRoutes.length > 0) {
-					if (homeAudit.lit < 26) {
-						roadmapFailures.push(`home [${vp.name}]: roadmap lit=${homeAudit.lit} (expected >=26)`);
+				if (homeAudit.lit !== lessonRoutes.length) {
+					roadmapFailures.push(
+						`home [${vp.name}]: roadmap lit=${homeAudit.lit} does not match discovered lessonRoutes=${lessonRoutes.length}`,
+					);
+				}
+				if (homeAudit.total !== homeAudit.lit + homeAudit.pending) {
+					roadmapFailures.push(
+						`home [${vp.name}]: roadmap total=${homeAudit.total} != lit(${homeAudit.lit}) + pending(${homeAudit.pending})`,
+					);
+				}
+				if (expectedRoadmap) {
+					if (homeAudit.lit !== expectedRoadmap.lit) {
+						roadmapFailures.push(
+							`home [${vp.name}]: roadmap lit=${homeAudit.lit} != roadmap.json lit=${expectedRoadmap.lit}`,
+						);
 					}
-					if (homeAudit.pending < 90) {
-						roadmapFailures.push(`home [${vp.name}]: roadmap pending=${homeAudit.pending} (expected >=90)`);
+					if (homeAudit.pending !== expectedRoadmap.pending) {
+						roadmapFailures.push(
+							`home [${vp.name}]: roadmap pending=${homeAudit.pending} != roadmap.json pending=${expectedRoadmap.pending}`,
+						);
 					}
+					if (homeAudit.total !== expectedRoadmap.total) {
+						roadmapFailures.push(
+							`home [${vp.name}]: roadmap total=${homeAudit.total} != roadmap.json total=${expectedRoadmap.total}`,
+						);
+					}
+				}
+				if (homeAudit.total === 0 && !homeAudit.emptyVisible) {
+					roadmapFailures.push(`home [${vp.name}]: empty roadmap missing visible .cr-empty`);
 				}
 			}
 
@@ -775,7 +824,7 @@ async function main() {
 				}
 			}
 
-			if (lessonRoutes.length > 0 && homeAudit.hasRoot) {
+			if (homeAudit.total > 0 && homeAudit.hasRoot) {
 				const countVisible = () =>
 					page.evaluate(() => {
 						const isShown = (el) => !el.hidden && !el.closest('[hidden]');
