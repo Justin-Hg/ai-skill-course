@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - work-pc/v2
+      - main
 
 permissions:
   contents: read
