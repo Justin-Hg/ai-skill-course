@@ -434,6 +434,7 @@ async function main() {
 		const widgetFailures = [];
 		const promptCodeFailures = [];
 		const testedWidgetIds = new Set();
+		const deepDiveRoutes = [];
 		const widgetViewportChecks = { desktop: 0, mobile: 0 };
 		const promptViewportChecks = { desktop: 0, mobile: 0 };
 
@@ -444,6 +445,9 @@ async function main() {
 				await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
 				if (vp.name === 'desktop') {
 					await auditInternalLinks(route);
+					if ((await page.locator('details.deep-dive').count()) > 0) {
+						deepDiveRoutes.push(route);
+					}
 				}
 
 				const outerOverflow = await page.evaluate(() => ({
@@ -675,6 +679,214 @@ async function main() {
 		);
 
 		// ================================================================
+		// 6. Curriculum Roadmap & Progressive Deep-Dive Gate (run before Smoke 5 so runtime errors are captured)
+		// ================================================================
+		const roadmapFailures = [];
+		let roadmapCounts = { lit: 0, pending: 0, total: 0 };
+		let deepDiveToggleCount = 0;
+
+		for (const vp of VIEWPORTS) {
+			activeRoute = `${BASE_PREFIX}/ [roadmap:${vp.name}]`;
+			await page.setViewportSize({ width: vp.width, height: vp.height });
+			await page.goto(`${origin}${BASE_PREFIX}/`, { waitUntil: 'networkidle' });
+			if (vp.name === 'desktop') {
+				await auditInternalLinks(`${BASE_PREFIX}/`);
+			}
+
+			const homeAudit = await page.evaluate(() => {
+				const root = document.querySelector('[data-curriculum-roadmap]');
+				const outerScrollW = document.documentElement.scrollWidth;
+				const innerW = window.innerWidth;
+				const pres = Array.from(document.querySelectorAll('.expressive-code pre')).map((pre, idx) => ({
+					idx,
+					hasWrap: pre.classList.contains('wrap'),
+					scrollWidth: pre.scrollWidth,
+					clientWidth: pre.clientWidth,
+				}));
+				const btns = Array.from(document.querySelectorAll('.expressive-code .copy button')).map(
+					(btn, idx) => {
+						const copyWrap = btn.closest('.copy');
+						return {
+							idx,
+							codeLen: (btn.dataset.code || '').trim().length,
+							btnOpacity: Number.parseFloat(getComputedStyle(btn).opacity || '0'),
+							wrapOpacity: copyWrap ? Number.parseFloat(getComputedStyle(copyWrap).opacity || '0') : 1,
+						};
+					},
+				);
+				return {
+					hasRoot: Boolean(root),
+					total: root ? Number(root.getAttribute('data-total') || '0') : 0,
+					lit: root ? Number(root.getAttribute('data-lit') || '0') : 0,
+					pending: root ? Number(root.getAttribute('data-pending') || '0') : 0,
+					outerScrollW,
+					innerW,
+					pres,
+					btns,
+				};
+			});
+
+			if (!homeAudit.hasRoot) {
+				roadmapFailures.push(`home [${vp.name}]: missing [data-curriculum-roadmap]`);
+			} else {
+				roadmapCounts = { lit: homeAudit.lit, pending: homeAudit.pending, total: homeAudit.total };
+				if (lessonRoutes.length > 0) {
+					if (homeAudit.lit < 26) {
+						roadmapFailures.push(`home [${vp.name}]: roadmap lit=${homeAudit.lit} (expected >=26)`);
+					}
+					if (homeAudit.pending < 90) {
+						roadmapFailures.push(`home [${vp.name}]: roadmap pending=${homeAudit.pending} (expected >=90)`);
+					}
+				}
+			}
+
+			if (homeAudit.outerScrollW > homeAudit.innerW) {
+				roadmapFailures.push(
+					`home [${vp.name}]: outer horizontal overflow scrollWidth=${homeAudit.outerScrollW} > innerWidth=${homeAudit.innerW}`,
+				);
+			}
+
+			if (homeAudit.pres.length < 1) {
+				roadmapFailures.push(`home [${vp.name}]: missing tutor prompt .expressive-code pre`);
+			} else {
+				for (const pr of homeAudit.pres) {
+					if (!pr.hasWrap) {
+						roadmapFailures.push(`home [${vp.name}]: pre[${pr.idx}] missing .wrap`);
+					}
+					if (pr.scrollWidth > pr.clientWidth + 1) {
+						roadmapFailures.push(
+							`home [${vp.name}]: pre[${pr.idx}] horizontal overflow scrollWidth=${pr.scrollWidth} > clientWidth=${pr.clientWidth}`,
+						);
+					}
+				}
+			}
+			if (homeAudit.btns.length < 1) {
+				roadmapFailures.push(`home [${vp.name}]: missing tutor prompt copy button`);
+			} else {
+				for (const br of homeAudit.btns) {
+					if (br.codeLen <= 0) {
+						roadmapFailures.push(`home [${vp.name}]: copy button[${br.idx}] has empty dataset.code`);
+					}
+					if (!(br.btnOpacity >= 0.5) || !(br.wrapOpacity >= 0.5)) {
+						roadmapFailures.push(
+							`home [${vp.name}]: copy button[${br.idx}] opacity too low (btn=${br.btnOpacity}, wrap=${br.wrapOpacity})`,
+						);
+					}
+				}
+			}
+
+			if (lessonRoutes.length > 0 && homeAudit.hasRoot) {
+				const countVisible = () =>
+					page.evaluate(() => {
+						const isShown = (el) => !el.hidden && !el.closest('[hidden]');
+						const litVisible = Array.from(document.querySelectorAll('[data-cr-item="lit"]')).filter(
+							isShown,
+						).length;
+						const pendingVisible = Array.from(
+							document.querySelectorAll('[data-cr-item="pending"]'),
+						).filter(isShown).length;
+						return { litVisible, pendingVisible };
+					});
+
+				await page.locator('[data-cr-filter="lit"]').click();
+				const litState = await countVisible();
+				if (litState.litVisible !== homeAudit.lit || litState.pendingVisible !== 0) {
+					roadmapFailures.push(
+						`home [${vp.name}]: filter="lit" mismatch (lit=${litState.litVisible}/${homeAudit.lit}, pending=${litState.pendingVisible})`,
+					);
+				}
+
+				await page.locator('[data-cr-filter="pending"]').click();
+				const pendingState = await countVisible();
+				if (pendingState.pendingVisible !== homeAudit.pending || pendingState.litVisible !== 0) {
+					roadmapFailures.push(
+						`home [${vp.name}]: filter="pending" mismatch (pending=${pendingState.pendingVisible}/${homeAudit.pending}, lit=${pendingState.litVisible})`,
+					);
+				}
+
+				await page.locator('[data-cr-filter="all"]').click();
+				const allState = await countVisible();
+				if (allState.litVisible !== homeAudit.lit || allState.pendingVisible !== homeAudit.pending) {
+					roadmapFailures.push(
+						`home [${vp.name}]: filter="all" mismatch (lit=${allState.litVisible}/${homeAudit.lit}, pending=${allState.pendingVisible}/${homeAudit.pending})`,
+					);
+				}
+			}
+		}
+
+		if (lessonRoutes.length > 0 && deepDiveRoutes.length < 2) {
+			roadmapFailures.push(
+				`deep-dive coverage: found ${deepDiveRoutes.length} lesson(s) with details.deep-dive (expected >=2)`,
+			);
+		}
+
+		for (const vp of VIEWPORTS) {
+			await page.setViewportSize({ width: vp.width, height: vp.height });
+			for (const route of deepDiveRoutes) {
+				activeRoute = `${route} [deep-dive:${vp.name}]`;
+				await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+
+				const drawers = page.locator('details.deep-dive');
+				const drawerCount = await drawers.count();
+				for (let idx = 0; idx < drawerCount; idx += 1) {
+					const drawer = drawers.nth(idx);
+					const summary = drawer.locator(':scope > summary');
+
+					const initialOpen = await drawer.evaluate((el) => el.open);
+					if (initialOpen !== false) {
+						roadmapFailures.push(`${route} [${vp.name}]: details.deep-dive[${idx}] should start closed`);
+					}
+
+					await summary.scrollIntoViewIfNeeded();
+					await summary.click();
+
+					const expandedAudit = await drawer.evaluate((el) => {
+						const pres = Array.from(el.querySelectorAll('.expressive-code pre')).map((pre, pIdx) => ({
+							pIdx,
+							hasWrap: pre.classList.contains('wrap'),
+							scrollWidth: pre.scrollWidth,
+							clientWidth: pre.clientWidth,
+						}));
+						return {
+							open: el.open,
+							outerScrollW: document.documentElement.scrollWidth,
+							innerW: window.innerWidth,
+							pres,
+						};
+					});
+
+					if (expandedAudit.open !== true) {
+						roadmapFailures.push(`${route} [${vp.name}]: details.deep-dive[${idx}] failed to open on click`);
+					}
+					if (expandedAudit.outerScrollW > expandedAudit.innerW) {
+						roadmapFailures.push(
+							`${route} [${vp.name}]: details.deep-dive[${idx}] open caused horizontal overflow scrollWidth=${expandedAudit.outerScrollW} > innerWidth=${expandedAudit.innerW}`,
+						);
+					}
+					for (const pr of expandedAudit.pres) {
+						if (!pr.hasWrap) {
+							roadmapFailures.push(
+								`${route} [${vp.name}]: details.deep-dive[${idx}] pre[${pr.pIdx}] missing .wrap`,
+							);
+						}
+						if (pr.scrollWidth > pr.clientWidth + 1) {
+							roadmapFailures.push(
+								`${route} [${vp.name}]: details.deep-dive[${idx}] pre[${pr.pIdx}] horizontal overflow scrollWidth=${pr.scrollWidth} > clientWidth=${pr.clientWidth}`,
+							);
+						}
+					}
+
+					await summary.click();
+					const closedAgain = await drawer.evaluate((el) => el.open);
+					if (closedAgain !== false) {
+						roadmapFailures.push(`${route} [${vp.name}]: details.deep-dive[${idx}] failed to close on second click`);
+					}
+					deepDiveToggleCount += 1;
+				}
+			}
+		}
+
+		// ================================================================
 		// 5. Runtime errors, HTTP >= 400, and broken internal links
 		// ================================================================
 		const runtimeProblems = [
@@ -689,6 +901,14 @@ async function main() {
 			runtimeProblems.length === 0
 				? `${checkedLinks.size} unique internal link(s) verified, 0 HTTP>=400, 0 console.error, 0 pageerror`
 				: `${runtimeProblems.length} issue(s): ${runtimeProblems.slice(0, 10).join(' | ')}`,
+		);
+
+		record(
+			'Smoke 6 (Curriculum Roadmap & Progressive Deep-Dive Gate)',
+			roadmapFailures.length === 0,
+			roadmapFailures.length === 0
+				? `roadmap lit=${roadmapCounts.lit} pending=${roadmapCounts.pending} filters+prompt clean x2 viewports; ${deepDiveRoutes.length} deep-dive lesson(s) toggled cleanly (${deepDiveToggleCount} checks)`
+				: roadmapFailures.join(' | '),
 		);
 
 		await context.close();

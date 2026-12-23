@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "gen:markmap": "node scripts/gen-markmap.mjs",
-    "check": "node scripts/gen-markmap.mjs && node scripts/check-and-llms.mjs && node scripts/check-manifest.mjs",
+    "gen:roadmap": "node scripts/gen-roadmap.mjs",
+    "check": "node scripts/gen-markmap.mjs && node scripts/gen-roadmap.mjs && node scripts/check-and-llms.mjs && node scripts/check-manifest.mjs",
     "build": "npm run check && astro build",
     "preview": "astro preview",
     "smoke": "node scripts/smoke-chromium.mjs"

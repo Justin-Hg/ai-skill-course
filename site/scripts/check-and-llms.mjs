@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const SITE_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DOCS_ROOT = path.join(SITE_ROOT, 'src', 'content', 'docs');
 const WIDGETS_ROOT = path.join(SITE_ROOT, 'public', 'widgets');
+const ROADMAP_PATH = path.join(SITE_ROOT, 'public', '_roadmap', 'roadmap.json');
 const LLMS_OUTPUT = path.join(SITE_ROOT, 'public', 'llms.txt');
 
 const BASE_URL = 'https://justin-hg.github.io/ai-skill-course/learn';
@@ -745,6 +746,9 @@ function check3FrontmatterAndMdx() {
 			sidebarOrder = data.sidebar.order;
 		}
 
+		const bodyWithoutFences = stripFencedCodeBlocks(body);
+		const hasDeepDive = /<details\b[^>]*class=["'][^"']*\bdeep-dive\b/i.test(bodyWithoutFences);
+
 		docs.push({
 			filePath,
 			relPath,
@@ -755,6 +759,7 @@ function check3FrontmatterAndMdx() {
 			widgets,
 			sidebarOrder,
 			strippedBody,
+			hasDeepDive,
 		});
 	}
 
@@ -953,9 +958,58 @@ function buildLlmsTxt(subjects, docs) {
 				: `${BASE_URL}/${subject.dir}/`;
 			const widgetSuffix =
 				lesson.widgets.length > 0 ? ` [widgets: ${lesson.widgets.join(', ')}]` : '';
-			lines.push(`- [${lesson.title}](${url}): ${lesson.summary}${widgetSuffix}`);
+			const deepDiveSuffix = lesson.hasDeepDive ? ' [含进阶深挖]' : '';
+			lines.push(`- [${lesson.title}](${url}): ${lesson.summary}${widgetSuffix}${deepDiveSuffix}`);
 		}
 		lines.push('');
+	}
+
+	if (subjects.length > 0) {
+		lines.push('## 持续学习与渐进深挖协议 (Continuous Learning Protocol)', '');
+		lines.push(
+			'- 广度定位：收到新问题先对照本索引的已点亮课程与下方待点亮路线图定位归属，不盲目重开重复课。',
+		);
+		lines.push(
+			'- 深度沉淀：针对已点亮课程的进阶追问与实战细节，优先原地扩充对应课底 `<details class="deep-dive">` 折叠抽屉，保持上半屏 1 分钟微课轻量易读。',
+		);
+		lines.push(
+			'- 零散新疑问：跨课零散新疑问先记入蓄水池，同一主题反复触发满 3 次再升格为正式新课。',
+		);
+		lines.push('');
+
+		if (existsSync(ROADMAP_PATH)) {
+			try {
+				const roadmap = JSON.parse(readFileSync(ROADMAP_PATH, 'utf8'));
+				if (
+					roadmap &&
+					typeof roadmap.pending === 'number' &&
+					roadmap.pending > 0 &&
+					Array.isArray(roadmap.academies)
+				) {
+					lines.push(`## 待点亮课程路线图 (Pending Roadmap: ${roadmap.pending})`, '');
+					for (const academy of roadmap.academies) {
+						if (!academy || typeof academy.pending !== 'number' || academy.pending <= 0) continue;
+						lines.push(`### ${academy.label} (${academy.id})`, '');
+						const stages = Array.isArray(academy.stages) ? academy.stages : [];
+						for (const stage of stages) {
+							const pendingItems = Array.isArray(stage.items)
+								? stage.items.filter((it) => it && it.status === 'pending')
+								: [];
+							if (pendingItems.length === 0) continue;
+							if (stage.id && stage.id !== '_default') {
+								lines.push(`#### ${stage.label}`, '');
+							}
+							for (const item of pendingItems) {
+								lines.push(`- [待点亮] ${item.title}`);
+							}
+							lines.push('');
+						}
+					}
+				}
+			} catch (err) {
+				logWarn('llms.txt', `Failed to read roadmap.json: ${err.message}`);
+			}
+		}
 	}
 
 	return `${lines.join('\n').replace(/\n+$/, '')}\n`;
