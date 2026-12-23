@@ -9,7 +9,8 @@
     "check": "node scripts/gen-markmap.mjs && node scripts/gen-roadmap.mjs && node scripts/check-and-llms.mjs && node scripts/check-manifest.mjs",
     "build": "npm run check && astro build",
     "preview": "astro preview",
-    "smoke": "node scripts/smoke-chromium.mjs"
+    "test:boundaries": "node scripts/test-boundaries.mjs",
+    "smoke": "node scripts/test-boundaries.mjs && node scripts/smoke-chromium.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "0.43.4",

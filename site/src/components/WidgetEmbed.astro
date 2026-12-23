@@ -302,14 +302,25 @@ const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.
 				});
 				syncPseudoFsRootState();
 			};
+			const exitAllPseudoFs = () => {
+				document
+					.querySelectorAll<HTMLElement>('[data-widget-frame].is-pseudo-fs')
+					.forEach((frame) => setPseudoFs(frame, false));
+				delete document.documentElement.dataset.widgetPseudoFs;
+				document.documentElement.style.overflow = '';
+			};
 			document.addEventListener('fullscreenchange', syncAll);
 			document.addEventListener('webkitfullscreenchange', syncAll);
 			document.addEventListener('keydown', (event) => {
 				if (event.key !== 'Escape') return;
-				document
-					.querySelectorAll<HTMLElement>('[data-widget-frame].is-pseudo-fs')
-					.forEach((frame) => setPseudoFs(frame, false));
+				exitAllPseudoFs();
+				const nativeEl = getNativeFsElement();
+				if (nativeEl instanceof HTMLElement && nativeEl.matches('[data-widget-frame]')) {
+					void exitFullscreen(nativeEl);
+				}
 			});
+			window.addEventListener('pagehide', exitAllPseudoFs);
+			document.addEventListener('astro:before-preparation', exitAllPseudoFs);
 		}
 	};
 

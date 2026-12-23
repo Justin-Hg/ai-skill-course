@@ -936,6 +936,277 @@ async function main() {
 		}
 
 		// ================================================================
+		// 7. Adversarial UI Boundary Gate (runs before Smoke 5 so runtime errors are captured)
+		// ================================================================
+		const boundaryFailures = [];
+		const boundarySummaryParts = [];
+
+		// 7a. Ultra-narrow 320x568 viewport overflow guard
+		await page.setViewportSize({ width: 320, height: 568 });
+		activeRoute = `${BASE_PREFIX}/ [boundary:320]`;
+		await page.goto(`${origin}${BASE_PREFIX}/`, { waitUntil: 'networkidle' });
+
+		const narrowHome = await page.evaluate(() => {
+			const outerScrollW = document.documentElement.scrollWidth;
+			const innerW = window.innerWidth;
+			const pres = Array.from(document.querySelectorAll('.expressive-code pre')).map((pre, idx) => ({
+				idx,
+				scrollWidth: pre.scrollWidth,
+				clientWidth: pre.clientWidth,
+			}));
+			return { outerScrollW, innerW, pres };
+		});
+		if (narrowHome.outerScrollW > narrowHome.innerW) {
+			boundaryFailures.push(
+				`home [320x568]: outer overflow scrollWidth=${narrowHome.outerScrollW} > innerWidth=${narrowHome.innerW}`,
+			);
+		}
+		if (narrowHome.pres.length < 1) {
+			boundaryFailures.push('home [320x568]: missing tutor prompt .expressive-code pre');
+		} else {
+			for (const pr of narrowHome.pres) {
+				if (pr.scrollWidth > pr.clientWidth + 1) {
+					boundaryFailures.push(
+						`home [320x568]: pre[${pr.idx}] horizontal overflow scrollWidth=${pr.scrollWidth} > clientWidth=${pr.clientWidth}`,
+					);
+				}
+			}
+		}
+
+		if (deepDiveRoutes.length > 0) {
+			const narrowDeepRoute = deepDiveRoutes[0];
+			activeRoute = `${narrowDeepRoute} [boundary:320]`;
+			await page.goto(`${origin}${narrowDeepRoute}`, { waitUntil: 'networkidle' });
+			const drawer = page.locator('details.deep-dive').first();
+			const summary = drawer.locator(':scope > summary');
+			await summary.scrollIntoViewIfNeeded();
+			await summary.click();
+			const narrowDrawerAudit = await drawer.evaluate((el) => ({
+				open: el.open,
+				outerScrollW: document.documentElement.scrollWidth,
+				innerW: window.innerWidth,
+			}));
+			if (narrowDrawerAudit.open !== true) {
+				boundaryFailures.push(`${narrowDeepRoute} [320x568]: details.deep-dive failed to open`);
+			}
+			if (narrowDrawerAudit.outerScrollW > narrowDrawerAudit.innerW) {
+				boundaryFailures.push(
+					`${narrowDeepRoute} [320x568]: expanded details.deep-dive overflow scrollWidth=${narrowDrawerAudit.outerScrollW} > innerWidth=${narrowDrawerAudit.innerW}`,
+				);
+			}
+			await summary.click();
+			const closedAfterNarrow = await drawer.evaluate((el) => el.open);
+			if (closedAfterNarrow !== false) {
+				boundaryFailures.push(`${narrowDeepRoute} [320x568]: details.deep-dive failed to close`);
+			}
+		}
+		boundarySummaryParts.push('320px 0-overflow');
+
+		// 7b. Roadmap search & <details> open-state preservation adversarial test
+		if (roadmapCounts.total > 0) {
+			await page.setViewportSize({ width: 1280, height: 800 });
+			activeRoute = `${BASE_PREFIX}/ [boundary:roadmap-search]`;
+			await page.goto(`${origin}${BASE_PREFIX}/`, { waitUntil: 'networkidle' });
+
+			const searchInput = page.locator('[data-cr-search]');
+			const academies = page.locator('[data-cr-academy]');
+			const academyCount = await academies.count();
+
+			const readSearchState = () =>
+				page.evaluate(() => {
+					const isShown = (el) => !el.hidden && !el.closest('[hidden]');
+					const visibleItems = Array.from(document.querySelectorAll('[data-cr-item]')).filter(
+						isShown,
+					).length;
+					const emptyEl = document.querySelector('[data-cr-empty]');
+					const emptyVisible = Boolean(
+						emptyEl && !emptyEl.hidden && getComputedStyle(emptyEl).display !== 'none',
+					);
+					const academyStates = Array.from(document.querySelectorAll('[data-cr-academy]')).map((el) => ({
+						hidden: el.hidden,
+						open: el.open,
+					}));
+					const inputEl = document.querySelector('[data-cr-search]');
+					return {
+						visibleItems,
+						emptyVisible,
+						academyStates,
+						inputValue: inputEl ? inputEl.value : '',
+						xssFlag: typeof window.__xss !== 'undefined',
+						outerScrollW: document.documentElement.scrollWidth,
+						innerW: window.innerWidth,
+					};
+				});
+
+			if (academyCount > 0) {
+				await academies.nth(0).locator(':scope > summary').click();
+				const collapsedFirst = await academies.nth(0).evaluate((el) => el.open);
+				if (collapsedFirst !== false) {
+					boundaryFailures.push('roadmap-search: failed to collapse 1st academy before search');
+				}
+			}
+
+			// XSS + regex metacharacter payload
+			const xssRegexPayload = '<img src=x onerror=window.__xss=1>.*+?^${}()|[]\\';
+			await searchInput.fill(xssRegexPayload);
+			const xssState = await readSearchState();
+			if (xssState.xssFlag) {
+				boundaryFailures.push('roadmap-search: XSS payload executed (window.__xss defined)');
+			}
+			if (xssState.visibleItems !== 0) {
+				boundaryFailures.push(
+					`roadmap-search: XSS+regex payload expected 0 visible items, got ${xssState.visibleItems}`,
+				);
+			}
+			if (!xssState.emptyVisible) {
+				boundaryFailures.push('roadmap-search: XSS+regex payload expected visible [data-cr-empty]');
+			}
+			if (xssState.academyStates.some((a) => !a.hidden)) {
+				boundaryFailures.push('roadmap-search: XSS+regex payload left some academies visible');
+			}
+
+			// Escape key clears search and restores user's pre-search <details> open states
+			await searchInput.focus();
+			await page.keyboard.press('Escape');
+			const afterEsc = await readSearchState();
+			if (afterEsc.inputValue !== '') {
+				boundaryFailures.push(`roadmap-search: Escape did not clear input (value="${afterEsc.inputValue}")`);
+			}
+			if (afterEsc.visibleItems !== roadmapCounts.total) {
+				boundaryFailures.push(
+					`roadmap-search: Escape expected ${roadmapCounts.total} visible items, got ${afterEsc.visibleItems}`,
+				);
+			}
+			if (afterEsc.emptyVisible) {
+				boundaryFailures.push('roadmap-search: Escape left [data-cr-empty] visible');
+			}
+			if (academyCount > 0 && afterEsc.academyStates[0].open !== false) {
+				boundaryFailures.push('roadmap-search: Escape broke 1st academy collapsed state (expected open=false)');
+			}
+			if (academyCount > 1 && afterEsc.academyStates[1].open !== true) {
+				boundaryFailures.push('roadmap-search: Escape broke 2nd academy expanded state (expected open=true)');
+			}
+			if (academyCount > 0) {
+				await academies.nth(0).locator(':scope > summary').click();
+			}
+
+			// Pure ASCII + full-width spaces
+			await searchInput.fill('   \u3000  ');
+			const wsState = await readSearchState();
+			if (wsState.visibleItems !== roadmapCounts.total || wsState.emptyVisible) {
+				boundaryFailures.push(
+					`roadmap-search: whitespace+fullwidth expected ${roadmapCounts.total} items & hidden empty, got visible=${wsState.visibleItems}, emptyVisible=${wsState.emptyVisible}`,
+				);
+			}
+
+			// Dynamic multi-word non-contiguous search (zero hardcoded domain terms)
+			const sampleTokens = await page.evaluate(() => {
+				const isShown = (el) => !el.hidden && !el.closest('[hidden]');
+				const litEl =
+					Array.from(document.querySelectorAll('[data-cr-item="lit"]')).find(isShown) ||
+					Array.from(document.querySelectorAll('[data-cr-item]')).find(isShown);
+				if (!litEl) return [];
+				const text = (litEl.getAttribute('data-cr-text') || '').trim();
+				return text.split(/\s+/).filter(Boolean);
+			});
+			if (sampleTokens.length >= 2) {
+				const w1 = sampleTokens[0];
+				const w2 = sampleTokens[sampleTokens.length - 1];
+				await searchInput.fill(`${w1}   ${w2}`);
+				const multiState = await readSearchState();
+				if (multiState.visibleItems < 1 || multiState.emptyVisible) {
+					boundaryFailures.push(
+						`roadmap-search: multi-word query "${w1}   ${w2}" expected >=1 hit, got visible=${multiState.visibleItems}, emptyVisible=${multiState.emptyVisible}`,
+					);
+				}
+			} else {
+				boundaryFailures.push('roadmap-search: unable to extract >=2 dynamic tokens from first lit item');
+			}
+
+			// 2000-char extreme paste
+			await searchInput.fill('z'.repeat(2000));
+			const longState = await readSearchState();
+			if (longState.visibleItems !== 0 || !longState.emptyVisible) {
+				boundaryFailures.push(
+					`roadmap-search: 2000-char paste expected 0 hits & visible empty, got visible=${longState.visibleItems}, emptyVisible=${longState.emptyVisible}`,
+				);
+			}
+			if (longState.outerScrollW > longState.innerW) {
+				boundaryFailures.push(
+					`roadmap-search: 2000-char paste caused overflow scrollWidth=${longState.outerScrollW} > innerWidth=${longState.innerW}`,
+				);
+			}
+			await searchInput.fill('');
+			const restoredLong = await readSearchState();
+			if (restoredLong.visibleItems !== roadmapCounts.total || restoredLong.emptyVisible) {
+				boundaryFailures.push(
+					`roadmap-search: clear after 2000-char paste failed (visible=${restoredLong.visibleItems}/${roadmapCounts.total})`,
+				);
+			}
+
+			boundarySummaryParts.push('search XSS/regex/Escape/fold-preserve/multi-word/2000-char');
+		}
+
+		// 7c. Fullscreen Escape unlock & rapid deep-dive drawer clicks
+		if (lessonRoutes.length > 0) {
+			const escFsRoute = lessonRoutes[0];
+			await page.setViewportSize({ width: 1280, height: 800 });
+			activeRoute = `${escFsRoute} [boundary:fs-escape]`;
+			await page.goto(`${origin}${escFsRoute}`, { waitUntil: 'networkidle' });
+
+			const fsBtn = page.locator('.widget-fs-btn').first();
+			await fsBtn.scrollIntoViewIfNeeded();
+			await fsBtn.click();
+			await page.waitForTimeout(350);
+
+			const enteredPressed = await fsBtn.getAttribute('aria-pressed');
+			if (enteredPressed !== 'true') {
+				boundaryFailures.push(`${escFsRoute}: fullscreen enter failed before Escape test (aria-pressed=${enteredPressed})`);
+			}
+
+			await page.keyboard.press('Escape');
+			await page.waitForTimeout(350);
+
+			const escFsState = await page.evaluate(() => {
+				const btn = document.querySelector('.widget-fs-btn');
+				return {
+					pressed: btn ? btn.getAttribute('aria-pressed') : null,
+					pseudoFsAttr: document.documentElement.dataset.widgetPseudoFs ?? null,
+					overflowStyle: document.documentElement.style.overflow,
+				};
+			});
+			if (
+				escFsState.pressed !== 'false' ||
+				escFsState.pseudoFsAttr !== null ||
+				escFsState.overflowStyle !== ''
+			) {
+				boundaryFailures.push(
+					`${escFsRoute}: Escape fullscreen unlock incomplete (pressed=${escFsState.pressed}, pseudoFs=${escFsState.pseudoFsAttr}, overflow="${escFsState.overflowStyle}")`,
+				);
+			}
+			boundarySummaryParts.push('fs-Escape-unlock');
+		}
+
+		if (deepDiveRoutes.length > 0) {
+			const rapidRoute = deepDiveRoutes[0];
+			await page.setViewportSize({ width: 1280, height: 800 });
+			activeRoute = `${rapidRoute} [boundary:rapid-drawer]`;
+			await page.goto(`${origin}${rapidRoute}`, { waitUntil: 'networkidle' });
+
+			const drawer = page.locator('details.deep-dive').first();
+			const summary = drawer.locator(':scope > summary');
+			await summary.scrollIntoViewIfNeeded();
+			for (let i = 0; i < 4; i += 1) {
+				await summary.click();
+			}
+			const finalOpen = await drawer.evaluate((el) => el.open);
+			if (finalOpen !== false) {
+				boundaryFailures.push(`${rapidRoute}: 4 rapid clicks on details.deep-dive left open=${finalOpen} (expected false)`);
+			}
+			boundarySummaryParts.push('drawer-4x-rapid');
+		}
+
+		// ================================================================
 		// 5. Runtime errors, HTTP >= 400, and broken internal links
 		// ================================================================
 		const runtimeProblems = [
@@ -958,6 +1229,14 @@ async function main() {
 			roadmapFailures.length === 0
 				? `roadmap lit=${roadmapCounts.lit} pending=${roadmapCounts.pending} filters+prompt clean x2 viewports; ${deepDiveRoutes.length} deep-dive lesson(s) toggled cleanly (${deepDiveToggleCount} checks)`
 				: roadmapFailures.join(' | '),
+		);
+
+		record(
+			'Smoke 7 (Adversarial UI Boundary Gate)',
+			boundaryFailures.length === 0,
+			boundaryFailures.length === 0
+				? boundarySummaryParts.join(' + ')
+				: boundaryFailures.join(' | '),
 		);
 
 		await context.close();

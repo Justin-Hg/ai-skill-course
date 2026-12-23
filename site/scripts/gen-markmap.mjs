@@ -261,7 +261,7 @@ function readMetaJson(dirPath, fallbackLabel) {
 	}
 
 	try {
-		const parsed = JSON.parse(readFileSync(metaPath, 'utf8'));
+		const parsed = JSON.parse(readFileSync(metaPath, 'utf8').replace(/^\uFEFF/, ''));
 		if (typeof parsed?.label === 'string' && parsed.label.trim().length > 0) {
 			label = parsed.label.trim();
 		}
@@ -270,7 +270,10 @@ function readMetaJson(dirPath, fallbackLabel) {
 		}
 		return { label, order, hasMeta: true };
 	} catch (err) {
-		throw new Error(`Failed to parse ${toPosixRel(metaPath, SITE_ROOT)}: ${err.message}`);
+		console.error(
+			`[FAIL] Markmap Generator: failed to parse ${toPosixRel(metaPath, SITE_ROOT)}: ${err.message}`,
+		);
+		process.exit(1);
 	}
 }
 

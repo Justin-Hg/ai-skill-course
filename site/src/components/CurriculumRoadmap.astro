@@ -43,6 +43,17 @@ interface RoadmapData {
 	academies: RoadmapAcademy[];
 }
 
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+function clampPct(num: number, den: number): number {
+	if (!Number.isFinite(num) || !Number.isFinite(den) || den <= 0) return 0;
+	return Math.min(100, Math.max(0, Math.round((num / den) * 100)));
+}
+
+function isSafeInternalUrl(u?: string): u is string {
+	return typeof u === 'string' && u.startsWith('/') && !u.startsWith('//');
+}
+
 function resolveRoadmapFile(): string | null {
 	const candidates = [
 		path.join(fileURLToPath(new URL('../../public/_roadmap', import.meta.url)), 'roadmap.json'),
@@ -70,7 +81,9 @@ let roadmap: RoadmapData = emptyRoadmap;
 const roadmapFile = resolveRoadmapFile();
 if (roadmapFile) {
 	try {
-		const parsed = JSON.parse(readFileSync(roadmapFile, 'utf8')) as Partial<RoadmapData>;
+		const parsed = JSON.parse(
+			readFileSync(roadmapFile, 'utf8').replace(/^\uFEFF/, ''),
+		) as Partial<RoadmapData>;
 		if (parsed && Array.isArray(parsed.academies)) {
 			roadmap = {
 				schema_version: typeof parsed.schema_version === 'string' ? parsed.schema_version : '1.0',
@@ -86,7 +99,7 @@ if (roadmapFile) {
 	}
 }
 
-const litPercent = roadmap.total > 0 ? Math.round((roadmap.lit / roadmap.total) * 100) : 0;
+const litPercent = clampPct(roadmap.lit, roadmap.total);
 const hasData = roadmap.total > 0 && roadmap.academies.length > 0;
 ---
 
@@ -164,19 +177,23 @@ const hasData = roadmap.total > 0 && roadmap.academies.length > 0;
 
 				<div class="cr-academies">
 					{roadmap.academies.map((academy) => {
-						const academyPct =
-							academy.total > 0 ? Math.round((academy.lit / academy.total) * 100) : 0;
+						const academyPct = clampPct(academy.lit, academy.total);
+						const academyHref =
+							typeof academy.id === 'string' && /^[a-z0-9-]+$/.test(academy.id)
+								? `${base}${academy.id}/`
+								: null;
 						return (
 							<details class="cr-academy" open data-cr-academy>
 								<summary class="cr-academy-summary">
 									<span class="cr-academy-title-wrap">
 										<span class="cr-chevron" aria-hidden="true" />
-										<a
-											class="cr-academy-link"
-											href={`/ai-skill-course/learn/${academy.id}/`}
-										>
-											{academy.label}
-										</a>
+										{academyHref ? (
+											<a class="cr-academy-link" href={academyHref}>
+												{academy.label}
+											</a>
+										) : (
+											<span class="cr-academy-link">{academy.label}</span>
+										)}
 									</span>
 									<span class="cr-academy-badge">
 										已点亮 {academy.lit}/{academy.total}（{academyPct}%）
@@ -201,21 +218,37 @@ const hasData = roadmap.total > 0 && roadmap.academies.length > 0;
 														item.summary ?? '',
 													]
 														.join(' ')
+														.replace(/\u3000/g, ' ')
 														.toLowerCase();
-													return item.status === 'lit' && item.url ? (
-														<a
-															class="cr-pill is-lit"
-															data-cr-item="lit"
-															data-cr-text={searchText}
-															href={item.url}
-															title={item.summary || item.title}
-														>
-															<span class="cr-pill-dot is-lit" aria-hidden="true" />
-															<span class="cr-pill-title">{item.title}</span>
-															{item.hasDeepDive && (
-																<span class="cr-badge-deep">🔬深挖</span>
-															)}
-														</a>
+													return item.status === 'lit' ? (
+														isSafeInternalUrl(item.url) ? (
+															<a
+																class="cr-pill is-lit"
+																data-cr-item="lit"
+																data-cr-text={searchText}
+																href={item.url}
+																title={item.summary || item.title}
+															>
+																<span class="cr-pill-dot is-lit" aria-hidden="true" />
+																<span class="cr-pill-title">{item.title}</span>
+																{item.hasDeepDive && (
+																	<span class="cr-badge-deep">🔬深挖</span>
+																)}
+															</a>
+														) : (
+															<span
+																class="cr-pill is-lit"
+																data-cr-item="lit"
+																data-cr-text={searchText}
+																title={item.summary || item.title}
+															>
+																<span class="cr-pill-dot is-lit" aria-hidden="true" />
+																<span class="cr-pill-title">{item.title}</span>
+																{item.hasDeepDive && (
+																	<span class="cr-badge-deep">🔬深挖</span>
+																)}
+															</span>
+														)
 													) : (
 														<span
 															class="cr-pill is-pending"
@@ -601,9 +634,22 @@ const hasData = roadmap.total > 0 && roadmap.academies.length > 0;
 		}
 
 		let activeFilter: 'all' | 'lit' | 'pending' = 'all';
+		let savedOpenState: Map<HTMLDetailsElement, boolean> | null = null;
 
 		const applyFilters = () => {
-			const query = (searchInput?.value ?? '').trim().toLowerCase();
+			const normalizedQuery = (searchInput?.value ?? '')
+				.replace(/\u3000/g, ' ')
+				.trim()
+				.toLowerCase()
+				.slice(0, 200);
+			const tokens = normalizedQuery
+				? normalizedQuery.split(/\s+/).filter(Boolean).slice(0, 12)
+				: [];
+
+			if (tokens.length > 0 && savedOpenState === null) {
+				savedOpenState = new Map(academies.map((a) => [a, a.open]));
+			}
+
 			let visibleTotal = 0;
 
 			for (const academy of academies) {
@@ -618,7 +664,8 @@ const hasData = roadmap.total > 0 && roadmap.academies.length > 0;
 						const itemType = item.dataset.crItem;
 						const statusMatch = activeFilter === 'all' || itemType === activeFilter;
 						const text = item.dataset.crText || '';
-						const queryMatch = query === '' || text.includes(query);
+						const queryMatch =
+							tokens.length === 0 || tokens.every((tok) => text.includes(tok));
 						const show = statusMatch && queryMatch;
 						item.hidden = !show;
 						if (show) {
@@ -632,9 +679,16 @@ const hasData = roadmap.total > 0 && roadmap.academies.length > 0;
 				}
 
 				academy.hidden = academyVisible === 0;
-				if (query !== '' && academyVisible > 0) {
+				if (tokens.length > 0 && academyVisible > 0) {
 					academy.open = true;
 				}
+			}
+
+			if (tokens.length === 0 && savedOpenState !== null) {
+				for (const academy of academies) {
+					academy.open = savedOpenState.get(academy) ?? true;
+				}
+				savedOpenState = null;
 			}
 
 			if (emptyNotice) {
@@ -657,6 +711,14 @@ const hasData = roadmap.total > 0 && roadmap.academies.length > 0;
 		}
 
 		searchInput?.addEventListener('input', applyFilters);
+		searchInput?.addEventListener('search', applyFilters);
+		searchInput?.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && searchInput.value !== '') {
+				event.preventDefault();
+				searchInput.value = '';
+				applyFilters();
+			}
+		});
 	}
 
 	function initAllRoadmaps(): void {
