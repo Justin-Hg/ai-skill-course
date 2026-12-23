@@ -54,27 +54,86 @@ function stripFencedCodeBlocks(markdown) {
 	let fenceLen = 0;
 
 	for (const line of lines) {
-		const openMatch = !inFence && line.match(/^\s*(`{3,}|~{3,})/);
-		if (openMatch) {
-			inFence = true;
-			fenceChar = openMatch[1][0];
-			fenceLen = openMatch[1].length;
-			out.push('');
-			continue;
-		}
-		if (inFence) {
-			const closeRe = new RegExp(`^\\s*${escapeRegExp(fenceChar)}{${fenceLen},}\\s*$`);
-			if (closeRe.test(line)) {
-				inFence = false;
-				fenceChar = '';
-				fenceLen = 0;
+		if (!inFence) {
+			// CommonMark: backtick fence info string cannot contain backticks (prevents single-line ```foo``` opening a fence)
+			const backtickOpen = line.match(/^\s*(`{3,})[^`]*$/);
+			const tildeOpen = !backtickOpen && line.match(/^\s*(~{3,})[^~]*$/);
+			const openMatch = backtickOpen || tildeOpen;
+			if (openMatch) {
+				inFence = true;
+				fenceChar = openMatch[1][0];
+				fenceLen = openMatch[1].length;
+				out.push('');
+				continue;
 			}
-			out.push('');
+			out.push(line);
 			continue;
 		}
-		out.push(line);
+
+		const closeRe = new RegExp(`^\\s*${escapeRegExp(fenceChar)}{${fenceLen},}\\s*$`);
+		if (closeRe.test(line)) {
+			inFence = false;
+			fenceChar = '';
+			fenceLen = 0;
+		}
+		out.push('');
 	}
 	return out.join('\n');
+}
+
+function stripInlineCodeSpans(text) {
+	let out = '';
+	let i = 0;
+	const n = text.length;
+
+	while (i < n) {
+		if (text[i] !== '`') {
+			out += text[i];
+			i += 1;
+			continue;
+		}
+
+		let openEnd = i;
+		while (openEnd < n && text[openEnd] === '`') openEnd += 1;
+		const tickLen = openEnd - i;
+
+		// Search forward for a matching run of exactly tickLen backticks within the same paragraph
+		let search = openEnd;
+		let closeStart = -1;
+		let closeEnd = -1;
+		while (search < n) {
+			if (text[search] === '\n' && text[search + 1] === '\n') {
+				break;
+			}
+			if (text[search] === '`') {
+				let runEnd = search;
+				while (runEnd < n && text[runEnd] === '`') runEnd += 1;
+				if (runEnd - search === tickLen) {
+					closeStart = search;
+					closeEnd = runEnd;
+					break;
+				}
+				search = runEnd;
+				continue;
+			}
+			search += 1;
+		}
+
+		if (closeStart !== -1) {
+			const spanText = text.slice(i, closeEnd);
+			out += spanText.replace(/[^\n]/g, ' ');
+			i = closeEnd;
+		} else {
+			out += text.slice(i, openEnd);
+			i = openEnd;
+		}
+	}
+
+	return out;
+}
+
+function stripCodeFromMarkdown(markdown) {
+	return stripInlineCodeSpans(stripFencedCodeBlocks(markdown));
 }
 
 function parseScalar(raw) {
@@ -156,6 +215,163 @@ function parseInlineArray(raw) {
 	return items;
 }
 
+function countIndent(line) {
+	const m = line.match(/^ */);
+	return m ? m[0].length : 0;
+}
+
+function parseBlockScalar(lines, startIndex, headerMatch, parentIndent = 0) {
+	const style = headerMatch[1]; // '|' or '>'
+	const modifiers = headerMatch[2] || '';
+	const chomp = modifiers.includes('-') ? 'strip' : modifiers.includes('+') ? 'keep' : 'clip';
+	const explicitIndentMatch = modifiers.match(/[1-9]/);
+	const explicitIndent = explicitIndentMatch ? parentIndent + Number(explicitIndentMatch[0]) : null;
+
+	const rawBlockLines = [];
+	let i = startIndex;
+	while (i < lines.length) {
+		const line = lines[i];
+		if (/^\s*$/.test(line)) {
+			rawBlockLines.push('');
+			i += 1;
+			continue;
+		}
+		if (countIndent(line) <= parentIndent) {
+			break;
+		}
+		rawBlockLines.push(line);
+		i += 1;
+	}
+
+	// Count trailing blank lines for chomping
+	let trailingBlanks = 0;
+	while (rawBlockLines.length > 0 && rawBlockLines[rawBlockLines.length - 1] === '') {
+		rawBlockLines.pop();
+		trailingBlanks += 1;
+	}
+
+	if (rawBlockLines.length === 0) {
+		const emptyVal = chomp === 'keep' ? '\n'.repeat(trailingBlanks) : '';
+		return { value: emptyVal, nextIndex: i };
+	}
+
+	let blockIndent = explicitIndent;
+	if (blockIndent === null) {
+		for (const bl of rawBlockLines) {
+			if (bl !== '') {
+				blockIndent = countIndent(bl);
+				break;
+			}
+		}
+	}
+	blockIndent = blockIndent ?? 0;
+
+	const stripped = rawBlockLines.map((bl) => (bl === '' ? '' : bl.slice(Math.min(blockIndent, countIndent(bl)))));
+
+	let result;
+	if (style === '|') {
+		result = stripped.join('\n');
+	} else {
+		// Folded scalar '>': fold single newlines between normal non-blank lines into spaces
+		const parts = [];
+		for (let idx = 0; idx < stripped.length; idx += 1) {
+			const cur = stripped[idx];
+			if (idx === 0) {
+				parts.push(cur);
+				continue;
+			}
+			const prev = stripped[idx - 1];
+			const curMoreIndented = cur.startsWith(' ') || cur.startsWith('\t');
+			const prevMoreIndented = prev.startsWith(' ') || prev.startsWith('\t');
+
+			if (cur === '') {
+				parts.push('\n');
+			} else if (prev === '') {
+				parts.push(cur);
+			} else if (curMoreIndented || prevMoreIndented) {
+				parts.push('\n', cur);
+			} else {
+				parts.push(' ', cur);
+			}
+		}
+		result = parts.join('');
+	}
+
+	if (chomp === 'keep') {
+		result += '\n' + '\n'.repeat(trailingBlanks);
+	} else if (chomp === 'clip') {
+		result += '\n';
+	}
+
+	return { value: result, nextIndex: i };
+}
+
+function consumeNestedBlock(lines, startIndex) {
+	const blockLines = [];
+	let i = startIndex;
+	while (i < lines.length) {
+		const nextLine = lines[i];
+		if (/^\s*$/.test(nextLine) || /^\s*#/.test(nextLine)) {
+			i += 1;
+			continue;
+		}
+		const indent = countIndent(nextLine);
+		// Allow indented lines OR 0-indent YAML list items (`- item`)
+		if (indent === 0 && !/^-(?:\s+.*|\s*)$/.test(nextLine)) {
+			break;
+		}
+		blockLines.push(nextLine);
+		i += 1;
+	}
+	return { blockLines, nextIndex: i };
+}
+
+function parseSidebarBlock(blockLines) {
+	const obj = {};
+	if (blockLines.length === 0) return obj;
+
+	const baseIndent = countIndent(blockLines[0]);
+	let i = 0;
+	while (i < blockLines.length) {
+		const line = blockLines[i];
+		const indent = countIndent(line);
+		if (indent > baseIndent) {
+			// Deeper nested field (e.g. sidebar.badge.text) — safely skip
+			i += 1;
+			continue;
+		}
+
+		const subMatch = line.match(/^\s+([A-Za-z0-9_-]+)\s*:(.*)$/);
+		if (!subMatch) {
+			i += 1;
+			continue;
+		}
+		const subKey = subMatch[1];
+		const subRest = subMatch[2].trim();
+
+		if (subRest === '') {
+			// Skip any deeper nested sub-block (e.g. sidebar.badge)
+			i += 1;
+			while (i < blockLines.length && countIndent(blockLines[i]) > baseIndent) {
+				i += 1;
+			}
+			continue;
+		}
+
+		const scalarHeader = subRest.match(/^([|>])([+-]?\d*|\d*[+-]?)(?:\s+#.*)?$/);
+		if (scalarHeader) {
+			const parsed = parseBlockScalar(blockLines, i + 1, scalarHeader, baseIndent);
+			obj[subKey] = parsed.value;
+			i = parsed.nextIndex;
+			continue;
+		}
+
+		obj[subKey] = subRest.startsWith('[') ? parseInlineArray(subRest) : parseScalar(subRest);
+		i += 1;
+	}
+	return obj;
+}
+
 function parseFrontmatter(fileContent) {
 	const clean = fileContent.replace(/^\uFEFF/, '');
 	const match = clean.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/);
@@ -185,6 +401,13 @@ function parseFrontmatter(fileContent) {
 		const rest = topMatch[2].trim();
 
 		if (rest !== '') {
+			const scalarHeader = rest.match(/^([|>])([+-]?\d*|\d*[+-]?)(?:\s+#.*)?$/);
+			if (scalarHeader) {
+				const parsed = parseBlockScalar(lines, i + 1, scalarHeader, 0);
+				data[key] = parsed.value;
+				i = parsed.nextIndex;
+				continue;
+			}
 			if (rest.startsWith('[')) {
 				data[key] = parseInlineArray(rest);
 			} else {
@@ -194,48 +417,30 @@ function parseFrontmatter(fileContent) {
 			continue;
 		}
 
-		// Nested block (either list `- item` or map `subkey: value`)
-		const childLines = [];
-		i += 1;
-		while (i < lines.length) {
-			const nextLine = lines[i];
-			if (/^\s*$/.test(nextLine) || /^\s*#/.test(nextLine)) {
-				i += 1;
-				continue;
-			}
-			if (!/^\s+/.test(nextLine)) break;
-			childLines.push(nextLine);
-			i += 1;
-		}
+		// Nested block (supports 0-indent lists, indented lists, maps, and deep Starlight nesting)
+		const { blockLines, nextIndex } = consumeNestedBlock(lines, i + 1);
+		i = nextIndex;
 
-		if (childLines.length === 0) {
+		if (blockLines.length === 0) {
 			data[key] = null;
 			continue;
 		}
 
-		const firstTrimmed = childLines[0].trim();
-		if (firstTrimmed.startsWith('-')) {
+		if (key === 'widgets') {
 			const list = [];
-			for (const child of childLines) {
+			for (const child of blockLines) {
 				const itemMatch = child.match(/^\s*-\s+(.*)$/);
 				if (!itemMatch) {
-					throw new Error(`Invalid YAML list item under "${key}": ${child}`);
+					throw new Error(`Invalid YAML list item under "widgets": ${child}`);
 				}
 				list.push(parseScalar(itemMatch[1]));
 			}
 			data[key] = list;
+		} else if (key === 'sidebar') {
+			data[key] = parseSidebarBlock(blockLines);
 		} else {
-			const obj = {};
-			for (const child of childLines) {
-				const subMatch = child.match(/^\s+([A-Za-z0-9_-]+)\s*:(.*)$/);
-				if (!subMatch) {
-					throw new Error(`Invalid YAML nested entry under "${key}": ${child}`);
-				}
-				const subKey = subMatch[1];
-				const subRest = subMatch[2].trim();
-				obj[subKey] = subRest.startsWith('[') ? parseInlineArray(subRest) : parseScalar(subRest);
-			}
-			data[key] = obj;
+			// Unknown nested Starlight block (e.g. hero, head, prev, next): safely preserve marker without throwing
+			data[key] = '[nested]';
 		}
 	}
 
@@ -340,19 +545,35 @@ function check1Subjects() {
 	return subjects;
 }
 
+function stripSiteBaseConfigLines(content) {
+	// Skip pure site:/base: repository URL/path declarations (preserve lines with trailing comments)
+	return content
+		.split(/\r?\n/)
+		.map((line) => (/^\s*(?:site|base)\s*:\s*(['"`])[^'"`]*\1\s*,?\s*$/.test(line) ? '' : line))
+		.join('\n');
+}
+
 function check2KernelZeroBusinessTerms(subjects) {
-	const terms = new Map(); // term -> source description
+	const terms = new Map(); // term -> { origin, isAsciiIdent }
 
 	for (const subject of subjects) {
-		terms.set(subject.dir, `subject id "${subject.dir}"`);
+		terms.set(subject.dir, { origin: `subject id "${subject.dir}"`, isAsciiIdent: true });
 		if (subject.label && subject.label !== subject.dir) {
-			terms.set(subject.label, `subject label "${subject.label}"`);
+			terms.set(subject.label, {
+				origin: `subject label "${subject.label}"`,
+				isAsciiIdent: /^[A-Za-z0-9_-]+$/.test(subject.label),
+			});
 		}
+		// Track qualified subject/slug paths (avoids false positives on short generic single-word lesson slugs)
 		const lessonFiles = collectMarkdownFiles(subject.fullPath);
 		for (const lessonPath of lessonFiles) {
-			const slug = path.basename(lessonPath).replace(/\.mdx?$/i, '');
-			if (slug && slug !== 'index') {
-				terms.set(slug, `lesson slug "${slug}"`);
+			const relInSubject = toPosixRel(lessonPath, subject.fullPath).replace(/\.mdx?$/i, '');
+			if (relInSubject && relInSubject !== 'index') {
+				const qualified = `${subject.dir}/${relInSubject}`;
+				terms.set(qualified, {
+					origin: `lesson path "${qualified}"`,
+					isAsciiIdent: true,
+				});
 			}
 		}
 	}
@@ -370,18 +591,20 @@ function check2KernelZeroBusinessTerms(subjects) {
 
 	const hits = [];
 	for (const filePath of kernelFiles) {
-		const content = readFileSync(filePath, 'utf8');
+		const rawContent = readFileSync(filePath, 'utf8');
+		const content = stripSiteBaseConfigLines(rawContent);
 		const relPath = toPosixRel(filePath);
-		for (const [term, origin] of terms.entries()) {
+
+		for (const [term, meta] of terms.entries()) {
 			let matched = false;
-			if (/^[a-z0-9-]+$/i.test(term)) {
-				const re = new RegExp(`(?<![a-z0-9])${escapeRegExp(term)}(?![a-z0-9])`, 'i');
+			if (meta.isAsciiIdent) {
+				const re = new RegExp(`(?<![A-Za-z0-9_-])${escapeRegExp(term)}(?![A-Za-z0-9_-])`, 'i');
 				matched = re.test(content);
 			} else {
 				matched = content.toLowerCase().includes(term.toLowerCase());
 			}
 			if (matched) {
-				hits.push(`${relPath} matched ${origin}`);
+				hits.push(`${relPath} matched ${meta.origin}`);
 			}
 		}
 	}
@@ -418,7 +641,7 @@ function check3FrontmatterAndMdx() {
 		}
 
 		const { data, body } = parsed;
-		const strippedBody = stripFencedCodeBlocks(body);
+		const strippedBody = stripCodeFromMarkdown(body);
 
 		if (typeof data.title !== 'string' || data.title.trim().length === 0) {
 			failures.push(`${relPath}: "title" is required and must be a non-empty string`);
@@ -426,16 +649,19 @@ function check3FrontmatterAndMdx() {
 
 		if (typeof data.summary !== 'string') {
 			failures.push(`${relPath}: "summary" is required and must be a string`);
-		} else if (data.summary.length < 10 || data.summary.length > 160) {
-			failures.push(
-				`${relPath}: "summary" length must be 10..160 (got ${data.summary.length})`,
-			);
+		} else {
+			const trimmedSummary = data.summary.trim();
+			if (trimmedSummary.length < 10 || trimmedSummary.length > 160) {
+				failures.push(
+					`${relPath}: "summary" length must be 10..160 (got ${trimmedSummary.length})`,
+				);
+			}
 		}
 
 		let widgets = [];
-		if (data.widgets !== undefined && data.widgets !== null) {
+		if (data.widgets !== undefined) {
 			if (!Array.isArray(data.widgets)) {
-				failures.push(`${relPath}: "widgets" must be an array of strings`);
+				failures.push(`${relPath}: "widgets" must be an array of strings (use [] for empty)`);
 			} else {
 				for (const item of data.widgets) {
 					if (typeof item !== 'string' || !SLUG_RE.test(item)) {
@@ -469,8 +695,8 @@ function check3FrontmatterAndMdx() {
 			relPath,
 			relToDocs,
 			ext,
-			title: typeof data.title === 'string' ? data.title.trim() : '',
-			summary: typeof data.summary === 'string' ? data.summary.trim() : '',
+			title: typeof data.title === 'string' ? data.title.replace(/\s+/g, ' ').trim() : '',
+			summary: typeof data.summary === 'string' ? data.summary.replace(/\s+/g, ' ').trim() : '',
 			widgets,
 			sidebarOrder,
 			strippedBody,
@@ -504,6 +730,7 @@ function collectWidgetHtmlFiles(dirPath) {
 					fullPath,
 					relFromWidgets: [...relSegments, entry.name].join('/'),
 					isTopLevel: relSegments.length === 0,
+					fileName: entry.name,
 					id: entry.name.replace(/\.html$/i, ''),
 				});
 			}
@@ -517,6 +744,11 @@ function collectWidgetHtmlFiles(dirPath) {
 function check4WidgetsAndOrphans(docs) {
 	const failures = [];
 	const allReferencedIds = new Set();
+
+	const widgetHtmlFiles = collectWidgetHtmlFiles(WIDGETS_ROOT);
+	const exactTopLevelNames = new Set(
+		widgetHtmlFiles.filter((wf) => wf.isTopLevel).map((wf) => wf.fileName),
+	);
 
 	for (const doc of docs) {
 		const bodyIds = new Set();
@@ -557,13 +789,13 @@ function check4WidgetsAndOrphans(docs) {
 			);
 		}
 
-		// Rule 2: Every declared widget id must exist at site/public/widgets/<id>.html
+		// Rule 2: Every declared widget id must exist with exact lowercase filename at site/public/widgets/<id>.html
 		for (const id of fmIds) {
 			allReferencedIds.add(id);
-			const expectedFile = path.join(WIDGETS_ROOT, `${id}.html`);
-			if (!existsSync(expectedFile) || !statSync(expectedFile).isFile()) {
+			const expectedFileName = `${id}.html`;
+			if (!exactTopLevelNames.has(expectedFileName)) {
 				failures.push(
-					`${doc.relPath}: widget "${id}" missing file public/widgets/${id}.html`,
+					`${doc.relPath}: widget "${id}" missing file public/widgets/${expectedFileName}`,
 				);
 			}
 		}
@@ -573,9 +805,9 @@ function check4WidgetsAndOrphans(docs) {
 	}
 
 	// Rule 3: Orphan HTML scan under site/public/widgets/ (skipping _* dirs and _* files)
-	const widgetHtmlFiles = collectWidgetHtmlFiles(WIDGETS_ROOT);
 	for (const wf of widgetHtmlFiles) {
-		if (!wf.isTopLevel || !allReferencedIds.has(wf.id)) {
+		const isExactMatch = wf.isTopLevel && wf.fileName === `${wf.id}.html` && allReferencedIds.has(wf.id);
+		if (!isExactMatch) {
 			failures.push(
 				`public/widgets/${wf.relFromWidgets}: orphan widget HTML not referenced by any lesson`,
 			);
@@ -611,7 +843,7 @@ function check5SiteSizeAndMedia() {
 
 		// Widget > 10KB soft warning (non-_ files not in _* dirs under public/widgets/)
 		const relToWidgets = toPosixRel(filePath, WIDGETS_ROOT);
-		if (!relToWidgets.startsWith('..') && relToWidgets !== '') {
+		if (!relToWidgets.startsWith('..') && !path.isAbsolute(relToWidgets) && relToWidgets !== '') {
 			const segments = relToWidgets.split('/');
 			const hasUnderscoreSegment = segments.some((seg) => seg.startsWith('_') || seg.startsWith('.'));
 			if (!hasUnderscoreSegment && /\.html$/i.test(filePath) && size > WARN_WIDGET_BYTES) {
