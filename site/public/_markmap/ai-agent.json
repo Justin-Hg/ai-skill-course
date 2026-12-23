@@ -1,0 +1,80 @@
+{
+  "id": "root",
+  "type": "heading",
+  "content": [
+    {
+      "type": "text",
+      "value": "AI 工程学院"
+    }
+  ],
+  "notes": [],
+  "data": {},
+  "children": [
+    {
+      "id": "09gk3xq",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/ai-agent/prompt-basics/",
+          "children": [
+            {
+              "type": "text",
+              "value": "提示词工程基础"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0xinscg",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "掌握清晰编写提示词的核心结构，通过角色、约束与输出格式稳定提升模型回答质量。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1ybn7bc",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/ai-agent/context-engineering/",
+          "children": [
+            {
+              "type": "text",
+              "value": "上下文工程入门"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "13m5yz3",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "理解上下文窗口的注意力分配机制，学会用分层资料与精简摘要控制任务边界。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    }
+  ]
+}

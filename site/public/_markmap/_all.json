@@ -1,0 +1,186 @@
+{
+  "id": "root",
+  "type": "heading",
+  "content": [
+    {
+      "type": "text",
+      "value": "AI 技能学院"
+    }
+  ],
+  "notes": [],
+  "data": {},
+  "children": [
+    {
+      "id": "07so7kn",
+      "type": "heading",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/ai-agent/",
+          "children": [
+            {
+              "type": "text",
+              "value": "AI 工程学院"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0bmqvdl",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/prompt-basics/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "提示词工程基础"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0r22o09",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "掌握清晰编写提示词的核心结构，通过角色、约束与输出格式稳定提升模型回答质量。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "14szcpr",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/context-engineering/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "上下文工程入门"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "02y7odo",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "理解上下文窗口的注意力分配机制，学会用分层资料与精简摘要控制任务边界。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16kihal",
+      "type": "heading",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/anime/",
+          "children": [
+            {
+              "type": "text",
+              "value": "动漫视听语言"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "087oy94",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/storyboard-basics/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "分镜设计基础"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1tei5wi",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "拆解动漫分镜的景别、轴线与节奏控制方法，将文字剧本转化为清晰的视觉叙事。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0fp4g9c",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/camera-movement/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "镜头运镜语言"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0ssaye1",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "学习推、拉、摇、移、跟五类基础运镜的视听情绪表达，强化画面动态与空间引导。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
