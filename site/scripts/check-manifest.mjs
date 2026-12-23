@@ -272,8 +272,7 @@ function main() {
 	const summary = manifest.summary;
 
 	// 1. Validate summary counts strictly against items
-	let migratedBatch1 = 0;
-	let migratedFoundation = 0;
+	const batchCounts = new Map();
 	let migratedTotal = 0;
 	let pendingCount = 0;
 
@@ -289,9 +288,9 @@ function main() {
 		}
 		if (item.status === 'migrated') {
 			migratedTotal += 1;
-			if (item.batch === 1) migratedBatch1 += 1;
-			else if (item.batch === 0) migratedFoundation += 1;
-			else if (typeof item.batch !== 'number' || !Number.isInteger(item.batch) || item.batch < 0) {
+			if (typeof item.batch === 'number' && Number.isInteger(item.batch) && item.batch >= 0) {
+				batchCounts.set(item.batch, (batchCounts.get(item.batch) ?? 0) + 1);
+			} else {
 				logFail(`${label}: migrated item has invalid batch "${String(item.batch)}"`);
 			}
 		} else if (item.status === 'pending') {
@@ -340,11 +339,28 @@ function main() {
 
 	const expectedSummary = {
 		total_items: items.length,
-		migrated_batch1_count: migratedBatch1,
-		migrated_foundation_count: migratedFoundation,
+		migrated_foundation_count: batchCounts.get(0) ?? 0,
+		migrated_batch1_count: batchCounts.get(1) ?? 0,
+		migrated_batch2_count: batchCounts.get(2) ?? 0,
 		migrated_total_count: migratedTotal,
 		pending_count: pendingCount,
 	};
+
+	// Forward-compatible batch>=3 summary validation
+	const futureBatches = new Set();
+	for (const batchNum of batchCounts.keys()) {
+		if (batchNum >= 3) futureBatches.add(batchNum);
+	}
+	for (const key of Object.keys(summary)) {
+		const m = key.match(/^migrated_batch(\d+)_count$/);
+		if (m) {
+			const batchNum = Number(m[1]);
+			if (batchNum >= 3) futureBatches.add(batchNum);
+		}
+	}
+	for (const batchNum of [...futureBatches].sort((a, b) => a - b)) {
+		expectedSummary[`migrated_batch${batchNum}_count`] = batchCounts.get(batchNum) ?? 0;
+	}
 
 	for (const [key, expected] of Object.entries(expectedSummary)) {
 		if (summary[key] !== expected) {
@@ -451,8 +467,17 @@ function main() {
 		process.exit(1);
 	}
 
+	const batchBreakdown = [
+		`${summary.migrated_foundation_count} foundation`,
+		`${summary.migrated_batch1_count} batch1`,
+		`${summary.migrated_batch2_count} batch2`,
+		...[...futureBatches]
+			.sort((a, b) => a - b)
+			.map((b) => `${summary[`migrated_batch${b}_count`]} batch${b}`),
+	].join(' + ');
+
 	logPass(
-		`${summary.total_items} total items (${summary.migrated_total_count} migrated = ${summary.migrated_foundation_count} foundation + ${summary.migrated_batch1_count} batch1; ${summary.pending_count} pending), ${diskDocs.size} disk lessons verified, 0 duplicates`,
+		`${summary.total_items} total items (${summary.migrated_total_count} migrated = ${batchBreakdown}; ${summary.pending_count} pending), ${diskDocs.size} disk lessons verified, 0 duplicates`,
 	);
 }
 

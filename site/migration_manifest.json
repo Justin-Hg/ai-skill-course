@@ -1,40 +1,19 @@
 {
   "schema_version": "1.0",
   "summary": {
-    "total_items": 116,
-    "migrated_batch1_count": 14,
+    "total_items": 117,
     "migrated_foundation_count": 2,
-    "migrated_total_count": 16,
-    "pending_count": 100
+    "migrated_batch1_count": 14,
+    "migrated_batch2_count": 10,
+    "migrated_total_count": 26,
+    "pending_count": 91
   },
   "items": [
-    {
-      "batch": 1,
-      "status": "migrated",
-      "subject": "ai-agent",
-      "target_doc": "ai-agent/context-engineering.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/05_物理分身清零_聊太长变笨怎么办.md",
-      "widgets": [
-        "ag-context-isolation"
-      ],
-      "verified": true
-    },
-    {
-      "batch": 1,
-      "status": "migrated",
-      "subject": "ai-agent",
-      "target_doc": "ai-agent/prompt-basics.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/02_AI视角最清晰沟通法_3句话与反向禁区.md",
-      "widgets": [
-        "demo-prompt-structure"
-      ],
-      "verified": true
-    },
     {
       "batch": 0,
       "status": "migrated",
       "subject": "anime",
-      "target_doc": "anime/camera-movement.mdx",
+      "target_doc": "anime/01-shot-and-light/camera-movement.mdx",
       "legacy_source": null,
       "widgets": [
         "an-camera-movement"
@@ -45,7 +24,7 @@
       "batch": 0,
       "status": "migrated",
       "subject": "anime",
-      "target_doc": "anime/storyboard-basics.mdx",
+      "target_doc": "anime/01-shot-and-light/storyboard-basics.mdx",
       "legacy_source": null,
       "widgets": [
         "demo-shot-scale"
@@ -56,10 +35,10 @@
       "batch": 1,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/circuit-breaker-grounding.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/05_防死循环与自动熔断.md",
+      "target_doc": "ai-agent/01-communicate/context-engineering.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/05_物理分身清零_聊太长变笨怎么办.md",
       "widgets": [
-        "ag-circuit-breaker"
+        "ag-context-isolation"
       ],
       "verified": true
     },
@@ -67,7 +46,18 @@
       "batch": 1,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/pushback-and-radar.mdx",
+      "target_doc": "ai-agent/01-communicate/prompt-basics.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/02_AI视角最清晰沟通法_3句话与反向禁区.md",
+      "widgets": [
+        "demo-prompt-structure"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 1,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/01-communicate/pushback-and-radar.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/08_让AI主动拦住自己瞎折腾_反向拦截与先质疑再动工.md",
       "widgets": [
         "ag-pushback-radar"
@@ -78,10 +68,10 @@
       "batch": 1,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/rule-compaction-drawer.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/04_防补丁堆叠杂乱_原地合并重写不贴便签.md",
+      "target_doc": "ai-agent/01-communicate/task-decomposition.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/07_复杂大乱麻AI自动拆解_总导演万能口令.md",
       "widgets": [
-        "ag-rule-compaction"
+        "ag-task-decomposition"
       ],
       "verified": true
     },
@@ -89,7 +79,7 @@
       "batch": 1,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/script-first-routing.mdx",
+      "target_doc": "ai-agent/02-tools/script-first-routing.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/05_模型分级与算力路由_4档阶梯省80%25算力.md",
       "widgets": [
         "ag-script-routing"
@@ -100,10 +90,21 @@
       "batch": 1,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/task-decomposition.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/07_复杂大乱麻AI自动拆解_总导演万能口令.md",
+      "target_doc": "ai-agent/03-verify/circuit-breaker-grounding.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/05_防死循环与自动熔断.md",
       "widgets": [
-        "ag-task-decomposition"
+        "ag-circuit-breaker"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 1,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/04-memory/rule-compaction-drawer.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/04_防补丁堆叠杂乱_原地合并重写不贴便签.md",
+      "widgets": [
+        "ag-rule-compaction"
       ],
       "verified": true
     },
@@ -111,18 +112,7 @@
       "batch": 1,
       "status": "migrated",
       "subject": "anime",
-      "target_doc": "anime/four-track-sidechain.mdx",
-      "legacy_source": "anime/index.html#lesson=a7",
-      "widgets": [
-        "an-sidechain-ducking"
-      ],
-      "verified": true
-    },
-    {
-      "batch": 1,
-      "status": "migrated",
-      "subject": "anime",
-      "target_doc": "anime/ones-twos-hitstop.mdx",
+      "target_doc": "anime/01-shot-and-light/ones-twos-hitstop.mdx",
       "legacy_source": "anime/index.html#lesson=a1",
       "widgets": [
         "an-ones-twos-hitstop"
@@ -133,7 +123,7 @@
       "batch": 1,
       "status": "migrated",
       "subject": "anime",
-      "target_doc": "anime/satsuei-light-wrap.mdx",
+      "target_doc": "anime/01-shot-and-light/satsuei-light-wrap.mdx",
       "legacy_source": "anime/index.html#lesson=a3",
       "widgets": [
         "an-light-wrap"
@@ -143,11 +133,11 @@
     {
       "batch": 1,
       "status": "migrated",
-      "subject": "github-guide",
-      "target_doc": "github-guide/pr-gate-gitignore.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/12_云端同步与PR协作_合并前的云端安检口.md",
+      "subject": "anime",
+      "target_doc": "anime/03-audio-mixing/four-track-sidechain.mdx",
+      "legacy_source": "anime/index.html#lesson=a7",
       "widgets": [
-        "gh-pr-gate"
+        "an-sidechain-ducking"
       ],
       "verified": true
     },
@@ -155,7 +145,7 @@
       "batch": 1,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/repo-releases-anatomy.mdx",
+      "target_doc": "github-guide/01-basics-and-commit/repo-releases-anatomy.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/03_一秒直达Releases与折叠Assets_告别下错SourceCode源码.md",
       "widgets": [
         "gh-releases-picker"
@@ -166,7 +156,7 @@
       "batch": 1,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/undo-reset-revert.mdx",
+      "target_doc": "github-guide/01-basics-and-commit/undo-reset-revert.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/22_真后悔药选型_Reset与Revert与Reflog急救.md",
       "widgets": [
         "gh-undo-selector"
@@ -177,10 +167,131 @@
       "batch": 1,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/worktree-parallel-lanes.mdx",
+      "target_doc": "github-guide/02-branch-and-worktree/worktree-parallel-lanes.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/11_Worktree多开工位_多AI并行绝不打架.md",
       "widgets": [
         "gh-worktree-lanes"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 1,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/pr-gate-gitignore.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/12_云端同步与PR协作_合并前的云端安检口.md",
+      "widgets": [
+        "gh-pr-gate"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/anti-hallucination.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/04_防AI胡说八道_幻觉根治3招.md",
+      "widgets": [
+        "ag-grounding-citation"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/spec-first-contract.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/06_动手前先写3行验收合同_防跑偏与反复返工.md",
+      "widgets": [
+        "ag-spec-contract"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/ownership-and-isolation.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/06_派子智能体并行不撞车_归属切分与原生工作区隔离.md",
+      "widgets": [
+        "ag-ownership-split"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/permission-tiering.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/09_总被弹窗逼着连点允许怎么办_审批疲劳与权限分级.md",
+      "widgets": [
+        "ag-permission-tiers"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/02-character-acting/kuchipaku-lip-sync.mdx",
+      "legacy_source": "anime/index.html#lesson=a4",
+      "widgets": [
+        "an-kuchipaku-lipsync"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/04-seam-continuity/seam-continuity.mdx",
+      "legacy_source": "anime/index.html#lesson=a10",
+      "widgets": [
+        "an-seam-continuity"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/01-basics-and-commit/git-time-machine.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/09_本地Git时光机_告别最终版v2与一键读档.md",
+      "widgets": [
+        "gh-commit-timemachine"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/02-branch-and-worktree/branch-parallel-universe.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/10_Git分支_开平行宇宙大胆试错.md",
+      "widgets": [
+        "gh-branch-merge"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/issue-driven-closes.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/28_自建项目与本地多AI工单驱动_Issue认领与合并自动销单.md",
+      "widgets": [
+        "gh-issue-closes"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 2,
+      "status": "migrated",
+      "subject": "playbook",
+      "target_doc": "playbook/four-workflows-and-conflicts.mdx",
+      "legacy_source": "playbook/index.html#workflows",
+      "widgets": [
+        "pb-workflow-router"
       ],
       "verified": true
     },
@@ -432,24 +543,6 @@
       "status": "pending",
       "subject": "ai-agent",
       "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/04_防AI胡说八道_幻觉根治3招.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/06_动手前先写3行验收合同_防跑偏与反复返工.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/07_出错别让AI瞎蒙_抓根因与最小复现.md",
       "widgets": [],
       "verified": false
@@ -675,15 +768,6 @@
       "status": "pending",
       "subject": "ai-agent",
       "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/06_派子智能体并行不撞车_归属切分与原生工作区隔离.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/07_多分身意见打架怎么收口_扇出分治与主控裁决.md",
       "widgets": [],
       "verified": false
@@ -694,15 +778,6 @@
       "subject": "ai-agent",
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/08_长流程怕AI擅自乱动怎么办_关键闸口与人工审批.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/09_总被弹窗逼着连点允许怎么办_审批疲劳与权限分级.md",
       "widgets": [],
       "verified": false
     },
@@ -729,25 +804,7 @@
       "status": "pending",
       "subject": "anime",
       "target_doc": null,
-      "legacy_source": "anime/index.html#lesson=a10",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "anime",
-      "target_doc": null,
       "legacy_source": "anime/index.html#lesson=a2",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "anime",
-      "target_doc": null,
-      "legacy_source": "anime/index.html#lesson=a4",
       "widgets": [],
       "verified": false
     },
@@ -847,24 +904,6 @@
       "subject": "github-guide",
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/08_模糊方向破冰_零词汇摸清整个赛道.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/09_本地Git时光机_告别最终版v2与一键读档.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/10_Git分支_开平行宇宙大胆试错.md",
       "widgets": [],
       "verified": false
     },
@@ -991,15 +1030,6 @@
       "subject": "github-guide",
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/27_给开源作者提规范Issue反馈_3步复现与脱敏模板.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/28_自建项目与本地多AI工单驱动_Issue认领与合并自动销单.md",
       "widgets": [],
       "verified": false
     },

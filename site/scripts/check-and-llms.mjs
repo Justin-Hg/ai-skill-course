@@ -564,6 +564,37 @@ function check2KernelZeroBusinessTerms(subjects) {
 				isAsciiIdent: /^[A-Za-z0-9_-]+$/.test(subject.label),
 			});
 		}
+		// Track stage subdirectory _meta.json labels & qualified stage paths to guard against hardcoded stage names
+		const subEntries = readdirSync(subject.fullPath, { withFileTypes: true }).sort((a, b) =>
+			asciiCompare(a.name, b.name),
+		);
+		for (const subEntry of subEntries) {
+			if (!subEntry.isDirectory()) continue;
+			if (subEntry.name.startsWith('_') || subEntry.name.startsWith('.')) continue;
+			const stageDir = path.join(subject.fullPath, subEntry.name);
+			const qualifiedStage = `${subject.dir}/${subEntry.name}`;
+			terms.set(qualifiedStage, {
+				origin: `stage path "${qualifiedStage}"`,
+				isAsciiIdent: true,
+			});
+			const stageMetaPath = path.join(stageDir, '_meta.json');
+			if (existsSync(stageMetaPath)) {
+				try {
+					const parsed = JSON.parse(readFileSync(stageMetaPath, 'utf8'));
+					if (typeof parsed?.label === 'string' && parsed.label.trim().length > 0) {
+						const stageLabel = parsed.label.trim();
+						if (stageLabel !== subEntry.name) {
+							terms.set(stageLabel, {
+								origin: `stage label "${stageLabel}" (${qualifiedStage})`,
+								isAsciiIdent: /^[A-Za-z0-9_-]+$/.test(stageLabel),
+							});
+						}
+					}
+				} catch {
+					// Ignore malformed _meta.json here (validated elsewhere)
+				}
+			}
+		}
 		// Track qualified subject/slug paths (avoids false positives on short generic single-word lesson slugs)
 		const lessonFiles = collectMarkdownFiles(subject.fullPath);
 		for (const lessonPath of lessonFiles) {

@@ -30,7 +30,7 @@ const MIME_TYPES = {
 	'.pagefind': 'application/octet-stream',
 };
 
-const PAGEFIND_QUERIES = ['总导演', '工位', '顿帧'];
+const PAGEFIND_QUERIES = ['总导演', '工位', '顿帧', '验收合同'];
 const VIEWPORTS = [
 	{ name: 'desktop', width: 1280, height: 800 },
 	{ name: 'mobile', width: 375, height: 812 },
@@ -164,6 +164,28 @@ function findLocalRuntimeTmpBase() {
 	return null;
 }
 
+function collectLessonRoutesRecursive(currentDir, subject, subjectDir, out) {
+	const entries = readdirSync(currentDir, { withFileTypes: true }).sort((a, b) =>
+		asciiCompare(a.name, b.name),
+	);
+	for (const entry of entries) {
+		if (entry.name.startsWith('_') || entry.name.startsWith('.')) continue;
+		const fullPath = path.join(currentDir, entry.name);
+		if (entry.isDirectory()) {
+			collectLessonRoutesRecursive(fullPath, subject, subjectDir, out);
+		} else if (entry.isFile() && /\.mdx?$/i.test(entry.name)) {
+			const baseName = entry.name.replace(/\.mdx?$/i, '');
+			if (baseName.toLowerCase() === 'index') continue;
+			const relSlug = path
+				.relative(subjectDir, fullPath)
+				.split(path.sep)
+				.join('/')
+				.replace(/\.mdx?$/i, '');
+			out.push(`${BASE_PREFIX}/${subject}/${relSlug}/`);
+		}
+	}
+}
+
 function discoverRoutes() {
 	const mindmapRoutes = [`${BASE_PREFIX}/`];
 	const lessonRoutes = [];
@@ -189,17 +211,7 @@ function discoverRoutes() {
 			mindmapRoutes.push(`${BASE_PREFIX}/${subject}/`);
 		}
 
-		const files = readdirSync(subjectDir, { withFileTypes: true }).sort((a, b) =>
-			asciiCompare(a.name, b.name),
-		);
-		for (const f of files) {
-			if (!f.isFile()) continue;
-			if (f.name.startsWith('_') || f.name.startsWith('.')) continue;
-			if (!/\.mdx?$/i.test(f.name)) continue;
-			const slug = f.name.replace(/\.mdx?$/i, '');
-			if (slug.toLowerCase() === 'index') continue;
-			lessonRoutes.push(`${BASE_PREFIX}/${subject}/${slug}/`);
-		}
+		collectLessonRoutesRecursive(subjectDir, subject, subjectDir, lessonRoutes);
 	}
 
 	return { mindmapRoutes, lessonRoutes };
@@ -364,7 +376,7 @@ async function main() {
 		};
 
 		// ================================================================
-		// 1. Mindmap pages check (4 pages: home + 3 subjects)
+		// 1. Mindmap pages check (home + all discovered subjects)
 		// ================================================================
 		const mindmapFailures = [];
 		for (const route of mindmapRoutes) {
@@ -574,54 +586,58 @@ async function main() {
 		// 3. Fullscreen top-layer occlusion regression gate
 		// ================================================================
 		const fsFailures = [];
-		const fsRoute = `${BASE_PREFIX}/ai-agent/prompt-basics/`;
-		activeRoute = `${fsRoute} [fullscreen]`;
-		await page.setViewportSize({ width: 1280, height: 800 });
-		await page.goto(`${origin}${fsRoute}`, { waitUntil: 'networkidle' });
+		const fsRoute = lessonRoutes[0];
+		if (!fsRoute) {
+			fsFailures.push('No lesson route discovered for fullscreen top-layer check');
+		} else {
+			activeRoute = `${fsRoute} [fullscreen]`;
+			await page.setViewportSize({ width: 1280, height: 800 });
+			await page.goto(`${origin}${fsRoute}`, { waitUntil: 'networkidle' });
 
-		const fsBtn = page.locator('.widget-fs-btn').first();
-		await fsBtn.scrollIntoViewIfNeeded();
-		await fsBtn.click();
-		await page.waitForTimeout(350);
+			const fsBtn = page.locator('.widget-fs-btn').first();
+			await fsBtn.scrollIntoViewIfNeeded();
+			await fsBtn.click();
+			await page.waitForTimeout(350);
 
-		const fsEnterState = await page.evaluate(() => {
-			const btn = document.querySelector('.widget-fs-btn');
-			if (!btn) return { ok: false, reason: 'missing .widget-fs-btn' };
-			const pressed = btn.getAttribute('aria-pressed');
-			const r = btn.getBoundingClientRect();
-			const cx = r.left + r.width / 2;
-			const cy = r.top + r.height / 2;
-			const hit = document.elementFromPoint(cx, cy);
-			const hitBtn = hit === btn || (hit !== null && btn.contains(hit));
-			return {
-				ok: pressed === 'true' && hitBtn,
-				pressed,
-				cx: Math.round(cx),
-				cy: Math.round(cy),
-				hitTag: hit ? `${hit.tagName}.${hit.className}` : 'null',
-				hitBtn,
-			};
-		});
+			const fsEnterState = await page.evaluate(() => {
+				const btn = document.querySelector('.widget-fs-btn');
+				if (!btn) return { ok: false, reason: 'missing .widget-fs-btn' };
+				const pressed = btn.getAttribute('aria-pressed');
+				const r = btn.getBoundingClientRect();
+				const cx = r.left + r.width / 2;
+				const cy = r.top + r.height / 2;
+				const hit = document.elementFromPoint(cx, cy);
+				const hitBtn = hit === btn || (hit !== null && btn.contains(hit));
+				return {
+					ok: pressed === 'true' && hitBtn,
+					pressed,
+					cx: Math.round(cx),
+					cy: Math.round(cy),
+					hitTag: hit ? `${hit.tagName}.${hit.className}` : 'null',
+					hitBtn,
+				};
+			});
 
-		if (!fsEnterState.ok) {
-			fsFailures.push(
-				`Enter fullscreen failed: pressed=${fsEnterState.pressed}, hitBtn=${fsEnterState.hitBtn}, hit=${fsEnterState.hitTag} at (${fsEnterState.cx},${fsEnterState.cy})`,
-			);
-		}
+			if (!fsEnterState.ok) {
+				fsFailures.push(
+					`Enter fullscreen failed: pressed=${fsEnterState.pressed}, hitBtn=${fsEnterState.hitBtn}, hit=${fsEnterState.hitTag} at (${fsEnterState.cx},${fsEnterState.cy})`,
+				);
+			}
 
-		await fsBtn.click();
-		await page.waitForTimeout(350);
+			await fsBtn.click();
+			await page.waitForTimeout(350);
 
-		const fsExitPressed = await fsBtn.getAttribute('aria-pressed');
-		if (fsExitPressed !== 'false') {
-			fsFailures.push(`Exit fullscreen failed: aria-pressed="${fsExitPressed}" (expected "false")`);
+			const fsExitPressed = await fsBtn.getAttribute('aria-pressed');
+			if (fsExitPressed !== 'false') {
+				fsFailures.push(`Exit fullscreen failed: aria-pressed="${fsExitPressed}" (expected "false")`);
+			}
 		}
 
 		record(
 			'Smoke 3 (Fullscreen Top-Layer Gate)',
 			fsFailures.length === 0,
 			fsFailures.length === 0
-				? `prompt-basics enter(aria-pressed=true, elementFromPoint=hit) -> exit(aria-pressed=false)`
+				? `${fsRoute} enter(aria-pressed=true, elementFromPoint=hit) -> exit(aria-pressed=false)`
 				: fsFailures.join(' | '),
 		);
 

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>平行宇宙试错支线与无损合并轨道台</title>
+	<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+	<main class="w-root">
+		<header class="w-bar" role="toolbar" aria-label="分支试错与合并模式控制">
+			<button class="w-btn is-warn" type="button" data-mode="direct" aria-pressed="false">硬改主线</button>
+			<button class="w-btn" type="button" data-mode="branch" aria-pressed="true">开分支</button>
+			<button class="w-btn" type="button" data-act="drop" aria-pressed="false">扔掉</button>
+			<button class="w-btn" type="button" data-act="merge" aria-pressed="false">合并</button>
+			<span class="w-stat is-ok" id="stat">支线试错 · main 安全</span>
+		</header>
+		<section class="w-stage" aria-label="平行分支与主线合并画布">
+			<canvas class="w-canvas" id="cv"></canvas>
+		</section>
+		<footer class="w-foot">
+			<strong>Branch / Merge</strong>：大改先拉平行支线试错，试砸直接扔掉、试好验收合并，main 永远稳如磐石。
+		</footer>
+	</main>
+	<script type="module">
+		import { initWidgetShell, rr } from './_shell/shell.js';
+
+		const state = { mode: 'branch', outcome: 'test', mergeK: 0, dropK: 0 };
+		const modeBtns = [...document.querySelectorAll('.w-btn[data-mode]')];
+		const actBtns = [...document.querySelectorAll('.w-btn[data-act]')];
+		const statEl = document.getElementById('stat');
+		const sparks = Array.from({ length: 20 }, (_, i) => ({ phase: i / 20, speed: 0.36 + (i % 4) * 0.05 }));
+
+		function syncUI() {
+			for (const b of modeBtns) b.setAttribute('aria-pressed', b.dataset.mode === state.mode ? 'true' : 'false');
+			for (const b of actBtns) {
+				b.setAttribute('aria-pressed', state.mode === 'branch' && b.dataset.act === state.outcome ? 'true' : 'false');
+			}
+			if (state.mode === 'direct') {
+				statEl.className = 'w-stat is-warn';
+				statEl.textContent = '直改 main · 正式版炸毁';
+			} else if (state.outcome === 'drop') {
+				statEl.className = 'w-stat is-ok';
+				statEl.textContent = '支线丢弃 · main 零损伤';
+			} else if (state.outcome === 'merge') {
+				statEl.className = 'w-stat is-ok';
+				statEl.textContent = '验收通过 · 无损合入 main';
+			} else {
+				statEl.className = 'w-stat is-ok';
+				statEl.textContent = '支线试错 · main 安全';
+			}
+		}
+
+		for (const b of modeBtns) {
+			b.addEventListener('click', () => {
+				state.mode = b.dataset.mode;
+				if (state.mode === 'branch') state.outcome = 'test';
+				syncUI();
+			});
+		}
+		for (const b of actBtns) {
+			b.addEventListener('click', () => {
+				state.mode = 'branch';
+				state.outcome = state.outcome === b.dataset.act ? 'test' : b.dataset.act;
+				syncUI();
+			});
+		}
+		syncUI();
+
+		function drawBackdrop(ctx, w, h) {
+			const bg = ctx.createRadialGradient(310, 102, 26, 310, 102, 345);
+			bg.addColorStop(0, '#131d3a');
+			bg.addColorStop(0.65, '#0c1327');
+			bg.addColorStop(1, '#080d1a');
+			ctx.fillStyle = bg;
+			ctx.fillRect(0, 0, w, h);
+			ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+			ctx.lineWidth = 1;
+			for (let gx = 40; gx < w; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+			for (let gy = 34; gy < h; gy += 34) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+		}
+
+		function drawNode(ctx, x, y, r, fill, stroke, label, glow) {
+			ctx.save();
+			if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 14; }
+			ctx.beginPath();
+			ctx.arc(x, y, r, 0, Math.PI * 2);
+			ctx.fillStyle = fill;
+			ctx.fill();
+			ctx.lineWidth = 2.2;
+			ctx.strokeStyle = stroke;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+			if (label) {
+				ctx.fillStyle = '#f8fafc';
+				ctx.font = '700 10.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+				ctx.textAlign = 'center';
+				ctx.fillText(label, x, y + 4);
+			}
+			ctx.restore();
+		}
+
+		function drawDirectMode(ctx, t) {
+			const y = 110;
+			ctx.save();
+			ctx.beginPath();
+			ctx.moveTo(56, y);
+			ctx.lineTo(324, y);
+			ctx.strokeStyle = '#34d399';
+			ctx.lineWidth = 4;
+			ctx.stroke();
+
+			ctx.beginPath();
+			ctx.moveTo(324, y);
+			ctx.lineTo(564, y);
+			ctx.setLineDash([7, 7]);
+			ctx.strokeStyle = 'rgba(251,113,133,0.65)';
+			ctx.lineWidth = 3.5;
+			ctx.stroke();
+			ctx.restore();
+
+			drawNode(ctx, 110, y, 14, '#065f46', '#34d399', 'm1');
+			drawNode(ctx, 224, y, 14, '#065f46', '#34d399', 'm2');
+
+			const jx = Math.sin(t * 34) * 2.5, jy = Math.cos(t * 29) * 2;
+			const pulse = (t * 1.4) % 1;
+			ctx.strokeStyle = `rgba(251,113,133,${(1 - pulse).toFixed(2)})`;
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(348 + jx, y + jy, 18 + pulse * 36, 0, Math.PI * 2);
+			ctx.stroke();
+			drawNode(ctx, 348 + jx, y + jy, 17, '#7f1d1d', '#fb7185', 'BUG', 'rgba(251,113,133,0.85)');
+
+			rr(ctx, 434, y - 22, 134, 44, 10);
+			ctx.fillStyle = 'rgba(69,10,26,0.9)';
+			ctx.fill();
+			ctx.lineWidth = 1.6;
+			ctx.strokeStyle = '#fb7185';
+			ctx.stroke();
+			ctx.fillStyle = '#fecdd3';
+			ctx.font = '700 11.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('正式主线炸毁!', 501, y + 4);
+
+			ctx.fillStyle = '#fda4af';
+			ctx.font = '700 11.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'left';
+			ctx.fillText('main 正式主线（无防护直改）', 56, 46);
+		}
+
+		function drawBranchMode(ctx, t) {
+			const mainY = 148, brY = 62;
+			const dropped = state.outcome === 'drop';
+			const merged = state.outcome === 'merge';
+
+			ctx.save();
+			rr(ctx, 184, 24, 248, 72, 12);
+			ctx.fillStyle = dropped ? 'rgba(42,16,30,0.45)' : 'rgba(14,165,233,0.08)';
+			ctx.fill();
+			ctx.setLineDash([5, 5]);
+			ctx.lineWidth = 1.4;
+			ctx.strokeStyle = dropped ? 'rgba(251,113,133,0.5)' : 'rgba(56,189,248,0.45)';
+			ctx.stroke();
+			ctx.restore();
+
+			ctx.save();
+			ctx.beginPath();
+			ctx.moveTo(46, mainY);
+			ctx.lineTo(574, mainY);
+			ctx.strokeStyle = '#34d399';
+			ctx.lineWidth = 4;
+			ctx.stroke();
+
+			ctx.beginPath();
+			ctx.moveTo(156, mainY);
+			ctx.bezierCurveTo(192, mainY, 196, brY, 246, brY);
+			ctx.lineTo(372, brY);
+			ctx.strokeStyle = dropped ? 'rgba(148,163,184,0.45)' : '#38bdf8';
+			ctx.lineWidth = 3;
+			if (dropped) ctx.setLineDash([5, 5]);
+			ctx.stroke();
+
+			if (!dropped) {
+				ctx.beginPath();
+				ctx.moveTo(372, brY);
+				ctx.bezierCurveTo(432, brY, 444, mainY, 496, mainY);
+				ctx.strokeStyle = merged ? '#34d399' : 'rgba(56,189,248,0.38)';
+				ctx.lineWidth = merged ? 3.2 : 2;
+				if (!merged) ctx.setLineDash([5, 5]);
+				ctx.stroke();
+			}
+			ctx.restore();
+
+			for (const s of sparks) {
+				const u = (s.phase + t * s.speed) % 1;
+				if (!dropped) {
+					let px, py;
+					if (merged && u > 0.55) {
+						const k = (u - 0.55) / 0.45, inv = 1 - k;
+						px = inv * inv * inv * 372 + 3 * inv * inv * k * 432 + 3 * inv * k * k * 444 + k * k * k * 496;
+						py = inv * inv * inv * brY + 3 * inv * inv * k * brY + 3 * inv * k * k * mainY + k * k * k * mainY;
+					} else {
+						const k = merged ? u / 0.55 : u;
+						px = 246 + k * 126;
+						py = brY;
+					}
+					ctx.fillStyle = merged && u > 0.55 ? 'rgba(52,211,153,0.92)' : 'rgba(56,189,248,0.88)';
+					ctx.beginPath();
+					ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+					ctx.fill();
+				}
+			}
+
+			drawNode(ctx, 84, mainY, 13, '#065f46', '#34d399', 'm1');
+			drawNode(ctx, 156, mainY, 13, '#065f46', '#34d399', 'm2');
+			drawNode(ctx, 256, brY, 13, dropped ? '#1e293b' : '#0c4a6e', dropped ? '#64748b' : '#38bdf8', 'b1');
+			drawNode(ctx, 366, brY, 13, dropped ? '#4c0519' : '#0c4a6e', dropped ? '#fb7185' : '#38bdf8', 'b2');
+
+			if (dropped) {
+				ctx.strokeStyle = '#fb7185';
+				ctx.lineWidth = 3;
+				ctx.beginPath();
+				ctx.moveTo(392, brY - 12); ctx.lineTo(416, brY + 12);
+				ctx.moveTo(416, brY - 12); ctx.lineTo(392, brY + 12);
+				ctx.stroke();
+			}
+
+			drawNode(
+				ctx, 496, mainY, merged ? 16 : 13,
+				merged ? '#059669' : '#0f172a',
+				merged ? '#6ee7b7' : '#34d399',
+				merged ? 'M' : 'ok',
+				merged ? 'rgba(52,211,153,0.75)' : null
+			);
+
+			ctx.fillStyle = dropped ? '#fda4af' : '#7dd3fc';
+			ctx.font = '700 11px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'left';
+			ctx.fillText(dropped ? 'Branch 已丢弃' : 'Branch 平行支线', 196, 40);
+
+			ctx.fillStyle = '#34d399';
+			ctx.fillText('main 正式主线', 46, 184);
+
+			ctx.textAlign = 'right';
+			ctx.fillStyle = merged ? '#6ee7b7' : '#94a3b8';
+			ctx.fillText(merged ? 'Merge 验收合入' : '稳定运行 · 毫发无伤', 574, 184);
+		}
+
+		initWidgetShell({
+			canvas: document.getElementById('cv'),
+			logicalWidth: 620,
+			logicalHeight: 205,
+			draw(ctx, { width, height, time, dt }) {
+				state.mergeK += ((state.outcome === 'merge' ? 1 : 0) - state.mergeK) * Math.min(1, dt * 8);
+				state.dropK += ((state.outcome === 'drop' ? 1 : 0) - state.dropK) * Math.min(1, dt * 8);
+				drawBackdrop(ctx, width, height);
+				if (state.mode === 'direct') drawDirectMode(ctx, time);
+				else drawBranchMode(ctx, time);
+			},
+			onPointer(pt) {
+				const overZone = pt.x >= 180 && pt.x <= 540 && pt.y >= 24 && pt.y <= 176;
+				document.getElementById('cv').style.cursor = overZone ? 'pointer' : 'default';
+				if (pt.type === 'pointerdown' && overZone) {
+					if (state.mode === 'direct') {
+						state.mode = 'branch';
+						state.outcome = 'test';
+					} else {
+						const next = { test: 'merge', merge: 'drop', drop: 'test' };
+						state.outcome = next[state.outcome];
+					}
+					syncUI();
+				}
+			},
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+---
+title: .gitignore 门禁与 PR 云端安检口
+summary: 避免把本地密钥或大视频直接推上公开主线，先靠 .gitignore 自动拦下违禁文件，再经 Push 与 Pull Request 安检绿灯合并。
+widgets: ['gh-pr-gate']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/12_云端同步与PR协作_合并前的云端安检口.md'
+sidebar:
+  order: 2
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+在本地改完代码准备同步上云时，最怕两件事：一是顺手把装着账号密码的 `.env` 密钥或几 GB 的大视频一并推上了公开仓库；二是跳过检查直接往正式 `main` 主线硬推，把线上稳定版本当场改崩。
+
+稳妥的工程习惯是设好两道防线：先在本地配好 `.gitignore` 自动门禁拦住违禁包裹，再把干净的支线改动 `Push` 上云，开一道 `Pull Request (PR)` 云端安检口核查差异与测试结果，亮绿灯后再正式合并。
+
+<WidgetEmbed id="gh-pr-gate" title=".gitignore 门禁与 PR 云端安检闸机" />
+
+## 2 个核心词白话拆解
+
+- **`.gitignore`（本地自动门禁）**：写在仓库根目录的“违禁品清单”，凡是 `.env` 密钥、缓存目录或超大素材文件都会被 Git 自动忽略，从源头避免泄密与撑爆仓库。
+- **`Pull Request / PR`（云端安检口）**：将独立分支 `Push` 上云后提交的合并申请单，自动展示改动前后差异与检查结果，确认无误再放行合入主线，换电脑随时一键 `Pull` 同步最新正式版。
+
+## 1 句实战口令
+
+```text
+请先检查 .gitignore 确保不会把 .env 密钥或大体积素材带进提交，然后把当前独立分支的改动 Push 推送到云端 GitHub，并直接发起一个清晰的 Pull Request（PR），用大白话写明改了什么、验证结果如何，等我过目确认后再安全合并进正式主线。
+```

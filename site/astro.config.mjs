@@ -20,8 +20,14 @@ function hasMarkdownDoc(dirPath) {
 	return false;
 }
 
-function readSubjectMeta(subjectDir, fallbackLabel) {
-	const metaPath = path.join(subjectDir, '_meta.json');
+function asciiCompare(a, b) {
+	if (a < b) return -1;
+	if (a > b) return 1;
+	return 0;
+}
+
+function readDirMeta(dirPath, fallbackLabel) {
+	const metaPath = path.join(dirPath, '_meta.json');
 	let label = fallbackLabel;
 	let order = 999;
 
@@ -57,21 +63,70 @@ function discoverSubjectSidebars(rootDir) {
 		const subjectDir = path.join(rootDir, entry.name);
 		if (!hasMarkdownDoc(subjectDir)) continue;
 
-		const { label, order } = readSubjectMeta(subjectDir, entry.name);
-		subjects.push({ dir: entry.name, label, order });
+		const { label, order } = readDirMeta(subjectDir, entry.name);
+		subjects.push({ dir: entry.name, fullPath: subjectDir, label, order });
 	}
 
 	subjects.sort((a, b) => {
 		if (a.order !== b.order) return a.order - b.order;
-		if (a.dir < b.dir) return -1;
-		if (a.dir > b.dir) return 1;
-		return 0;
+		return asciiCompare(a.dir, b.dir);
 	});
 
-	return subjects.map(({ label, dir }) => ({
-		label,
-		items: [{ autogenerate: { directory: dir } }],
-	}));
+	return subjects.map(({ label, dir, fullPath }) => {
+		const subEntries = readdirSync(fullPath, { withFileTypes: true }).sort((a, b) =>
+			asciiCompare(a.name, b.name),
+		);
+
+		const stages = [];
+		const topLevelSlugs = [];
+		let hasIndex = false;
+
+		for (const sub of subEntries) {
+			if (sub.name.startsWith('.') || sub.name.startsWith('_')) continue;
+			const subPath = path.join(fullPath, sub.name);
+			if (sub.isDirectory()) {
+				if (!hasMarkdownDoc(subPath)) continue;
+				const stageMeta = readDirMeta(subPath, sub.name);
+				stages.push({ dir: sub.name, label: stageMeta.label, order: stageMeta.order });
+			} else if (sub.isFile() && /\.mdx?$/i.test(sub.name)) {
+				const baseName = sub.name.replace(/\.mdx?$/i, '');
+				if (baseName.toLowerCase() === 'index') {
+					hasIndex = true;
+				} else {
+					topLevelSlugs.push(baseName);
+				}
+			}
+		}
+
+		if (stages.length === 0) {
+			return {
+				label,
+				items: [{ autogenerate: { directory: dir } }],
+			};
+		}
+
+		stages.sort((a, b) => {
+			if (a.order !== b.order) return a.order - b.order;
+			return asciiCompare(a.dir, b.dir);
+		});
+		topLevelSlugs.sort(asciiCompare);
+
+		const items = [];
+		if (hasIndex) {
+			items.push({ slug: dir });
+		}
+		for (const baseName of topLevelSlugs) {
+			items.push({ slug: `${dir}/${baseName}` });
+		}
+		for (const stage of stages) {
+			items.push({
+				label: stage.label,
+				items: [{ autogenerate: { directory: `${dir}/${stage.dir}` } }],
+			});
+		}
+
+		return { label, items };
+	});
 }
 
 export default defineConfig({
