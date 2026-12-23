@@ -9,11 +9,9 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
 ```
 
 ## 2. 分支与 Worktree 规则
-- `gh-pages`：线上发布分支，**严禁直推**（仅在用户明确拍板后按 Release 流程处理）。
-- `work-pc/v2`：v2 重构集成主干，所有工单 PR 合入此分支，默认采用 **Squash** 合并。
-- 每张子单独立开分支与隔离工位：
-  - 分支名：`work-pc/iss-<N>-<slug>`
-  - 工位路径：`<工作区>/_runtime/worktrees/ai-skill-course/iss-<N>-<slug>`
+- `gh-pages`：线上发布分支，已启用 `protect-gh-pages` 全套规则集（**严禁直推**，必走 PR + Code Owner 签字，仅用户明确拍板后按 Release 流程处理）。
+- `work-pc/v2`：v2 重构集成主干，所有工单 PR 合入此分支。合并策略选型：多 AI / 单人仓默认 **Squash**（1 单 1 提交主线干净，删本地分支前须确认 `git diff --quiet` 为空且远端已删再用 `git branch -D`）；需留细粒度提交史用 **Merge**；仅纯自用单线分支才用 **Rebase**。
+- 每张子单独立开分支与隔离工位：分支 `work-pc/iss-<N>-<slug>`，工位 `<工作区>/_runtime/worktrees/ai-skill-course/iss-<N>-<slug>`。
 - **Cleanup**：PR 合入后必须及时删除对应 worktree 与本地/远端任务分支。
 
 ## 3. 提交与上云验货（四格流转）
@@ -21,6 +19,7 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
 - 严格执行四格流：`git add` 仅精准挑选本单相关文件（禁止盲目全加半成品）→ `git commit` → `git push`。
 - 推送后必须用 `gh repo view --web` 或 `git ls-remote origin <branch>` 核对远端最新 7 位 Commit ID 与本地一致。
 - **Ref-Only 交接**：跨 AI 沟通、Issue、PR、黑板中只写环境变量名（如 `$API_KEY`），严禁出现明文密钥或本机绝对路径。
+- **Git 10 秒急救矩阵与防改写历史红线**：未推用 `reset` / 已推用 `revert` / 误删查 `reflog` / 单文件用 `restore` / 查凶用 `bisect+blame` / 误传密钥先吊销再 `filter-repo`；动手前先评估对未提交改动影响，凡覆盖文件或改写历史必先问人并建备份 tag/branch 作退路；施工同错连试 3 次未果触发三振熔断并回退基线。
 
 ## 4. PR 审阅与范围红线
 - **OutOfScope**：每张 Issue 顶部必须写明本期不做项。
@@ -49,7 +48,8 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
   - 黄灯（整体方案/大改动）：先给 1 页蓝图确认方向。
   - 红灯（删文件、`git rm`、推送或改设置 `gh-pages`/`main`、切换 Pages 来源、对外发布或发信、花钱）：必须单独弹窗确认。
 - **工单驱动（Issue-Driven）**：1 个 AI 只认领 1 个编号并开独立 `work-pc/iss-<N>-<slug>` 分支与 worktree；PR 必须写 `Closes #N`。
-- **手动销单与离线兜底**：因默认分支目前非 `work-pc/v2`，PR Squash 合入 `work-pc/v2` 后须手动执行 `gh issue close <N> -c "Merged into work-pc/v2 via PR #<P> (<7位sha>)"` 以触发看板推至 Done；断网时先记入 `<工作区>/_runtime/工单板.md`，联网后补建。
+- **手动销单与离线兜底**：因默认分支目前非 `work-pc/v2`，PR Squash 合入 `work-pc/v2` 后须手动执行 `gh issue close <N> -c "Merged into work-pc/v2 via PR #<P> (<7位sha>)"` 以触发看板推至 Done，每张单关单收尾后同步往独立体系仓 `solo-multi-ai-team/records/2026-12-23-ai-skill-course-v2.md` 追加一行进展；断网时先记入 `<工作区>/_runtime/工单板.md`，联网后补建。
+- **规则压缩（Rule Compaction）**：规则类文档改动一律原地合并重写，严禁在文末堆叠「补充/例外/备注」补丁。
 - **优先级口径**：工单标签里的 `P0` 表示「首发必需」（`P1` 表示可延后增强），与审查报告里的「P0 阻塞漏洞」分属两套概念，切勿混淆。
 - **认领格式**：认领工单时须在对应 Issue 评论 `claimed-by: <AI名> · work-pc/iss-<N>-<slug>`。
 - **集成分支保护**：`work-pc/v2` 已启用规则集：禁止直推和强推，必须走 PR 并有 Code Owner 签字；管理员仅保留 PR 旁路。
