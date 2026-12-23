@@ -1,0 +1,98 @@
+name: Deploy Composite Site to GitHub Pages
+
+on:
+  push:
+    tags:
+      - 'release-v2-*'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install, check, and build Astro site
+        working-directory: site
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci
+          if node --input-type=module -e "import fs from 'node:fs'; const p = JSON.parse(fs.readFileSync('package.json', 'utf8')); process.exit(p.scripts && p.scripts.check ? 0 : 1);"; then
+            npm run check
+          fi
+          npm run build
+
+      - name: Assemble composite site artifact (_out/)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _out
+          mkdir -p _out/learn
+
+          git fetch origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          LEGACY_SHA=$(git rev-parse --short origin/gh-pages)
+          V2_SHA=$(git rev-parse --short HEAD)
+          BUILT_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          # 1. Extract latest legacy site snapshot from origin/gh-pages
+          git archive origin/gh-pages | tar -x -C _out/
+
+          # 2. Defensive cleanup of non-site/control paths
+          rm -rf _out/.github _out/site _out/scripts/hooks _out/SPEC.md _out/AGENTS.md
+
+          # 3. Copy v2 Astro build output into _out/learn/
+          mkdir -p _out/learn
+          cp -R site/dist/. _out/learn/
+
+          # 4. Write build metadata
+          printf '{"legacy_sha":"%s","v2_sha":"%s","built_at":"%s"}\n' \
+            "$LEGACY_SHA" "$V2_SHA" "$BUILT_AT" > _out/learn/build-info.json
+
+          # 5. Hard assertions on composite output
+          test -f _out/index.html
+          test -f _out/learn/index.html
+          test -f _out/learn/build-info.json
+          test ! -e _out/.github
+          test ! -e _out/site
+          test ! -e _out/scripts/hooks
+          test ! -e _out/SPEC.md
+          test ! -e _out/AGENTS.md
+
+          cat _out/learn/build-info.json
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _out
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
