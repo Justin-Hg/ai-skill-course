@@ -1,0 +1,16 @@
+#!/bin/sh
+# Block direct pushes to protected live/main branches unless ALLOW_LIVE_PUSH=1
+
+if [ "${ALLOW_LIVE_PUSH:-0}" = "1" ]; then
+  exit 0
+fi
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/gh-pages|refs/heads/main)
+      echo "[PRE-PUSH BLOCKED] Direct push to $remote_ref is forbidden. Use PR or set ALLOW_LIVE_PUSH=1 only after explicit approval." >&2
+      exit 1
+      ;;
+  esac
+done
+exit 0

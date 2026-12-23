@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+*.mp4
+*.mov
+*.wav
+*.m4v
+*.avi
+*.mkv
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.bak-*

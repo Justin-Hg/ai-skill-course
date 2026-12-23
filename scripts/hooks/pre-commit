@@ -1,0 +1,90 @@
+#!/bin/sh
+# Zero-dependency local Pre-Commit Hook for public academy repo
+# Blocks:
+#   (1) >2MB staged files (2097152 bytes)
+#   (2) video/large audio extensions (.mp4/.mov/.wav/.m4v/.avi/.mkv, case-insensitive)
+#   (3) forbidden paths (node_modules/, dist/, .env* except .env.example)
+#   (4) plaintext secrets/tokens, local absolute paths, private repo names
+
+MAX_BYTES=2097152
+FAILED=0
+
+# 1. Check staged file sizes, forbidden extensions, and forbidden paths
+STAGED_FILES=$(git -c core.quotepath=false diff --cached --name-only --diff-filter=ACM)
+if [ -n "$STAGED_FILES" ]; then
+  if ! printf '%s\n' "$STAGED_FILES" | while IFS= read -r f; do
+    [ -z "$f" ] && continue
+
+    # 1a. Forbidden extensions (case-insensitive, pure POSIX sh)
+    case "$f" in
+      *.[Mm][Pp]4|*.[Mm][Oo][Vv]|*.[Ww][Aa][Vv]|*.[Mm]4[Vv]|*.[Aa][Vv][Ii]|*.[Mm][Kk][Vv])
+        echo "[PRE-COMMIT BLOCKED] Video/large media file forbidden in Git: $f" >&2
+        exit 1
+        ;;
+    esac
+
+    # 1b. Forbidden paths: node_modules/, dist/, .env* (except .env.example)
+    case "$f" in
+      node_modules/*|*/node_modules/*)
+        echo "[PRE-COMMIT BLOCKED] Forbidden path (node_modules): $f" >&2
+        exit 1
+        ;;
+      dist/*|*/dist/*)
+        echo "[PRE-COMMIT BLOCKED] Forbidden path (dist): $f" >&2
+        exit 1
+        ;;
+    esac
+    base=${f##*/}
+    case "$base" in
+      .env|.env.*)
+        if [ "$base" != ".env.example" ]; then
+          echo "[PRE-COMMIT BLOCKED] Environment secret file forbidden: $f" >&2
+          exit 1
+        fi
+        ;;
+    esac
+
+    # 1c. Staged file size > 2MB
+    sz=$(git cat-file -s ":0:$f" 2>/dev/null || echo 0)
+    if [ "$sz" -gt "$MAX_BYTES" ] 2>/dev/null; then
+      kb=$((sz / 1024))
+      echo "[PRE-COMMIT BLOCKED] Large file (>2MB): $f (${kb} KB)" >&2
+      exit 1
+    fi
+  done; then
+    FAILED=1
+  fi
+fi
+
+# 2. Extract only added lines from staged diff (excluding binary files)
+ADDED=$(git -c core.quotepath=false diff --cached --unified=0 --no-color -- . | grep -E '^\+[^+]' || true)
+
+if [ -n "$ADDED" ]; then
+  # 2a. Plaintext secret / token patterns
+  SEC_HIT=$(printf '%s\n' "$ADDED" | grep -En '(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-(proj-|live-|ant-)?[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|OPENSSH|EC|DSA|PGP) PRIVATE KEY-----)' | head -n 3 || true)
+  if [ -n "$SEC_HIT" ]; then
+    echo "[PRE-COMMIT BLOCKED] Potential plaintext secret/token detected in staged changes!" >&2
+    printf '%s\n' "$SEC_HIT" | sed 's/^\+[^:]*://' | cut -c1-48 >&2
+    FAILED=1
+  fi
+
+  # 2b. Local absolute machine paths
+  PATH_HIT=$(printf '%s\n' "$ADDED" | grep -Ein '([Cc]:[/\\]+Users[/\\]+admin|[Ee]:[/\\]+个人|[/\\]Users[/\\]admin[/\\])' | head -n 3 || true)
+  if [ -n "$PATH_HIT" ]; then
+    echo "[PRE-COMMIT BLOCKED] Local absolute path detected in staged changes!" >&2
+    FAILED=1
+  fi
+
+  # 2c. Private project names (bracketed to avoid self-matching in versioned hook file)
+  PRIV_HIT=$(printf '%s\n' "$ADDED" | grep -Ein '\b(Desk[G]ather|Local[S]kip)\b' | head -n 3 || true)
+  if [ -n "$PRIV_HIT" ]; then
+    echo "[PRE-COMMIT BLOCKED] Private project name detected in staged changes!" >&2
+    FAILED=1
+  fi
+fi
+
+if [ "$FAILED" -ne 0 ]; then
+  echo "[PRE-COMMIT] Commit aborted to protect public repo. Fix staged files and retry." >&2
+  exit 1
+fi
+exit 0
