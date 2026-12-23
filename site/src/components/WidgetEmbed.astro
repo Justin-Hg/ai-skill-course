@@ -62,14 +62,31 @@ const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.
 	.widget-frame.is-pseudo-fs {
 		position: fixed;
 		inset: 0;
-		z-index: 9999;
+		margin: 0;
+		padding: 0;
+		z-index: 2147483647;
 		width: 100vw;
 		height: 100vh;
 		max-width: none;
+		max-height: none;
 		aspect-ratio: auto;
 		border-radius: 0;
 		border: 0;
+		overflow: hidden;
 		background: #0b1020;
+	}
+
+	:global(html[data-widget-pseudo-fs='1']) {
+		overflow: hidden !important;
+	}
+
+	:global(html[data-widget-pseudo-fs='1'] header),
+	:global(html[data-widget-pseudo-fs='1'] .header),
+	:global(html[data-widget-pseudo-fs='1'] .sidebar-pane),
+	:global(html[data-widget-pseudo-fs='1'] .right-sidebar-container),
+	:global(html[data-widget-pseudo-fs='1'] mobile-starlight-toc) {
+		visibility: hidden !important;
+		pointer-events: none !important;
 	}
 
 	.widget-fs-btn {
@@ -136,9 +153,31 @@ const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.
 			});
 		};
 
-		const syncOverflowLock = () => {
+		type PopoverElement = HTMLElement & {
+			showPopover?: () => void;
+			hidePopover?: () => void;
+		};
+
+		const exitPopover = (frame: HTMLElement) => {
+			if (!frame.hasAttribute('popover')) return;
+			const popEl = frame as PopoverElement;
+			try {
+				popEl.hidePopover?.();
+			} catch {
+				// Ignore if popover is not open.
+			}
+			frame.removeAttribute('popover');
+		};
+
+		const syncPseudoFsRootState = () => {
 			const anyPseudo = document.querySelector('[data-widget-frame].is-pseudo-fs') !== null;
-			document.documentElement.style.overflow = anyPseudo ? 'hidden' : '';
+			if (anyPseudo) {
+				document.documentElement.dataset.widgetPseudoFs = '1';
+				document.documentElement.style.overflow = 'hidden';
+			} else {
+				delete document.documentElement.dataset.widgetPseudoFs;
+				document.documentElement.style.overflow = '';
+			}
 		};
 
 		const syncButtonState = (frame: HTMLElement) => {
@@ -151,8 +190,26 @@ const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.
 		};
 
 		const setPseudoFs = (frame: HTMLElement, enable: boolean) => {
-			frame.classList.toggle('is-pseudo-fs', enable);
-			syncOverflowLock();
+			if (enable) {
+				frame.classList.add('is-pseudo-fs');
+				syncPseudoFsRootState();
+				const popEl = frame as PopoverElement;
+				if (typeof popEl.showPopover === 'function') {
+					try {
+						frame.setAttribute('popover', 'manual');
+						popEl.showPopover();
+					} catch {
+						if (frame.hasAttribute('popover')) {
+							frame.removeAttribute('popover');
+						}
+					}
+				}
+				syncButtonState(frame);
+				return;
+			}
+			exitPopover(frame);
+			frame.classList.remove('is-pseudo-fs');
+			syncPseudoFsRootState();
 			syncButtonState(frame);
 		};
 
@@ -237,12 +294,13 @@ const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.
 			const syncAll = () => {
 				const nativeEl = getNativeFsElement();
 				document.querySelectorAll<HTMLElement>('[data-widget-frame]').forEach((frame) => {
-					if (nativeEl && frame.classList.contains('is-pseudo-fs')) {
+					if (nativeEl && (frame.classList.contains('is-pseudo-fs') || frame.hasAttribute('popover'))) {
+						exitPopover(frame);
 						frame.classList.remove('is-pseudo-fs');
 					}
 					syncButtonState(frame);
 				});
-				syncOverflowLock();
+				syncPseudoFsRootState();
 			};
 			document.addEventListener('fullscreenchange', syncAll);
 			document.addEventListener('webkitfullscreenchange', syncAll);
