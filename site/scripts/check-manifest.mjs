@@ -310,6 +310,22 @@ function main() {
 			if (typeof item.legacy_source !== 'string' || item.legacy_source.trim().length === 0) {
 				logFail(`${label}: pending item must have non-empty legacy_source`);
 			}
+			if (typeof item.title !== 'string') {
+				logFail(`${label}: pending item must have string title`);
+			} else {
+				const titleLen = item.title.trim().length;
+				if (titleLen < 4 || titleLen > 100) {
+					logFail(`${label}: pending item title length must be 4..100 (got ${titleLen})`);
+				}
+			}
+			if (
+				item.planned_stage !== null &&
+				(typeof item.planned_stage !== 'string' || !/^[a-z0-9-]+$/.test(item.planned_stage))
+			) {
+				logFail(
+					`${label}: pending item planned_stage must be null or /^[a-z0-9-]+$/ (got ${JSON.stringify(item.planned_stage)})`,
+				);
+			}
 		} else {
 			logFail(`${label}: invalid status "${String(item.status)}"`);
 		}
@@ -460,6 +476,21 @@ function main() {
 	for (const relDoc of diskDocs.keys()) {
 		if (!registeredTargetDocs.has(relDoc)) {
 			logFail(`Unregistered course on disk: "${relDoc}" is missing from migration_manifest.json`);
+		}
+	}
+
+	// Ensure pending planned_stage directories exist when the subject exists on disk
+	for (let idx = 0; idx < items.length; idx += 1) {
+		const item = items[idx];
+		if (item.status !== 'pending' || item.planned_stage === null) continue;
+		if (typeof item.subject !== 'string' || item.subject.length === 0) continue;
+		const subjectDir = path.join(DOCS_ROOT, item.subject);
+		if (!existsSync(subjectDir)) continue;
+		const stageDir = path.join(subjectDir, item.planned_stage);
+		if (!existsSync(stageDir)) {
+			logFail(
+				`items[${idx}] (${item.legacy_source}): planned_stage "${item.planned_stage}" does not exist under src/content/docs/${item.subject}/`,
+			);
 		}
 	}
 

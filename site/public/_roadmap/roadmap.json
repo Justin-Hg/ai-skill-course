@@ -1,0 +1,824 @@
+{
+  "schema_version": "1.0",
+  "total": 117,
+  "lit": 26,
+  "pending": 91,
+  "deep_dive_lit": 2,
+  "academies": [
+    {
+      "id": "playbook",
+      "label": "AI 工程标准工作流",
+      "order": 1,
+      "url": "/ai-skill-course/learn/playbook/",
+      "total": 1,
+      "lit": 1,
+      "pending": 0,
+      "deep_dive_lit": 1,
+      "stages": [
+        {
+          "id": "_default",
+          "label": "核心专题",
+          "order": 0,
+          "total": 1,
+          "lit": 1,
+          "pending": 0,
+          "items": [
+            {
+              "status": "lit",
+              "title": "4 大场景标准工作流与冲突规避",
+              "summary": "将单点技巧按场景串成 4 套标准工作流，并用 5 条组合冲突规避规则防止过度叠加，一套分诊盘配齐定方向、动工、验收与沉淀。",
+              "url": "/ai-skill-course/learn/playbook/four-workflows-and-conflicts/",
+              "hasDeepDive": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-agent",
+      "label": "AI 工程学院",
+      "order": 2,
+      "url": "/ai-skill-course/learn/ai-agent/",
+      "total": 66,
+      "lit": 11,
+      "pending": 55,
+      "deep_dive_lit": 1,
+      "stages": [
+        {
+          "id": "01-communicate",
+          "label": "阶段 1 · 上手与高效沟通",
+          "order": 1,
+          "total": 15,
+          "lit": 4,
+          "pending": 11,
+          "items": [
+            {
+              "status": "lit",
+              "title": "提示词工程基础",
+              "summary": "告别长篇客气铺垫，用目标结果、反向禁区与现成样例 3 句话划清边界，直接封死 AI 越界脑补乱改文件。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/prompt-basics/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "上下文工程入门",
+              "summary": "理解单对话窗口只进不出的堆积真相，学会用物理分身进空房间干脏活、交 5 行纸条即销毁，让主脑始终保持清醒。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/context-engineering/",
+              "hasDeepDive": true
+            },
+            {
+              "status": "lit",
+              "title": "复杂大乱麻拆解与总导演编排",
+              "summary": "面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/task-decomposition/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "反向拦截与主流技术雷达",
+              "summary": "授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/pushback-and-radar/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "新领域零门槛 2 招：自己都不懂、说不清需求怎么办？",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "案板 vs 书架：为什么需要 Skill？",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "4 步接力与固定交接单：其他资料不用读吗？",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "超长文档怎么喂给 AI 才不丢细节？（治“中间失忆”与切片检索）",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "动手前先查雷达选主流：不造过时轮子也不盲追噱头",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "口令怎么正确搭积木：按阶段组合不打架、不杀鸡用牛刀",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "嫌 AI 写方案太水，喊「写专业点」反而废话更多怎么办？量化标尺与按尺自检",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "磨了 6 轮才出好结果，下次又要从头教 AI 怎么办？元提示词与反向拆解",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "可逆小事纠结半天，不可逆大坑却草率拍板怎么办？单双向门与代价权衡",
+              "plannedStage": "01-communicate"
+            },
+            {
+              "status": "pending",
+              "title": "网上两种说法吵翻天、怕自己掉进信息茧房怎么办？第一性原理与最强反方辩护",
+              "plannedStage": "01-communicate"
+            }
+          ]
+        },
+        {
+          "id": "02-tools",
+          "label": "阶段 2 · 治偷懒与造工具",
+          "order": 2,
+          "total": 14,
+          "lit": 1,
+          "pending": 13,
+          "items": [
+            {
+              "status": "lit",
+              "title": "脚本优先与四档算力路由",
+              "summary": "按任务难度启用 0 档脚本到 3 档顶配的四档算力分流，用顶配画蓝图、脚本和轻量模型干杂活，省 80% 算力。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/script-first-routing/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "大脑 vs 小机器：什么时候别写 Skill？",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "现成扫码枪与机器考卷：为啥天天嘱咐用脚本，AI 还肉眼硬算？",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "零代码老板治懒法则：不会写代码怎么治服偷懒 AI？",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "精准触发封面与反向排除句：为什么 Skill 要么叫不应，要么瞎抢答？",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "MCP 万能插头：给 AI 装上手脚，告别当人肉复制粘贴员",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "MCP 装太多会变笨？ 治 Tool Bloat（工具臃肿）与 CLI 优先",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "什么时候自由聊、什么时候套「硬模具」？（按需结构化输出）",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "治 AI 爱炫技乱加戏：防过度工程与极简克制",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "批处理跑一半断了敢不敢重跑？空跑预演与幂等安全",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "跑到 95% 突然断网限流怎么办？退避重试与断点续传",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "主力模型限流或外部接口突然断网，怎么让工具自动切换保底不断电？优雅降级与兜底备胎",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "新功能怕一上线把整个工具搞崩怎么办？功能开关与小范围灰度试放",
+              "plannedStage": "02-tools"
+            },
+            {
+              "status": "pending",
+              "title": "为什么同样喂一大堆背景资料，高手问 10 轮又快又省一半额度？提示词缓存与前缀稳定",
+              "plannedStage": "02-tools"
+            }
+          ]
+        },
+        {
+          "id": "03-verify",
+          "label": "阶段 3 · 验真假与安全安检",
+          "order": 3,
+          "total": 18,
+          "lit": 3,
+          "pending": 15,
+          "items": [
+            {
+              "status": "lit",
+              "title": "动手前先写 3 行验收合同",
+              "summary": "开工前先用 3 行验收合同锁死输入、产出形态与禁碰边界，用可客观核对的硬线代替口头感觉，彻底告别跑偏与反复返工。",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/spec-first-contract/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "防 AI 胡说八道：幻觉根治 3 招",
+              "summary": "用事实锚定、先贴出处再给结论与明许说不知道三道硬闸，把大模型脱离事实凭空编造数据、路径与条款的幻觉率压到最低。",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/anti-hallucination/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "三振熔断与事实锚定",
+              "summary": "给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假？",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "防老好人敷衍与真软件试跑：怕新 AI 敷衍、想不出测试题怎么办？",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "X 光安检大作战：安全质检与防越权",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "出错别让 AI 瞎蒙：抓根因与最小复现",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "后台脚本悄悄挂了却不知道？治静默失败与清晰状态回执",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "改完口令或换了模型，怎么证明没把旧能力改坏？黄金考卷与回归评测",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "网页或文档里藏着恶意指令怎么办？防提示词注入与内容隔离",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "只让 AI 改 1 段话，它却把整篇好内容重写改坏怎么办？最小补丁与爆炸半径",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "AI 拿不准却总装 100% 笃定怎么办？显式亮假设与置信度校准",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "大项目动手前怕漏掉致命死角怎么办？事前验尸与红队攻防",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "公司表格合同想让云端 AI 处理怕泄密怎么办？隐私打码与本地还原",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "最后 20% 越磨越容易改崩旧功能、永远磨不到上线怎么办？单维打磨与停手发版线",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "正常测试好好的，一碰上空文件、生僻字或超大表格就崩溃怎么办？边界条件与极端输入测试",
+              "plannedStage": "03-verify"
+            },
+            {
+              "status": "pending",
+              "title": "测试新工具怕发错真邮件、改坏真文件或烧真钱怎么办？独立沙箱与假桩替身",
+              "plannedStage": "03-verify"
+            }
+          ]
+        },
+        {
+          "id": "04-memory",
+          "label": "阶段 4 · 长期记忆与零囤积",
+          "order": 4,
+          "total": 9,
+          "lit": 1,
+          "pending": 8,
+          "items": [
+            {
+              "status": "lit",
+              "title": "原地合并压缩与规则抽屉",
+              "summary": "禁止 AI 在长期文档末尾不断贴便签补丁，强制原地删旧并新并归类进场景抽屉，保清爽零冲突。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/rule-compaction-drawer/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "错题本与自动铁闸机：昨天教的规矩，今天新窗口又忘了？",
+              "plannedStage": "04-memory"
+            },
+            {
+              "status": "pending",
+              "title": "零囤积瘦身与项目作用域隔离：规则会不会堆满？需要我自己分吗？",
+              "plannedStage": "04-memory"
+            },
+            {
+              "status": "pending",
+              "title": "跨设备与跨 AI 记忆同步（只养 1 份共享底座，全端秒同步零泄密）",
+              "plannedStage": "04-memory"
+            },
+            {
+              "status": "pending",
+              "title": "规矩全是对的、但场景太多怎么分抽屉？（宪法 + 场景抽屉防撑爆）",
+              "plannedStage": "04-memory"
+            },
+            {
+              "status": "pending",
+              "title": "自动读入与免U盘多端同步（防隐形失忆与多端脑裂）",
+              "plannedStage": "04-memory"
+            },
+            {
+              "status": "pending",
+              "title": "手机随手记直投云端收件箱（手机免 U 盘安全收集灵感并自动回流私有云仓）",
+              "plannedStage": "04-memory"
+            },
+            {
+              "status": "pending",
+              "title": "收件箱定期分拣与经验升级为活规矩（治“试过就忘”与笔记越攒越乱）",
+              "plannedStage": "04-memory"
+            },
+            {
+              "status": "pending",
+              "title": "工具或流程真翻车一次后，怎么 5 分钟炼成下次 10 秒照抄的救急卡？无责复盘与排障手册",
+              "plannedStage": "04-memory"
+            }
+          ]
+        },
+        {
+          "id": "05-multi-agent",
+          "label": "阶段 5 · 多 AI 协作与架构",
+          "order": 5,
+          "total": 10,
+          "lit": 2,
+          "pending": 8,
+          "items": [
+            {
+              "status": "lit",
+              "title": "多智能体并行不撞车：归属切分与隔离",
+              "summary": "派多个子智能体同时干活时，先按文件切死归属，必须并发大改再开原生隔离工位，零外部锁工具彻底防覆盖撞车。",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/ownership-and-isolation/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "告别审批疲劳与红黄绿权限分级",
+              "summary": "用红黄绿三车道权限分级白名单把只读与本地测试放进绿灯直通，把宝贵注意力留给删改、动主干与外发等真正的高危红灯拍板。",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/permission-tiering/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "主板热插拔拆装台：真微内核解耦实战",
+              "plannedStage": "05-multi-agent"
+            },
+            {
+              "status": "pending",
+              "title": "蜂巢传呼总机：跨 Agent 主动唤醒与防积压",
+              "plannedStage": "05-multi-agent"
+            },
+            {
+              "status": "pending",
+              "title": "防积压调度高速：告别手动点“插队”",
+              "plannedStage": "05-multi-agent"
+            },
+            {
+              "status": "pending",
+              "title": "动态成员入驻与优雅封存：冷库不丢历史",
+              "plannedStage": "05-multi-agent"
+            },
+            {
+              "status": "pending",
+              "title": "分身或后台脚本跑飞停不下来？超时闸门与额度封顶",
+              "plannedStage": "05-multi-agent"
+            },
+            {
+              "status": "pending",
+              "title": "派 3 个分身调研或审方案，意见打架怎么收口？扇出分治与主控裁决",
+              "plannedStage": "05-multi-agent"
+            },
+            {
+              "status": "pending",
+              "title": "长流程怕 AI 擅自删库、发邮件或花钱怎么办？关键闸口与人工审批",
+              "plannedStage": "05-multi-agent"
+            },
+            {
+              "status": "pending",
+              "title": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁",
+              "plannedStage": "05-multi-agent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github-guide",
+      "label": "Git 与 GitHub 工程",
+      "order": 3,
+      "url": "/ai-skill-course/learn/github-guide/",
+      "total": 37,
+      "lit": 7,
+      "pending": 30,
+      "deep_dive_lit": 0,
+      "stages": [
+        {
+          "id": "01-basics-and-commit",
+          "label": "阶段 1 · 看懂仓库与本地时光机",
+          "order": 1,
+          "total": 21,
+          "lit": 3,
+          "pending": 18,
+          "items": [
+            {
+              "status": "lit",
+              "title": "陌生仓库看门道与 Releases 精准挑包",
+              "summary": "告别误点绿色 Code 按钮下错源码包，学会网址加 /releases 直达发行柜台，并展开折叠 Assets 精准挑出对应系统安装包。",
+              "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/repo-releases-anatomy/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "本地 Git 时光机：告别最终版_v2，随时一键读档",
+              "summary": "告别桌面堆满“最终版_v2_真最终版”的文件噩梦，用本地 Git 时光机只管维护 1 个主文件，每次改好拍下 Commit 存档，改崩随时 1 秒无损读档。",
+              "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/git-time-machine/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "真后悔药选型：Reset 回退与 Revert 留痕",
+              "summary": "按提交是否已推送云端精准选型后悔药：本地草稿用 Reset 无痕回退，已推团队主线用 Revert 留痕撤销，误删还能靠 Reflog 急救。",
+              "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/undo-reset-revert/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "3 步全景总图：看懂陌生 GitHub 仓库与秒挑安装包",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "门面 README 与真免费辨别：识破 Pro 按钮与看懂 License",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "后缀钥匙孔与芯片暗号：5 块积木拆解文件名，3 秒挑准安装包",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "单平台 vs 跨平台 vs 命令行：为什么有的软件挑系统，有的连 .exe 都没有？",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "Issues 避坑验货 & AI 联动彩蛋：识破烂尾坑，认出 skills/ 与 MCP",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "信息雷达：被动刷热榜 + 主动捞免费平替 + 追更不迷路",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "模糊方向破冰：零词汇也能摸清整个赛道",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "Fork 个人备份与同步更新：防删库还能一键追原版",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": ".gitignore 自动门禁：拦住隐私密码与超大缓存不上云",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "被拦截文件怎么搬家：删掉再生垃圾，带走真钥匙，新电脑秒复活",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库不卡登录",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 按词秒捞",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "新电脑 Git 防呆配置：防中文乱码、跨系统换行与默认 main 主线",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "大文件防撑爆：Git LFS 提货券边界与视频/模型外存",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "误传密钥与大文件紧急洗史：先吊销换新，再彻底抹净历史",
+              "plannedStage": "01-basics-and-commit"
+            },
+            {
+              "status": "pending",
+              "title": "几十次提交里突然报错怎么 5 步抓真凶？git bisect 与 git blame 破案法",
+              "plannedStage": "01-basics-and-commit"
+            }
+          ]
+        },
+        {
+          "id": "02-branch-and-worktree",
+          "label": "阶段 2 · 分支试错与多工位并行",
+          "order": 2,
+          "total": 4,
+          "lit": 2,
+          "pending": 2,
+          "items": [
+            {
+              "status": "lit",
+              "title": "Git 分支：开平行宇宙大胆试错，绝不改崩主线",
+              "summary": "做大改动或让 AI 折腾新想法时严禁直改 main 主线，先拉出独立 Branch 平行支线大胆试错，试砸直接扔掉、试好再一键 Merge 无损合回主线。",
+              "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/branch-parallel-universe/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "Worktree 多开工位与多 AI 并行防撞",
+              "summary": "解决多 AI 共用同一文件夹抢切分支导致覆盖撞车的痛点，用 Git Worktree 共享仓库底座拆出独立工位，实现分支隔离与安全合并。",
+              "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/worktree-parallel-lanes/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "多条试错路线怎么安全收口：旧试错进冷库，双端对齐唯一主线",
+              "plannedStage": "02-branch-and-worktree"
+            },
+            {
+              "status": "pending",
+              "title": "分支与 Worktree 拆工位收口：合并完随手清旧分支、拆僵尸工位",
+              "plannedStage": "02-branch-and-worktree"
+            }
+          ]
+        },
+        {
+          "id": "03-pr-and-issues",
+          "label": "阶段 3 · 工单派活与 PR 门禁",
+          "order": 3,
+          "total": 12,
+          "lit": 2,
+          "pending": 10,
+          "items": [
+            {
+              "status": "lit",
+              "title": "工单驱动与 Closes",
+              "summary": "告别把待办与 Bug 散落在聊天框里重复改崩，用 3 行最小工单拆单挂牌、每 AI 各领 1 单隔离开发，并在 PR 附上 Closes",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/issue-driven-closes/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": ".gitignore 门禁与 PR 云端安检口",
+              "summary": "避免把本地密钥或大视频直接推上公开主线，先靠 .gitignore 自动拦下违禁文件，再经 Push 与 Pull Request 安检绿灯合并。",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/pr-gate-gitignore/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "GitHub Pages 免费建站：0 成本把仓库变成永久网站",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "GitHub Actions 云端自动流水线：何时用、何时别硬上",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "公开库 vs 私有库：隐私边界与免费额度账",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "给开源作者提秒回的规范 Issue 反馈：3 步最小复现与报错脱敏模板",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "用 Release Tag 给作品打正式版本号：SemVer 与一键上架成品安装包",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "本地多 AI 防误传铁闸：Pre-Commit 自动安检与只传变量名交接",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "单人与本地多 AI 端到端 5 步总路线：从磨需求到冻结发版",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "方案定稿后怎么派人盯进度？Assignees 与 GitHub Projects 自动看板",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "放心放权双保险：主分支保护锁与 CODEOWNERS 自动签字",
+              "plannedStage": "03-pr-and-issues"
+            },
+            {
+              "status": "pending",
+              "title": "Git 工程化标准模板：需求单模具与 PR 规范审批批复",
+              "plannedStage": "03-pr-and-issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anime",
+      "label": "动漫视听语言",
+      "order": 4,
+      "url": "/ai-skill-course/learn/anime/",
+      "total": 13,
+      "lit": 7,
+      "pending": 6,
+      "deep_dive_lit": 0,
+      "stages": [
+        {
+          "id": "01-shot-and-light",
+          "label": "阶段 1 · 分镜运镜与摄影光影",
+          "order": 1,
+          "total": 6,
+          "lit": 4,
+          "pending": 2,
+          "items": [
+            {
+              "status": "lit",
+              "title": "分镜设计基础",
+              "summary": "拆解动漫分镜的景别递进与 180 度轴线法则，告别监控录像式平铺与跳轴错乱，把剧本转成连贯视听画面。",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/storyboard-basics/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "镜头运镜语言",
+              "summary": "掌握推、拉、跟等基础运镜的视听情绪表达，并用动作与情绪驱动起落幅节奏，告别无目的乱晃镜头与生硬跳戏。",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/camera-movement/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "一拍一、一拍二与打击顿帧（Hit-Stop）",
+              "summary": "拆解日漫顺滑一拍一、高潮局部一拍二与 2–3 帧打击顿帧的节拍控制，让挥击爆发充满力量感。",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/ones-twos-hitstop/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "日漫摄影透过光与边缘融光（Light Wrap）",
+              "summary": "用日漫 Satsuei 摄影透过光让强背光自然渗入人物发丝与肩袖轮廓，彻底告别抠像硬边贴纸感。",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/satsuei-light-wrap/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "视听 4 阶全景地图",
+              "plannedStage": "01-shot-and-light"
+            },
+            {
+              "status": "pending",
+              "title": "指尖源点撕裂扩散 Radial Tear",
+              "plannedStage": "01-shot-and-light"
+            }
+          ]
+        },
+        {
+          "id": "02-character-acting",
+          "label": "阶段 2 · 角色表演与口型细节",
+          "order": 2,
+          "total": 3,
+          "lit": 1,
+          "pending": 2,
+          "items": [
+            {
+              "status": "lit",
+              "title": "动漫原画对口型：Kuchipaku 与 Viseme",
+              "summary": "用同画风闭口、半张、大张 3 态原画线稿跟随语音波形 3–6Hz 呼吸张合，彻底告别鬼畜粉红椭圆假嘴。",
+              "url": "/ai-skill-course/learn/anime/02-character-acting/kuchipaku-lip-sync/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "非对称自然眨眼 Mepachi（0px 零漏色）",
+              "plannedStage": "02-character-acting"
+            },
+            {
+              "status": "pending",
+              "title": "二级臂链 · 防果冻液化 · 1帧冲击帧",
+              "plannedStage": "02-character-acting"
+            }
+          ]
+        },
+        {
+          "id": "03-audio-mixing",
+          "label": "阶段 3 · 四轨分轨与人声混音",
+          "order": 3,
+          "total": 2,
+          "lit": 1,
+          "pending": 1,
+          "items": [
+            {
+              "status": "lit",
+              "title": "四轨分轨与 1–4kHz 动态侧链让位",
+              "summary": "用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。",
+              "url": "/ai-skill-course/learn/anime/03-audio-mixing/four-track-sidechain/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "80Hz 高通去齿音与 EBU R128 防削波",
+              "plannedStage": "03-audio-mixing"
+            }
+          ]
+        },
+        {
+          "id": "04-seam-continuity",
+          "label": "阶段 4 · 跨镜拼缝与成片收口",
+          "order": 4,
+          "total": 2,
+          "lit": 1,
+          "pending": 1,
+          "items": [
+            {
+              "status": "lit",
+              "title": "S01→S02 跨镜拼缝连续性与匹配剪辑",
+              "summary": "交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。",
+              "url": "/ai-skill-course/learn/anime/04-seam-continuity/seam-continuity/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "pending",
+              "title": "L0→L3 自底向上逐层爬梯",
+              "plannedStage": "04-seam-continuity"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

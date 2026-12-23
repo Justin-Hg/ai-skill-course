@@ -302,7 +302,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/01_新领域零门槛2招_AI出选择题与先打小样.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "新领域零门槛 2 招：自己都不懂、说不清需求怎么办？"
     },
     {
       "batch": null,
@@ -311,7 +313,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/03_案板与书架_为什么不能全塞聊天.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "案板 vs 书架：为什么需要 Skill？"
     },
     {
       "batch": null,
@@ -320,7 +324,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/04_4步接力与固定交接单_大活怎么拆分.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "4 步接力与固定交接单：其他资料不用读吗？"
     },
     {
       "batch": null,
@@ -329,7 +335,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/06_超长文档喂法_治中间失忆与切片检索.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "超长文档怎么喂给 AI 才不丢细节？（治“中间失忆”与切片检索）"
     },
     {
       "batch": null,
@@ -338,7 +346,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/09_刷到爆款先让AI验货_技术雷达与贴合场景选型.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "动手前先查雷达选主流：不造过时轮子也不盲追噱头"
     },
     {
       "batch": null,
@@ -347,7 +357,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/10_口令怎么正确搭积木_按阶段组合不打架不空转.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "口令怎么正确搭积木：按阶段组合不打架、不杀鸡用牛刀"
     },
     {
       "batch": null,
@@ -356,7 +368,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/11_2行工程伪公式控AI_压缩歧义防过度工程与补丁膨胀.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀"
     },
     {
       "batch": null,
@@ -365,7 +379,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/12_嫌AI写得水怎么逼出高分定稿_量化标尺与按尺自检.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "嫌 AI 写方案太水，喊「写专业点」反而废话更多怎么办？量化标尺与按尺自检"
     },
     {
       "batch": null,
@@ -374,7 +390,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/13_磨6轮才出好结果怎么1轮复刻_元提示词与反向拆解.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "磨了 6 轮才出好结果，下次又要从头教 AI 怎么办？元提示词与反向拆解"
     },
     {
       "batch": null,
@@ -383,7 +401,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/14_纠结小事却草率踩大坑怎么办_单双向门与代价权衡.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "可逆小事纠结半天，不可逆大坑却草率拍板怎么办？单双向门与代价权衡"
     },
     {
       "batch": null,
@@ -392,7 +412,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/15_网上吵翻天怕掉信息茧房怎么办_第一性原理与最强反方辩护.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-communicate",
+      "title": "网上两种说法吵翻天、怕自己掉进信息茧房怎么办？第一性原理与最强反方辩护"
     },
     {
       "batch": null,
@@ -401,7 +423,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/01_大脑vs小机器_4把武器精准分工.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "大脑 vs 小机器：什么时候别写 Skill？"
     },
     {
       "batch": null,
@@ -410,7 +434,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/02_现成扫码枪与机器考卷_防肉眼硬算.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "现成扫码枪与机器考卷：为啥天天嘱咐用脚本，AI 还肉眼硬算？"
     },
     {
       "batch": null,
@@ -419,7 +445,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/03_零代码老板治懒法则_要脚本看数字.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "零代码老板治懒法则：不会写代码怎么治服偷懒 AI？"
     },
     {
       "batch": null,
@@ -428,7 +456,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/04_Skill精准50字封面_治瞎抢答与叫不应.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "精准触发封面与反向排除句：为什么 Skill 要么叫不应，要么瞎抢答？"
     },
     {
       "batch": null,
@@ -437,7 +467,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/06_MCP万能插头_给AI装上手脚告别复制粘贴.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "MCP 万能插头：给 AI 装上手脚，告别当人肉复制粘贴员"
     },
     {
       "batch": null,
@@ -446,7 +478,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/07_MCP装太多会变笨_治ToolBloat与CLI优先.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "MCP 装太多会变笨？ 治 Tool Bloat（工具臃肿）与 CLI 优先"
     },
     {
       "batch": null,
@@ -455,7 +489,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/08_按需套硬模具_让AI乖乖填表不乱发挥.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "什么时候自由聊、什么时候套「硬模具」？（按需结构化输出）"
     },
     {
       "batch": null,
@@ -464,7 +500,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/09_治AI爱炫技乱加戏_防过度工程与极简克制.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "治 AI 爱炫技乱加戏：防过度工程与极简克制"
     },
     {
       "batch": null,
@@ -473,7 +511,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/10_批处理空跑预演与幂等安全_断了重跑也不翻车.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "批处理跑一半断了敢不敢重跑？空跑预演与幂等安全"
     },
     {
       "batch": null,
@@ -482,7 +522,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/11_退避重试与断点续传_抗429限流与防95%断网白跑.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "跑到 95% 突然断网限流怎么办？退避重试与断点续传"
     },
     {
       "batch": null,
@@ -491,7 +533,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/12_主力断网限流怎么不断电_优雅降级与兜底备胎.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "主力模型限流或外部接口突然断网，怎么让工具自动切换保底不断电？优雅降级与兜底备胎"
     },
     {
       "batch": null,
@@ -500,7 +544,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/13_新功能怕一上线搞崩全盘怎么办_功能开关与灰度试放.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "新功能怕一上线把整个工具搞崩怎么办？功能开关与小范围灰度试放"
     },
     {
       "batch": null,
@@ -509,7 +555,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/14_喂长资料问10轮怎么又快又省一半额度_提示词缓存与前缀稳定.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-tools",
+      "title": "为什么同样喂一大堆背景资料，高手问 10 轮又快又省一半额度？提示词缓存与前缀稳定"
     },
     {
       "batch": null,
@@ -518,7 +566,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/01_埋雷测试验真假_3秒识破假脚本.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假？"
     },
     {
       "batch": null,
@@ -527,7 +577,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/02_防老好人敷衍与真软件试跑.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "防老好人敷衍与真软件试跑：怕新 AI 敷衍、想不出测试题怎么办？"
     },
     {
       "batch": null,
@@ -536,7 +588,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/03_安全X光安检_防越权与路径白名单.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "X 光安检大作战：安全质检与防越权"
     },
     {
       "batch": null,
@@ -545,7 +599,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/07_出错别让AI瞎蒙_抓根因与最小复现.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "出错别让 AI 瞎蒙：抓根因与最小复现"
     },
     {
       "batch": null,
@@ -554,7 +610,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/08_密码与密钥绝不写进代码_环境变量与gitignore保险箱.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱"
     },
     {
       "batch": null,
@@ -563,7 +621,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/09_后台脚本悄悄挂了却不知道_治静默失败与透明可观测.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "后台脚本悄悄挂了却不知道？治静默失败与清晰状态回执"
     },
     {
       "batch": null,
@@ -572,7 +632,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/10_改口令换模型不翻车_5题黄金考卷与回归评测.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "改完口令或换了模型，怎么证明没把旧能力改坏？黄金考卷与回归评测"
     },
     {
       "batch": null,
@@ -581,7 +643,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/11_网页文档藏毒指令怎么防_提示词注入与内容隔离.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "网页或文档里藏着恶意指令怎么办？防提示词注入与内容隔离"
     },
     {
       "batch": null,
@@ -590,7 +654,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/12_改1段话别把整篇改坏_最小补丁与爆炸半径.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "只让 AI 改 1 段话，它却把整篇好内容重写改坏怎么办？最小补丁与爆炸半径"
     },
     {
       "batch": null,
@@ -599,7 +665,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/13_AI拿不准却装笃定怎么办_显式亮假设与置信度校准.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "AI 拿不准却总装 100% 笃定怎么办？显式亮假设与置信度校准"
     },
     {
       "batch": null,
@@ -608,7 +676,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/14_大项目动工前怎么炸出致命死角_事前验尸与红队攻防.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "大项目动手前怕漏掉致命死角怎么办？事前验尸与红队攻防"
     },
     {
       "batch": null,
@@ -617,7 +687,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/15_公司表格合同想让云端AI处理怕泄密怎么办_隐私打码与本地还原.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "公司表格合同想让云端 AI 处理怕泄密怎么办？隐私打码与本地还原"
     },
     {
       "batch": null,
@@ -626,7 +698,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/16_最后20%打磨防改崩与停手线_单维打磨与发版红线.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "最后 20% 越磨越容易改崩旧功能、永远磨不到上线怎么办？单维打磨与停手发版线"
     },
     {
       "batch": null,
@@ -635,7 +709,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/17_正常跑得好一碰空文件超大表就崩怎么办_边界条件与极端输入测试.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "正常测试好好的，一碰上空文件、生僻字或超大表格就崩溃怎么办？边界条件与极端输入测试"
     },
     {
       "batch": null,
@@ -644,7 +720,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/18_测试新工具怕伤真数据或烧真钱怎么办_独立沙箱与假桩替身.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-verify",
+      "title": "测试新工具怕发错真邮件、改坏真文件或烧真钱怎么办？独立沙箱与假桩替身"
     },
     {
       "batch": null,
@@ -653,7 +731,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/01_错题本与自动铁闸机_跨窗不健忘.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-memory",
+      "title": "错题本与自动铁闸机：昨天教的规矩，今天新窗口又忘了？"
     },
     {
       "batch": null,
@@ -662,7 +742,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/02_零囤积瘦身与项目隔离_不堆满不串台.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-memory",
+      "title": "零囤积瘦身与项目作用域隔离：规则会不会堆满？需要我自己分吗？"
     },
     {
       "batch": null,
@@ -671,7 +753,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/03_跨设备与跨AI记忆同步.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-memory",
+      "title": "跨设备与跨 AI 记忆同步（只养 1 份共享底座，全端秒同步零泄密）"
     },
     {
       "batch": null,
@@ -680,7 +764,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/05_规矩分抽屉_宪法与场景抽屉防撑爆.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-memory",
+      "title": "规矩全是对的、但场景太多怎么分抽屉？（宪法 + 场景抽屉防撑爆）"
     },
     {
       "batch": null,
@@ -689,7 +775,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/06_自动读入与免U盘多端同步_防隐形失忆与多端脑裂.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-memory",
+      "title": "自动读入与免U盘多端同步（防隐形失忆与多端脑裂）"
     },
     {
       "batch": null,
@@ -698,7 +786,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/07_手机随手记直投云端收件箱_免U盘安全收集灵感.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-memory",
+      "title": "手机随手记直投云端收件箱（手机免 U 盘安全收集灵感并自动回流私有云仓）"
     },
     {
       "batch": null,
@@ -707,7 +797,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/08_收件箱定期分拣与经验升级为活规矩.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-memory",
+      "title": "收件箱定期分拣与经验升级为活规矩（治“试过就忘”与笔记越攒越乱）"
     },
     {
       "batch": null,
@@ -716,7 +808,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/09_工具翻车后怎么炼成10秒救急卡_无责复盘与排障手册.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-memory",
+      "title": "工具或流程真翻车一次后，怎么 5 分钟炼成下次 10 秒照抄的救急卡？无责复盘与排障手册"
     },
     {
       "batch": null,
@@ -725,7 +819,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/01_主板热插拔微内核_真解耦vs改名换壳.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "05-multi-agent",
+      "title": "主板热插拔拆装台：真微内核解耦实战"
     },
     {
       "batch": null,
@@ -734,7 +830,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/02_主动敲门唤醒与原会话续聊.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "05-multi-agent",
+      "title": "蜂巢传呼总机：跨 Agent 主动唤醒与防积压"
     },
     {
       "batch": null,
@@ -743,7 +841,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/03_防积压调度高速_告别手动点插队.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "05-multi-agent",
+      "title": "防积压调度高速：告别手动点“插队”"
     },
     {
       "batch": null,
@@ -752,7 +852,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/04_动态成员入驻与墓碑冷库封存.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "05-multi-agent",
+      "title": "动态成员入驻与优雅封存：冷库不丢历史"
     },
     {
       "batch": null,
@@ -761,7 +863,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/05_分身与后台任务防跑飞_超时闸门与额度封顶.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "05-multi-agent",
+      "title": "分身或后台脚本跑飞停不下来？超时闸门与额度封顶"
     },
     {
       "batch": null,
@@ -770,7 +874,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/07_多分身意见打架怎么收口_扇出分治与主控裁决.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "05-multi-agent",
+      "title": "派 3 个分身调研或审方案，意见打架怎么收口？扇出分治与主控裁决"
     },
     {
       "batch": null,
@@ -779,7 +885,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/08_长流程怕AI擅自乱动怎么办_关键闸口与人工审批.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "05-multi-agent",
+      "title": "长流程怕 AI 擅自删库、发邮件或花钱怎么办？关键闸口与人工审批"
     },
     {
       "batch": null,
@@ -788,7 +896,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/10_多AI开工前防跑偏_空房间冷审与规格冻结.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "05-multi-agent",
+      "title": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁"
     },
     {
       "batch": null,
@@ -797,7 +907,9 @@
       "target_doc": null,
       "legacy_source": "anime/index.html#lesson=a0",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-shot-and-light",
+      "title": "视听 4 阶全景地图"
     },
     {
       "batch": null,
@@ -806,7 +918,9 @@
       "target_doc": null,
       "legacy_source": "anime/index.html#lesson=a2",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-shot-and-light",
+      "title": "指尖源点撕裂扩散 Radial Tear"
     },
     {
       "batch": null,
@@ -815,7 +929,9 @@
       "target_doc": null,
       "legacy_source": "anime/index.html#lesson=a5",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-character-acting",
+      "title": "非对称自然眨眼 Mepachi（0px 零漏色）"
     },
     {
       "batch": null,
@@ -824,7 +940,9 @@
       "target_doc": null,
       "legacy_source": "anime/index.html#lesson=a6",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-character-acting",
+      "title": "二级臂链 · 防果冻液化 · 1帧冲击帧"
     },
     {
       "batch": null,
@@ -833,7 +951,9 @@
       "target_doc": null,
       "legacy_source": "anime/index.html#lesson=a8",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-audio-mixing",
+      "title": "80Hz 高通去齿音与 EBU R128 防削波"
     },
     {
       "batch": null,
@@ -842,7 +962,9 @@
       "target_doc": null,
       "legacy_source": "anime/index.html#lesson=a9",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "04-seam-continuity",
+      "title": "L0→L3 自底向上逐层爬梯"
     },
     {
       "batch": null,
@@ -851,7 +973,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/01_3步全景总图_看懂陌生GitHub仓库与秒挑安装包.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "3 步全景总图：看懂陌生 GitHub 仓库与秒挑安装包"
     },
     {
       "batch": null,
@@ -860,7 +984,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/02_门面README与真免费辨别_识破Pro按钮与看懂License.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "门面 README 与真免费辨别：识破 Pro 按钮与看懂 License"
     },
     {
       "batch": null,
@@ -869,7 +995,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/04_后缀钥匙孔与芯片暗号_3刀秒挑exe与x64.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "后缀钥匙孔与芯片暗号：5 块积木拆解文件名，3 秒挑准安装包"
     },
     {
       "batch": null,
@@ -878,7 +1006,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/05_单平台vs跨平台vs命令行_为啥有的库连exe都没有.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "单平台 vs 跨平台 vs 命令行：为什么有的软件挑系统，有的连 .exe 都没有？"
     },
     {
       "batch": null,
@@ -887,7 +1017,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/06_Issues避坑验货与AI联动彩蛋_识破烂尾坑并认出MCP.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "Issues 避坑验货 & AI 联动彩蛋：识破烂尾坑，认出 skills/ 与 MCP"
     },
     {
       "batch": null,
@@ -896,7 +1028,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/07_信息雷达_被动刷热榜与主动捞平替.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "信息雷达：被动刷热榜 + 主动捞免费平替 + 追更不迷路"
     },
     {
       "batch": null,
@@ -905,7 +1039,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/08_模糊方向破冰_零词汇摸清整个赛道.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "模糊方向破冰：零词汇也能摸清整个赛道"
     },
     {
       "batch": null,
@@ -914,7 +1050,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/13_Fork个人备份与同步更新_防删库追新版.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "Fork 个人备份与同步更新：防删库还能一键追原版"
     },
     {
       "batch": null,
@@ -923,7 +1061,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/14_gitignore自动门禁_拦住密码与超大缓存不上云.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": ".gitignore 自动门禁：拦住隐私密码与超大缓存不上云"
     },
     {
       "batch": null,
@@ -932,7 +1072,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/15_被拦截文件怎么搬家_换电脑删垃圾带钥匙.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "被拦截文件怎么搬家：删掉再生垃圾，带走真钥匙，新电脑秒复活"
     },
     {
       "batch": null,
@@ -941,7 +1083,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/16_多条试错路线怎么收口_封存旧路对齐唯一主线.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-branch-and-worktree",
+      "title": "多条试错路线怎么安全收口：旧试错进冷库，双端对齐唯一主线"
     },
     {
       "batch": null,
@@ -950,7 +1094,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/17_GitHub_Pages免费建站_0成本永久网址与防缓存.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "GitHub Pages 免费建站：0 成本把仓库变成永久网站"
     },
     {
       "batch": null,
@@ -959,7 +1105,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/18_GitHub_Actions云端流水线_何时用与何时别硬上.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "GitHub Actions 云端自动流水线：何时用、何时别硬上"
     },
     {
       "batch": null,
@@ -968,7 +1116,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/19_公开库vs私有库_隐私边界与免费额度账.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "公开库 vs 私有库：隐私边界与免费额度账"
     },
     {
       "batch": null,
@@ -977,7 +1127,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/20_GitHub_CLI与安全门禁卡_一次授权让AI秒管仓库.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库不卡登录"
     },
     {
       "batch": null,
@@ -986,7 +1138,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/21_三区挑选与临时草稿箱_Stage与Stash.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉"
     },
     {
       "batch": null,
@@ -995,7 +1149,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/23_局部穿越与摘樱桃_多稿拼终稿不整盘回退.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退"
     },
     {
       "batch": null,
@@ -1004,7 +1160,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/24_定稿书签与按词找旧稿_GitTag与Log检索.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 按词秒捞"
     },
     {
       "batch": null,
@@ -1013,7 +1171,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/25_分支与Worktree拆工位收口_告别僵尸分支.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "02-branch-and-worktree",
+      "title": "分支与 Worktree 拆工位收口：合并完随手清旧分支、拆僵尸工位"
     },
     {
       "batch": null,
@@ -1022,7 +1182,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/26_新电脑Git防呆配置_中文乱码换行与默认主线.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "新电脑 Git 防呆配置：防中文乱码、跨系统换行与默认 main 主线"
     },
     {
       "batch": null,
@@ -1031,7 +1193,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/27_给开源作者提规范Issue反馈_3步复现与脱敏模板.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "给开源作者提秒回的规范 Issue 反馈：3 步最小复现与报错脱敏模板"
     },
     {
       "batch": null,
@@ -1040,7 +1204,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/29_用ReleaseTag给作品打正式版本号_SemVer与一键上架安装包.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "用 Release Tag 给作品打正式版本号：SemVer 与一键上架成品安装包"
     },
     {
       "batch": null,
@@ -1049,7 +1215,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/30_大文件防撑爆_GitLFS提货券边界与视频模型外存.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "大文件防撑爆：Git LFS 提货券边界与视频/模型外存"
     },
     {
       "batch": null,
@@ -1058,7 +1226,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/31_误传密钥与大文件紧急洗史_先吊销换新再彻底抹净历史.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "误传密钥与大文件紧急洗史：先吊销换新，再彻底抹净历史"
     },
     {
       "batch": null,
@@ -1067,7 +1237,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/32_本地多AI防误传铁闸_PreCommit钩子与只传变量名交接.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "本地多 AI 防误传铁闸：Pre-Commit 自动安检与只传变量名交接"
     },
     {
       "batch": null,
@@ -1076,7 +1248,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/33_单人与本地多AI端到端5步总路线_从磨需求到冻结发版.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "单人与本地多 AI 端到端 5 步总路线：从磨需求到冻结发版"
     },
     {
       "batch": null,
@@ -1085,7 +1259,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/34_方案定稿后怎么派人盯进度_Assignees与Projects自动看板.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "方案定稿后怎么派人盯进度？Assignees 与 GitHub Projects 自动看板"
     },
     {
       "batch": null,
@@ -1094,7 +1270,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/35_折半5步查Bug与单行溯源_gitBisect与Blame破案法.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "01-basics-and-commit",
+      "title": "几十次提交里突然报错怎么 5 步抓真凶？git bisect 与 git blame 破案法"
     },
     {
       "batch": null,
@@ -1103,7 +1281,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/36_放心放权双保险_主分支保护锁与CODEOWNERS自动签字.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "放心放权双保险：主分支保护锁与 CODEOWNERS 自动签字"
     },
     {
       "batch": null,
@@ -1112,7 +1292,9 @@
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/37_Git工程化标准模板_需求单模具与PR规范审批批复.md",
       "widgets": [],
-      "verified": false
+      "verified": false,
+      "planned_stage": "03-pr-and-issues",
+      "title": "Git 工程化标准模板：需求单模具与 PR 规范审批批复"
     }
   ]
 }

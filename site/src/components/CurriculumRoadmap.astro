@@ -1,0 +1,671 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+interface RoadmapItem {
+	status: 'lit' | 'pending';
+	title: string;
+	summary?: string;
+	url?: string;
+	hasDeepDive?: boolean;
+	plannedStage?: string | null;
+}
+
+interface RoadmapStage {
+	id: string;
+	label: string;
+	order: number;
+	total: number;
+	lit: number;
+	pending: number;
+	items: RoadmapItem[];
+}
+
+interface RoadmapAcademy {
+	id: string;
+	label: string;
+	order: number;
+	url: string;
+	total: number;
+	lit: number;
+	pending: number;
+	deep_dive_lit: number;
+	stages: RoadmapStage[];
+}
+
+interface RoadmapData {
+	schema_version: string;
+	total: number;
+	lit: number;
+	pending: number;
+	deep_dive_lit: number;
+	academies: RoadmapAcademy[];
+}
+
+function resolveRoadmapFile(): string | null {
+	const candidates = [
+		path.join(fileURLToPath(new URL('../../public/_roadmap', import.meta.url)), 'roadmap.json'),
+		path.join(process.cwd(), 'public', '_roadmap', 'roadmap.json'),
+		path.join(process.cwd(), 'site', 'public', '_roadmap', 'roadmap.json'),
+	];
+	for (const candidate of candidates) {
+		if (existsSync(candidate)) {
+			return candidate;
+		}
+	}
+	return null;
+}
+
+const emptyRoadmap: RoadmapData = {
+	schema_version: '1.0',
+	total: 0,
+	lit: 0,
+	pending: 0,
+	deep_dive_lit: 0,
+	academies: [],
+};
+
+let roadmap: RoadmapData = emptyRoadmap;
+const roadmapFile = resolveRoadmapFile();
+if (roadmapFile) {
+	try {
+		const parsed = JSON.parse(readFileSync(roadmapFile, 'utf8')) as Partial<RoadmapData>;
+		if (parsed && Array.isArray(parsed.academies)) {
+			roadmap = {
+				schema_version: typeof parsed.schema_version === 'string' ? parsed.schema_version : '1.0',
+				total: typeof parsed.total === 'number' ? parsed.total : 0,
+				lit: typeof parsed.lit === 'number' ? parsed.lit : 0,
+				pending: typeof parsed.pending === 'number' ? parsed.pending : 0,
+				deep_dive_lit: typeof parsed.deep_dive_lit === 'number' ? parsed.deep_dive_lit : 0,
+				academies: parsed.academies,
+			};
+		}
+	} catch {
+		roadmap = emptyRoadmap;
+	}
+}
+
+const litPercent = roadmap.total > 0 ? Math.round((roadmap.lit / roadmap.total) * 100) : 0;
+const hasData = roadmap.total > 0 && roadmap.academies.length > 0;
+---
+
+<div
+	class="cr-root not-content"
+	data-curriculum-roadmap
+	data-total={String(roadmap.total)}
+	data-lit={String(roadmap.lit)}
+	data-pending={String(roadmap.pending)}
+>
+	{
+		!hasData ? (
+			<p class="cr-empty">当前尚未收录任何课程路线条目。</p>
+		) : (
+			<>
+				<div class="cr-overview">
+					<div class="cr-stats">
+						<span class="cr-stat-main">
+							已点亮 <strong>{roadmap.lit}</strong> / {roadmap.total} 课（{litPercent}%）
+						</span>
+						<span class="cr-stat-chip">🔬 含课底深挖 {roadmap.deep_dive_lit} 课</span>
+						<span class="cr-stat-chip">⏳ 待点亮预告 {roadmap.pending} 课</span>
+					</div>
+					<div
+						class="cr-progress-track"
+						role="progressbar"
+						aria-valuenow={litPercent}
+						aria-valuemin={0}
+						aria-valuemax={100}
+						aria-label="课程点亮进度"
+					>
+						<div class="cr-progress-fill" style={`width:${litPercent}%`} />
+					</div>
+				</div>
+
+				<div class="cr-controls">
+					<div class="cr-filter-group" role="group" aria-label="按课程状态筛选">
+						<button
+							type="button"
+							class="cr-filter-btn is-active"
+							data-cr-filter="all"
+							aria-pressed="true"
+						>
+							全部（{roadmap.total}）
+						</button>
+						<button
+							type="button"
+							class="cr-filter-btn"
+							data-cr-filter="lit"
+							aria-pressed="false"
+						>
+							已点亮（{roadmap.lit}）
+						</button>
+						<button
+							type="button"
+							class="cr-filter-btn"
+							data-cr-filter="pending"
+							aria-pressed="false"
+						>
+							待点亮（{roadmap.pending}）
+						</button>
+					</div>
+					<input
+						type="search"
+						class="cr-search"
+						data-cr-search
+						placeholder="输入关键词即时筛选课程…"
+						aria-label="搜索课程路线图"
+					/>
+				</div>
+
+				<p class="cr-no-match" data-cr-empty hidden>
+					未找到匹配的课程条目，请更换关键词或切换状态筛选。
+				</p>
+
+				<div class="cr-academies">
+					{roadmap.academies.map((academy) => {
+						const academyPct =
+							academy.total > 0 ? Math.round((academy.lit / academy.total) * 100) : 0;
+						return (
+							<details class="cr-academy" open data-cr-academy>
+								<summary class="cr-academy-summary">
+									<span class="cr-academy-title-wrap">
+										<span class="cr-chevron" aria-hidden="true" />
+										<a
+											class="cr-academy-link"
+											href={`/ai-skill-course/learn/${academy.id}/`}
+										>
+											{academy.label}
+										</a>
+									</span>
+									<span class="cr-academy-badge">
+										已点亮 {academy.lit}/{academy.total}（{academyPct}%）
+									</span>
+								</summary>
+
+								<div class="cr-stage-list">
+									{academy.stages.map((stage) => (
+										<div class="cr-stage" data-cr-stage>
+											<div class="cr-stage-header">
+												<span class="cr-stage-title">{stage.label}</span>
+												<span class="cr-stage-meta">
+													已点亮 {stage.lit} · 待点亮 {stage.pending}
+												</span>
+											</div>
+											<div class="cr-pills">
+												{stage.items.map((item) => {
+													const searchText = [
+														academy.label,
+														stage.label,
+														item.title,
+														item.summary ?? '',
+													]
+														.join(' ')
+														.toLowerCase();
+													return item.status === 'lit' && item.url ? (
+														<a
+															class="cr-pill is-lit"
+															data-cr-item="lit"
+															data-cr-text={searchText}
+															href={item.url}
+															title={item.summary || item.title}
+														>
+															<span class="cr-pill-dot is-lit" aria-hidden="true" />
+															<span class="cr-pill-title">{item.title}</span>
+															{item.hasDeepDive && (
+																<span class="cr-badge-deep">🔬深挖</span>
+															)}
+														</a>
+													) : (
+														<span
+															class="cr-pill is-pending"
+															data-cr-item="pending"
+															data-cr-text={searchText}
+														>
+															<span class="cr-pill-dot is-pending" aria-hidden="true" />
+															<span class="cr-pill-title">{item.title}</span>
+														</span>
+													);
+												})}
+											</div>
+										</div>
+									))}
+								</div>
+							</details>
+						);
+					})}
+				</div>
+			</>
+		)
+	}
+</div>
+
+<style>
+	.cr-root,
+	.cr-root * {
+		box-sizing: border-box;
+	}
+
+	.cr-root {
+		max-width: 100%;
+		margin: 1rem 0 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		overflow-wrap: anywhere;
+	}
+
+	.cr-empty,
+	.cr-no-match {
+		margin: 0;
+		padding: 0.9rem 1rem;
+		border: 1px dashed var(--sl-color-gray-4);
+		border-radius: 10px;
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-gray-2);
+		font-size: 0.9rem;
+	}
+
+	.cr-overview {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 12px;
+		background: var(--sl-color-bg-nav);
+		padding: 0.9rem 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		max-width: 100%;
+	}
+
+	.cr-stats {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem 0.75rem;
+		font-size: 0.88rem;
+		color: var(--sl-color-text);
+	}
+
+	.cr-stat-main {
+		font-weight: 600;
+	}
+
+	.cr-stat-chip {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.12rem 0.55rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-gray-5);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-2);
+		font-size: 0.8rem;
+	}
+
+	.cr-progress-track {
+		width: 100%;
+		height: 8px;
+		border-radius: 999px;
+		background: var(--sl-color-gray-6);
+		overflow: hidden;
+	}
+
+	.cr-progress-fill {
+		height: 100%;
+		border-radius: 999px;
+		background: var(--sl-color-accent);
+		transition: width 200ms ease;
+	}
+
+	.cr-controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.55rem 0.75rem;
+		max-width: 100%;
+	}
+
+	.cr-filter-group {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		max-width: 100%;
+	}
+
+	.cr-filter-btn {
+		appearance: none;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 8px;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		padding: 0.35rem 0.7rem;
+		font-size: 0.82rem;
+		font-weight: 500;
+		line-height: 1.3;
+		cursor: pointer;
+		transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+	}
+
+	.cr-filter-btn:hover {
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-text-accent, var(--sl-color-accent));
+	}
+
+	.cr-filter-btn.is-active {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent, var(--sl-color-text));
+		font-weight: 600;
+	}
+
+	.cr-filter-btn:focus-visible,
+	.cr-search:focus-visible,
+	.cr-pill.is-lit:focus-visible,
+	.cr-academy-link:focus-visible {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 2px;
+	}
+
+	.cr-search {
+		flex: 1 1 200px;
+		min-width: 0;
+		max-width: 100%;
+		padding: 0.4rem 0.7rem;
+		border: 1px solid var(--sl-color-gray-4);
+		border-radius: 8px;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text);
+		font-size: 0.85rem;
+		line-height: 1.4;
+	}
+
+	.cr-search::placeholder {
+		color: var(--sl-color-gray-3);
+	}
+
+	.cr-academies {
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+		max-width: 100%;
+	}
+
+	.cr-academy {
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 12px;
+		background: var(--sl-color-bg-nav);
+		overflow: hidden;
+		max-width: 100%;
+	}
+
+	.cr-academy-summary {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.4rem 0.75rem;
+		padding: 0.75rem 0.95rem;
+		cursor: pointer;
+		background: var(--sl-color-bg-sidebar, var(--sl-color-bg-nav));
+		border-bottom: 1px solid transparent;
+		user-select: none;
+	}
+
+	.cr-academy-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.cr-academy[open] > .cr-academy-summary {
+		border-bottom-color: var(--sl-color-gray-5);
+	}
+
+	.cr-academy-title-wrap {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	.cr-chevron {
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-right: 2px solid var(--sl-color-gray-3);
+		border-bottom: 2px solid var(--sl-color-gray-3);
+		transform: rotate(-45deg);
+		transition: transform 150ms ease;
+		flex-shrink: 0;
+	}
+
+	.cr-academy[open] .cr-chevron {
+		transform: rotate(45deg);
+	}
+
+	.cr-academy-link {
+		font-size: 0.98rem;
+		font-weight: 700;
+		color: var(--sl-color-text);
+		text-decoration: none;
+	}
+
+	.cr-academy-link:hover {
+		color: var(--sl-color-text-accent, var(--sl-color-accent));
+		text-decoration: underline;
+	}
+
+	.cr-academy-badge {
+		font-size: 0.78rem;
+		font-weight: 600;
+		padding: 0.14rem 0.55rem;
+		border-radius: 999px;
+		background: var(--sl-color-bg);
+		border: 1px solid var(--sl-color-gray-5);
+		color: var(--sl-color-gray-2);
+	}
+
+	.cr-stage-list {
+		padding: 0.8rem 0.95rem 0.95rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+	}
+
+	.cr-stage {
+		border: 1px solid var(--sl-color-gray-6);
+		border-radius: 10px;
+		background: var(--sl-color-bg);
+		padding: 0.7rem 0.8rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		max-width: 100%;
+	}
+
+	.cr-stage-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.25rem 0.6rem;
+	}
+
+	.cr-stage-title {
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--sl-color-text);
+	}
+
+	.cr-stage-meta {
+		font-size: 0.76rem;
+		color: var(--sl-color-gray-3);
+	}
+
+	.cr-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		max-width: 100%;
+	}
+
+	.cr-pill {
+		display: inline-flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		max-width: 100%;
+		padding: 0.32rem 0.62rem;
+		border-radius: 8px;
+		font-size: 0.82rem;
+		line-height: 1.38;
+		overflow-wrap: anywhere;
+		word-break: break-word;
+	}
+
+	.cr-pill.is-lit {
+		border: 1px solid var(--sl-color-accent);
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text);
+		text-decoration: none;
+		font-weight: 500;
+		transition: transform 120ms ease, border-color 150ms ease, background-color 150ms ease;
+	}
+
+	.cr-pill.is-lit:hover {
+		border-color: var(--sl-color-text-accent, var(--sl-color-accent));
+		color: var(--sl-color-text-accent, var(--sl-color-text));
+		transform: translateY(-1px);
+	}
+
+	.cr-pill.is-pending {
+		border: 1px dashed var(--sl-color-gray-4);
+		background: var(--sl-color-bg-nav);
+		color: var(--sl-color-gray-2);
+	}
+
+	.cr-pill-dot {
+		width: 0.44rem;
+		height: 0.44rem;
+		border-radius: 50%;
+		flex-shrink: 0;
+	}
+
+	.cr-pill-dot.is-lit {
+		background: var(--sl-color-accent);
+	}
+
+	.cr-pill-dot.is-pending {
+		background: var(--sl-color-gray-4);
+	}
+
+	.cr-pill-title {
+		min-width: 0;
+	}
+
+	.cr-badge-deep {
+		display: inline-flex;
+		align-items: center;
+		font-size: 0.72rem;
+		font-weight: 600;
+		padding: 0.05rem 0.38rem;
+		border-radius: 999px;
+		border: 1px solid var(--sl-color-accent);
+		background: var(--sl-color-bg);
+		color: var(--sl-color-text-accent, var(--sl-color-text));
+		white-space: nowrap;
+	}
+
+	.cr-root [hidden] {
+		display: none !important;
+	}
+</style>
+
+<script>
+	function mountRoadmap(root: HTMLElement): void {
+		if (root.dataset.crMounted === '1') return;
+		root.dataset.crMounted = '1';
+
+		const filterButtons = Array.from(
+			root.querySelectorAll<HTMLButtonElement>('[data-cr-filter]'),
+		);
+		const searchInput = root.querySelector<HTMLInputElement>('[data-cr-search]');
+		const emptyNotice = root.querySelector<HTMLElement>('[data-cr-empty]');
+		const academies = Array.from(root.querySelectorAll<HTMLDetailsElement>('[data-cr-academy]'));
+		const academyLinks = Array.from(root.querySelectorAll<HTMLAnchorElement>('.cr-academy-link'));
+
+		for (const link of academyLinks) {
+			link.addEventListener('click', (event) => {
+				event.stopPropagation();
+			});
+		}
+
+		let activeFilter: 'all' | 'lit' | 'pending' = 'all';
+
+		const applyFilters = () => {
+			const query = (searchInput?.value ?? '').trim().toLowerCase();
+			let visibleTotal = 0;
+
+			for (const academy of academies) {
+				const stages = Array.from(academy.querySelectorAll<HTMLElement>('[data-cr-stage]'));
+				let academyVisible = 0;
+
+				for (const stage of stages) {
+					const items = Array.from(stage.querySelectorAll<HTMLElement>('[data-cr-item]'));
+					let stageVisible = 0;
+
+					for (const item of items) {
+						const itemType = item.dataset.crItem;
+						const statusMatch = activeFilter === 'all' || itemType === activeFilter;
+						const text = item.dataset.crText || '';
+						const queryMatch = query === '' || text.includes(query);
+						const show = statusMatch && queryMatch;
+						item.hidden = !show;
+						if (show) {
+							stageVisible += 1;
+							academyVisible += 1;
+							visibleTotal += 1;
+						}
+					}
+
+					stage.hidden = stageVisible === 0;
+				}
+
+				academy.hidden = academyVisible === 0;
+				if (query !== '' && academyVisible > 0) {
+					academy.open = true;
+				}
+			}
+
+			if (emptyNotice) {
+				emptyNotice.hidden = visibleTotal > 0;
+			}
+		};
+
+		for (const btn of filterButtons) {
+			btn.addEventListener('click', () => {
+				const next = btn.dataset.crFilter;
+				if (next !== 'all' && next !== 'lit' && next !== 'pending') return;
+				activeFilter = next;
+				for (const other of filterButtons) {
+					const isSelected = other === btn;
+					other.classList.toggle('is-active', isSelected);
+					other.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+				}
+				applyFilters();
+			});
+		}
+
+		searchInput?.addEventListener('input', applyFilters);
+	}
+
+	function initAllRoadmaps(): void {
+		const roots = document.querySelectorAll<HTMLElement>('[data-curriculum-roadmap]');
+		for (const root of roots) {
+			mountRoadmap(root);
+		}
+	}
+
+	initAllRoadmaps();
+	document.addEventListener('astro:page-load', initAllRoadmaps);
+</script>
