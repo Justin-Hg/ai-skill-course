@@ -1,0 +1,220 @@
+---
+interface Props {
+	id: string;
+	title?: string;
+}
+
+const { id, title } = Astro.props;
+
+if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) {
+	throw new Error(
+		`WidgetEmbed: invalid widget id "${String(id)}" (expected lowercase slug /^[a-z0-9-]+$/).`,
+	);
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const src = `${base}widgets/${id}.html`;
+const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.trim() : id;
+---
+
+<figure class="widget-embed not-content">
+	<div class="widget-frame" data-widget-frame>
+		<button
+			type="button"
+			class="widget-fs-btn"
+			data-widget-fs
+			aria-label="全屏切换"
+			aria-pressed="false"
+		>
+			全屏
+		</button>
+		<iframe
+			src={src}
+			title={frameTitle}
+			loading="lazy"
+			scrolling="no"
+			allowfullscreen
+			style="display:block;width:100%;height:100%;border:0;overflow:hidden;"
+		></iframe>
+	</div>
+</figure>
+
+<style>
+	.widget-embed {
+		width: 100%;
+		max-width: 620px;
+		margin: 1rem 0;
+		padding: 0;
+	}
+
+	.widget-frame {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 620 / 275;
+		border-radius: 12px;
+		overflow: hidden;
+		border: 1px solid var(--sl-color-gray-5);
+		background: #0b1020;
+	}
+
+	.widget-frame:fullscreen,
+	.widget-frame:-webkit-full-screen,
+	.widget-frame.is-pseudo-fs {
+		position: fixed;
+		inset: 0;
+		z-index: 9999;
+		width: 100vw;
+		height: 100vh;
+		max-width: none;
+		aspect-ratio: auto;
+		border-radius: 0;
+		border: 0;
+		background: #0b1020;
+	}
+
+	.widget-fs-btn {
+		position: absolute;
+		top: 5px;
+		right: 6px;
+		z-index: 2;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 22px;
+		padding: 0 7px;
+		border: 1px solid rgba(148, 163, 184, 0.35);
+		border-radius: 6px;
+		background: rgba(15, 23, 42, 0.82);
+		color: #e2e8f0;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 1;
+		white-space: nowrap;
+		cursor: pointer;
+		backdrop-filter: blur(4px);
+		transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+	}
+
+	.widget-fs-btn:hover {
+		background: rgba(30, 41, 59, 0.94);
+		border-color: rgba(56, 189, 248, 0.65);
+		color: #ffffff;
+	}
+
+	.widget-fs-btn:focus-visible {
+		outline: 2px solid #38bdf8;
+		outline-offset: 1px;
+	}
+</style>
+
+<script>
+	const initWidgetEmbeds = () => {
+		const frames = document.querySelectorAll<HTMLElement>('[data-widget-frame]');
+
+		const getNativeFsElement = (): Element | null =>
+			document.fullscreenElement ||
+			(document as Document & { webkitFullscreenElement?: Element | null })
+				.webkitFullscreenElement ||
+			null;
+
+		const syncButtonState = (frame: HTMLElement) => {
+			const btn = frame.querySelector<HTMLButtonElement>('[data-widget-fs]');
+			if (!btn) return;
+			const isFs =
+				getNativeFsElement() === frame || frame.classList.contains('is-pseudo-fs');
+			btn.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+			btn.textContent = isFs ? '退出全屏' : '全屏';
+		};
+
+		const setPseudoFs = (frame: HTMLElement, enable: boolean) => {
+			frame.classList.toggle('is-pseudo-fs', enable);
+			const anyPseudo = document.querySelector('[data-widget-frame].is-pseudo-fs') !== null;
+			document.documentElement.style.overflow = anyPseudo ? 'hidden' : '';
+			syncButtonState(frame);
+		};
+
+		const enterFullscreen = async (frame: HTMLElement) => {
+			const el = frame as HTMLElement & {
+				webkitRequestFullscreen?: () => Promise<void> | void;
+			};
+			const req = el.requestFullscreen || el.webkitRequestFullscreen;
+			if (typeof req === 'function') {
+				try {
+					const result = req.call(el);
+					if (result && typeof (result as Promise<void>).then === 'function') {
+						await result;
+					}
+					if (getNativeFsElement() === frame) {
+						syncButtonState(frame);
+						return;
+					}
+				} catch {
+					// Fallback to pseudo-fullscreen below.
+				}
+			}
+			setPseudoFs(frame, true);
+		};
+
+		const exitFullscreen = async (frame: HTMLElement) => {
+			if (frame.classList.contains('is-pseudo-fs')) {
+				setPseudoFs(frame, false);
+				return;
+			}
+			const doc = document as Document & {
+				webkitExitFullscreen?: () => Promise<void> | void;
+			};
+			const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+			if (getNativeFsElement() === frame && typeof exit === 'function') {
+				try {
+					const result = exit.call(doc);
+					if (result && typeof (result as Promise<void>).then === 'function') {
+						await result;
+					}
+				} catch {
+					// Ignore exit error and resync state.
+				}
+			}
+			syncButtonState(frame);
+		};
+
+		frames.forEach((frame) => {
+			if (frame.dataset.widgetBound === '1') return;
+			frame.dataset.widgetBound = '1';
+
+			const btn = frame.querySelector<HTMLButtonElement>('[data-widget-fs]');
+			if (!btn) return;
+
+			btn.addEventListener('click', () => {
+				const isFs =
+					getNativeFsElement() === frame || frame.classList.contains('is-pseudo-fs');
+				if (isFs) {
+					void exitFullscreen(frame);
+				} else {
+					void enterFullscreen(frame);
+				}
+			});
+			syncButtonState(frame);
+		});
+
+		const win = window as Window & { __widgetFsListenersBound?: boolean };
+		if (!win.__widgetFsListenersBound) {
+			win.__widgetFsListenersBound = true;
+			const syncAll = () => {
+				document
+					.querySelectorAll<HTMLElement>('[data-widget-frame]')
+					.forEach(syncButtonState);
+			};
+			document.addEventListener('fullscreenchange', syncAll);
+			document.addEventListener('webkitfullscreenchange', syncAll);
+			document.addEventListener('keydown', (event) => {
+				if (event.key !== 'Escape') return;
+				document
+					.querySelectorAll<HTMLElement>('[data-widget-frame].is-pseudo-fs')
+					.forEach((frame) => setPseudoFs(frame, false));
+			});
+		}
+	};
+
+	initWidgetEmbeds();
+	document.addEventListener('astro:page-load', initWidgetEmbeds);
+</script>

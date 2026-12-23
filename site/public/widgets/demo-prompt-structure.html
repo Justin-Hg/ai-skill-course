@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>提示词四要素聚焦实验台</title>
+	<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+	<main class="w-root">
+		<header class="w-bar" role="toolbar" aria-label="提示词四要素开关">
+			<button class="w-btn" type="button" data-key="goal" aria-pressed="true">目标</button>
+			<button class="w-btn" type="button" data-key="context" aria-pressed="true">背景</button>
+			<button class="w-btn" type="button" data-key="guard" aria-pressed="false">红线</button>
+			<button class="w-btn" type="button" data-key="format" aria-pressed="false">格式</button>
+			<span class="w-stat" id="stat">聚焦 2/4 · 54%</span>
+		</header>
+		<section class="w-stage" aria-label="光学聚焦画布">
+			<canvas class="w-canvas" id="cv"></canvas>
+		</section>
+		<footer class="w-foot">
+			<strong>四要素聚焦</strong>：目标定方向、背景补语境、红线锁边界、格式稳结构。
+		</footer>
+	</main>
+	<script type="module">
+		import { initWidgetShell, rr } from './_shell/shell.js';
+
+		const LENSES = [
+			{ key: 'goal', label: '目标', x: 158, color: '#38bdf8', rgb: '56,189,248' },
+			{ key: 'context', label: '背景', x: 238, color: '#a78bfa', rgb: '167,139,250' },
+			{ key: 'guard', label: '红线', x: 318, color: '#fbbf24', rgb: '251,191,36' },
+			{ key: 'format', label: '格式', x: 398, color: '#34d399', rgb: '52,211,153' },
+		];
+
+		const state = {
+			goal: true,
+			context: true,
+			guard: false,
+			format: false,
+			hoverIndex: -1,
+			focusSmooth: 0.5,
+		};
+
+		const buttons = [...document.querySelectorAll('.w-btn[data-key]')];
+		const statEl = document.getElementById('stat');
+
+		const particles = Array.from({ length: 44 }, (_, i) => ({
+			phase: (i / 44) * 1.0,
+			speed: 0.24 + (i % 7) * 0.028,
+			spread: (((i * 37) % 100) / 100 - 0.5) * 2,
+			wobble: (i * 1.73) % (Math.PI * 2),
+			size: 1.5 + (i % 3) * 0.65,
+		}));
+
+		function activeCount() {
+			return LENSES.reduce((acc, item) => acc + (state[item.key] ? 1 : 0), 0);
+		}
+
+		function syncUI() {
+			const n = activeCount();
+			const pct = Math.round((n / 4) * 92 + (n === 4 ? 8 : n === 0 ? 8 : 6));
+			for (const btn of buttons) {
+				btn.setAttribute('aria-pressed', state[btn.dataset.key] ? 'true' : 'false');
+			}
+			statEl.className = 'w-stat' + (n === 4 ? ' is-ok' : n <= 1 ? ' is-warn' : '');
+			statEl.textContent = n === 4 ? `聚焦 4/4 · 100% 锁定` : `聚焦 ${n}/4 · ${pct}%`;
+		}
+
+		for (const btn of buttons) {
+			btn.addEventListener('click', () => {
+				const k = btn.dataset.key;
+				state[k] = !state[k];
+				syncUI();
+			});
+		}
+		syncUI();
+
+		function computeBeamY(x, spread, wobble, t) {
+			const cy = 104;
+			let amp = 68;
+			let drift = 10;
+			for (const lens of LENSES) {
+				if (x > lens.x - 16) {
+					const k = Math.min(1, (x - (lens.x - 16)) / 36);
+					if (state[lens.key]) {
+						amp *= 1 - 0.34 * k;
+						drift *= 1 - 0.38 * k;
+					} else {
+						amp *= 1 + 0.04 * k;
+					}
+				}
+			}
+			return cy + spread * amp + Math.sin(t * 2.4 + wobble + x * 0.025) * drift;
+		}
+
+		function drawBackdrop(ctx, w, h) {
+			const bg = ctx.createRadialGradient(295, 102, 24, 310, 102, 340);
+			bg.addColorStop(0, '#131d3a');
+			bg.addColorStop(0.65, '#0c1327');
+			bg.addColorStop(1, '#080d1a');
+			ctx.fillStyle = bg;
+			ctx.fillRect(0, 0, w, h);
+
+			ctx.strokeStyle = 'rgba(148,163,184,0.08)';
+			ctx.lineWidth = 1;
+			for (let gx = 40; gx < w; gx += 40) {
+				ctx.beginPath();
+				ctx.moveTo(gx, 0);
+				ctx.lineTo(gx, h);
+				ctx.stroke();
+			}
+			for (let gy = 34; gy < h; gy += 34) {
+				ctx.beginPath();
+				ctx.moveTo(0, gy);
+				ctx.lineTo(w, gy);
+				ctx.stroke();
+			}
+		}
+
+		function drawSource(ctx, t) {
+			const sx = 54;
+			const sy = 104;
+			const pulse = 1 + Math.sin(t * 3.2) * 0.08;
+			const glow = ctx.createRadialGradient(sx, sy, 4, sx, sy, 36 * pulse);
+			glow.addColorStop(0, 'rgba(56,189,248,0.65)');
+			glow.addColorStop(0.5, 'rgba(99,102,241,0.22)');
+			glow.addColorStop(1, 'rgba(15,23,42,0)');
+			ctx.fillStyle = glow;
+			ctx.beginPath();
+			ctx.arc(sx, sy, 36 * pulse, 0, Math.PI * 2);
+			ctx.fill();
+
+			ctx.fillStyle = '#e0f2fe';
+			ctx.beginPath();
+			ctx.arc(sx, sy, 6.5, 0, Math.PI * 2);
+			ctx.fill();
+
+			ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+			ctx.setLineDash([4, 4]);
+			ctx.beginPath();
+			ctx.moveTo(sx + 10, sy);
+			ctx.lineTo(466, sy);
+			ctx.stroke();
+			ctx.setLineDash([]);
+
+			ctx.fillStyle = '#94a3b8';
+			ctx.font = '600 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('模糊想法', sx, 158);
+		}
+
+		function drawLenses(ctx, t) {
+			LENSES.forEach((lens, idx) => {
+				const on = state[lens.key];
+				const hover = state.hoverIndex === idx;
+				const cy = 104;
+				const rx = on ? 10 : 8;
+				const ry = on ? 56 : 48;
+
+				ctx.save();
+				if (on) {
+					const aura = ctx.createRadialGradient(lens.x, cy, 4, lens.x, cy, 52);
+					aura.addColorStop(0, `rgba(${lens.rgb},0.34)`);
+					aura.addColorStop(1, `rgba(${lens.rgb},0)`);
+					ctx.fillStyle = aura;
+					ctx.beginPath();
+					ctx.arc(lens.x, cy, 52, 0, Math.PI * 2);
+					ctx.fill();
+				}
+
+				ctx.beginPath();
+				ctx.ellipse(lens.x, cy, rx, ry, 0, 0, Math.PI * 2);
+				ctx.fillStyle = on ? `rgba(${lens.rgb},0.16)` : 'rgba(30,41,59,0.26)';
+				ctx.fill();
+				ctx.lineWidth = hover ? 2.4 : on ? 1.8 : 1.2;
+				ctx.strokeStyle = on ? lens.color : 'rgba(148,163,184,0.36)';
+				if (!on) ctx.setLineDash([4, 4]);
+				ctx.stroke();
+				ctx.setLineDash([]);
+
+				// Focus ring tick
+				if (on) {
+					const yMark = Math.sin(t * 2.5 + idx) * 14;
+					ctx.fillStyle = lens.color;
+					ctx.beginPath();
+					ctx.arc(lens.x, cy + yMark, 2.5, 0, Math.PI * 2);
+					ctx.fill();
+				}
+
+				ctx.fillStyle = on ? '#f8fafc' : '#64748b';
+				ctx.font = '600 11px ui-sans-serif,system-ui,sans-serif';
+				ctx.textAlign = 'center';
+				ctx.fillText(lens.label, lens.x, 26);
+				ctx.restore();
+			});
+		}
+
+		function drawStreams(ctx, t, n) {
+			// Continuous guide envelopes
+			const lines = [-0.85, -0.42, 0, 0.42, 0.85];
+			ctx.lineWidth = 1.25;
+			for (const s of lines) {
+				ctx.beginPath();
+				for (let x = 62; x <= 472; x += 12) {
+					const y = computeBeamY(x, s, s * 2.1, t);
+					if (x === 62) ctx.moveTo(x, y);
+					else ctx.lineTo(x, y);
+				}
+				ctx.strokeStyle = n === 4 ? 'rgba(52,211,153,0.24)' : 'rgba(56,189,248,0.16)';
+				ctx.stroke();
+			}
+
+			// Animated luminous particles
+			for (const p of particles) {
+				const prog = (p.phase + t * p.speed) % 1;
+				const x = 60 + prog * 412;
+				const y = computeBeamY(x, p.spread, p.wobble, t);
+				const alpha = Math.sin(prog * Math.PI) * 0.92;
+				const col =
+					n === 4 && prog > 0.72
+						? `rgba(52,211,153,${alpha.toFixed(2)})`
+						: prog > 0.55 && state.guard
+							? `rgba(251,191,36,${alpha.toFixed(2)})`
+							: `rgba(56,189,248,${alpha.toFixed(2)})`;
+				ctx.fillStyle = col;
+				ctx.beginPath();
+				ctx.arc(x, y, p.size, 0, Math.PI * 2);
+				ctx.fill();
+			}
+		}
+
+		function drawOutputCard(ctx, t, n) {
+			const x = 472;
+			const y = 34;
+			const w = 128;
+			const h = 140;
+			const jitter = n === 4 ? 0 : (4 - n) * 1.15;
+			const jx = Math.sin(t * 14) * jitter * 0.45;
+			const jy = Math.cos(t * 11) * jitter * 0.45;
+
+			ctx.save();
+			ctx.translate(jx, jy);
+
+			const borderCol =
+				n === 4 ? '#34d399' : n >= 2 ? '#38bdf8' : '#fb7185';
+			if (n === 4) {
+				ctx.shadowColor = 'rgba(52,211,153,0.45)';
+				ctx.shadowBlur = 16;
+			}
+			rr(ctx, x, y, w, h, 10);
+			ctx.fillStyle = 'rgba(15,23,42,0.92)';
+			ctx.fill();
+			ctx.lineWidth = n === 4 ? 2 : 1.3;
+			ctx.strokeStyle = borderCol;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = borderCol;
+			ctx.font = '700 11.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'left';
+			ctx.fillText(n === 4 ? '稳定输出卡' : n >= 2 ? '局部聚焦' : '输出漂移', x + 12, y + 23);
+
+			// Simulated structured lines converging as more lenses activate
+			const rows = [0, 1, 2, 3, 4];
+			rows.forEach((row) => {
+				const ry = y + 40 + row * 17;
+				const driftX = n === 4 ? 0 : Math.sin(t * 5 + row * 1.9) * (4 - n) * 3.8;
+				const barW = state.format ? (row % 2 === 0 ? 96 : 74) : 44 + ((row * 23) % 52);
+				rr(ctx, x + 12 + driftX, ry, Math.max(24, Math.min(102, barW)), 7, 3.5);
+				ctx.fillStyle =
+					n === 4
+						? row === 0
+							? 'rgba(52,211,153,0.85)'
+							: 'rgba(148,163,184,0.58)'
+						: `rgba(148,163,184,${(0.22 + n * 0.12).toFixed(2)})`;
+				ctx.fill();
+			});
+
+			// Bottom convergence meter inside card
+			const meterW = 104;
+			rr(ctx, x + 12, y + 122, meterW, 6, 3);
+			ctx.fillStyle = 'rgba(51,65,85,0.8)';
+			ctx.fill();
+			rr(ctx, x + 12, y + 122, meterW * state.focusSmooth, 6, 3);
+			ctx.fillStyle = borderCol;
+			ctx.fill();
+
+			ctx.restore();
+		}
+
+		initWidgetShell({
+			canvas: document.getElementById('cv'),
+			logicalWidth: 620,
+			logicalHeight: 205,
+			draw(ctx, { width, height, time, dt }) {
+				const n = activeCount();
+				const target = n / 4;
+				state.focusSmooth += (target - state.focusSmooth) * Math.min(1, dt * 8);
+
+				drawBackdrop(ctx, width, height);
+				drawSource(ctx, time);
+				drawStreams(ctx, time, n);
+				drawLenses(ctx, time);
+				drawOutputCard(ctx, time, n);
+			},
+			onPointer(pt) {
+				let found = -1;
+				for (let i = 0; i < LENSES.length; i += 1) {
+					if (Math.abs(pt.x - LENSES[i].x) <= 28 && pt.y >= 16 && pt.y <= 176) {
+						found = i;
+						break;
+					}
+				}
+				state.hoverIndex = pt.type === 'pointerleave' ? -1 : found;
+				document.getElementById('cv').style.cursor = found >= 0 ? 'pointer' : 'default';
+				if (pt.type === 'pointerdown' && found >= 0) {
+					const k = LENSES[found].key;
+					state[k] = !state[k];
+					syncUI();
+				}
+			},
+		});
+	</script>
+</body>
+</html>
