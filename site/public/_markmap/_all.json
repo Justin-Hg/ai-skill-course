@@ -93,6 +93,323 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "1ke271i",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/task-decomposition/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "复杂大乱麻拆解与总导演编排"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1sigsjv",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "06mp5tq",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/pushback-and-radar/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "反向拦截与主流技术雷达"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0t4icoq",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0neehjy",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/script-first-routing/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "脚本优先与四档算力路由"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0w2hw6m",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "按任务难度启用 0 档脚本到 3 档顶配的四档算力分流，用顶配画蓝图、脚本和轻量模型干杂活，省 80% 算力。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "19g5j4k",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/circuit-breaker-grounding/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "三振熔断与事实锚定"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "00soz79",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "188db6q",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/rule-compaction-drawer/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "原地合并压缩与规则抽屉"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0f9i3kn",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "禁止 AI 在长期文档末尾不断贴便签补丁，强制原地删旧并新并归类进场景抽屉，保清爽零冲突。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0sqfc76",
+      "type": "heading",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/github-guide/",
+          "children": [
+            {
+              "type": "text",
+              "value": "Git 与 GitHub 工程"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "1raro7q",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/repo-releases-anatomy/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "陌生仓库看门道与 Releases 精准挑包"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "11gll14",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "告别误点绿色 Code 按钮下错源码包，学会网址加 /releases 直达发行柜台，并展开折叠 Assets 精准挑出对应系统安装包。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0vgja9q",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/worktree-parallel-lanes/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Worktree 多开工位与多 AI 并行防撞"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0x9ypmf",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "解决多 AI 共用同一文件夹抢切分支导致覆盖撞车的痛点，用 Git Worktree 共享仓库底座拆出独立工位，实现分支隔离与安全合并。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1kwkay8",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/pr-gate-gitignore/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": ".gitignore 门禁与 PR 云端安检口"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0g3jeo6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "避免把本地密钥或大视频直接推上公开主线，先靠 .gitignore 自动拦下违禁文件，再经 Push 与 Pull Request 安检绿灯合并。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1aysx7q",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/undo-reset-revert/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "真后悔药选型：Reset 回退与 Revert 留痕"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1tejy63",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "按提交是否已推送云端精准选型后悔药：本地草稿用 Reset 无痕回退，已推团队主线用 Revert 留痕撤销，误删还能靠 Reflog 急救。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -172,6 +489,105 @@
                 {
                   "type": "text",
                   "value": "学习推、拉、摇、移、跟五类基础运镜的视听情绪表达，强化画面动态与空间引导。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0di3tdz",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/ones-twos-hitstop/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "一拍一、一拍二与打击顿帧（Hit-Stop）"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "147m1y6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "拆解日漫顺滑一拍一、高潮局部一拍二与 2–3 帧打击顿帧的节拍控制，让挥击爆发充满力量感。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0t7gion",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/satsuei-light-wrap/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "日漫摄影透过光与边缘融光（Light Wrap）"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "01eprn8",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用日漫 Satsuei 摄影透过光让强背光自然渗入人物发丝与肩袖轮廓，彻底告别抠像硬边贴纸感。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0avvrw3",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/four-track-sidechain/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "四轨分轨与 1–4kHz 动态侧链让位"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1h6ywb9",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。"
                 }
               ],
               "notes": [],

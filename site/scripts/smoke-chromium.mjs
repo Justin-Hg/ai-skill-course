@@ -1,0 +1,644 @@
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const SITE_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const DIST_ROOT = path.join(SITE_ROOT, 'dist');
+const DOCS_ROOT = path.join(SITE_ROOT, 'src', 'content', 'docs');
+const WIDGETS_ROOT = path.join(SITE_ROOT, 'public', 'widgets');
+const BASE_PREFIX = '/ai-skill-course/learn';
+
+const MIME_TYPES = {
+	'.html': 'text/html; charset=utf-8',
+	'.js': 'text/javascript; charset=utf-8',
+	'.mjs': 'text/javascript; charset=utf-8',
+	'.css': 'text/css; charset=utf-8',
+	'.json': 'application/json; charset=utf-8',
+	'.svg': 'image/svg+xml',
+	'.wasm': 'application/wasm',
+	'.png': 'image/png',
+	'.webp': 'image/webp',
+	'.jpg': 'image/jpeg',
+	'.jpeg': 'image/jpeg',
+	'.ico': 'image/x-icon',
+	'.woff2': 'font/woff2',
+	'.woff': 'font/woff',
+	'.txt': 'text/plain; charset=utf-8',
+	'.xml': 'application/xml; charset=utf-8',
+	'.pagefind': 'application/octet-stream',
+};
+
+const PAGEFIND_QUERIES = ['总导演', '工位', '顿帧'];
+const VIEWPORTS = [
+	{ name: 'desktop', width: 1280, height: 800 },
+	{ name: 'mobile', width: 375, height: 812 },
+];
+
+function asciiCompare(a, b) {
+	if (a < b) return -1;
+	if (a > b) return 1;
+	return 0;
+}
+
+function getMimeType(filePath) {
+	const ext = path.extname(filePath).toLowerCase();
+	if (MIME_TYPES[ext]) return MIME_TYPES[ext];
+	if (/^\.pf_[a-z0-9_]+$/i.test(ext)) return 'application/octet-stream';
+	return 'application/octet-stream';
+}
+
+function resolveDistFile(urlPath) {
+	let cleanPath = urlPath.split('?')[0].split('#')[0];
+	try {
+		cleanPath = decodeURIComponent(cleanPath);
+	} catch {
+		return null;
+	}
+
+	if (cleanPath === BASE_PREFIX) {
+		cleanPath = `${BASE_PREFIX}/`;
+	}
+	if (!cleanPath.startsWith(`${BASE_PREFIX}/`)) {
+		return null;
+	}
+
+	const rel = cleanPath.slice(BASE_PREFIX.length + 1);
+	const resolved = path.resolve(DIST_ROOT, rel);
+	if (resolved !== DIST_ROOT && !resolved.startsWith(DIST_ROOT + path.sep)) {
+		return null;
+	}
+
+	if (existsSync(resolved)) {
+		const st = statSync(resolved);
+		if (st.isFile()) return resolved;
+		if (st.isDirectory()) {
+			const idx = path.join(resolved, 'index.html');
+			if (existsSync(idx) && statSync(idx).isFile()) return idx;
+		}
+	}
+	return null;
+}
+
+function startStaticServer() {
+	return new Promise((resolve, reject) => {
+		const server = http.createServer((req, res) => {
+			if (req.method !== 'GET' && req.method !== 'HEAD') {
+				res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+				res.end('Method Not Allowed');
+				return;
+			}
+			const rawUrl = req.url || '/';
+			const filePath = resolveDistFile(rawUrl);
+			if (!filePath) {
+				res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+				res.end(`Not Found: ${rawUrl}`);
+				return;
+			}
+			try {
+				const content = readFileSync(filePath);
+				res.writeHead(200, {
+					'Content-Type': getMimeType(filePath),
+					'Content-Length': String(content.length),
+					'Cache-Control': 'no-cache',
+				});
+				if (req.method === 'HEAD') {
+					res.end();
+				} else {
+					res.end(content);
+				}
+			} catch (err) {
+				res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+				res.end(`Internal Error: ${err.message}`);
+			}
+		});
+
+		server.on('error', reject);
+		server.listen(0, '127.0.0.1', () => {
+			const addr = server.address();
+			resolve({ server, port: addr.port, origin: `http://127.0.0.1:${addr.port}` });
+		});
+	});
+}
+
+function locateBrowserExecutable() {
+	const candidates = [
+		process.env.CHROME_PATH,
+		'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+		'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+		'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+		'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+		'/usr/bin/google-chrome',
+		'/usr/bin/google-chrome-stable',
+		'/usr/bin/chromium-browser',
+		'/usr/bin/chromium',
+	].filter(Boolean);
+
+	for (const candidate of candidates) {
+		if (existsSync(candidate)) {
+			return candidate;
+		}
+	}
+	throw new Error(
+		`No Chrome/Edge executable found. Checked CHROME_PATH and standard paths:\n  ${candidates.join('\n  ')}`,
+	);
+}
+
+function findLocalRuntimeTmpBase() {
+	if (process.platform !== 'win32') return null;
+	if (process.env.SMOKE_TMP_DIR) return process.env.SMOKE_TMP_DIR;
+	let cur = SITE_ROOT;
+	for (let depth = 0; depth < 8; depth += 1) {
+		if (path.basename(cur).toLowerCase() === '_runtime') {
+			return path.join(cur, 'chrome-tmp');
+		}
+		const sibling = path.join(cur, '_runtime');
+		if (existsSync(sibling) && statSync(sibling).isDirectory()) {
+			return path.join(sibling, 'chrome-tmp');
+		}
+		const parent = path.dirname(cur);
+		if (parent === cur) break;
+		cur = parent;
+	}
+	return null;
+}
+
+function discoverRoutes() {
+	const mindmapRoutes = [`${BASE_PREFIX}/`];
+	const lessonRoutes = [];
+
+	if (!existsSync(DOCS_ROOT)) {
+		return { mindmapRoutes, lessonRoutes };
+	}
+
+	const entries = readdirSync(DOCS_ROOT, { withFileTypes: true }).sort((a, b) =>
+		asciiCompare(a.name, b.name),
+	);
+
+	for (const entry of entries) {
+		if (!entry.isDirectory()) continue;
+		if (entry.name.startsWith('_') || entry.name.startsWith('.')) continue;
+
+		const subject = entry.name;
+		const subjectDir = path.join(DOCS_ROOT, subject);
+		if (
+			existsSync(path.join(subjectDir, 'index.mdx')) ||
+			existsSync(path.join(subjectDir, 'index.md'))
+		) {
+			mindmapRoutes.push(`${BASE_PREFIX}/${subject}/`);
+		}
+
+		const files = readdirSync(subjectDir, { withFileTypes: true }).sort((a, b) =>
+			asciiCompare(a.name, b.name),
+		);
+		for (const f of files) {
+			if (!f.isFile()) continue;
+			if (f.name.startsWith('_') || f.name.startsWith('.')) continue;
+			if (!/\.mdx?$/i.test(f.name)) continue;
+			const slug = f.name.replace(/\.mdx?$/i, '');
+			if (slug.toLowerCase() === 'index') continue;
+			lessonRoutes.push(`${BASE_PREFIX}/${subject}/${slug}/`);
+		}
+	}
+
+	return { mindmapRoutes, lessonRoutes };
+}
+
+function countDiskWidgets() {
+	if (!existsSync(WIDGETS_ROOT)) return 0;
+	return readdirSync(WIDGETS_ROOT, { withFileTypes: true }).filter(
+		(e) => e.isFile() && !e.name.startsWith('_') && !e.name.startsWith('.') && /\.html$/i.test(e.name),
+	).length;
+}
+
+async function waitForWidgetIframeReady(iframeLocator) {
+	await iframeLocator.scrollIntoViewIfNeeded();
+	const handle = await iframeLocator.elementHandle();
+	if (!handle) {
+		throw new Error('Iframe element handle disappeared');
+	}
+	const deadline = Date.now() + 10000;
+	while (Date.now() < deadline) {
+		const frame = await handle.contentFrame();
+		if (frame) {
+			const ready = await frame
+				.evaluate(() => {
+					const rs = document.readyState;
+					const canvas = document.querySelector('canvas');
+					if (!canvas) return { ok: false, rs, hasCanvas: false };
+					const r = canvas.getBoundingClientRect();
+					return {
+						ok: rs === 'complete' && r.width > 0 && r.height > 0 && canvas.width > 0 && canvas.height > 0,
+						rs,
+						hasCanvas: true,
+						rectW: r.width,
+						rectH: r.height,
+						cW: canvas.width,
+						cH: canvas.height,
+					};
+				})
+				.catch(() => ({ ok: false }));
+			if (ready.ok) {
+				// Allow one animation frame for layout settle
+				await frame.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+				return frame;
+			}
+		}
+		await new Promise((r) => setTimeout(r, 100));
+	}
+	throw new Error('Timed out waiting for widget iframe canvas to render');
+}
+
+async function main() {
+	if (!existsSync(DIST_ROOT)) {
+		console.error(`[FAIL] Smoke: dist directory not found at ${DIST_ROOT}. Run "npm run build" first.`);
+		process.exit(1);
+	}
+
+	const executablePath = locateBrowserExecutable();
+	const { mindmapRoutes, lessonRoutes } = discoverRoutes();
+	const expectedWidgetCount = countDiskWidgets();
+
+	console.log(`[INFO] Smoke: using browser ${executablePath}`);
+	console.log(
+		`[INFO] Smoke: discovered ${mindmapRoutes.length} mindmap route(s), ${lessonRoutes.length} lesson route(s), ${expectedWidgetCount} disk widget(s)`,
+	);
+
+	const results = [];
+	const record = (name, ok, detail) => {
+		results.push({ name, ok, detail });
+		const tag = ok ? '[PASS]' : '[FAIL]';
+		if (ok) console.log(`${tag} ${name}: ${detail}`);
+		else console.error(`${tag} ${name}: ${detail}`);
+	};
+
+	let serverInfo = null;
+	let browser = null;
+	let chromeTmpDir = null;
+
+	const consoleErrors = [];
+	const pageErrors = [];
+	const httpErrors = [];
+	const brokenLinks = [];
+	const checkedLinks = new Set();
+	const widgetHttpStatus = new Map();
+
+	try {
+		serverInfo = await startStaticServer();
+		const { origin } = serverInfo;
+
+		const launchEnv = { ...process.env };
+		const runtimeTmpBase = findLocalRuntimeTmpBase();
+		if (runtimeTmpBase) {
+			chromeTmpDir = path.join(runtimeTmpBase, `smoke-${process.pid}-${Date.now()}`);
+			mkdirSync(chromeTmpDir, { recursive: true });
+			launchEnv.TMP = chromeTmpDir;
+			launchEnv.TEMP = chromeTmpDir;
+		}
+
+		const launchArgs = [
+			'--disable-gpu',
+			'--disable-dev-shm-usage',
+			'--mute-audio',
+		];
+		if (process.platform === 'linux') {
+			launchArgs.push('--no-sandbox', '--disable-setuid-sandbox');
+		}
+
+		browser = await chromium.launch({
+			executablePath,
+			headless: true,
+			args: launchArgs,
+			env: launchEnv,
+		});
+
+		const context = await browser.newContext({
+			viewport: { width: VIEWPORTS[0].width, height: VIEWPORTS[0].height },
+		});
+		const page = await context.newPage();
+
+		let activeRoute = '';
+		page.on('console', (msg) => {
+			if (msg.type() === 'error') {
+				consoleErrors.push(`${activeRoute}: ${msg.text()}`);
+			}
+		});
+		page.on('pageerror', (err) => {
+			pageErrors.push(`${activeRoute}: ${err.message}`);
+		});
+		page.on('response', (res) => {
+			const url = res.url();
+			const status = res.status();
+			if (url.startsWith(origin)) {
+				const urlPath = url.slice(origin.length).split('?')[0];
+				if (urlPath.startsWith(`${BASE_PREFIX}/widgets/`) && urlPath.endsWith('.html')) {
+					widgetHttpStatus.set(urlPath, status);
+				}
+				if (status >= 400) {
+					httpErrors.push(`${activeRoute} -> ${status} ${urlPath}`);
+				}
+			}
+		});
+		page.on('requestfailed', (req) => {
+			const url = req.url();
+			if (url.startsWith(origin)) {
+				httpErrors.push(`${activeRoute} -> FAILED ${url.slice(origin.length)} (${req.failure()?.errorText || 'unknown'})`);
+			}
+		});
+
+		const auditInternalLinks = async (route) => {
+			const hrefs = await page.evaluate((prefix) => {
+				return Array.from(document.querySelectorAll('a[href]'))
+					.map((a) => a.getAttribute('href') || '')
+					.filter((h) => h.startsWith(prefix));
+			}, BASE_PREFIX);
+			for (const href of hrefs) {
+				const clean = href.split('#')[0].split('?')[0];
+				if (!clean) continue;
+				checkedLinks.add(clean);
+				if (!resolveDistFile(clean)) {
+					brokenLinks.push(`${route} -> broken link ${href}`);
+				}
+			}
+		};
+
+		// ================================================================
+		// 1. Mindmap pages check (4 pages: home + 3 subjects)
+		// ================================================================
+		const mindmapFailures = [];
+		for (const route of mindmapRoutes) {
+			activeRoute = route;
+			await page.setViewportSize({ width: 1280, height: 800 });
+			await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+			await auditInternalLinks(route);
+
+			// Wait for SVG markmap text & links
+			try {
+				await page.waitForFunction(
+					() => {
+						const svg = document.querySelector('svg.mm-svg');
+						if (!svg) return false;
+						return svg.querySelectorAll('text').length > 0 && svg.querySelectorAll('a[href]').length > 0;
+					},
+					{ timeout: 8000 },
+				);
+			} catch {
+				mindmapFailures.push(`${route}: svg.mm-svg failed to render text & links`);
+				continue;
+			}
+
+			const stats = await page.evaluate(async () => {
+				const svg = document.querySelector('svg.mm-svg');
+				const initialText = svg ? svg.querySelectorAll('text').length : 0;
+				const initialLinks = svg ? svg.querySelectorAll('a[href]').length : 0;
+				const origTheme = document.documentElement.dataset.theme || 'light';
+				const nextTheme = origTheme === 'dark' ? 'light' : 'dark';
+				document.documentElement.dataset.theme = nextTheme;
+				await new Promise((r) => setTimeout(r, 150));
+				const afterToggleText = svg ? svg.querySelectorAll('text').length : 0;
+				document.documentElement.dataset.theme = origTheme;
+				await new Promise((r) => setTimeout(r, 100));
+				return { initialText, initialLinks, afterToggleText };
+			});
+
+			if (stats.initialText <= 0 || stats.initialLinks <= 0 || stats.afterToggleText <= 0) {
+				mindmapFailures.push(
+					`${route}: invalid SVG counts (text=${stats.initialText}, links=${stats.initialLinks}, afterToggle=${stats.afterToggleText})`,
+				);
+			}
+		}
+		record(
+			'Smoke 1 (Mindmaps & Theme Toggle)',
+			mindmapFailures.length === 0,
+			mindmapFailures.length === 0
+				? `${mindmapRoutes.length} mindmap page(s) rendered SVG text+links & toggled theme cleanly`
+				: mindmapFailures.join(' | '),
+		);
+
+		// ================================================================
+		// 2. All lesson pages + 14 widgets across desktop (1280x800) & mobile (375x812)
+		// ================================================================
+		const widgetFailures = [];
+		const testedWidgetIds = new Set();
+		const widgetViewportChecks = { desktop: 0, mobile: 0 };
+
+		for (const vp of VIEWPORTS) {
+			await page.setViewportSize({ width: vp.width, height: vp.height });
+			for (const route of lessonRoutes) {
+				activeRoute = `${route} [${vp.name}]`;
+				await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+				if (vp.name === 'desktop') {
+					await auditInternalLinks(route);
+				}
+
+				const outerOverflow = await page.evaluate(() => ({
+					scrollWidth: document.documentElement.scrollWidth,
+					innerWidth: window.innerWidth,
+				}));
+				if (outerOverflow.scrollWidth > outerOverflow.innerWidth) {
+					widgetFailures.push(
+						`${route} [${vp.name}]: outer horizontal overflow scrollWidth=${outerOverflow.scrollWidth} > innerWidth=${outerOverflow.innerWidth}`,
+					);
+				}
+
+				const iframes = page.locator('[data-widget-frame] iframe');
+				const iframeCount = await iframes.count();
+				for (let i = 0; i < iframeCount; i += 1) {
+					const iframeLoc = iframes.nth(i);
+					const src = (await iframeLoc.getAttribute('src')) || '';
+					const widgetMatch = src.match(/\/widgets\/([a-z0-9-]+)\.html$/);
+					const widgetId = widgetMatch ? widgetMatch[1] : src;
+					testedWidgetIds.add(widgetId);
+
+					try {
+						const frame = await waitForWidgetIframeReady(iframeLoc);
+						const metrics = await frame.evaluate(() => {
+							const docEl = document.documentElement;
+							const body = document.body;
+							const canvas = document.querySelector('canvas');
+							const cr = canvas ? canvas.getBoundingClientRect() : { width: 0, height: 0 };
+							return {
+								innerWidth: window.innerWidth,
+								innerHeight: window.innerHeight,
+								docScrollW: docEl.scrollWidth,
+								docScrollH: docEl.scrollHeight,
+								bodyScrollW: body ? body.scrollWidth : 0,
+								bodyScrollH: body ? body.scrollHeight : 0,
+								canvasRectW: Math.round(cr.width),
+								canvasRectH: Math.round(cr.height),
+								canvasW: canvas ? canvas.width : 0,
+								canvasH: canvas ? canvas.height : 0,
+							};
+						});
+
+						const status = widgetHttpStatus.get(src);
+						if (status !== undefined && status !== 200) {
+							widgetFailures.push(`${widgetId} [${vp.name}]: HTTP status ${status}`);
+						}
+						if (metrics.canvasRectW <= 0 || metrics.canvasRectH <= 0 || metrics.canvasW <= 0 || metrics.canvasH <= 0) {
+							widgetFailures.push(
+								`${widgetId} [${vp.name}]: invalid canvas size rect=${metrics.canvasRectW}x${metrics.canvasRectH} buf=${metrics.canvasW}x${metrics.canvasH}`,
+							);
+						}
+						if (metrics.docScrollW > metrics.innerWidth || metrics.docScrollH > metrics.innerHeight) {
+							widgetFailures.push(
+								`${widgetId} [${vp.name}]: iframe overflow doc=${metrics.docScrollW}x${metrics.docScrollH} > viewport=${metrics.innerWidth}x${metrics.innerHeight} (body=${metrics.bodyScrollW}x${metrics.bodyScrollH})`,
+							);
+						}
+						widgetViewportChecks[vp.name] += 1;
+					} catch (err) {
+						widgetFailures.push(`${widgetId} [${vp.name}]: ${err.message}`);
+					}
+				}
+			}
+		}
+
+		if (expectedWidgetCount > 0 && testedWidgetIds.size !== expectedWidgetCount) {
+			widgetFailures.push(
+				`Widget coverage mismatch: tested ${testedWidgetIds.size} unique widget(s), expected ${expectedWidgetCount} on disk`,
+			);
+		}
+
+		record(
+			'Smoke 2 (Lessons & Dual-Viewport Widgets)',
+			widgetFailures.length === 0,
+			widgetFailures.length === 0
+				? `${lessonRoutes.length} lessons x 2 viewports, ${testedWidgetIds.size}/${expectedWidgetCount} widgets (desktop=${widgetViewportChecks.desktop}, mobile=${widgetViewportChecks.mobile}), 0 overflow`
+				: widgetFailures.join(' | '),
+		);
+
+		// ================================================================
+		// 3. Fullscreen top-layer occlusion regression gate
+		// ================================================================
+		const fsFailures = [];
+		const fsRoute = `${BASE_PREFIX}/ai-agent/prompt-basics/`;
+		activeRoute = `${fsRoute} [fullscreen]`;
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await page.goto(`${origin}${fsRoute}`, { waitUntil: 'networkidle' });
+
+		const fsBtn = page.locator('.widget-fs-btn').first();
+		await fsBtn.scrollIntoViewIfNeeded();
+		await fsBtn.click();
+		await page.waitForTimeout(350);
+
+		const fsEnterState = await page.evaluate(() => {
+			const btn = document.querySelector('.widget-fs-btn');
+			if (!btn) return { ok: false, reason: 'missing .widget-fs-btn' };
+			const pressed = btn.getAttribute('aria-pressed');
+			const r = btn.getBoundingClientRect();
+			const cx = r.left + r.width / 2;
+			const cy = r.top + r.height / 2;
+			const hit = document.elementFromPoint(cx, cy);
+			const hitBtn = hit === btn || (hit !== null && btn.contains(hit));
+			return {
+				ok: pressed === 'true' && hitBtn,
+				pressed,
+				cx: Math.round(cx),
+				cy: Math.round(cy),
+				hitTag: hit ? `${hit.tagName}.${hit.className}` : 'null',
+				hitBtn,
+			};
+		});
+
+		if (!fsEnterState.ok) {
+			fsFailures.push(
+				`Enter fullscreen failed: pressed=${fsEnterState.pressed}, hitBtn=${fsEnterState.hitBtn}, hit=${fsEnterState.hitTag} at (${fsEnterState.cx},${fsEnterState.cy})`,
+			);
+		}
+
+		await fsBtn.click();
+		await page.waitForTimeout(350);
+
+		const fsExitPressed = await fsBtn.getAttribute('aria-pressed');
+		if (fsExitPressed !== 'false') {
+			fsFailures.push(`Exit fullscreen failed: aria-pressed="${fsExitPressed}" (expected "false")`);
+		}
+
+		record(
+			'Smoke 3 (Fullscreen Top-Layer Gate)',
+			fsFailures.length === 0,
+			fsFailures.length === 0
+				? `prompt-basics enter(aria-pressed=true, elementFromPoint=hit) -> exit(aria-pressed=false)`
+				: fsFailures.join(' | '),
+		);
+
+		// ================================================================
+		// 4. Pagefind Chinese full-text search
+		// ================================================================
+		activeRoute = `${BASE_PREFIX}/ [pagefind]`;
+		await page.goto(`${origin}${BASE_PREFIX}/`, { waitUntil: 'networkidle' });
+		const pagefindResult = await page.evaluate(
+			async ({ prefix, queries }) => {
+				const pf = await import(`${prefix}/pagefind/pagefind.js`);
+				await pf.init();
+				const counts = {};
+				for (const q of queries) {
+					const search = await pf.search(q);
+					counts[q] = Array.isArray(search?.results) ? search.results.length : 0;
+				}
+				return counts;
+			},
+			{ prefix: BASE_PREFIX, queries: PAGEFIND_QUERIES },
+		);
+
+		const pfFailures = [];
+		for (const q of PAGEFIND_QUERIES) {
+			if (!pagefindResult[q] || pagefindResult[q] <= 0) {
+				pfFailures.push(`query "${q}" returned ${pagefindResult[q] ?? 0} results`);
+			}
+		}
+		record(
+			'Smoke 4 (Pagefind Chinese Search)',
+			pfFailures.length === 0,
+			pfFailures.length === 0
+				? PAGEFIND_QUERIES.map((q) => `"${q}"=${pagefindResult[q]}`).join(', ')
+				: pfFailures.join(' | '),
+		);
+
+		// ================================================================
+		// 5. Runtime errors, HTTP >= 400, and broken internal links
+		// ================================================================
+		const runtimeProblems = [
+			...consoleErrors.map((e) => `console.error: ${e}`),
+			...pageErrors.map((e) => `pageerror: ${e}`),
+			...httpErrors.map((e) => `http: ${e}`),
+			...brokenLinks.map((e) => `link: ${e}`),
+		];
+		record(
+			'Smoke 5 (Links, HTTP & Console Cleanliness)',
+			runtimeProblems.length === 0,
+			runtimeProblems.length === 0
+				? `${checkedLinks.size} unique internal link(s) verified, 0 HTTP>=400, 0 console.error, 0 pageerror`
+				: `${runtimeProblems.length} issue(s): ${runtimeProblems.slice(0, 10).join(' | ')}`,
+		);
+
+		await context.close();
+	} finally {
+		if (browser) {
+			await browser.close().catch(() => {});
+		}
+		if (serverInfo?.server) {
+			await new Promise((resolve) => serverInfo.server.close(resolve));
+		}
+		if (chromeTmpDir) {
+			try {
+				rmSync(chromeTmpDir, { recursive: true, force: true });
+			} catch {
+				// Best-effort cleanup
+			}
+		}
+	}
+
+	const failed = results.filter((r) => !r.ok);
+	if (failed.length > 0) {
+		console.error(`[FAIL] Smoke Summary: ${failed.length}/${results.length} check(s) failed.`);
+		process.exit(1);
+	}
+	console.log(`[PASS] Smoke Summary: ${results.length}/${results.length} check(s) passed.`);
+}
+
+main().catch((err) => {
+	console.error(`[FAIL] Smoke Unhandled Error: ${err?.stack || err}`);
+	process.exit(1);
+});

@@ -1,0 +1,146 @@
+{
+  "id": "root",
+  "type": "heading",
+  "content": [
+    {
+      "type": "text",
+      "value": "Git 与 GitHub 工程"
+    }
+  ],
+  "notes": [],
+  "data": {},
+  "children": [
+    {
+      "id": "194fzgi",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/github-guide/repo-releases-anatomy/",
+          "children": [
+            {
+              "type": "text",
+              "value": "陌生仓库看门道与 Releases 精准挑包"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "1vd59ll",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "告别误点绿色 Code 按钮下错源码包，学会网址加 /releases 直达发行柜台，并展开折叠 Assets 精准挑出对应系统安装包。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "00dhfy2",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/github-guide/worktree-parallel-lanes/",
+          "children": [
+            {
+              "type": "text",
+              "value": "Worktree 多开工位与多 AI 并行防撞"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0rg7ue4",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "解决多 AI 共用同一文件夹抢切分支导致覆盖撞车的痛点，用 Git Worktree 共享仓库底座拆出独立工位，实现分支隔离与安全合并。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "0wn7xl8",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/github-guide/pr-gate-gitignore/",
+          "children": [
+            {
+              "type": "text",
+              "value": ".gitignore 门禁与 PR 云端安检口"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0ilz53s",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "避免把本地密钥或大视频直接推上公开主线，先靠 .gitignore 自动拦下违禁文件，再经 Push 与 Pull Request 安检绿灯合并。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "09pwdfm",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/github-guide/undo-reset-revert/",
+          "children": [
+            {
+              "type": "text",
+              "value": "真后悔药选型：Reset 回退与 Revert 留痕"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0xh8c6u",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "按提交是否已推送云端精准选型后悔药：本地草稿用 Reset 无痕回退，已推团队主线用 Revert 留痕撤销，误删还能靠 Reflog 急救。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    }
+  ]
+}

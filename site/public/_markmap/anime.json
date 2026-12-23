@@ -75,6 +75,105 @@
           "children": []
         }
       ]
+    },
+    {
+      "id": "11wga6p",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/anime/ones-twos-hitstop/",
+          "children": [
+            {
+              "type": "text",
+              "value": "一拍一、一拍二与打击顿帧（Hit-Stop）"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "02n1ttd",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "拆解日漫顺滑一拍一、高潮局部一拍二与 2–3 帧打击顿帧的节拍控制，让挥击爆发充满力量感。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "1wn5xk9",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/anime/satsuei-light-wrap/",
+          "children": [
+            {
+              "type": "text",
+              "value": "日漫摄影透过光与边缘融光（Light Wrap）"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "06si1ab",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "用日漫 Satsuei 摄影透过光让强背光自然渗入人物发丝与肩袖轮廓，彻底告别抠像硬边贴纸感。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "0cc6evh",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/anime/four-track-sidechain/",
+          "children": [
+            {
+              "type": "text",
+              "value": "四轨分轨与 1–4kHz 动态侧链让位"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0b7n6j5",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
     }
   ]
 }
