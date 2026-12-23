@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,10 +31,16 @@ function toPosixRel(targetPath, baseDir) {
 function normalizeLegacySource(raw) {
 	if (typeof raw !== 'string') return '';
 	let s = raw.trim().replace(/\\/g, '/');
-	try {
-		s = decodeURIComponent(s);
-	} catch {
-		s = s.replace(/%25/gi, '%');
+	for (let pass = 0; pass < 5; pass += 1) {
+		try {
+			const decoded = decodeURIComponent(s);
+			if (decoded === s) break;
+			s = decoded;
+		} catch {
+			const next = s.replace(/%25/gi, '%');
+			if (next === s) break;
+			s = next;
+		}
 	}
 	return s.replace(/%25/gi, '%');
 }
@@ -248,9 +254,9 @@ function main() {
 
 	let manifest;
 	try {
-		manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
+		manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8').replace(/^\uFEFF/, ''));
 	} catch (err) {
-		logFail(`Failed to parse migration_manifest.json: ${err.message}`);
+		logFail(`Failed to parse ${toPosixRel(MANIFEST_PATH, SITE_ROOT)}: ${err.message}`);
 		process.exit(1);
 	}
 
@@ -285,6 +291,9 @@ function main() {
 		if (!item || typeof item !== 'object') {
 			logFail(`${label}: must be an object`);
 			continue;
+		}
+		if (typeof item.subject !== 'string' || !/^[a-z0-9-]+$/.test(item.subject)) {
+			logFail(`${label}: invalid subject "${String(item.subject)}" (must match /^[a-z0-9-]+$/)`);
 		}
 		if (item.status === 'migrated') {
 			migratedTotal += 1;
@@ -483,13 +492,13 @@ function main() {
 	for (let idx = 0; idx < items.length; idx += 1) {
 		const item = items[idx];
 		if (item.status !== 'pending' || item.planned_stage === null) continue;
-		if (typeof item.subject !== 'string' || item.subject.length === 0) continue;
+		if (typeof item.subject !== 'string' || !/^[a-z0-9-]+$/.test(item.subject)) continue;
 		const subjectDir = path.join(DOCS_ROOT, item.subject);
-		if (!existsSync(subjectDir)) continue;
+		if (!existsSync(subjectDir) || !statSync(subjectDir).isDirectory()) continue;
 		const stageDir = path.join(subjectDir, item.planned_stage);
-		if (!existsSync(stageDir)) {
+		if (!existsSync(stageDir) || !statSync(stageDir).isDirectory()) {
 			logFail(
-				`items[${idx}] (${item.legacy_source}): planned_stage "${item.planned_stage}" does not exist under src/content/docs/${item.subject}/`,
+				`items[${idx}] (${item.legacy_source}): planned_stage "${item.planned_stage}" does not exist as a directory under src/content/docs/${item.subject}/`,
 			);
 		}
 	}

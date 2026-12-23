@@ -133,8 +133,12 @@ function stripInlineCodeSpans(text) {
 	return out;
 }
 
+function stripHtmlComments(text) {
+	return text.replace(/<!--[\s\S]*?-->/g, (match) => match.replace(/[^\n]/g, ' '));
+}
+
 function stripCodeFromMarkdown(markdown) {
-	return stripInlineCodeSpans(stripFencedCodeBlocks(markdown));
+	return stripHtmlComments(stripInlineCodeSpans(stripFencedCodeBlocks(markdown)));
 }
 
 function parseScalar(raw) {
@@ -514,7 +518,7 @@ function check1Subjects() {
 		const metaPath = path.join(subjectDir, '_meta.json');
 		if (existsSync(metaPath)) {
 			try {
-				const parsed = JSON.parse(readFileSync(metaPath, 'utf8'));
+				const parsed = JSON.parse(readFileSync(metaPath, 'utf8').replace(/^\uFEFF/, ''));
 				if (typeof parsed?.label === 'string' && parsed.label.trim().length > 0) {
 					label = parsed.label.trim();
 				}
@@ -581,7 +585,7 @@ function check2KernelZeroBusinessTerms(subjects) {
 			const stageMetaPath = path.join(stageDir, '_meta.json');
 			if (existsSync(stageMetaPath)) {
 				try {
-					const parsed = JSON.parse(readFileSync(stageMetaPath, 'utf8'));
+					const parsed = JSON.parse(readFileSync(stageMetaPath, 'utf8').replace(/^\uFEFF/, ''));
 					if (typeof parsed?.label === 'string' && parsed.label.trim().length > 0) {
 						const stageLabel = parsed.label.trim();
 						if (stageLabel !== subEntry.name) {
@@ -591,8 +595,11 @@ function check2KernelZeroBusinessTerms(subjects) {
 							});
 						}
 					}
-				} catch {
-					// Ignore malformed _meta.json here (validated elsewhere)
+				} catch (err) {
+					logFail(
+						'Check 2 (Kernel Zero-Business-Term Guard)',
+						`Failed to parse ${toPosixRel(stageMetaPath)}: ${err.message}`,
+					);
 				}
 			}
 		}
@@ -978,7 +985,7 @@ function buildLlmsTxt(subjects, docs) {
 
 		if (existsSync(ROADMAP_PATH)) {
 			try {
-				const roadmap = JSON.parse(readFileSync(ROADMAP_PATH, 'utf8'));
+				const roadmap = JSON.parse(readFileSync(ROADMAP_PATH, 'utf8').replace(/^\uFEFF/, ''));
 				if (
 					roadmap &&
 					typeof roadmap.pending === 'number' &&
@@ -1006,7 +1013,8 @@ function buildLlmsTxt(subjects, docs) {
 					}
 				}
 			} catch (err) {
-				logWarn('llms.txt', `Failed to read roadmap.json: ${err.message}`);
+				logFail('llms.txt', `Failed to parse ${toPosixRel(ROADMAP_PATH)}: ${err.message}`);
+				process.exit(1);
 			}
 		}
 	}

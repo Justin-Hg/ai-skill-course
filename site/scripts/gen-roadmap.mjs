@@ -57,6 +57,64 @@ function stripFencedCodeBlocks(markdown) {
 	return out.join('\n');
 }
 
+function stripInlineCodeSpans(text) {
+	let out = '';
+	let i = 0;
+	const n = text.length;
+
+	while (i < n) {
+		if (text[i] !== '`') {
+			out += text[i];
+			i += 1;
+			continue;
+		}
+
+		let openEnd = i;
+		while (openEnd < n && text[openEnd] === '`') openEnd += 1;
+		const tickLen = openEnd - i;
+
+		let search = openEnd;
+		let closeStart = -1;
+		let closeEnd = -1;
+		while (search < n) {
+			if (text[search] === '\n' && text[search + 1] === '\n') {
+				break;
+			}
+			if (text[search] === '`') {
+				let runEnd = search;
+				while (runEnd < n && text[runEnd] === '`') runEnd += 1;
+				if (runEnd - search === tickLen) {
+					closeStart = search;
+					closeEnd = runEnd;
+					break;
+				}
+				search = runEnd;
+				continue;
+			}
+			search += 1;
+		}
+
+		if (closeStart !== -1) {
+			const spanText = text.slice(i, closeEnd);
+			out += spanText.replace(/[^\n]/g, ' ');
+			i = closeEnd;
+		} else {
+			out += text.slice(i, openEnd);
+			i = openEnd;
+		}
+	}
+
+	return out;
+}
+
+function stripHtmlComments(text) {
+	return text.replace(/<!--[\s\S]*?-->/g, (match) => match.replace(/[^\n]/g, ' '));
+}
+
+function stripCodeFromMarkdown(markdown) {
+	return stripHtmlComments(stripInlineCodeSpans(stripFencedCodeBlocks(markdown)));
+}
+
 function countIndent(line) {
 	const m = line.match(/^ */);
 	return m ? m[0].length : 0;
@@ -289,6 +347,18 @@ function normalizeInlineText(value) {
 	return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
 }
 
+function readJsonFile(filePath) {
+	const raw = readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '');
+	try {
+		return JSON.parse(raw);
+	} catch (err) {
+		console.error(
+			`[FAIL] Roadmap Generator: failed to parse ${toPosixRel(filePath, SITE_ROOT)}: ${err.message}`,
+		);
+		process.exit(1);
+	}
+}
+
 function readMetaJson(dirPath, fallbackLabel) {
 	const metaPath = path.join(dirPath, '_meta.json');
 	let label = fallbackLabel;
@@ -298,7 +368,7 @@ function readMetaJson(dirPath, fallbackLabel) {
 		return { label, order };
 	}
 
-	const parsed = JSON.parse(readFileSync(metaPath, 'utf8'));
+	const parsed = readJsonFile(metaPath);
 	if (typeof parsed?.label === 'string' && parsed.label.trim().length > 0) {
 		label = parsed.label.trim();
 	}
@@ -353,8 +423,8 @@ function readLessonFile(filePath, subjectDirName, subjectRootDir) {
 		Number.isFinite(data.sidebar.order)
 			? data.sidebar.order
 			: Number.POSITIVE_INFINITY;
-	const bodyWithoutFences = stripFencedCodeBlocks(body);
-	const hasDeepDive = /<details\b[^>]*class=["'][^"']*\bdeep-dive\b/i.test(bodyWithoutFences);
+	const strippedBody = stripCodeFromMarkdown(body);
+	const hasDeepDive = /<details\b[^>]*class=["'][^"']*\bdeep-dive\b/i.test(strippedBody);
 
 	return {
 		status: 'lit',
@@ -429,7 +499,7 @@ function main() {
 
 	let manifestItems = [];
 	if (existsSync(MANIFEST_PATH)) {
-		const parsed = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
+		const parsed = readJsonFile(MANIFEST_PATH);
 		if (Array.isArray(parsed?.items)) {
 			manifestItems = parsed.items;
 		}
@@ -493,8 +563,10 @@ function main() {
 			(item) => item && item.status === 'pending' && item.subject === subject.dir,
 		);
 		for (const pendingItem of subjectPending) {
-			const title = normalizeInlineText(pendingItem.title);
-			if (!title) continue;
+			const title =
+				normalizeInlineText(pendingItem.title) ||
+				normalizeInlineText(pendingItem.legacy_source) ||
+				'未命名待点亮课程';
 			const targetStageId =
 				typeof pendingItem.planned_stage === 'string' && stageMap.has(pendingItem.planned_stage)
 					? pendingItem.planned_stage

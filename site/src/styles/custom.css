@@ -32,6 +32,7 @@
 	border-radius: 10px;
 	background: var(--sl-color-bg-nav);
 	overflow-wrap: anywhere;
+	overflow-x: hidden;
 }
 
 .sl-markdown-content details.deep-dive > summary {
@@ -95,4 +96,10 @@
 .sl-markdown-content details.deep-dive > ul,
 .sl-markdown-content details.deep-dive > ol {
 	padding-inline-start: 1.25rem;
+}
+
+.sl-markdown-content details.deep-dive table {
+	display: block;
+	max-width: calc(100% - 2rem);
+	overflow-x: auto;
 }

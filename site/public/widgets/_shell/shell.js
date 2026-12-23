@@ -59,10 +59,19 @@ export function initWidgetShell({
 		throw new Error('initWidgetShell: failed to obtain 2D context');
 	}
 
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
 	let theme = syncTheme();
-	let cssW = Math.max(1, canvas.clientWidth || logicalWidth);
-	let cssH = Math.max(1, canvas.clientHeight || logicalHeight);
-	let dpr = Math.min(window.devicePixelRatio || 1, 3);
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
 	let scale = 1;
 	let offsetX = 0;
 	let offsetY = 0;
@@ -74,9 +83,11 @@ export function initWidgetShell({
 	const updateMetrics = () => {
 		const host = canvas.parentElement || canvas;
 		const rect = host.getBoundingClientRect();
-		cssW = Math.max(1, rect.width || logicalWidth);
-		cssH = Math.max(1, rect.height || logicalHeight);
-		dpr = Math.min(window.devicePixelRatio || 1, 3);
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
 
 		const pixelW = Math.max(1, Math.round(cssW * dpr));
 		const pixelH = Math.max(1, Math.round(cssH * dpr));
@@ -85,9 +96,10 @@ export function initWidgetShell({
 			canvas.height = pixelH;
 		}
 
-		scale = Math.min(cssW / logicalWidth, cssH / logicalHeight);
-		offsetX = (cssW - logicalWidth * scale) * 0.5;
-		offsetY = (cssH - logicalHeight * scale) * 0.5;
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
 	};
 
 	const renderFrame = (ts) => {
@@ -110,8 +122,8 @@ export function initWidgetShell({
 		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
 		if (typeof draw === 'function') {
 			draw(ctx, {
-				width: logicalWidth,
-				height: logicalHeight,
+				width: safeLogicalW,
+				height: safeLogicalH,
 				time: elapsed,
 				dt,
 				theme,
@@ -126,10 +138,11 @@ export function initWidgetShell({
 		const rect = canvas.getBoundingClientRect();
 		const cx = event.clientX - rect.left;
 		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
 		return {
 			type: event.type,
-			x: (cx - offsetX) / (scale || 1),
-			y: (cy - offsetY) / (scale || 1),
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
 			buttons: event.buttons,
 			pointerType: event.pointerType,
 			originalEvent: event,
