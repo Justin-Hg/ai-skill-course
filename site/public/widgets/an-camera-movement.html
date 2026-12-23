@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推拉跟运镜与动作起落调度实验台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="运镜类型与起落对齐控制">
+<button class="w-btn" type="button" data-move="push" aria-pressed="true">推镜头</button>
+<button class="w-btn" type="button" data-move="pull" aria-pressed="false">拉镜头</button>
+<button class="w-btn" type="button" data-move="track" aria-pressed="false">跟镜头</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="alignBtn" aria-pressed="true">起落对齐</button>
+<span class="w-stat is-ok" id="stat">推镜头 · 动作贴合</span>
+</header>
+<section class="w-stage" aria-label="推拉跟运镜与取景器画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot">
+<strong>运镜语言</strong>：推造压迫、拉展空间、跟锁角色；起落幅对齐动作节奏才不晕不跳戏。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const MOVES = {
+  push: { n: '推镜头', m: '情绪逼近压迫', c: '#38bdf8', r: '56,189,248' },
+  pull: { n: '拉镜头', m: '空间舒展揭示', c: '#a78bfa', r: '167,139,250' },
+  track: { n: '跟镜头', m: '角色同步沉浸', c: '#34d399', r: '52,211,153' },
+};
+const st = { move: 'push', aligned: true, phase: 0 };
+const mBtns = [...document.querySelectorAll('.w-btn[data-move]')];
+const alignBtn = document.getElementById('alignBtn');
+const statEl = document.getElementById('stat');
+const cv = document.getElementById('cv');
+
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.move === st.move ? 'true' : 'false');
+  alignBtn.className = 'w-btn' + (st.aligned ? '' : ' is-warn');
+  alignBtn.setAttribute('aria-pressed', st.aligned ? 'true' : 'false');
+  alignBtn.textContent = st.aligned ? '起落对齐' : '节奏脱节';
+  const m = MOVES[st.move];
+  statEl.className = 'w-stat ' + (st.aligned ? 'is-ok' : 'is-warn');
+  statEl.textContent = st.aligned ? `${m.n} · 动作贴合` : `${m.n} · 晃动跳戏`;
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.move = b.dataset.move; st.phase = 0; sync(); });
+alignBtn.addEventListener('click', () => { st.aligned = !st.aligned; sync(); });
+sync();
+
+function actEnv(u) {
+  if (u <= 0.15) return 0;
+  if (u >= 0.85) return 1;
+  const x = (u - 0.15) / 0.7;
+  return x * x * (3 - 2 * x);
+}
+
+function camEnv(u, t) {
+  if (st.aligned) return actEnv(u);
+  const raw = Math.max(0, Math.min(1, (u - 0.04) / 0.56));
+  return Math.max(0, Math.min(1.08, raw + Math.sin(t * 17) * 0.075));
+}
+
+function drawBg(c, w, h) {
+  const g = c.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, '#0a1224'); g.addColorStop(1, '#101933');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)'; c.lineWidth = 1;
+  for (let x = 28; x < 356; x += 32) { c.beginPath(); c.moveTo(x, 8); c.lineTo(x, h - 8); c.stroke(); }
+  for (let y = 24; y < h; y += 32) { c.beginPath(); c.moveTo(12, y); c.lineTo(352, y); c.stroke(); }
+}
+
+function drawStage(c, ap, cp, t) {
+  const m = MOVES[st.move], col = st.aligned ? m.c : '#fb7185', rgb = st.aligned ? m.r : '251,113,133';
+  let ax = 184, ay = 58, cx = 184, cy = 136;
+  if (st.move === 'push') cy = 142 - cp * 52;
+  else if (st.move === 'pull') cy = 90 + cp * 52;
+  else { ax = 86 + ap * 196; cx = 86 + cp * 196; cy = 128; }
+  if (!st.aligned) { cx += Math.sin(t * 21) * 5; cy += Math.cos(t * 18) * 3.5; }
+
+  c.strokeStyle = 'rgba(148,163,184,0.34)'; c.lineWidth = 4; c.lineCap = 'round';
+  c.beginPath();
+  if (st.move === 'track') { c.moveTo(76, 128); c.lineTo(292, 128); }
+  else { c.moveTo(184, 86); c.lineTo(184, 146); }
+  c.stroke();
+
+  c.strokeStyle = `rgba(${rgb},0.75)`; c.lineWidth = 1.6; c.setLineDash([5, 4]);
+  c.beginPath();
+  if (st.move === 'track') { c.moveTo(86, 58); c.lineTo(282, 58); }
+  else { c.moveTo(184, 142); c.lineTo(184, 90); }
+  c.stroke(); c.setLineDash([]);
+
+  const ang = Math.atan2(ay - cy, ax - cx), len = Math.hypot(ax - cx, ay - cy) + 34;
+  const fov = st.move === 'push' ? 0.56 - cp * 0.2 : st.move === 'pull' ? 0.36 + cp * 0.24 : 0.44;
+  const cone = c.createRadialGradient(cx, cy, 4, cx, cy, len);
+  cone.addColorStop(0, `rgba(${rgb},0.42)`); cone.addColorStop(1, `rgba(${rgb},0.03)`);
+  c.fillStyle = cone;
+  c.beginPath(); c.moveTo(cx, cy);
+  c.lineTo(cx + Math.cos(ang - fov) * len, cy + Math.sin(ang - fov) * len);
+  c.lineTo(cx + Math.cos(ang + fov) * len, cy + Math.sin(ang + fov) * len);
+  c.closePath(); c.fill();
+  c.strokeStyle = `rgba(${rgb},0.65)`; c.lineWidth = 1.2; c.stroke();
+
+  c.fillStyle = 'rgba(251,191,36,0.22)';
+  c.beginPath(); c.arc(ax, ay, 15 * (1 + Math.sin(ap * Math.PI) * 0.22), 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#fbbf24'; c.beginPath(); c.arc(ax, ay, 8.5, 0, Math.PI * 2); c.fill();
+  txt(c, '主体', ax, ay - 14, '#fde68a', 10.5, 'center', 600);
+
+  c.save(); c.translate(cx, cy); c.rotate(ang);
+  rr(c, -10, -7, 16, 14, 3); c.fillStyle = col; c.fill();
+  c.beginPath(); c.moveTo(6, -4); c.lineTo(13, -7); c.lineTo(13, 7); c.lineTo(6, 4); c.closePath(); c.fill();
+  c.restore();
+
+  txt(c, '俯视机位轨道', 20, 22, '#94a3b8', 10.5, 'left', 600);
+  const tx = 24, ty = 172, tw = 316;
+  rr(c, tx, ty, tw, 12, 6); c.fillStyle = 'rgba(30,41,59,0.85)'; c.fill();
+  rr(c, tx + tw * 0.15, ty + 2, tw * 0.7, 8, 4); c.fillStyle = 'rgba(251,191,36,0.28)'; c.fill();
+  c.fillStyle = '#fbbf24'; c.beginPath(); c.arc(tx + tw * (0.15 + ap * 0.7), ty + 6, 4.5, 0, Math.PI * 2); c.fill();
+  c.fillStyle = col; c.beginPath(); c.arc(tx + tw * Math.max(0.04, Math.min(0.96, 0.15 + cp * 0.7)), ty + 6, 3.6, 0, Math.PI * 2); c.fill();
+  txt(c, '起幅', tx, ty - 5, '#94a3b8', 9.5, 'left', 600);
+  txt(c, st.aligned ? '缓入缓出贴合' : '突启乱晃脱节', tx + tw / 2, ty - 5, col, 9.5);
+  txt(c, '落幅', tx + tw, ty - 5, '#94a3b8', 9.5, 'right', 600);
+}
+
+function drawMonitor(c, ap, cp, t) {
+  const m = MOVES[st.move], x = 368, y = 18, w = 234, h = 169, col = st.aligned ? m.c : '#fb7185';
+  rr(c, x, y, w, h, 10); c.fillStyle = '#080e1d'; c.fill();
+  c.lineWidth = 1.6; c.strokeStyle = col; c.stroke();
+  c.save(); rr(c, x + 2, y + 2, w - 4, h - 4, 8); c.clip();
+  if (!st.aligned) c.translate(Math.sin(t * 26) * 5.5, Math.cos(t * 22) * 4);
+
+  let sc = 1, shift = 0, off = 0;
+  if (st.move === 'push') sc = 0.72 + cp * 0.92;
+  else if (st.move === 'pull') sc = 1.62 - cp * 0.92;
+  else { sc = 1.08; shift = -cp * 110; off = (ap - cp) * 65; }
+
+  const horY = y + 116;
+  c.fillStyle = 'rgba(30,41,59,0.52)'; c.fillRect(x - 10, horY, w + 20, h);
+  for (let i = -2; i < 8; i += 1) {
+    const px = x + 16 + i * 44 + (shift % 44), bh = (24 + ((i + 5) % 3) * 16) * (0.6 + sc * 0.25);
+    c.fillStyle = 'rgba(51,65,85,0.45)'; c.fillRect(px, horY - bh, 26, bh);
+  }
+  c.save(); c.translate(x + w / 2 + off, y + 118 + (sc - 1) * 24); c.scale(sc, sc);
+  c.fillStyle = '#fbbf24';
+  c.beginPath(); c.ellipse(0, 12, 16, 20, 0, Math.PI, Math.PI * 2); c.fillRect(-16, 12, 32, 30); c.fill();
+  c.beginPath(); c.arc(0, -14, 11.5, 0, Math.PI * 2); c.fill();
+  c.restore();
+
+  c.strokeStyle = 'rgba(226,232,240,0.48)'; c.lineWidth = 1.4;
+  for (const [kx, ky, dx, dy] of [[x + 10, y + 10, 1, 1], [x + w - 10, y + 10, -1, 1], [x + 10, y + h - 10, 1, -1], [x + w - 10, y + h - 10, -1, -1]]) {
+    c.beginPath(); c.moveTo(kx + dx * 10, ky); c.lineTo(kx, ky); c.lineTo(kx, ky + dy * 10); c.stroke();
+  }
+  c.restore();
+  txt(c, `取景器 · ${m.n}`, x + 14, y + 25, '#f8fafc', 11, 'left');
+  txt(c, st.aligned ? m.m : '画面晃动失焦', x + w - 14, y + h - 13, col, 10.5, 'right');
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    st.phase = (st.phase + dt * 0.28) % 1;
+    const ap = actEnv(st.phase), cp = camEnv(st.phase, time);
+    drawBg(c, width, height); drawStage(c, ap, cp, time); drawMonitor(c, ap, cp, time);
+  },
+  onPointer(pt) {
+    const ok = pt.x >= 14 && pt.x <= 604 && pt.y >= 14 && pt.y <= 190;
+    cv.style.cursor = ok ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && ok) {
+      if (pt.x > 364) st.aligned = !st.aligned;
+      else { const o = ['push', 'pull', 'track']; st.move = o[(o.indexOf(st.move) + 1) % 3]; st.phase = 0; }
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

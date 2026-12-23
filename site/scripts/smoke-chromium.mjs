@@ -417,11 +417,13 @@ async function main() {
 		);
 
 		// ================================================================
-		// 2. All lesson pages + 14 widgets across desktop (1280x800) & mobile (375x812)
+		// 2. All lesson pages + widgets + prompt code wrap across desktop (1280x800) & mobile (375x812)
 		// ================================================================
 		const widgetFailures = [];
+		const promptCodeFailures = [];
 		const testedWidgetIds = new Set();
 		const widgetViewportChecks = { desktop: 0, mobile: 0 };
+		const promptViewportChecks = { desktop: 0, mobile: 0 };
 
 		for (const vp of VIEWPORTS) {
 			await page.setViewportSize({ width: vp.width, height: vp.height });
@@ -440,6 +442,58 @@ async function main() {
 					widgetFailures.push(
 						`${route} [${vp.name}]: outer horizontal overflow scrollWidth=${outerOverflow.scrollWidth} > innerWidth=${outerOverflow.innerWidth}`,
 					);
+				}
+
+				// Prompt code block wrap + persistent copy button verification
+				const promptAudit = await page.evaluate(() => {
+					const pres = Array.from(document.querySelectorAll('.expressive-code pre'));
+					const preReports = pres.map((pre, idx) => ({
+						idx,
+						hasWrap: pre.classList.contains('wrap'),
+						scrollWidth: pre.scrollWidth,
+						clientWidth: pre.clientWidth,
+					}));
+					const copyBtns = Array.from(document.querySelectorAll('.expressive-code .copy button'));
+					const btnReports = copyBtns.map((btn, idx) => {
+						const copyWrap = btn.closest('.copy');
+						return {
+							idx,
+							codeLen: (btn.dataset.code || '').trim().length,
+							btnOpacity: Number.parseFloat(getComputedStyle(btn).opacity || '0'),
+							wrapOpacity: copyWrap ? Number.parseFloat(getComputedStyle(copyWrap).opacity || '0') : 1,
+						};
+					});
+					return { preCount: pres.length, preReports, btnReports };
+				});
+
+				if (promptAudit.preCount < 1) {
+					promptCodeFailures.push(`${route} [${vp.name}]: missing .expressive-code pre`);
+				} else {
+					for (const pr of promptAudit.preReports) {
+						if (!pr.hasWrap) {
+							promptCodeFailures.push(`${route} [${vp.name}]: pre[${pr.idx}] missing .wrap class`);
+						}
+						if (pr.scrollWidth > pr.clientWidth + 1) {
+							promptCodeFailures.push(
+								`${route} [${vp.name}]: pre[${pr.idx}] horizontal overflow scrollWidth=${pr.scrollWidth} > clientWidth=${pr.clientWidth}`,
+							);
+						}
+					}
+					if (promptAudit.btnReports.length < 1) {
+						promptCodeFailures.push(`${route} [${vp.name}]: missing .expressive-code .copy button`);
+					} else {
+						for (const br of promptAudit.btnReports) {
+							if (br.codeLen <= 0) {
+								promptCodeFailures.push(`${route} [${vp.name}]: copy button[${br.idx}] has empty dataset.code`);
+							}
+							if (!(br.btnOpacity >= 0.5) || !(br.wrapOpacity >= 0.5)) {
+								promptCodeFailures.push(
+									`${route} [${vp.name}]: copy button[${br.idx}] not persistently visible (btnOpacity=${br.btnOpacity}, wrapOpacity=${br.wrapOpacity})`,
+								);
+							}
+						}
+					}
+					promptViewportChecks[vp.name] += promptAudit.preCount;
 				}
 
 				const iframes = page.locator('[data-widget-frame] iframe');
@@ -506,6 +560,14 @@ async function main() {
 			widgetFailures.length === 0
 				? `${lessonRoutes.length} lessons x 2 viewports, ${testedWidgetIds.size}/${expectedWidgetCount} widgets (desktop=${widgetViewportChecks.desktop}, mobile=${widgetViewportChecks.mobile}), 0 overflow`
 				: widgetFailures.join(' | '),
+		);
+
+		record(
+			'Smoke 2b (Prompt Code Wrap & Persistent Copy Button)',
+			promptCodeFailures.length === 0,
+			promptCodeFailures.length === 0
+				? `${lessonRoutes.length} lessons x 2 viewports (desktop=${promptViewportChecks.desktop}, mobile=${promptViewportChecks.mobile} blocks), all .wrap + 0 horizontal overflow + copy button opacity>=0.5`
+				: promptCodeFailures.join(' | '),
 		);
 
 		// ================================================================

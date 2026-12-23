@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单窗口累加膨胀与物理分身清零实验台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="上下文模式与派活控制">
+<button class="w-btn is-warn" type="button" data-mode="append" aria-pressed="false">单窗口堆积</button>
+<button class="w-btn" type="button" data-mode="isolate" aria-pressed="true">物理分身</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="goBtn">+派1个新活</button>
+<span class="w-stat is-ok" id="stat">主脑 12% · 清爽</span>
+</header>
+<section class="w-stage" aria-label="单窗口与物理分身对比画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot">
+<strong>物理分身清零</strong>：单窗口只进不出越聊越胀；分身进空房间干完交 5 行纸条即销毁。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const TASKS = [
+  { n: '旧规则', v: 24, c: '#38bdf8', r: '56,189,248' },
+  { n: '长日志', v: 26, c: '#a78bfa', r: '167,139,250' },
+  { n: '大文档', v: 25, c: '#fbbf24', r: '251,191,36' },
+  { n: '废草稿', v: 23, c: '#fb7185', r: '251,113,133' },
+];
+const st = { mode: 'isolate', cnt: 3, load: 12, cyc: 0.25, idx: 0, notes: 3 };
+const mBtns = [...document.querySelectorAll('.w-btn[data-mode]')];
+const goBtn = document.getElementById('goBtn');
+const statEl = document.getElementById('stat');
+const cv = document.getElementById('cv');
+const dots = Array.from({ length: 20 }, (_, i) => ({
+  p: i / 20, sp: 0.28 + (i % 5) * 0.04, y: ((i * 37) % 100) / 100 - 0.5,
+}));
+
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+const appLoad = () => Math.min(98, TASKS.slice(0, st.cnt).reduce((a, b) => a + b.v, 0));
+const isoLoad = () => Math.min(14, 8 + st.notes * 1.5);
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  if (st.mode === 'append') {
+    const p = appLoad();
+    statEl.className = 'w-stat ' + (p >= 72 ? 'is-warn' : '');
+    statEl.textContent = p >= 90 ? `主脑 ${p}% · 胀满变笨` : `主脑 ${p}% · 持续堆积`;
+  } else {
+    statEl.className = 'w-stat is-ok';
+    statEl.textContent = `主脑 ${Math.round(isoLoad())}% · 清爽`;
+  }
+}
+
+function dispatch() {
+  if (st.mode === 'append') {
+    st.cnt = st.cnt >= 4 ? 1 : st.cnt + 1;
+  } else {
+    st.idx = (st.idx + 1) % TASKS.length;
+    st.cyc = 0.02;
+    st.notes = st.notes >= 4 ? 1 : st.notes + 1;
+  }
+  sync();
+}
+
+for (const b of mBtns) {
+  b.addEventListener('click', () => {
+    st.mode = b.dataset.mode;
+    if (st.mode === 'append' && st.cnt < 4) st.cnt = 4;
+    sync();
+  });
+}
+goBtn.addEventListener('click', dispatch);
+sync();
+
+function drawBg(c, w, h) {
+  const g = c.createRadialGradient(305, 102, 18, 305, 102, 345);
+  g.addColorStop(0, '#131d3b'); g.addColorStop(0.65, '#0c1327'); g.addColorStop(1, '#080d1a');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)'; c.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  for (let y = 34; y < h; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+}
+
+function drawTasks(c, t) {
+  const x = 18, y = 26, w = 114, h = 152;
+  rr(c, x, y, w, h, 10); c.fillStyle = 'rgba(15,23,42,0.88)'; c.fill();
+  c.lineWidth = 1.4; c.strokeStyle = 'rgba(148,163,184,0.32)'; c.stroke();
+  txt(c, '待处理长资料', x + w / 2, y + 20, '#e2e8f0', 11);
+  TASKS.forEach((it, i) => {
+    const by = y + 32 + i * 28, on = st.mode === 'append' ? i < st.cnt : i === st.idx;
+    rr(c, x + 10, by, w - 20, 22, 6);
+    c.fillStyle = on ? `rgba(${it.r},0.22)` : 'rgba(30,41,59,0.5)'; c.fill();
+    c.lineWidth = on ? 1.5 : 1; c.strokeStyle = on ? it.c : 'rgba(148,163,184,0.22)'; c.stroke();
+    rr(c, x + 16, by + 7, on ? 28 + Math.sin(t * 4 + i) * 4 : 18, 8, 3);
+    c.fillStyle = on ? it.c : 'rgba(148,163,184,0.32)'; c.fill();
+    txt(c, it.n, x + w - 16, by + 15, on ? '#f8fafc' : '#64748b', 10, 'right', 600);
+  });
+}
+
+function drawBrain(c, pct, t, bad) {
+  const x = 468, y = 26, w = 134, h = 152;
+  const j = bad && pct >= 72 ? (pct >= 90 ? 2.1 : 1) : 0;
+  const col = bad ? (pct >= 72 ? '#fb7185' : '#fbbf24') : '#34d399';
+  c.save(); c.translate(Math.sin(t * 22) * j, Math.cos(t * 19) * j);
+  if (!bad) { c.shadowColor = 'rgba(52,211,153,0.35)'; c.shadowBlur = 14; }
+  rr(c, x, y, w, h, 10);
+  c.fillStyle = bad && pct >= 90 ? 'rgba(36,16,28,0.94)' : 'rgba(15,23,42,0.94)'; c.fill();
+  c.lineWidth = 2; c.strokeStyle = col; c.stroke(); c.shadowBlur = 0;
+  txt(c, '主脑上下文', x + w / 2, y + 20, '#f8fafc', 11.5);
+  txt(c, `${Math.round(pct)}%`, x + w / 2, y + 42, col, 16);
+  const bx = x + 14, by = y + 52, bw = w - 28, bh = 74;
+  rr(c, bx, by, bw, bh, 6); c.fillStyle = 'rgba(30,41,59,0.75)'; c.fill();
+  const fh = Math.max(6, (bh - 4) * (pct / 100));
+  rr(c, bx + 2, by + bh - 2 - fh, bw - 4, fh, 4);
+  c.fillStyle = bad ? 'rgba(251,113,133,0.72)' : 'rgba(52,211,153,0.78)'; c.fill();
+  txt(c, bad ? '注意力被挤爆' : '极简5行纸条', x + w / 2, y + h - 10, col, 10.5, 'center', 600);
+  c.restore();
+}
+
+function drawAppend(c, t) {
+  const bx = 176, by = 22, bw = 258, bh = 160, full = st.load >= 90;
+  rr(c, bx, by, bw, bh, 12);
+  c.fillStyle = full ? 'rgba(32,16,28,0.9)' : 'rgba(15,23,42,0.88)'; c.fill();
+  c.lineWidth = 1.8; c.strokeStyle = full ? '#fb7185' : '#fbbf24'; c.stroke();
+  txt(c, '单窗口（只进不出）', bx + bw / 2, by + 20, full ? '#fda4af' : '#fde68a', 11.5);
+  for (let i = 0; i < st.cnt; i += 1) {
+    const it = TASKS[i], sy = by + bh - 14 - (i + 1) * 31, sw = full ? Math.sin(t * 14 + i * 2) * 1.6 : 0;
+    rr(c, bx + 14 + sw, sy, bw - 28, 26, 6);
+    c.fillStyle = `rgba(${it.r},0.28)`; c.fill();
+    c.lineWidth = 1.3; c.strokeStyle = it.c; c.stroke();
+    for (let k = 0; k < 3; k += 1) {
+      rr(c, bx + 22 + sw + k * 54, sy + 9, 44, 8, 3); c.fillStyle = `rgba(${it.r},0.65)`; c.fill();
+    }
+    txt(c, `+${it.v}%`, bx + bw - 22 + sw, sy + 17, '#f8fafc', 10, 'right');
+  }
+  c.strokeStyle = 'rgba(251,113,133,0.55)'; c.lineWidth = 1.8;
+  c.beginPath(); c.moveTo(132, 102); c.lineTo(bx, 102); c.moveTo(bx + bw, 102); c.lineTo(468, 102); c.stroke();
+  for (const s of dots) {
+    const pr = (s.p + t * s.sp) % 1;
+    c.fillStyle = 'rgba(251,113,133,0.85)';
+    c.beginPath(); c.arc(134 + pr * 40, 102 + s.y * 54 * (1 - pr * 0.4), 2.2, 0, Math.PI * 2); c.fill();
+  }
+  drawBrain(c, st.load, t, true);
+}
+
+function drawIsolate(c, t) {
+  const rx = 180, ry = 24, rw = 248, rh = 156, cyc = st.cyc, it = TASKS[st.idx];
+  const des = cyc >= 0.78, del = cyc >= 0.52 && cyc < 0.78;
+  rr(c, rx, ry, rw, rh, 12);
+  c.fillStyle = des ? 'rgba(16,42,38,0.86)' : 'rgba(15,23,42,0.88)'; c.fill();
+  c.lineWidth = 1.8; c.strokeStyle = des ? '#34d399' : '#38bdf8';
+  if (des) c.setLineDash([6, 4]); c.stroke(); c.setLineDash([]);
+  txt(c, des ? '空房间 · 已销毁清零' : del ? '空房间 · 提炼5行纸条' : '独立空房间 · 啃长文', rx + rw / 2, ry + 21, des ? '#34d399' : '#7dd3fc', 11.5);
+  const al = des ? Math.max(0, 1 - (cyc - 0.78) / 0.2) : 1;
+  if (al > 0.04) {
+    c.save(); c.globalAlpha = al;
+    const fp = Math.min(1, cyc / 0.48);
+    for (let r = 0; r < 4; r += 1) {
+      rr(c, rx + 22, ry + 38 + r * 22, (70 + ((r * 37) % 105)) * (0.4 + 0.6 * fp), 12, 4);
+      c.fillStyle = `rgba(${it.r},0.48)`; c.fill();
+    }
+    c.restore();
+  }
+  if (des) {
+    const p = (cyc - 0.78) / 0.22;
+    c.strokeStyle = `rgba(52,211,153,${(1 - p).toFixed(2)})`; c.lineWidth = 2;
+    c.beginPath(); c.arc(rx + rw / 2, ry + 86, 16 + p * 44, 0, Math.PI * 2); c.stroke();
+    txt(c, '0% 残留', rx + rw / 2, ry + 90, '#34d399', 13);
+  }
+  rr(c, rx + 20, ry + rh - 22, rw - 40, 7, 3.5); c.fillStyle = 'rgba(51,65,85,0.75)'; c.fill();
+  rr(c, rx + 20, ry + rh - 22, (rw - 40) * (des ? 0 : Math.min(1, cyc / 0.78)), 7, 3.5);
+  c.fillStyle = '#38bdf8'; c.fill();
+  c.strokeStyle = 'rgba(56,189,248,0.5)'; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(132, 102); c.lineTo(rx, 102); c.stroke();
+  c.strokeStyle = 'rgba(52,211,153,0.65)'; c.lineWidth = 1.8;
+  c.beginPath(); c.moveTo(rx + rw, 102); c.lineTo(468, 102); c.stroke();
+  if (del) {
+    const u = (cyc - 0.52) / 0.26, nx = rx + rw - 16 + u * 54, ny = 86 - Math.sin(u * Math.PI) * 10;
+    rr(c, nx, ny, 28, 30, 5); c.fillStyle = '#0f172a'; c.fill();
+    c.lineWidth = 1.6; c.strokeStyle = '#34d399'; c.stroke();
+    for (let k = 0; k < 4; k += 1) { rr(c, nx + 5, ny + 6 + k * 5, 18 - (k % 2) * 5, 2.5, 1); c.fillStyle = '#34d399'; c.fill(); }
+  }
+  drawBrain(c, st.load, t, false);
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    const tgt = st.mode === 'append' ? appLoad() : isoLoad();
+    st.load += (tgt - st.load) * Math.min(1, dt * 7);
+    if (st.mode === 'isolate') st.cyc = (st.cyc + dt * 0.26) % 1;
+    drawBg(c, width, height); drawTasks(c, time);
+    if (st.mode === 'append') drawAppend(c, time); else drawIsolate(c, time);
+  },
+  onPointer(pt) {
+    const ok = pt.x >= 16 && pt.x <= 604 && pt.y >= 16 && pt.y <= 188;
+    cv.style.cursor = ok ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && ok) dispatch();
+  },
+});
+</script>
+</body>
+</html>
