@@ -1,0 +1,23 @@
+.expressive-code pre.wrap {
+	overflow-x: hidden !important;
+}
+
+.expressive-code pre.wrap > code {
+	box-sizing: border-box !important;
+	max-width: 100%;
+	padding-inline-end: 3.5rem !important;
+}
+
+.expressive-code pre.wrap .ec-line .code {
+	line-height: 1.7;
+}
+
+.expressive-code .copy {
+	opacity: 1 !important;
+}
+
+.expressive-code .copy button {
+	opacity: 0.92 !important;
+	--ec-frm-inlBtnBgIdleOpa: 0.18;
+	--ec-frm-inlBtnBrdOpa: 0.45;
+}

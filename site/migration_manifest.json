@@ -1,28 +1,30 @@
 {
   "schema_version": "1.0",
   "summary": {
-    "total_items": 118,
-    "migrated_batch1_count": 12,
-    "migrated_foundation_count": 4,
+    "total_items": 116,
+    "migrated_batch1_count": 14,
+    "migrated_foundation_count": 2,
     "migrated_total_count": 16,
-    "pending_count": 102
+    "pending_count": 100
   },
   "items": [
     {
-      "batch": 0,
+      "batch": 1,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/context-engineering.md",
-      "legacy_source": null,
-      "widgets": [],
+      "target_doc": "ai-agent/context-engineering.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/05_物理分身清零_聊太长变笨怎么办.md",
+      "widgets": [
+        "ag-context-isolation"
+      ],
       "verified": true
     },
     {
-      "batch": 0,
+      "batch": 1,
       "status": "migrated",
       "subject": "ai-agent",
       "target_doc": "ai-agent/prompt-basics.mdx",
-      "legacy_source": null,
+      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/02_AI视角最清晰沟通法_3句话与反向禁区.md",
       "widgets": [
         "demo-prompt-structure"
       ],
@@ -32,9 +34,11 @@
       "batch": 0,
       "status": "migrated",
       "subject": "anime",
-      "target_doc": "anime/camera-movement.md",
+      "target_doc": "anime/camera-movement.mdx",
       "legacy_source": null,
-      "widgets": [],
+      "widgets": [
+        "an-camera-movement"
+      ],
       "verified": true
     },
     {
@@ -194,15 +198,6 @@
       "status": "pending",
       "subject": "ai-agent",
       "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/02_AI视角最清晰沟通法_3句话与反向禁区.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/03_案板与书架_为什么不能全塞聊天.md",
       "widgets": [],
       "verified": false
@@ -213,15 +208,6 @@
       "subject": "ai-agent",
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/04_4步接力与固定交接单_大活怎么拆分.md",
-      "widgets": [],
-      "verified": false
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/05_物理分身清零_聊太长变笨怎么办.md",
       "widgets": [],
       "verified": false
     },

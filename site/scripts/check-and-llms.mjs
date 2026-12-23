@@ -582,11 +582,15 @@ function check2KernelZeroBusinessTerms(subjects) {
 	const astroConfig = path.join(SITE_ROOT, 'astro.config.mjs');
 	const contentConfig = path.join(SITE_ROOT, 'src', 'content.config.ts');
 	const componentsDir = path.join(SITE_ROOT, 'src', 'components');
+	const stylesDir = path.join(SITE_ROOT, 'src', 'styles');
 
 	if (existsSync(astroConfig)) kernelFiles.push(astroConfig);
 	if (existsSync(contentConfig)) kernelFiles.push(contentConfig);
 	if (existsSync(componentsDir)) {
 		kernelFiles.push(...collectAllFilesRecursive(componentsDir));
+	}
+	if (existsSync(stylesDir)) {
+		kernelFiles.push(...collectAllFilesRecursive(stylesDir));
 	}
 
 	const hits = [];
@@ -678,6 +682,26 @@ function check3FrontmatterAndMdx() {
 			failures.push(
 				`${relPath}: <WidgetEmbed> found in .md file; rename file to .mdx to render MDX components`,
 			);
+		}
+
+		// Lesson completeness contract (non-index docs must include core terms section + copyable prompt block)
+		if (!/^(?:.*\/)?index\.mdx?$/i.test(relToDocs)) {
+			const hasTermsHeading = /^\s*#{2,3}\s+.*(?:只记|核心词|关键概念)/m.test(strippedBody);
+			const bodyWithoutFences = stripFencedCodeBlocks(body);
+			const termMatches = bodyWithoutFences.match(/`[A-Za-z0-9][^`\n]{1,60}`/g) || [];
+			if (!hasTermsHeading || termMatches.length < 2) {
+				failures.push(
+					`${relPath}: lesson must include a core terms section (只记/核心词/关键概念) with at least 2 inline backticked terms (heading=${hasTermsHeading}, terms=${termMatches.length})`,
+				);
+			}
+
+			const hasPromptHeading = /^\s*#{2,3}\s+.*(?:实战口令|直接复制)/m.test(strippedBody);
+			const hasFencedBlock = /```[^\n]*\r?\n[\s\S]+?\r?\n```/.test(body);
+			if (!hasPromptHeading || !hasFencedBlock) {
+				failures.push(
+					`${relPath}: lesson must include a copyable prompt section (实战口令/直接复制) with a non-empty fenced code block (heading=${hasPromptHeading}, fence=${hasFencedBlock})`,
+				);
+			}
 		}
 
 		let sidebarOrder = Number.POSITIVE_INFINITY;

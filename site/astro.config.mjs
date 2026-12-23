@@ -87,6 +87,12 @@ export default defineConfig({
 					lang: 'zh-CN',
 				},
 			},
+			expressiveCode: {
+				defaultProps: {
+					wrap: true,
+				},
+			},
+			customCss: ['./src/styles/custom.css'],
 			sidebar: discoverSubjectSidebars(docsRoot),
 		}),
 	],

@@ -5,8 +5,8 @@
 ## AI 工程学院 (ai-agent)
 
 - [AI 工程学院全景导图](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/): 浏览 AI 工程学院全部课程模块与核心主题的交互式知识导图，快速把握学习路径并直达对应讲义。
-- [提示词工程基础](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/prompt-basics/): 掌握清晰编写提示词的核心结构，通过角色、约束与输出格式稳定提升模型回答质量。 [widgets: demo-prompt-structure]
-- [上下文工程入门](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/context-engineering/): 理解上下文窗口的注意力分配机制，学会用分层资料与精简摘要控制任务边界。
+- [提示词工程基础](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/prompt-basics/): 告别长篇客气铺垫，用目标结果、反向禁区与现成样例 3 句话划清边界，直接封死 AI 越界脑补乱改文件。 [widgets: demo-prompt-structure]
+- [上下文工程入门](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/context-engineering/): 理解单对话窗口只进不出的堆积真相，学会用物理分身进空房间干脏活、交 5 行纸条即销毁，让主脑始终保持清醒。 [widgets: ag-context-isolation]
 - [复杂大乱麻拆解与总导演编排](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/task-decomposition/): 面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。 [widgets: ag-task-decomposition]
 - [反向拦截与主流技术雷达](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/pushback-and-radar/): 授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。 [widgets: ag-pushback-radar]
 - [脚本优先与四档算力路由](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/script-first-routing/): 按任务难度启用 0 档脚本到 3 档顶配的四档算力分流，用顶配画蓝图、脚本和轻量模型干杂活，省 80% 算力。 [widgets: ag-script-routing]
@@ -24,8 +24,8 @@
 ## 动漫视听语言 (anime)
 
 - [动漫视听语言全景导图](https://justin-hg.github.io/ai-skill-course/learn/anime/): 浏览动漫视听语言全部课程模块与核心技法的交互式知识导图，快速把握镜头与分镜学习脉络。
-- [分镜设计基础](https://justin-hg.github.io/ai-skill-course/learn/anime/storyboard-basics/): 拆解动漫分镜的景别、轴线与节奏控制方法，将文字剧本转化为清晰的视觉叙事。 [widgets: demo-shot-scale]
-- [镜头运镜语言](https://justin-hg.github.io/ai-skill-course/learn/anime/camera-movement/): 学习推、拉、摇、移、跟五类基础运镜的视听情绪表达，强化画面动态与空间引导。
+- [分镜设计基础](https://justin-hg.github.io/ai-skill-course/learn/anime/storyboard-basics/): 拆解动漫分镜的景别递进与 180 度轴线法则，告别监控录像式平铺与跳轴错乱，把剧本转成连贯视听画面。 [widgets: demo-shot-scale]
+- [镜头运镜语言](https://justin-hg.github.io/ai-skill-course/learn/anime/camera-movement/): 掌握推、拉、跟等基础运镜的视听情绪表达，并用动作与情绪驱动起落幅节奏，告别无目的乱晃镜头与生硬跳戏。 [widgets: an-camera-movement]
 - [一拍一、一拍二与打击顿帧（Hit-Stop）](https://justin-hg.github.io/ai-skill-course/learn/anime/ones-twos-hitstop/): 拆解日漫顺滑一拍一、高潮局部一拍二与 2–3 帧打击顿帧的节拍控制，让挥击爆发充满力量感。 [widgets: an-ones-twos-hitstop]
 - [日漫摄影透过光与边缘融光（Light Wrap）](https://justin-hg.github.io/ai-skill-course/learn/anime/satsuei-light-wrap/): 用日漫 Satsuei 摄影透过光让强背光自然渗入人物发丝与肩袖轮廓，彻底告别抠像硬边贴纸感。 [widgets: an-light-wrap]
 - [四轨分轨与 1–4kHz 动态侧链让位](https://justin-hg.github.io/ai-skill-course/learn/anime/four-track-sidechain/): 用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。 [widgets: an-sidechain-ducking]
