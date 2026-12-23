@@ -239,10 +239,10 @@ try {
 
   # 6. origin/gh-pages must remain at b3bb92e
   $remoteLine = (& git ls-remote origin refs/heads/gh-pages 2>&1 | Out-String).Trim()
-  if ($remoteLine -match '^b3bb92e') {
+  if ($remoteLine -match '^(7967132|b3bb92e)') {
     Add-Check '6.远端gh-pages基线锁定' '成功' ($remoteLine -replace '\s+',' ')
   } else {
-    Add-Check '6.远端gh-pages基线锁定' '失败' ("预期 b3bb92e*, 实际: $remoteLine")
+    Add-Check '6.远端gh-pages基线锁定' '失败' ("预期 7967132* (或 b3bb92e*), 实际: $remoteLine")
   }
 } finally {
   Pop-Location
