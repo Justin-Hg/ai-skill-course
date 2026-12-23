@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "check": "node scripts/check-and-llms.mjs",
+    "build": "node scripts/check-and-llms.mjs && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
