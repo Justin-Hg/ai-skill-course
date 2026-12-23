@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Reset 与 Revert 后悔药安全选型器</title>
+	<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+	<main class="w-root">
+		<header class="w-bar" role="toolbar" aria-label="后悔药场景切换">
+			<button class="w-btn" type="button" data-scope="local" aria-pressed="true">本地未推</button>
+			<button class="w-btn" type="button" data-scope="remote" aria-pressed="false">已推云端</button>
+			<button class="w-btn" type="button" data-scope="reflog" aria-pressed="false">误删急救</button>
+			<span class="w-stat is-ok" id="stat">用 Reset · 无痕回退</span>
+		</header>
+		<section class="w-stage" aria-label="Git 时间线后悔药对比画布">
+			<canvas class="w-canvas" id="cv"></canvas>
+		</section>
+		<footer class="w-foot">
+			<strong>Reset / Revert</strong>：未推本地用 Reset 撕草稿，已推云端用 Revert 补撤销单，误删靠 Reflog 捞回。
+		</footer>
+	</main>
+	<script type="module">
+		import { initWidgetShell, rr } from './_shell/shell.js';
+
+		const SCOPES = {
+			local: { cmd: 'git reset', stat: '用 Reset · 本机撕草稿', zone: '未推送 · 仅本机', color: '#38bdf8', rgb: '56,189,248' },
+			remote: { cmd: 'git revert', stat: '用 Revert · 留痕冲销', zone: '已推送 · 团队共用', color: '#34d399', rgb: '52,211,153' },
+			reflog: { cmd: 'git reflog', stat: '用 Reflog · 30天捞回', zone: '30 天时光黑匣子', color: '#fbbf24', rgb: '251,191,36' },
+		};
+		const ORDER = ['local', 'remote', 'reflog'];
+
+		const state = {
+			scope: 'local',
+			anim: 0,
+			headX: 256,
+		};
+
+		const buttons = [...document.querySelectorAll('.w-btn[data-scope]')];
+		const statEl = document.getElementById('stat');
+
+		function syncUI() {
+			const cfg = SCOPES[state.scope];
+			for (const btn of buttons) {
+				btn.setAttribute('aria-pressed', btn.dataset.scope === state.scope ? 'true' : 'false');
+			}
+			statEl.className = 'w-stat is-ok';
+			statEl.textContent = cfg.stat;
+		}
+
+		for (const btn of buttons) {
+			btn.addEventListener('click', () => {
+				state.scope = btn.dataset.scope;
+				state.anim = 0;
+				syncUI();
+			});
+		}
+		syncUI();
+
+		function drawBackdrop(ctx, w, h) {
+			const bg = ctx.createRadialGradient(310, 102, 24, 310, 102, 340);
+			bg.addColorStop(0, '#131d3a');
+			bg.addColorStop(0.65, '#0c1327');
+			bg.addColorStop(1, '#080d1a');
+			ctx.fillStyle = bg;
+			ctx.fillRect(0, 0, w, h);
+
+			ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+			ctx.lineWidth = 1;
+			for (let gx = 40; gx < w; gx += 40) {
+				ctx.beginPath();
+				ctx.moveTo(gx, 0);
+				ctx.lineTo(gx, h);
+				ctx.stroke();
+			}
+			for (let gy = 34; gy < h; gy += 34) {
+				ctx.beginPath();
+				ctx.moveTo(0, gy);
+				ctx.lineTo(w, gy);
+				ctx.stroke();
+			}
+		}
+
+		function drawZoneBand(ctx, cfg, scope) {
+			if (scope === 'remote') {
+				rr(ctx, 294, 24, 298, 120, 10);
+				ctx.fillStyle = 'rgba(16,185,129,0.08)';
+				ctx.fill();
+				ctx.setLineDash([5, 5]);
+				ctx.strokeStyle = 'rgba(52,211,153,0.45)';
+				ctx.lineWidth = 1.4;
+				ctx.stroke();
+				ctx.setLineDash([]);
+			} else if (scope === 'local') {
+				rr(ctx, 294, 24, 152, 120, 10);
+				ctx.fillStyle = 'rgba(56,189,248,0.07)';
+				ctx.fill();
+				ctx.setLineDash([5, 5]);
+				ctx.strokeStyle = 'rgba(56,189,248,0.38)';
+				ctx.lineWidth = 1.4;
+				ctx.stroke();
+				ctx.setLineDash([]);
+			} else {
+				rr(ctx, 292, 146, 156, 40, 9);
+				ctx.fillStyle = 'rgba(251,191,36,0.12)';
+				ctx.fill();
+				ctx.strokeStyle = 'rgba(251,191,36,0.6)';
+				ctx.lineWidth = 1.5;
+				ctx.stroke();
+			}
+
+			// Top-left command pill
+			rr(ctx, 22, 18, 110, 26, 13);
+			ctx.fillStyle = `rgba(${cfg.rgb},0.18)`;
+			ctx.fill();
+			ctx.strokeStyle = cfg.color;
+			ctx.lineWidth = 1.4;
+			ctx.stroke();
+
+			ctx.fillStyle = cfg.color;
+			ctx.font = '700 11.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'center';
+			ctx.fillText(cfg.cmd, 77, 35);
+
+			// Top-right zone label
+			ctx.fillStyle = cfg.color;
+			ctx.font = '600 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'right';
+			ctx.fillText(cfg.zone, 586, 40);
+		}
+
+		function drawNode(ctx, x, y, label, color, rgb, ghost) {
+			ctx.save();
+			if (!ghost) {
+				ctx.shadowColor = `rgba(${rgb},0.55)`;
+				ctx.shadowBlur = 14;
+			}
+			ctx.beginPath();
+			ctx.arc(x, y, 21, 0, Math.PI * 2);
+			ctx.fillStyle = ghost ? 'rgba(15,23,42,0.45)' : 'rgba(15,23,42,0.95)';
+			ctx.fill();
+			ctx.lineWidth = ghost ? 1.5 : 2.2;
+			ctx.strokeStyle = ghost ? `rgba(${rgb},0.45)` : color;
+			if (ghost) ctx.setLineDash([4, 4]);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = ghost ? '#94a3b8' : '#f8fafc';
+			ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText(label, x, y + 4);
+			ctx.restore();
+		}
+
+		function drawArcMotion(ctx, t, scope, cfg) {
+			const y = 96;
+			const p = (t * 0.65) % 1;
+
+			ctx.save();
+			ctx.lineWidth = 2.2;
+			if (scope === 'local') {
+				// Rewind arc from C3 (370) back to C2 (230)
+				ctx.beginPath();
+				ctx.moveTo(370, y - 24);
+				ctx.quadraticCurveTo(300, 32, 234, y - 24);
+				ctx.strokeStyle = 'rgba(56,189,248,0.75)';
+				ctx.stroke();
+
+				const inv = 1 - p;
+				const px = inv * inv * 370 + 2 * inv * p * 300 + p * p * 234;
+				const py = inv * inv * (y - 24) + 2 * inv * p * 32 + p * p * (y - 24);
+				ctx.fillStyle = '#7dd3fc';
+				ctx.beginPath();
+				ctx.arc(px, py, 4, 0, Math.PI * 2);
+				ctx.fill();
+			} else if (scope === 'remote') {
+				// Forward safe undo arc from C3 (370) to C4 (514)
+				ctx.beginPath();
+				ctx.moveTo(370, y - 24);
+				ctx.quadraticCurveTo(442, 32, 510, y - 24);
+				ctx.strokeStyle = 'rgba(52,211,153,0.8)';
+				ctx.stroke();
+
+				const inv = 1 - p;
+				const px = inv * inv * 370 + 2 * inv * p * 442 + p * p * 510;
+				const py = inv * inv * (y - 24) + 2 * inv * p * 32 + p * p * (y - 24);
+				ctx.fillStyle = '#34d399';
+				ctx.beginPath();
+				ctx.arc(px, py, 4, 0, Math.PI * 2);
+				ctx.fill();
+			} else {
+				// Golden tractor beam lifting C3 from Reflog vault (y=146 -> y=116)
+				const beam = ctx.createLinearGradient(370, 146, 370, 114);
+				beam.addColorStop(0, 'rgba(251,191,36,0.55)');
+				beam.addColorStop(1, 'rgba(251,191,36,0.06)');
+				ctx.fillStyle = beam;
+				ctx.beginPath();
+				ctx.moveTo(346, 146);
+				ctx.lineTo(394, 146);
+				ctx.lineTo(382, 116);
+				ctx.lineTo(358, 116);
+				ctx.closePath();
+				ctx.fill();
+
+				const py = 146 - p * 30;
+				ctx.fillStyle = '#fbbf24';
+				ctx.beginPath();
+				ctx.arc(370, py, 3.6, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.restore();
+		}
+
+		function drawTimeline(ctx, t, scope, cfg) {
+			const y = 96;
+			const nodes = [
+				{ x: 90, label: 'C1', color: '#38bdf8', rgb: '56,189,248', ghost: false },
+				{ x: 230, label: 'C2', color: '#38bdf8', rgb: '56,189,248', ghost: false },
+				{
+					x: 370,
+					label: 'C3 错',
+					color: scope === 'reflog' ? '#fbbf24' : '#fb7185',
+					rgb: scope === 'reflog' ? '251,191,36' : '251,113,133',
+					ghost: scope === 'local',
+				},
+			];
+
+			// Base rail segments
+			ctx.lineWidth = 3;
+			ctx.strokeStyle = 'rgba(56,189,248,0.55)';
+			ctx.beginPath();
+			ctx.moveTo(111, y);
+			ctx.lineTo(209, y);
+			ctx.stroke();
+
+			ctx.strokeStyle = scope === 'local' ? 'rgba(251,113,133,0.3)' : 'rgba(251,113,133,0.6)';
+			if (scope === 'local') ctx.setLineDash([5, 5]);
+			ctx.beginPath();
+			ctx.moveTo(251, y);
+			ctx.lineTo(349, y);
+			ctx.stroke();
+			ctx.setLineDash([]);
+
+			if (scope === 'remote') {
+				ctx.strokeStyle = 'rgba(52,211,153,0.75)';
+				ctx.beginPath();
+				ctx.moveTo(391, y);
+				ctx.lineTo(493, y);
+				ctx.stroke();
+			}
+
+			for (const n of nodes) {
+				drawNode(ctx, n.x, y, n.label, n.color, n.rgb, n.ghost);
+			}
+
+			if (scope === 'remote') {
+				drawNode(ctx, 514, y, 'C4 撤', '#34d399', '52,211,153', false);
+			}
+
+			if (scope === 'reflog') {
+				ctx.fillStyle = '#fde68a';
+				ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+				ctx.textAlign = 'center';
+				ctx.fillText('Reflog 捞回 C3', 370, 170);
+			}
+
+			// HEAD badge smoothly tracking active commit (top in reflog mode to avoid vault overlap)
+			const hx = state.headX;
+			const topHead = scope === 'reflog';
+			const hy = topHead ? 28 : 152;
+			rr(ctx, hx - 28, hy, 56, 22, 11);
+			ctx.fillStyle = `rgba(${cfg.rgb},0.22)`;
+			ctx.fill();
+			ctx.strokeStyle = cfg.color;
+			ctx.lineWidth = 1.6;
+			ctx.stroke();
+
+			ctx.beginPath();
+			ctx.moveTo(hx, topHead ? hy + 22 : hy);
+			ctx.lineTo(hx, topHead ? y - 24 : y + 24);
+			ctx.strokeStyle = cfg.color;
+			ctx.lineWidth = 1.6;
+			ctx.stroke();
+
+			ctx.fillStyle = '#f8fafc';
+			ctx.font = '700 10.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'center';
+			ctx.fillText('HEAD', hx, hy + 14.5);
+
+			drawArcMotion(ctx, t, scope, cfg);
+		}
+
+		initWidgetShell({
+			canvas: document.getElementById('cv'),
+			logicalWidth: 620,
+			logicalHeight: 205,
+			draw(ctx, { width, height, time, dt }) {
+				const cfg = SCOPES[state.scope];
+				const targetX = state.scope === 'local' ? 230 : state.scope === 'remote' ? 514 : 370;
+				state.headX += (targetX - state.headX) * Math.min(1, dt * 8);
+
+				drawBackdrop(ctx, width, height);
+				drawZoneBand(ctx, cfg, state.scope);
+				drawTimeline(ctx, time, state.scope, cfg);
+			},
+			onPointer(pt) {
+				document.getElementById('cv').style.cursor = 'pointer';
+				if (pt.type === 'pointerdown') {
+					const idx = (ORDER.indexOf(state.scope) + 1) % ORDER.length;
+					state.scope = ORDER[idx];
+					syncUI();
+				}
+			},
+		});
+	</script>
+</body>
+</html>

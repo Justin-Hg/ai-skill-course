@@ -34,6 +34,8 @@ jobs:
       - name: Install, check, and build Astro site
         working-directory: site
         shell: bash
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
         run: |
           set -euo pipefail
           npm ci
@@ -41,6 +43,7 @@ jobs:
             npm run check
           fi
           npm run build
+          npm run smoke
 
       - name: Assemble composite site artifact (_out/)
         shell: bash

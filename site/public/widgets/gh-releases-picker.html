@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Releases 安装包挑包器</title>
+	<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+	<main class="w-root">
+		<header class="w-bar" role="toolbar" aria-label="系统平台挑包切换">
+			<button class="w-btn" type="button" data-os="win" aria-pressed="true">Win</button>
+			<button class="w-btn" type="button" data-os="mac" aria-pressed="false">Mac M</button>
+			<button class="w-btn" type="button" data-os="linux" aria-pressed="false">Linux</button>
+			<button class="w-btn is-warn" type="button" data-os="trap" aria-pressed="false">绿按钮</button>
+			<span class="w-stat is-ok" id="stat">直达 .exe</span>
+		</header>
+		<section class="w-stage" aria-label="仓库门道与 Releases 挑包画布">
+			<canvas class="w-canvas" id="cv"></canvas>
+		</section>
+		<footer class="w-foot">
+			<strong>Releases / Assets</strong>：网址拼 /releases 进柜台，展开 Assets 认准系统后缀，避开 Source code。
+		</footer>
+	</main>
+	<script type="module">
+		import { initWidgetShell, rr } from './_shell/shell.js';
+
+		const ROWS = [
+			{ key: 'win', name: 'App-win-x64.exe', badge: '推荐', color: '#34d399', rgb: '52,211,153', stat: '直达 .exe 安装包' },
+			{ key: 'mac', name: 'App-mac-arm64.dmg', badge: '推荐', color: '#38bdf8', rgb: '56,189,248', stat: '直达 .dmg 安装包' },
+			{ key: 'linux', name: 'App-linux.AppImage', badge: '推荐', color: '#a78bfa', rgb: '167,139,250', stat: '直达 .AppImage' },
+			{ key: 'trap', name: 'Source code (zip)', badge: '仅源码', color: '#fb7185', rgb: '251,113,133', stat: '误下源码 · 无安装包' },
+		];
+
+		const state = {
+			os: 'win',
+			hoverRow: -1,
+			pulseT: 0,
+		};
+
+		const buttons = [...document.querySelectorAll('.w-btn[data-os]')];
+		const statEl = document.getElementById('stat');
+
+		const dots = Array.from({ length: 24 }, (_, i) => ({
+			phase: i / 24,
+			speed: 0.36 + (i % 4) * 0.045,
+			offset: ((i % 5) - 2) * 3.2,
+			size: 1.8 + (i % 3) * 0.55,
+		}));
+
+		function activeIndex() {
+			return Math.max(0, ROWS.findIndex((r) => r.key === state.os));
+		}
+
+		function syncUI() {
+			const row = ROWS[activeIndex()];
+			for (const btn of buttons) {
+				btn.setAttribute('aria-pressed', btn.dataset.os === state.os ? 'true' : 'false');
+			}
+			statEl.className = 'w-stat ' + (state.os === 'trap' ? 'is-warn' : 'is-ok');
+			statEl.textContent = row.stat;
+		}
+
+		for (const btn of buttons) {
+			btn.addEventListener('click', () => {
+				state.os = btn.dataset.os;
+				state.pulseT = 1;
+				syncUI();
+			});
+		}
+		syncUI();
+
+		function drawBackdrop(ctx, w, h) {
+			const bg = ctx.createRadialGradient(310, 102, 26, 310, 102, 340);
+			bg.addColorStop(0, '#131d3a');
+			bg.addColorStop(0.65, '#0c1327');
+			bg.addColorStop(1, '#080d1a');
+			ctx.fillStyle = bg;
+			ctx.fillRect(0, 0, w, h);
+
+			ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+			ctx.lineWidth = 1;
+			for (let gx = 40; gx < w; gx += 40) {
+				ctx.beginPath();
+				ctx.moveTo(gx, 0);
+				ctx.lineTo(gx, h);
+				ctx.stroke();
+			}
+			for (let gy = 34; gy < h; gy += 34) {
+				ctx.beginPath();
+				ctx.moveTo(0, gy);
+				ctx.lineTo(w, gy);
+				ctx.stroke();
+			}
+		}
+
+		function drawRepoCard(ctx, t, isTrap) {
+			const x = 18;
+			const y = 20;
+			const w = 192;
+			const h = 165;
+
+			rr(ctx, x, y, w, h, 10);
+			ctx.fillStyle = 'rgba(15,23,42,0.92)';
+			ctx.fill();
+			ctx.lineWidth = 1.25;
+			ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+			ctx.stroke();
+
+			// URL bar highlighting /releases shortcut
+			rr(ctx, x + 10, y + 10, w - 20, 24, 6);
+			ctx.fillStyle = isTrap ? 'rgba(30,41,59,0.75)' : 'rgba(14,165,233,0.16)';
+			ctx.fill();
+			ctx.strokeStyle = isTrap ? 'rgba(148,163,184,0.25)' : 'rgba(56,189,248,0.65)';
+			ctx.lineWidth = 1.1;
+			ctx.stroke();
+
+			ctx.fillStyle = isTrap ? '#94a3b8' : '#7dd3fc';
+			ctx.font = '600 10.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'left';
+			ctx.fillText('repo/releases', x + 18, y + 26);
+
+			// Decoy green <> Code button
+			const bx = x + 110;
+			const by = y + 48;
+			const bw = 70;
+			const bh = 26;
+			ctx.save();
+			if (isTrap) {
+				ctx.shadowColor = 'rgba(251,113,133,0.75)';
+				ctx.shadowBlur = 14 + Math.sin(t * 9) * 4;
+			}
+			rr(ctx, bx, by, bw, bh, 6);
+			ctx.fillStyle = isTrap ? 'rgba(225,29,72,0.34)' : 'rgba(34,197,94,0.16)';
+			ctx.fill();
+			ctx.lineWidth = isTrap ? 2 : 1;
+			ctx.strokeStyle = isTrap ? '#fb7185' : 'rgba(74,222,128,0.35)';
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = isTrap ? '#fecdd3' : 'rgba(148,163,184,0.72)';
+			ctx.font = '700 10.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('<> Code', bx + bw / 2, by + 17);
+			ctx.restore();
+
+			// Placeholder code rows on left column of repo card
+			for (let i = 0; i < 4; i += 1) {
+				rr(ctx, x + 12, y + 52 + i * 16, 86 - (i % 2) * 18, 7, 3.5);
+				ctx.fillStyle = 'rgba(100,116,139,0.28)';
+				ctx.fill();
+			}
+
+			// True Releases portal box
+			const rx = x + 12;
+			const ry = y + 122;
+			const rw = w - 24;
+			const rh = 31;
+			ctx.save();
+			if (!isTrap) {
+				ctx.shadowColor = 'rgba(52,211,153,0.55)';
+				ctx.shadowBlur = 12 + Math.sin(t * 4) * 3;
+			}
+			rr(ctx, rx, ry, rw, rh, 7);
+			ctx.fillStyle = isTrap ? 'rgba(30,41,59,0.55)' : 'rgba(16,185,129,0.2)';
+			ctx.fill();
+			ctx.lineWidth = isTrap ? 1 : 1.8;
+			ctx.strokeStyle = isTrap ? 'rgba(148,163,184,0.24)' : '#34d399';
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = isTrap ? '#64748b' : '#ecfdf5';
+			ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('Releases · Latest', rx + rw / 2, ry + 20);
+			ctx.restore();
+		}
+
+		function rowCenterY(idx) {
+			return 64 + idx * 32;
+		}
+
+		function drawBeam(ctx, t, idx, row) {
+			const isTrap = row.key === 'trap';
+			const sx = isTrap ? 198 : 194;
+			const sy = isTrap ? 81 : 157;
+			const ex = 278;
+			const ey = rowCenterY(idx);
+			const cx1 = sx + 38;
+			const cx2 = ex - 38;
+
+			ctx.save();
+			ctx.beginPath();
+			ctx.moveTo(sx, sy);
+			ctx.bezierCurveTo(cx1, sy, cx2, ey, ex, ey);
+			ctx.strokeStyle = `rgba(${row.rgb},0.35)`;
+			ctx.lineWidth = 3;
+			if (isTrap) ctx.setLineDash([6, 4]);
+			ctx.stroke();
+			ctx.setLineDash([]);
+
+			for (const d of dots) {
+				const u = (d.phase + t * d.speed) % 1;
+				const inv = 1 - u;
+				const px = inv * inv * inv * sx + 3 * inv * inv * u * cx1 + 3 * inv * u * u * cx2 + u * u * u * ex;
+				const py = inv * inv * inv * sy + 3 * inv * inv * u * sy + 3 * inv * u * u * ey + u * u * u * ey + d.offset * Math.sin(u * Math.PI);
+				const alpha = Math.sin(u * Math.PI) * 0.95;
+				ctx.fillStyle = `rgba(${row.rgb},${alpha.toFixed(2)})`;
+				ctx.beginPath();
+				ctx.arc(px, py, d.size, 0, Math.PI * 2);
+				ctx.fill();
+			}
+			ctx.restore();
+		}
+
+		function drawAssetsDrawer(ctx, t, activeIdx) {
+			const x = 276;
+			const y = 20;
+			const w = 326;
+			const h = 165;
+
+			rr(ctx, x, y, w, h, 10);
+			ctx.fillStyle = 'rgba(15,23,42,0.92)';
+			ctx.fill();
+			ctx.lineWidth = 1.25;
+			ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+			ctx.stroke();
+
+			ctx.fillStyle = '#cbd5e1';
+			ctx.font = '700 11.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'left';
+			ctx.fillText('▼ Assets 抽屉', x + 14, y + 21);
+
+			ROWS.forEach((row, idx) => {
+				const active = idx === activeIdx;
+				const hover = idx === state.hoverRow;
+				const isTrap = row.key === 'trap';
+				const ry = 50 + idx * 32;
+				const rx = x + 12;
+				const rw = w - 24;
+				const rh = 27;
+				const shake = active && isTrap ? Math.sin(t * 28) * 1.4 : 0;
+
+				ctx.save();
+				ctx.translate(shake, 0);
+				if (active) {
+					ctx.shadowColor = `rgba(${row.rgb},0.48)`;
+					ctx.shadowBlur = 12;
+				}
+				rr(ctx, rx, ry, rw, rh, 6);
+				ctx.fillStyle = active ? `rgba(${row.rgb},0.2)` : hover ? 'rgba(51,65,85,0.55)' : 'rgba(30,41,59,0.5)';
+				ctx.fill();
+				ctx.lineWidth = active ? 1.8 : 1;
+				ctx.strokeStyle = active ? row.color : isTrap ? 'rgba(251,113,133,0.32)' : 'rgba(148,163,184,0.2)';
+				ctx.stroke();
+				ctx.shadowBlur = 0;
+
+				// Status LED dot
+				ctx.fillStyle = active ? row.color : isTrap ? 'rgba(251,113,133,0.5)' : '#475569';
+				ctx.beginPath();
+				ctx.arc(rx + 13, ry + rh / 2, 4, 0, Math.PI * 2);
+				ctx.fill();
+
+				ctx.fillStyle = active ? '#f8fafc' : isTrap ? '#fda4af' : '#94a3b8';
+				ctx.font = '600 11px ui-monospace,SFMono-Regular,Consolas,monospace';
+				ctx.textAlign = 'left';
+				ctx.fillText(row.name, rx + 25, ry + 17.5);
+
+				if (active) {
+					rr(ctx, rx + rw - 54, ry + 4.5, 46, 18, 9);
+					ctx.fillStyle = `rgba(${row.rgb},0.28)`;
+					ctx.fill();
+					ctx.fillStyle = row.color;
+					ctx.font = '700 10px ui-sans-serif,system-ui,sans-serif';
+					ctx.textAlign = 'center';
+					ctx.fillText(row.badge, rx + rw - 31, ry + 17);
+				}
+				ctx.restore();
+			});
+		}
+
+		initWidgetShell({
+			canvas: document.getElementById('cv'),
+			logicalWidth: 620,
+			logicalHeight: 205,
+			draw(ctx, { width, height, time, dt }) {
+				state.pulseT = Math.max(0, state.pulseT - dt * 2.5);
+				const idx = activeIndex();
+				const row = ROWS[idx];
+				drawBackdrop(ctx, width, height);
+				drawRepoCard(ctx, time, row.key === 'trap');
+				drawBeam(ctx, time, idx, row);
+				drawAssetsDrawer(ctx, time, idx);
+			},
+			onPointer(pt) {
+				let found = -1;
+				if (pt.x >= 288 && pt.x <= 590) {
+					for (let i = 0; i < ROWS.length; i += 1) {
+						const ry = 50 + i * 32;
+						if (pt.y >= ry && pt.y <= ry + 27) {
+							found = i;
+							break;
+						}
+					}
+				} else if (pt.x >= 128 && pt.x <= 198 && pt.y >= 68 && pt.y <= 94) {
+					found = 3;
+				} else if (pt.x >= 30 && pt.x <= 198 && pt.y >= 142 && pt.y <= 173) {
+					found = state.os === 'trap' ? 0 : activeIndex();
+				}
+				state.hoverRow = pt.type === 'pointerleave' ? -1 : found;
+				document.getElementById('cv').style.cursor = found >= 0 ? 'pointer' : 'default';
+				if (pt.type === 'pointerdown' && found >= 0) {
+					state.os = ROWS[found].key;
+					syncUI();
+				}
+			},
+		});
+	</script>
+</body>
+</html>

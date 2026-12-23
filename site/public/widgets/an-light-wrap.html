@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日漫摄影透过光与边缘融光调光台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="日漫透过光融边控制">
+<button class="w-btn is-warn" type="button" data-wrap="off" aria-pressed="false">硬切贴纸</button>
+<button class="w-btn" type="button" data-wrap="on" aria-pressed="true">透过光融边</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" data-back="strong" aria-pressed="true">强背光</button>
+<button class="w-btn" type="button" data-back="weak" aria-pressed="false">弱背光</button>
+<span class="w-stat is-ok" id="stat">边缘内渗 14px</span>
+</header>
+<section class="w-stage" aria-label="逆光合成与边缘融光显微镜画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot">
+<strong>Satsuei · Light Wrap</strong>：强背光向发丝与肩袖轮廓自然渗透，消除抠像贴纸硬边。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const st = { wrap: true, strong: true, wA: 1, bA: 1 };
+const cv = document.getElementById('cv');
+const wrapBtns = [...document.querySelectorAll('.w-btn[data-wrap]')];
+const backBtns = [...document.querySelectorAll('.w-btn[data-back]')];
+const statEl = document.getElementById('stat');
+const F = 'ui-sans-serif,system-ui,sans-serif';
+
+function syncUI() {
+	for (const b of wrapBtns) b.setAttribute('aria-pressed', (b.dataset.wrap === 'on') === st.wrap ? 'true' : 'false');
+	for (const b of backBtns) b.setAttribute('aria-pressed', (b.dataset.back === 'strong') === st.strong ? 'true' : 'false');
+	const px = st.wrap ? (st.strong ? 14 : 6) : 0;
+	statEl.className = 'w-stat ' + (st.wrap ? 'is-ok' : 'is-warn');
+	statEl.textContent = st.wrap ? `边缘内渗 ${px}px · 空气感` : '0px 硬边 · 贴纸割裂';
+}
+
+for (const b of wrapBtns) b.addEventListener('click', () => { st.wrap = b.dataset.wrap === 'on'; syncUI(); });
+for (const b of backBtns) b.addEventListener('click', () => { st.strong = b.dataset.back === 'strong'; syncUI(); });
+syncUI();
+
+function traceChar(ctx, cx, by) {
+	ctx.beginPath();
+	ctx.moveTo(cx - 72, by + 26);
+	ctx.quadraticCurveTo(cx - 64, by - 22, cx - 22, by - 34);
+	ctx.lineTo(cx - 16, by - 50);
+	ctx.quadraticCurveTo(cx - 38, by - 64, cx - 34, by - 94);
+	ctx.quadraticCurveTo(cx - 46, by - 110, cx - 24, by - 124);
+	ctx.quadraticCurveTo(cx - 14, by - 146, cx + 2, by - 134);
+	ctx.quadraticCurveTo(cx + 22, by - 148, cx + 30, by - 122);
+	ctx.quadraticCurveTo(cx + 50, by - 110, cx + 38, by - 88);
+	ctx.quadraticCurveTo(cx + 46, by - 66, cx + 24, by - 54);
+	ctx.lineTo(cx + 18, by - 36);
+	ctx.quadraticCurveTo(cx + 66, by - 24, cx + 76, by + 26);
+	ctx.closePath();
+}
+
+function drawScene(ctx, t) {
+	const x = 14, y = 12, w = 362, h = 181, b = st.bA, wa = st.wA;
+	rr(ctx, x, y, w, h, 10);
+	ctx.fillStyle = '#0c1428'; ctx.fill();
+	ctx.strokeStyle = st.wrap ? 'rgba(251,191,36,0.48)' : 'rgba(251,113,133,0.55)';
+	ctx.lineWidth = 1.4; ctx.stroke();
+
+	ctx.save();
+	rr(ctx, x + 1, y + 1, w - 2, h - 2, 9);
+	ctx.clip();
+
+	const sky = ctx.createLinearGradient(x, y, x, y + h);
+	sky.addColorStop(0, b > 0.5 ? '#1e2952' : '#121a34');
+	sky.addColorStop(0.55, b > 0.5 ? '#9a3412' : '#432540');
+	sky.addColorStop(1, b > 0.5 ? '#f59e0b' : '#78350f');
+	ctx.fillStyle = sky; ctx.fillRect(x, y, w, h);
+
+	const sx = x + 196, sy = y + 84;
+	const sun = ctx.createRadialGradient(sx, sy, 6, sx, sy, 76 + b * 54 + Math.sin(t * 2) * 3);
+	sun.addColorStop(0, `rgba(255,251,235,${0.55 + b * 0.42})`);
+	sun.addColorStop(0.32, `rgba(251,191,36,${0.32 + b * 0.46})`);
+	sun.addColorStop(0.7, `rgba(249,115,22,${0.12 + b * 0.2})`);
+	sun.addColorStop(1, 'rgba(249,115,22,0)');
+	ctx.fillStyle = sun; ctx.fillRect(x, y, w, h);
+
+	ctx.save();
+	ctx.globalCompositeOperation = 'lighter';
+	for (let i = -2; i <= 2; i++) {
+		const a = -0.55 + i * 0.24 + Math.sin(t * 0.8 + i) * 0.03;
+		ctx.fillStyle = `rgba(253,224,71,${(0.03 + b * 0.05) * (0.4 + wa * 0.6)})`;
+		ctx.beginPath(); ctx.moveTo(sx, sy);
+		ctx.lineTo(sx + Math.cos(a - 0.06) * 230, sy + Math.sin(a - 0.06) * 230);
+		ctx.lineTo(sx + Math.cos(a + 0.06) * 230, sy + Math.sin(a + 0.06) * 230);
+		ctx.closePath(); ctx.fill();
+	}
+	ctx.restore();
+
+	const cx = x + 186, by = y + 178;
+	if (wa > 0.02) {
+		ctx.save();
+		ctx.shadowColor = `rgba(253,186,116,${wa * (0.35 + b * 0.55)})`;
+		ctx.shadowBlur = 12 + b * 14;
+		traceChar(ctx, cx, by);
+		ctx.strokeStyle = `rgba(254,240,138,${wa * (0.28 + b * 0.48)})`;
+		ctx.lineWidth = 3; ctx.stroke();
+		ctx.restore();
+	}
+
+	ctx.save();
+	traceChar(ctx, cx, by);
+	ctx.fillStyle = '#10182f'; ctx.fill();
+	ctx.clip();
+	const bgG = ctx.createLinearGradient(cx - 50, by - 140, cx + 60, by);
+	bgG.addColorStop(0, '#172242'); bgG.addColorStop(1, '#0b1022');
+	ctx.fillStyle = bgG; ctx.fillRect(x, y, w, h);
+
+	if (wa > 0.02) {
+		const amt = wa * (0.45 + b * 0.55);
+		ctx.save();
+		ctx.globalCompositeOperation = 'screen';
+		for (const [lw, al, hi] of [[22, 0.22, 0], [13, 0.36, 0], [6, 0.72, 1]]) {
+			traceChar(ctx, cx, by);
+			ctx.strokeStyle = hi ? `rgba(254,249,195,${amt * al})` : `rgba(251,146,60,${amt * al})`;
+			ctx.lineWidth = lw * (0.45 + b * 0.65); ctx.stroke();
+		}
+		const hg = ctx.createRadialGradient(sx, sy, 8, sx, sy, 88);
+		hg.addColorStop(0, `rgba(254,240,138,${amt * 0.34})`);
+		hg.addColorStop(1, 'rgba(251,146,60,0)');
+		ctx.fillStyle = hg; ctx.fillRect(x, y, w, h);
+		ctx.restore();
+	}
+	ctx.restore();
+
+	if (wa < 0.98) {
+		const hd = 1 - wa;
+		traceChar(ctx, cx, by);
+		ctx.strokeStyle = `rgba(2,6,23,${hd * 0.95})`; ctx.lineWidth = 2.4; ctx.stroke();
+		ctx.strokeStyle = `rgba(226,232,240,${hd * 0.55})`; ctx.lineWidth = 0.8; ctx.stroke();
+	}
+
+	ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+	ctx.strokeRect(cx + 22, by - 96, 26, 26); ctx.setLineDash([]);
+
+	ctx.font = `700 11px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff7ed';
+	ctx.fillText('逆光合成画面', x + 10, y + 20);
+	ctx.textAlign = 'right'; ctx.fillStyle = st.strong ? '#fde047' : '#cbd5e1';
+	ctx.fillText(st.strong ? '强背光' : '弱背光', x + w - 10, y + 20);
+	ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,247,237,0.78)'; ctx.font = `500 10px ${F}`;
+	ctx.fillText('点画布切换融边', x + 10, y + h - 8);
+	ctx.restore();
+}
+
+function drawLoupe(ctx, t) {
+	const x = 388, y = 12, w = 218, h = 181, b = st.bA, wa = st.wA;
+	rr(ctx, x, y, w, h, 10);
+	ctx.fillStyle = '#0c1428'; ctx.fill();
+	ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.3; ctx.stroke();
+
+	const bx = x + 12, by = y + 30, bw = w - 24, bh = 90, sp = bx + bw * 0.48;
+	ctx.save();
+	rr(ctx, bx, by, bw, bh, 8); ctx.clip();
+	const bgG = ctx.createLinearGradient(bx, by, sp + 20, by);
+	bgG.addColorStop(0, b > 0.5 ? '#fde047' : '#d97706');
+	bgG.addColorStop(1, b > 0.5 ? '#f97316' : '#92400e');
+	ctx.fillStyle = bgG; ctx.fillRect(bx, by, sp - bx, bh);
+	ctx.fillStyle = '#0f172a'; ctx.fillRect(sp, by, bx + bw - sp, bh);
+
+	const bp = wa * (22 + b * 36);
+	if (bp > 1) {
+		const wg = ctx.createLinearGradient(sp - 8, by, sp + bp, by);
+		wg.addColorStop(0, `rgba(254,240,138,${0.85 * wa})`);
+		wg.addColorStop(0.45, `rgba(251,146,60,${0.55 * wa})`);
+		wg.addColorStop(1, 'rgba(251,146,60,0)');
+		ctx.fillStyle = wg; ctx.fillRect(sp - 8, by, bp + 10, bh);
+		for (let i = 0; i < 4; i++) {
+			const pr = (t * 0.7 + i * 0.25) % 1;
+			ctx.fillStyle = `rgba(254,249,195,${(1 - pr) * wa * 0.9})`;
+			ctx.beginPath(); ctx.arc(sp - 12 + pr * (bp + 8), by + 16 + i * 20, 2.2, 0, Math.PI * 2); ctx.fill();
+		}
+	} else {
+		ctx.fillStyle = '#020617'; ctx.fillRect(sp - 1, by, 3, bh);
+		ctx.fillStyle = 'rgba(226,232,240,0.6)'; ctx.fillRect(sp - 2, by, 1.2, bh);
+	}
+	ctx.restore();
+
+	const cy = y + 166;
+	ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1;
+	ctx.beginPath(); ctx.moveTo(bx, cy); ctx.lineTo(bx + bw, cy); ctx.stroke();
+	ctx.strokeStyle = st.wrap ? '#fbbf24' : '#fb7185'; ctx.lineWidth = 2;
+	ctx.beginPath();
+	for (let i = 0; i <= 40; i++) {
+		const u = i / 40, k = st.wrap ? (0.14 + b * 0.14) : 0.015;
+		const px = bx + u * bw, py = cy - 28 / (1 + Math.exp((u - 0.48) / k));
+		i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+	}
+	ctx.stroke();
+
+	ctx.font = `700 11px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc';
+	ctx.fillText('8× 边缘显微镜', x + 12, y + 21);
+	ctx.font = `600 10px ${F}`; ctx.fillStyle = '#451a03';
+	ctx.fillText('背景强光', bx + 8, by + 16);
+	ctx.textAlign = 'right'; ctx.fillStyle = '#cbd5e1';
+	ctx.fillText('发丝轮廓', bx + bw - 8, by + 16);
+	ctx.fillStyle = st.wrap ? '#34d399' : '#fb7185';
+	ctx.fillText(st.wrap ? `渗透 ${Math.round(wa * (6 + b * 8))}px` : '硬切 0px', x + w - 12, y + 21);
+}
+
+initWidgetShell({
+	canvas: cv,
+	logicalWidth: 620,
+	logicalHeight: 205,
+	draw(ctx, { width, height, time, dt }) {
+		const bg = ctx.createLinearGradient(0, 0, width, height);
+		bg.addColorStop(0, '#091022'); bg.addColorStop(1, '#101830');
+		ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
+		const k = Math.min(1, dt * 8);
+		st.wA += ((st.wrap ? 1 : 0) - st.wA) * k;
+		st.bA += ((st.strong ? 1 : 0) - st.bA) * k;
+		drawScene(ctx, time);
+		drawLoupe(ctx, time);
+	},
+	onPointer(pt) {
+		const ok = pt.x >= 14 && pt.x <= 376 && pt.y >= 12 && pt.y <= 193;
+		cv.style.cursor = ok ? 'pointer' : 'default';
+		if (pt.type === 'pointerdown' && ok) { st.wrap = !st.wrap; syncUI(); }
+	},
+});
+</script>
+</body>
+</html>

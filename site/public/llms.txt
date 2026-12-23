@@ -7,9 +7,25 @@
 - [AI 工程学院全景导图](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/): 浏览 AI 工程学院全部课程模块与核心主题的交互式知识导图，快速把握学习路径并直达对应讲义。
 - [提示词工程基础](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/prompt-basics/): 掌握清晰编写提示词的核心结构，通过角色、约束与输出格式稳定提升模型回答质量。 [widgets: demo-prompt-structure]
 - [上下文工程入门](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/context-engineering/): 理解上下文窗口的注意力分配机制，学会用分层资料与精简摘要控制任务边界。
+- [复杂大乱麻拆解与总导演编排](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/task-decomposition/): 面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。 [widgets: ag-task-decomposition]
+- [反向拦截与主流技术雷达](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/pushback-and-radar/): 授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。 [widgets: ag-pushback-radar]
+- [脚本优先与四档算力路由](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/script-first-routing/): 按任务难度启用 0 档脚本到 3 档顶配的四档算力分流，用顶配画蓝图、脚本和轻量模型干杂活，省 80% 算力。 [widgets: ag-script-routing]
+- [三振熔断与事实锚定](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/circuit-breaker-grounding/): 给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。 [widgets: ag-circuit-breaker]
+- [原地合并压缩与规则抽屉](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/rule-compaction-drawer/): 禁止 AI 在长期文档末尾不断贴便签补丁，强制原地删旧并新并归类进场景抽屉，保清爽零冲突。 [widgets: ag-rule-compaction]
+
+## Git 与 GitHub 工程 (github-guide)
+
+- [Git 与 GitHub 工程全景导图](https://justin-hg.github.io/ai-skill-course/learn/github-guide/): 浏览 Git 与 GitHub 工程全部核心实战课的交互式知识导图，涵盖 Releases 挑包、Worktree 多开、PR 安检与后悔药选型。
+- [陌生仓库看门道与 Releases 精准挑包](https://justin-hg.github.io/ai-skill-course/learn/github-guide/repo-releases-anatomy/): 告别误点绿色 Code 按钮下错源码包，学会网址加 /releases 直达发行柜台，并展开折叠 Assets 精准挑出对应系统安装包。 [widgets: gh-releases-picker]
+- [Worktree 多开工位与多 AI 并行防撞](https://justin-hg.github.io/ai-skill-course/learn/github-guide/worktree-parallel-lanes/): 解决多 AI 共用同一文件夹抢切分支导致覆盖撞车的痛点，用 Git Worktree 共享仓库底座拆出独立工位，实现分支隔离与安全合并。 [widgets: gh-worktree-lanes]
+- [.gitignore 门禁与 PR 云端安检口](https://justin-hg.github.io/ai-skill-course/learn/github-guide/pr-gate-gitignore/): 避免把本地密钥或大视频直接推上公开主线，先靠 .gitignore 自动拦下违禁文件，再经 Push 与 Pull Request 安检绿灯合并。 [widgets: gh-pr-gate]
+- [真后悔药选型：Reset 回退与 Revert 留痕](https://justin-hg.github.io/ai-skill-course/learn/github-guide/undo-reset-revert/): 按提交是否已推送云端精准选型后悔药：本地草稿用 Reset 无痕回退，已推团队主线用 Revert 留痕撤销，误删还能靠 Reflog 急救。 [widgets: gh-undo-selector]
 
 ## 动漫视听语言 (anime)
 
 - [动漫视听语言全景导图](https://justin-hg.github.io/ai-skill-course/learn/anime/): 浏览动漫视听语言全部课程模块与核心技法的交互式知识导图，快速把握镜头与分镜学习脉络。
 - [分镜设计基础](https://justin-hg.github.io/ai-skill-course/learn/anime/storyboard-basics/): 拆解动漫分镜的景别、轴线与节奏控制方法，将文字剧本转化为清晰的视觉叙事。 [widgets: demo-shot-scale]
 - [镜头运镜语言](https://justin-hg.github.io/ai-skill-course/learn/anime/camera-movement/): 学习推、拉、摇、移、跟五类基础运镜的视听情绪表达，强化画面动态与空间引导。
+- [一拍一、一拍二与打击顿帧（Hit-Stop）](https://justin-hg.github.io/ai-skill-course/learn/anime/ones-twos-hitstop/): 拆解日漫顺滑一拍一、高潮局部一拍二与 2–3 帧打击顿帧的节拍控制，让挥击爆发充满力量感。 [widgets: an-ones-twos-hitstop]
+- [日漫摄影透过光与边缘融光（Light Wrap）](https://justin-hg.github.io/ai-skill-course/learn/anime/satsuei-light-wrap/): 用日漫 Satsuei 摄影透过光让强背光自然渗入人物发丝与肩袖轮廓，彻底告别抠像硬边贴纸感。 [widgets: an-light-wrap]
+- [四轨分轨与 1–4kHz 动态侧链让位](https://justin-hg.github.io/ai-skill-course/learn/anime/four-track-sidechain/): 用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。 [widgets: an-sidechain-ducking]

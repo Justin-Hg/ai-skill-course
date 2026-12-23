@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>.gitignore 门禁与 PR 云端安检闸机</title>
+	<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+	<main class="w-root">
+		<header class="w-bar" role="toolbar" aria-label="投递包裹类型选择">
+			<button class="w-btn" type="button" data-pkg="code" aria-pressed="true">代码</button>
+			<button class="w-btn is-warn" type="button" data-pkg="env" aria-pressed="false">.env</button>
+			<button class="w-btn is-warn" type="button" data-pkg="video" aria-pressed="false">2G视频</button>
+			<button class="w-btn" type="button" data-pkg="auto" aria-pressed="false">连发</button>
+			<span class="w-stat is-ok" id="stat">绿灯放行 · 已入 main</span>
+		</header>
+		<section class="w-stage" aria-label=".gitignore 与 PR 安检传送带画布">
+			<canvas class="w-canvas" id="cv"></canvas>
+		</section>
+		<footer class="w-foot">
+			<strong>.gitignore / PR</strong>：门禁先拦密钥与大文件，干净代码 Push 经 PR 安检绿灯再合入主线。
+		</footer>
+	</main>
+	<script type="module">
+		import { initWidgetShell, rr } from './_shell/shell.js';
+
+		const PKGS = {
+			code: { label: 'src/app.ts', safe: true, color: '#34d399', rgb: '52,211,153', stat: 'PR 绿灯 · 安全合入 main' },
+			env: { label: '.env 密钥', safe: false, color: '#fb7185', rgb: '251,113,133', stat: '.gitignore 拦截 · 严防泄密' },
+			video: { label: '2G 大视频', safe: false, color: '#fbbf24', rgb: '251,191,36', stat: '.gitignore 拦截 · 防止撑爆' },
+		};
+		const ORDER = ['code', 'env', 'video'];
+
+		const state = {
+			mode: 'code',
+			activeKey: 'code',
+			cycleIdx: 0,
+			prog: 0,
+		};
+
+		const buttons = [...document.querySelectorAll('.w-btn[data-pkg]')];
+		const statEl = document.getElementById('stat');
+
+		function syncUI() {
+			const pkg = PKGS[state.activeKey];
+			for (const btn of buttons) {
+				btn.setAttribute('aria-pressed', btn.dataset.pkg === state.mode ? 'true' : 'false');
+			}
+			statEl.className = 'w-stat ' + (pkg.safe ? 'is-ok' : 'is-warn');
+			statEl.textContent = pkg.stat;
+		}
+
+		for (const btn of buttons) {
+			btn.addEventListener('click', () => {
+				state.mode = btn.dataset.pkg;
+				state.activeKey = state.mode === 'auto' ? ORDER[state.cycleIdx] : state.mode;
+				state.prog = 0;
+				syncUI();
+			});
+		}
+		syncUI();
+
+		function drawBackdrop(ctx, w, h) {
+			const bg = ctx.createRadialGradient(310, 102, 24, 310, 102, 340);
+			bg.addColorStop(0, '#131d3a');
+			bg.addColorStop(0.65, '#0c1327');
+			bg.addColorStop(1, '#080d1a');
+			ctx.fillStyle = bg;
+			ctx.fillRect(0, 0, w, h);
+
+			ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+			ctx.lineWidth = 1;
+			for (let gx = 40; gx < w; gx += 40) {
+				ctx.beginPath();
+				ctx.moveTo(gx, 0);
+				ctx.lineTo(gx, h);
+				ctx.stroke();
+			}
+			for (let gy = 34; gy < h; gy += 34) {
+				ctx.beginPath();
+				ctx.moveTo(0, gy);
+				ctx.lineTo(w, gy);
+				ctx.stroke();
+			}
+		}
+
+		function drawTrack(ctx, t) {
+			// Main conveyor track
+			rr(ctx, 48, 96, 512, 16, 8);
+			ctx.fillStyle = 'rgba(30,41,59,0.85)';
+			ctx.fill();
+			ctx.strokeStyle = 'rgba(148,163,184,0.26)';
+			ctx.lineWidth = 1.2;
+			ctx.stroke();
+
+			// Moving conveyor chevrons
+			const shift = (t * 48) % 24;
+			ctx.strokeStyle = 'rgba(56,189,248,0.24)';
+			ctx.lineWidth = 1.6;
+			for (let x = 60 + shift; x < 548; x += 24) {
+				ctx.beginPath();
+				ctx.moveTo(x - 4, 100);
+				ctx.lineTo(x + 2, 104);
+				ctx.lineTo(x - 4, 108);
+				ctx.stroke();
+			}
+
+			// Quarantine chute under .gitignore gate
+			ctx.beginPath();
+			ctx.moveTo(234, 112);
+			ctx.lineTo(234, 152);
+			ctx.strokeStyle = 'rgba(251,113,133,0.45)';
+			ctx.setLineDash([4, 4]);
+			ctx.lineWidth = 2;
+			ctx.stroke();
+			ctx.setLineDash([]);
+		}
+
+		function drawStations(ctx, t, pkg, p) {
+			const hitGate1 = p >= 0.3 && p <= 0.56;
+			const blocked = !pkg.safe && p >= 0.38;
+			const hitGate2 = pkg.safe && p >= 0.6 && p <= 0.84;
+			const merged = pkg.safe && p >= 0.84;
+
+			// Left: Local branch box
+			rr(ctx, 18, 66, 86, 74, 10);
+			ctx.fillStyle = 'rgba(15,23,42,0.92)';
+			ctx.fill();
+			ctx.strokeStyle = '#38bdf8';
+			ctx.lineWidth = 1.5;
+			ctx.stroke();
+			ctx.fillStyle = '#e0f2fe';
+			ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('本地分支', 61, 107);
+
+			// Gate 1: .gitignore scanner arch
+			const g1Col = blocked ? '#fb7185' : hitGate1 ? '#34d399' : '#38bdf8';
+			ctx.save();
+			if (hitGate1 || blocked) {
+				ctx.shadowColor = blocked ? 'rgba(251,113,133,0.65)' : 'rgba(52,211,153,0.5)';
+				ctx.shadowBlur = 14;
+			}
+			rr(ctx, 194, 34, 80, 92, 10);
+			ctx.fillStyle = blocked ? 'rgba(225,29,72,0.16)' : 'rgba(15,23,42,0.88)';
+			ctx.fill();
+			ctx.lineWidth = 2;
+			ctx.strokeStyle = g1Col;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			// Vertical laser beam inside Gate 1
+			ctx.strokeStyle = blocked ? 'rgba(251,113,133,0.88)' : 'rgba(52,211,153,0.5)';
+			ctx.lineWidth = blocked ? 2.8 : 1.4;
+			ctx.beginPath();
+			ctx.moveTo(234, 58);
+			ctx.lineTo(234, 120);
+			ctx.stroke();
+
+			ctx.fillStyle = g1Col;
+			ctx.font = '700 11px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'center';
+			ctx.fillText('.gitignore', 234, 51);
+			ctx.restore();
+
+			// Quarantine bin below Gate 1
+			rr(ctx, 182, 152, 104, 34, 8);
+			ctx.fillStyle = blocked ? 'rgba(225,29,72,0.22)' : 'rgba(30,41,59,0.75)';
+			ctx.fill();
+			ctx.lineWidth = blocked ? 1.8 : 1;
+			ctx.strokeStyle = blocked ? '#fb7185' : 'rgba(148,163,184,0.28)';
+			ctx.stroke();
+			ctx.fillStyle = blocked ? '#fecdd3' : '#94a3b8';
+			ctx.font = '700 10.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.fillText(blocked ? '已就地拦截!' : '本地拦截区', 234, 173);
+
+			// Gate 2: PR Cloud Check arch
+			const g2Col = hitGate2 || merged ? '#34d399' : '#a78bfa';
+			ctx.save();
+			if (hitGate2) {
+				ctx.shadowColor = 'rgba(52,211,153,0.6)';
+				ctx.shadowBlur = 16;
+			}
+			rr(ctx, 366, 34, 84, 92, 10);
+			ctx.fillStyle = hitGate2 ? 'rgba(16,185,129,0.16)' : 'rgba(15,23,42,0.88)';
+			ctx.fill();
+			ctx.lineWidth = hitGate2 ? 2.2 : 1.6;
+			ctx.strokeStyle = g2Col;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = g2Col;
+			ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('PR 安检口', 408, 52);
+
+			// Rotating holo ring inside PR gate
+			const ang = t * 2.8;
+			ctx.strokeStyle = hitGate2 ? '#34d399' : 'rgba(167,139,250,0.45)';
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(408, 92, 18, ang, ang + Math.PI * 1.35);
+			ctx.stroke();
+			ctx.restore();
+
+			// Right: main production vault
+			ctx.save();
+			if (merged) {
+				ctx.shadowColor = 'rgba(52,211,153,0.65)';
+				ctx.shadowBlur = 18;
+			}
+			rr(ctx, 514, 58, 88, 90, 10);
+			ctx.fillStyle = merged ? 'rgba(16,185,129,0.22)' : 'rgba(15,23,42,0.92)';
+			ctx.fill();
+			ctx.lineWidth = merged ? 2.2 : 1.4;
+			ctx.strokeStyle = merged ? '#34d399' : 'rgba(148,163,184,0.38)';
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = merged ? '#ecfdf5' : '#cbd5e1';
+			ctx.font = '700 11.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'center';
+			ctx.fillText('main 主线', 558, 98);
+			ctx.fillStyle = merged ? '#34d399' : '#64748b';
+			ctx.font = '700 10px ui-sans-serif,system-ui,sans-serif';
+			ctx.fillText(merged ? 'Diff ✓ 合入' : '受保护', 558, 120);
+			ctx.restore();
+		}
+
+		function drawPackage(ctx, pkg, p) {
+			let cx;
+			let cy;
+			let alpha = 1;
+			if (pkg.safe) {
+				cx = 98 + p * 448;
+				cy = 104;
+				if (p > 0.88) alpha = Math.max(0, (1 - p) / 0.12);
+			} else if (p < 0.38) {
+				cx = 98 + (p / 0.38) * 136;
+				cy = 104;
+			} else {
+				const k = Math.min(1, (p - 0.38) / 0.36);
+				cx = 234;
+				cy = 104 + k * 64;
+				if (p > 0.82) alpha = Math.max(0, (1 - p) / 0.18);
+			}
+
+			ctx.save();
+			ctx.globalAlpha = alpha;
+			ctx.shadowColor = `rgba(${pkg.rgb},0.65)`;
+			ctx.shadowBlur = 12;
+			rr(ctx, cx - 38, cy - 14, 76, 28, 7);
+			ctx.fillStyle = 'rgba(15,23,42,0.96)';
+			ctx.fill();
+			ctx.lineWidth = 2;
+			ctx.strokeStyle = pkg.color;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = '#f8fafc';
+			ctx.font = '700 10.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText(pkg.label, cx, cy + 4);
+			ctx.restore();
+		}
+
+		initWidgetShell({
+			canvas: document.getElementById('cv'),
+			logicalWidth: 620,
+			logicalHeight: 205,
+			draw(ctx, { width, height, time, dt }) {
+				state.prog += dt * 0.34;
+				if (state.prog >= 1) {
+					state.prog = 0;
+					if (state.mode === 'auto') {
+						state.cycleIdx = (state.cycleIdx + 1) % ORDER.length;
+						state.activeKey = ORDER[state.cycleIdx];
+						syncUI();
+					}
+				}
+				const pkg = PKGS[state.activeKey];
+				drawBackdrop(ctx, width, height);
+				drawTrack(ctx, time);
+				drawStations(ctx, time, pkg, state.prog);
+				drawPackage(ctx, pkg, state.prog);
+			},
+			onPointer(pt) {
+				document.getElementById('cv').style.cursor = 'pointer';
+				if (pt.type === 'pointerdown') {
+					const idx = (ORDER.indexOf(state.activeKey) + 1) % ORDER.length;
+					state.mode = ORDER[idx];
+					state.activeKey = ORDER[idx];
+					state.prog = 0;
+					syncUI();
+				}
+			},
+		});
+	</script>
+</body>
+</html>

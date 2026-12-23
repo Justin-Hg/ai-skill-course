@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四轨分轨与 1–4kHz 人声动态侧链混音台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="四轨分轨与侧链混音控制">
+<button class="w-btn is-warn" type="button" data-mix="mud" aria-pressed="false">糊成团</button>
+<button class="w-btn" type="button" data-mix="duck" aria-pressed="true">动态闪避</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="voBtn">触发台词</button>
+<span class="w-stat is-ok" id="stat">SNR +10.2dB · 清晰</span>
+</header>
+<section class="w-stage" aria-label="四轨频谱与侧链闪避混音画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot">
+<strong>四轨分轨 · 1–4kHz 侧链</strong>：人声开口时配乐只压冲突频段，保留低音温暖且字字清晰。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const st = {
+	duck: true,
+	voTimer: 1.5,
+	voEnv: 0.9,
+	duckEnv: 0.9,
+	sfxPulse: 0,
+	autoClock: 0,
+};
+
+const cv = document.getElementById('cv');
+const mixBtns = [...document.querySelectorAll('.w-btn[data-mix]')];
+const voBtn = document.getElementById('voBtn');
+const statEl = document.getElementById('stat');
+
+function syncUI() {
+	for (const b of mixBtns) b.setAttribute('aria-pressed', (b.dataset.mix === 'duck') === st.duck ? 'true' : 'false');
+	statEl.className = 'w-stat ' + (st.duck ? 'is-ok' : 'is-warn');
+	statEl.textContent = st.duck ? 'SNR +10.2dB · 人声通透' : 'SNR -1.2dB · 频段打架';
+}
+
+function triggerDialogue() {
+	st.voTimer = 2.0;
+	st.sfxPulse = 1.0;
+}
+
+for (const b of mixBtns) b.addEventListener('click', () => { st.duck = b.dataset.mix === 'duck'; triggerDialogue(); syncUI(); });
+voBtn.addEventListener('click', triggerDialogue);
+syncUI();
+
+function gauss(u, c, s) {
+	const d = (u - c) / s;
+	return Math.exp(-0.5 * d * d);
+}
+
+function drawSpectrum(ctx, t) {
+	const x = 14, y = 12, w = 392, h = 181;
+	rr(ctx, x, y, w, h, 10);
+	ctx.fillStyle = '#0c1428';
+	ctx.fill();
+	ctx.strokeStyle = 'rgba(148,163,184,0.25)';
+	ctx.lineWidth = 1.2;
+	ctx.stroke();
+
+	const gx = x + 12, gy = y + 28, gw = w - 24, gh = h - 46;
+	const z1 = gx + gw * 0.42, z2 = gx + gw * 0.72;
+
+	// Highlight 1-4kHz vocal golden zone
+	const conflict = !st.duck && st.voEnv > 0.25;
+	ctx.fillStyle = conflict ? 'rgba(251,113,133,0.16)' : 'rgba(251,191,36,0.12)';
+	ctx.fillRect(z1, gy, z2 - z1, gh);
+	ctx.strokeStyle = conflict ? 'rgba(251,113,133,0.55)' : 'rgba(251,191,36,0.45)';
+	ctx.setLineDash([4, 4]);
+	ctx.beginPath();
+	ctx.moveTo(z1, gy); ctx.lineTo(z1, gy + gh);
+	ctx.moveTo(z2, gy); ctx.lineTo(z2, gy + gh);
+	ctx.stroke();
+	ctx.setLineDash([]);
+
+	// Grid lines
+	ctx.strokeStyle = 'rgba(148,163,184,0.1)';
+	ctx.lineWidth = 1;
+	for (let i = 1; i <= 3; i++) {
+		const ly = gy + (gh * i) / 4;
+		ctx.beginPath(); ctx.moveTo(gx, ly); ctx.lineTo(gx + gw, ly); ctx.stroke();
+	}
+
+	const N = 46;
+	const drawCurve = (fn, stroke, fill) => {
+		ctx.beginPath();
+		ctx.moveTo(gx, gy + gh);
+		for (let i = 0; i <= N; i++) {
+			const u = i / N;
+			const v = Math.max(0.02, Math.min(0.96, fn(u)));
+			ctx.lineTo(gx + u * gw, gy + gh - v * gh);
+		}
+		ctx.lineTo(gx + gw, gy + gh);
+		ctx.closePath();
+		ctx.fillStyle = fill;
+		ctx.fill();
+		ctx.beginPath();
+		for (let i = 0; i <= N; i++) {
+			const u = i / N;
+			const v = Math.max(0.02, Math.min(0.96, fn(u)));
+			const px = gx + u * gw, py = gy + gh - v * gh;
+			if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+		}
+		ctx.strokeStyle = stroke;
+		ctx.lineWidth = 2;
+		ctx.stroke();
+	};
+
+	// AMB subtle floor
+	drawCurve(
+		(u) => 0.14 + 0.05 * Math.sin(u * 12 + t * 1.4) + 0.04 * gauss(u, 0.2, 0.25),
+		'rgba(45,212,191,0.55)',
+		'rgba(45,212,191,0.08)',
+	);
+
+	// BGM curve: ducks selectively in 1-4kHz while keeping bass warm
+	const duckDepth = st.duckEnv * 0.56;
+	drawCurve(
+		(u) => {
+			const bass = 0.66 * gauss(u, 0.12, 0.14) * (0.9 + 0.12 * Math.sin(t * 7));
+			const mid = 0.64 * gauss(u, 0.54, 0.24) * (0.92 + 0.08 * Math.sin(u * 19 + t * 5));
+			const hi = 0.34 * gauss(u, 0.85, 0.13);
+			const notch = 1 - duckDepth * gauss(u, 0.57, 0.13);
+			return (bass + mid * notch + hi) * 0.92;
+		},
+		conflict ? '#fb7185' : '#818cf8',
+		conflict ? 'rgba(251,113,133,0.18)' : 'rgba(129,140,248,0.18)',
+	);
+
+	// SFX crisp transient
+	if (st.sfxPulse > 0.04) {
+		drawCurve(
+			(u) => st.sfxPulse * (0.78 * gauss(u, 0.82, 0.06) + 0.32 * gauss(u, 0.24, 0.07)),
+			'#fbbf24',
+			'rgba(251,191,36,0.16)',
+		);
+	}
+
+	// VO dialogue peak inside 1-4kHz
+	drawCurve(
+		(u) => {
+			const speech = st.voEnv * (0.86 + 0.12 * Math.sin(t * 16 + u * 24));
+			return speech * (0.85 * gauss(u, 0.55, 0.10) + 0.36 * gauss(u, 0.38, 0.07) + 0.22 * gauss(u, 0.72, 0.06));
+		},
+		'#38bdf8',
+		'rgba(56,189,248,0.22)',
+	);
+
+	// Dynamic ducking arrow inside 1-4kHz
+	if (st.duck && st.duckEnv > 0.25) {
+		const ax = (z1 + z2) * 0.5;
+		const ay = gy + gh * 0.52;
+		ctx.strokeStyle = '#fde047';
+		ctx.lineWidth = 2;
+		ctx.beginPath();
+		ctx.moveTo(ax, ay - 14); ctx.lineTo(ax, ay + 12);
+		ctx.moveTo(ax - 5, ay + 6); ctx.lineTo(ax, ay + 12); ctx.lineTo(ax + 5, ay + 6);
+		ctx.stroke();
+	}
+
+	ctx.font = '700 10.5px ui-sans-serif,system-ui,sans-serif';
+	ctx.textAlign = 'center';
+	ctx.fillStyle = conflict ? '#fda4af' : '#fde047';
+	ctx.fillText(conflict ? '1–4kHz 频段打架' : '1–4kHz 动态让位', (z1 + z2) * 0.5, y + 20);
+	ctx.textAlign = 'left';
+	ctx.fillStyle = '#94a3b8';
+	ctx.font = '600 10px ui-sans-serif,system-ui,sans-serif';
+	ctx.fillText('80Hz 低频保留', gx, y + h - 6);
+	ctx.textAlign = 'right';
+	ctx.fillText('12kHz', gx + gw, y + h - 6);
+}
+
+function drawConsole(ctx, t) {
+	const x = 418, y = 12, w = 188, h = 181;
+	rr(ctx, x, y, w, h, 10);
+	ctx.fillStyle = '#0c1428';
+	ctx.fill();
+	ctx.strokeStyle = 'rgba(148,163,184,0.25)';
+	ctx.lineWidth = 1.2;
+	ctx.stroke();
+
+	ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+	ctx.textAlign = 'left';
+	ctx.fillStyle = '#f8fafc';
+	ctx.fillText('四轨分轨表', x + 12, y + 22);
+
+	const tracks = [
+		{ id: 'VO', name: 'VO 对白', col: '#38bdf8', lvl: st.voEnv * (0.78 + 0.16 * Math.sin(t * 14)) },
+		{ id: 'BGM', name: 'BGM 配乐', col: st.duck ? '#818cf8' : '#fb7185', lvl: (0.74 - st.duckEnv * 0.34) + 0.08 * Math.sin(t * 7) },
+		{ id: 'SFX', name: 'SFX 音效', col: '#fbbf24', lvl: 0.16 + st.sfxPulse * 0.72 },
+		{ id: 'AMB', name: 'AMB 环境', col: '#2dd4bf', lvl: 0.24 + 0.06 * Math.sin(t * 2.5) },
+	];
+
+	tracks.forEach((tr, i) => {
+		const ty = y + 36 + i * 28;
+		ctx.font = '600 10px ui-sans-serif,system-ui,sans-serif';
+		ctx.textAlign = 'left';
+		ctx.fillStyle = '#cbd5e1';
+		ctx.fillText(tr.name, x + 12, ty + 10);
+		if (tr.id === 'BGM' && st.duckEnv > 0.15) {
+			ctx.textAlign = 'right';
+			ctx.fillStyle = '#fde047';
+			ctx.fillText(`-${Math.round(st.duckEnv * 10)}dB`, x + w - 12, ty + 10);
+		}
+		const bx = x + 12, bw = w - 24;
+		rr(ctx, bx, ty + 14, bw, 7, 3.5);
+		ctx.fillStyle = 'rgba(30,41,59,0.92)';
+		ctx.fill();
+		rr(ctx, bx, ty + 14, Math.max(6, bw * Math.max(0.05, Math.min(1, tr.lvl))), 7, 3.5);
+		ctx.fillStyle = tr.col;
+		ctx.fill();
+	});
+
+	const snr = st.duck ? (6.2 + st.duckEnv * 4.0) : (-1.2);
+	rr(ctx, x + 12, y + 148, w - 24, 22, 6);
+	ctx.fillStyle = st.duck ? 'rgba(52,211,153,0.16)' : 'rgba(251,113,133,0.18)';
+	ctx.fill();
+	ctx.strokeStyle = st.duck ? '#34d399' : '#fb7185';
+	ctx.lineWidth = 1.1;
+	ctx.stroke();
+	ctx.font = '700 10.5px ui-sans-serif,system-ui,sans-serif';
+	ctx.textAlign = 'center';
+	ctx.fillStyle = st.duck ? '#6ee7b7' : '#fda4af';
+	ctx.fillText(`人声 SNR ${snr >= 0 ? '+' : ''}${snr.toFixed(1)} dB`, x + w / 2, y + 163);
+}
+
+initWidgetShell({
+	canvas: cv,
+	logicalWidth: 620,
+	logicalHeight: 205,
+	draw(ctx, { width, height, time, dt }) {
+		const bg = ctx.createLinearGradient(0, 0, width, height);
+		bg.addColorStop(0, '#091022');
+		bg.addColorStop(1, '#101830');
+		ctx.fillStyle = bg;
+		ctx.fillRect(0, 0, width, height);
+
+		st.autoClock += dt;
+		if (st.voTimer > 0) {
+			st.voTimer = Math.max(0, st.voTimer - dt);
+		} else if (st.autoClock > 3.2) {
+			st.autoClock = 0;
+			st.voTimer = 1.8;
+		}
+		const targetVo = st.voTimer > 0 ? 1 : 0.08;
+		st.voEnv += (targetVo - st.voEnv) * Math.min(1, dt * (targetVo > st.voEnv ? 12 : 5));
+		const targetDuck = st.duck && st.voEnv > 0.25 ? st.voEnv : 0;
+		st.duckEnv += (targetDuck - st.duckEnv) * Math.min(1, dt * (targetDuck > st.duckEnv ? 14 : 6));
+		st.sfxPulse = Math.max(0, st.sfxPulse - dt * 1.9);
+
+		drawSpectrum(ctx, time);
+		drawConsole(ctx, time);
+	},
+	onPointer(pt) {
+		const inside = pt.x >= 14 && pt.x <= 406 && pt.y >= 12 && pt.y <= 193;
+		cv.style.cursor = inside ? 'pointer' : 'default';
+		if (pt.type === 'pointerdown' && inside) triggerDialogue();
+	},
+});
+</script>
+</body>
+</html>

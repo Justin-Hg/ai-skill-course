@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乱麻需求分诊与总导演编排流水线</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+  <header class="w-bar" role="toolbar" aria-label="拆解模式与武器开关">
+    <button class="w-btn is-warn" type="button" data-mode="stew" aria-pressed="false">一锅炖</button>
+    <button class="w-btn" type="button" data-mode="dir" aria-pressed="true">拆4步</button>
+    <span class="w-sep" aria-hidden="true"></span>
+    <button class="w-btn" type="button" id="wAll" aria-pressed="true">全配武器</button>
+    <span class="w-stat is-ok" id="stat">总导演 · 4/4武器</span>
+  </header>
+  <section class="w-stage" aria-label="总导演分诊编排画布">
+    <canvas class="w-canvas" id="cv"></canvas>
+  </section>
+  <footer class="w-foot">
+    <strong>拆解编排</strong>：先拆 3–4 步再配武器，别让 AI 一锅炖硬干。
+  </footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const STEPS = [
+  { k: 'ask', l: '①问清', t: '关键1问', y: 40, c: '#38bdf8', r: '56,189,248' },
+  { k: 'calc', l: '②算准', t: '脚本计算', y: 82, c: '#a78bfa', r: '167,139,250' },
+  { k: 'tpl', l: '③套模', t: '表格模具', y: 124, c: '#fbbf24', r: '251,191,36' },
+  { k: 'chk', l: '④验真', t: '试跑验收', y: 166, c: '#34d399', r: '52,211,153' },
+];
+const st = { mode: 'dir', on: { ask: 1, calc: 1, tpl: 1, chk: 1 }, hov: -1, sm: 1 };
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const wBtn = document.getElementById('wAll');
+const statEl = document.getElementById('stat');
+const cv = document.getElementById('cv');
+const dots = Array.from({ length: 32 }, (_, i) => ({
+  ln: i % 4, p: i / 32, sp: 0.22 + (i % 5) * 0.03, ph: i * 1.37,
+}));
+
+const armed = () => STEPS.reduce((a, s) => a + (st.on[s.k] ? 1 : 0), 0);
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  const n = armed();
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  wBtn.setAttribute('aria-pressed', n === 4 ? 'true' : 'false');
+  wBtn.textContent = n === 4 ? '已配齐' : '全配武器';
+  if (st.mode === 'stew') {
+    statEl.className = 'w-stat is-warn'; statEl.textContent = '一锅炖 · 漏项返工';
+  } else {
+    statEl.className = 'w-stat' + (n === 4 ? ' is-ok' : n <= 1 ? ' is-warn' : '');
+    statEl.textContent = `总导演 · ${n}/4武器`;
+  }
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+wBtn.addEventListener('click', () => {
+  st.mode = 'dir';
+  const v = armed() < 4 ? 1 : 0;
+  for (const s of STEPS) st.on[s.k] = v;
+  sync();
+});
+sync();
+
+function drawBg(c, w, h) {
+  const g = c.createRadialGradient(300, 102, 20, 300, 102, 340);
+  g.addColorStop(0, '#131d3b'); g.addColorStop(0.65, '#0c1327'); g.addColorStop(1, '#080d1a');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)'; c.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  for (let y = 34; y < h; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+}
+
+function drawTangle(c, t) {
+  const cx = 64, cy = 102, g = c.createRadialGradient(cx, cy, 4, cx, cy, 42);
+  g.addColorStop(0, 'rgba(251,113,133,0.45)'); g.addColorStop(0.6, 'rgba(251,191,36,0.16)'); g.addColorStop(1, 'rgba(15,23,42,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 42, 0, Math.PI * 2); c.fill();
+  c.save(); c.translate(cx, cy);
+  for (let k = 0; k < 5; k++) {
+    c.beginPath();
+    for (let a = 0; a <= 6.4; a += 0.3) {
+      const r = 17 + Math.sin(a * 3 + t * 2.2 + k) * 7 + Math.cos(a * 2 - t * 1.7 + k * 2) * 4;
+      const x = Math.cos(a + k * 0.6) * r, y = Math.sin(a + k * 0.6) * r;
+      if (a === 0) c.moveTo(x, y); else c.lineTo(x, y);
+    }
+    c.strokeStyle = k % 2 ? 'rgba(251,191,36,0.65)' : 'rgba(251,113,133,0.75)';
+    c.lineWidth = 1.4; c.stroke();
+  }
+  c.restore();
+  txt(c, '大乱麻', cx, 152, '#f8fafc', 11, 'center', 600);
+}
+
+function drawOut(c, t, lv, n) {
+  const x = 486, y = 38, w = 116, h = 128, j = lv === 'bad' ? 2.2 : lv === 'mid' ? 0.7 : 0;
+  const col = lv === 'ok' ? '#34d399' : lv === 'mid' ? '#fbbf24' : '#fb7185';
+  c.save(); c.translate(Math.sin(t * 16) * j, Math.cos(t * 13) * j);
+  if (lv === 'ok') { c.shadowColor = 'rgba(52,211,153,0.45)'; c.shadowBlur = 14; }
+  rr(c, x, y, w, h, 10); c.fillStyle = 'rgba(15,23,42,0.94)'; c.fill();
+  c.lineWidth = 2; c.strokeStyle = col; c.stroke(); c.shadowBlur = 0;
+  txt(c, lv === 'ok' ? '稳收成品' : lv === 'mid' ? '缺武器易偏' : '漏项返工', x + w / 2, y + 24, col, 11.5);
+  for (let r = 0; r < 4; r++) {
+    const ok = lv === 'ok' || (lv === 'mid' && st.on[STEPS[r].k]);
+    rr(c, x + 12, y + 38 + r * 18, ok ? 92 : 46 + (r % 2) * 20, 8, 4);
+    c.fillStyle = ok ? 'rgba(52,211,153,0.72)' : 'rgba(251,113,133,0.42)'; c.fill();
+  }
+  st.sm += ((lv === 'bad' ? 0.18 : 0.25 + n * 0.1875) - st.sm) * 0.12;
+  rr(c, x + 12, y + 112, 92, 6, 3); c.fillStyle = 'rgba(51,65,85,0.8)'; c.fill();
+  rr(c, x + 12, y + 112, 92 * st.sm, 6, 3); c.fillStyle = col; c.fill();
+  c.restore();
+}
+
+function drawDir(c, t, n) {
+  const px = 162, py = 102, au = c.createRadialGradient(px, py, 6, px, py, 44);
+  au.addColorStop(0, 'rgba(56,189,248,0.42)'); au.addColorStop(1, 'rgba(56,189,248,0)');
+  c.fillStyle = au; c.beginPath(); c.arc(px, py, 44, 0, Math.PI * 2); c.fill();
+
+  c.beginPath(); c.moveTo(px - 22, py); c.lineTo(px, py - 28); c.lineTo(px + 22, py); c.lineTo(px, py + 28); c.closePath();
+  c.fillStyle = 'rgba(15,23,42,0.92)'; c.fill(); c.lineWidth = 2; c.strokeStyle = '#38bdf8'; c.stroke();
+  txt(c, '总导演', px, py + 4, '#e0f2fe', 10.5);
+
+  c.strokeStyle = 'rgba(251,191,36,0.45)'; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(92, py); c.lineTo(px - 24, py); c.stroke();
+
+  STEPS.forEach((s, i) => {
+    const on = st.on[s.k], bx = 250, bw = 178, bh = 30, by = s.y - 15;
+    c.beginPath(); c.moveTo(px + 22, py); c.bezierCurveTo(px + 54, py, bx - 34, s.y, bx, s.y);
+    c.strokeStyle = on ? `rgba(${s.r},0.55)` : 'rgba(148,163,184,0.22)'; c.lineWidth = on ? 2 : 1.2; c.stroke();
+    c.beginPath(); c.moveTo(bx + bw, s.y); c.bezierCurveTo(bx + bw + 28, s.y, 466, py, 486, py);
+    c.strokeStyle = on ? `rgba(${s.r},0.45)` : 'rgba(251,113,133,0.28)'; c.lineWidth = on ? 1.8 : 1.2;
+    if (!on) c.setLineDash([4, 4]); c.stroke(); c.setLineDash([]);
+
+    rr(c, bx, by, bw, bh, 8);
+    c.fillStyle = on ? `rgba(${s.r},0.14)` : 'rgba(15,23,42,0.72)'; c.fill();
+    c.lineWidth = st.hov === i ? 2.2 : on ? 1.6 : 1.1; c.strokeStyle = on ? s.c : 'rgba(148,163,184,0.34)'; c.stroke();
+    txt(c, s.l, bx + 10, s.y + 4, on ? '#f8fafc' : '#64748b', 11, 'left');
+    rr(c, bx + 78, by + 5, 90, 20, 5); c.fillStyle = on ? `rgba(${s.r},0.28)` : 'rgba(30,41,59,0.7)'; c.fill();
+    txt(c, on ? s.t : '点此配武器', bx + 123, s.y + 3.5, on ? s.c : '#64748b', 10, 'center', 600);
+  });
+
+  for (const d of dots) {
+    const s = STEPS[d.ln], on = st.on[s.k], p = (d.p + t * (on ? d.sp : d.sp * 0.55)) % 1;
+    let x, y;
+    if (p < 0.22) { x = 92 + (p / 0.22) * 48; y = py + Math.sin(t * 7 + d.ph) * 4; }
+    else if (p < 0.45) { const u = (p - 0.22) / 0.23; x = 184 + u * 66; y = py + (s.y - py) * (u * u * (3 - 2 * u)); }
+    else if (p < 0.8) { x = 250 + ((p - 0.45) / 0.35) * 178; y = s.y + (on ? 0 : Math.sin(t * 14 + d.ph) * 6); }
+    else { const u = (p - 0.8) / 0.2; x = 428 + u * 58; y = s.y + (py - s.y) * u + (on ? 0 : Math.sin(t * 12 + d.ph) * 8); }
+    c.fillStyle = on ? s.c : 'rgba(251,113,133,0.75)';
+    c.beginPath(); c.arc(x, y, on ? 2.4 : 2, 0, Math.PI * 2); c.fill();
+  }
+  drawOut(c, t, n === 4 ? 'ok' : 'mid', n);
+}
+
+function drawStew(c, t) {
+  const cx = 290, cy = 104;
+  for (let k = 0; k < 4; k++) {
+    c.beginPath(); c.moveTo(92, 102 + (k - 1.5) * 14);
+    c.quadraticCurveTo(175, 102 + Math.sin(t * 6 + k) * 38, cx - 76, cy + (k - 1.5) * 10);
+    c.strokeStyle = 'rgba(251,113,133,0.55)'; c.lineWidth = 1.8; c.stroke();
+  }
+  c.save(); c.translate(Math.sin(t * 28) * 2.5, Math.cos(t * 23) * 2);
+  const g = c.createRadialGradient(cx, cy, 10, cx, cy, 88);
+  g.addColorStop(0, 'rgba(244,63,94,0.34)'); g.addColorStop(1, 'rgba(244,63,94,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 88, 0, Math.PI * 2); c.fill();
+  rr(c, cx - 78, cy - 48, 156, 96, 14); c.fillStyle = 'rgba(30,18,28,0.92)'; c.fill();
+  c.lineWidth = 2; c.strokeStyle = '#fb7185'; c.stroke();
+  for (let i = 0; i < 14; i++) {
+    const a = t * 4.5 + i * 0.9;
+    c.fillStyle = i % 2 ? '#fbbf24' : '#fb7185';
+    c.beginPath(); c.arc(cx + Math.cos(a * 1.4) * (18 + (i % 4) * 11), cy + Math.sin(a * 1.9) * (12 + (i % 3) * 8), 2.5, 0, Math.PI * 2); c.fill();
+  }
+  txt(c, '一锅炖硬干', cx, cy + 5, '#fecdd3', 13);
+  c.restore();
+  c.strokeStyle = 'rgba(251,113,133,0.65)'; c.setLineDash([5, 5]); c.lineWidth = 2;
+  c.beginPath(); c.moveTo(cx + 80, cy); c.lineTo(486, 102); c.stroke(); c.setLineDash([]);
+  drawOut(c, t, 'bad', 0);
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    drawBg(c, width, height); drawTangle(c, time);
+    if (st.mode === 'dir') drawDir(c, time, armed()); else drawStew(c, time);
+  },
+  onPointer(pt) {
+    let hit = -1;
+    if (st.mode === 'dir') for (let i = 0; i < 4; i++) if (pt.x >= 248 && pt.x <= 430 && Math.abs(pt.y - STEPS[i].y) <= 17) { hit = i; break; }
+    st.hov = pt.type === 'pointerleave' ? -1 : hit;
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) { st.on[STEPS[hit].k] = st.on[STEPS[hit].k] ? 0 : 1; sync(); }
+  },
+});
+</script>
+</body>
+</html>
