@@ -51,8 +51,12 @@ def extract_terms(text: str, limit: int = 4) -> str:
 
 
 def md_link(rel_posix: str) -> str:
-    encoded = "/".join(urllib.parse.quote(part) for part in rel_posix.split("/"))
-    return f"./{encoded}"
+    # Keep UTF-8 Chinese readable for humans & AI (~60% smaller than full percent-encoding),
+    # while strictly escaping URL/Markdown-breaking characters (especially literal '%' first!).
+    out = rel_posix.replace("%", "%25")
+    for ch, rep in ((" ", "%20"), ("(", "%28"), (")", "%29"), ("#", "%23"), ("[", "%5B"), ("]", "%5D")):
+        out = out.replace(ch, rep)
+    return f"./{out}"
 
 
 def discover_academies() -> list[tuple[str, str, str]]:
@@ -154,12 +158,12 @@ def build_markdown() -> tuple[str, int, int, int]:
         "",
         f"## 二、协议、场景抽屉与速查手册（{len(refs)} 份）",
         "",
-        "| 类别 | 文档标题 | 路径 |",
-        "| --- | --- | --- |",
+        "| 类别 | 文档标题（点击直达） |",
+        "| --- | --- |",
     ])
     for cat, title, rel in refs:
         safe_title = title.replace("|", "｜")
-        lines.append(f"| {cat} | [{safe_title}]({md_link(rel)}) | `{rel}` |")
+        lines.append(f"| {cat} | [{safe_title}]({md_link(rel)}) |")
 
     lines.extend([
         "",
@@ -169,25 +173,33 @@ def build_markdown() -> tuple[str, int, int, int]:
     for stage_name, items in groups:
         lines.append(f"### {stage_name}（{len(items)} 节）")
         lines.append("")
-        lines.append("| 课程讲义 | 核心关键词 | 相对路径 |")
-        lines.append("| --- | --- | --- |")
+        lines.append("| 课程讲义（点击直达） | 核心关键词 |")
+        lines.append("| --- | --- |")
         for title, terms, rel in items:
             safe_title = title.replace("|", "｜")
             safe_terms = terms.replace("|", "｜")
-            lines.append(f"| [{safe_title}]({md_link(rel)}) | {safe_terms} | `{rel}` |")
+            lines.append(f"| [{safe_title}]({md_link(rel)}) | {safe_terms} |")
         lines.append("")
 
     return "\n".join(lines).rstrip() + "\n", len(academies), len(refs), total_lectures
 
 
-def verify(content: str, expected_lectures: int) -> None:
-    # 1. Privacy scan
-    bad = PRIVACY_RE.search(content)
-    if bad:
-        raise RuntimeError(f"Privacy leak detected in generated catalog: {bad.group(0)!r}")
+def verify(content: str, expected_academies: int, expected_refs: int, expected_lectures: int) -> None:
+    # 1. Privacy scan on generated catalog + top constitution + all drawers
+    scan_targets: list[tuple[str, str]] = [(OUTPUT_PATH.name, content)]
+    for p in list(REPO_ROOT.glob("00_*.md")) + list((REPO_ROOT / "00_场景抽屉").glob("*.md")):
+        if p.name != OUTPUT_PATH.name:
+            scan_targets.append((p.relative_to(REPO_ROOT).as_posix(), read_text(p)))
+    for name, txt in scan_targets:
+        bad = PRIVACY_RE.search(txt)
+        if bad:
+            raise RuntimeError(f"Privacy leak detected in {name}: {bad.group(0)!r}")
 
-    # 2. Verify every relative markdown link exists on disk
+    # 2. Verify every relative markdown link in catalog exists on disk (anti-silent-failure count guard)
     links = re.findall(r"\]\(\./([^)]+)\)", content)
+    min_expected_links = 1 + expected_academies + expected_refs + expected_lectures
+    if len(links) < min_expected_links:
+        raise RuntimeError(f"Link check undercount: found={len(links)} < expected>={min_expected_links}")
     broken = []
     for raw in links:
         decoded = urllib.parse.unquote(raw)
@@ -196,7 +208,17 @@ def verify(content: str, expected_lectures: int) -> None:
     if broken:
         raise RuntimeError(f"Broken relative links ({len(broken)}): {broken[:5]}")
 
-    # 3. Verify zero missed lectures under 02_课程讲义_按用途阶段/
+    # 3. Verify relative links inside 00_场景抽屉/*.md resolve on disk
+    drawer_dir = REPO_ROOT / "00_场景抽屉"
+    if drawer_dir.exists():
+        for dp in sorted(drawer_dir.glob("*.md")):
+            dlinks = re.findall(r"\]\((\.\.?/[^)]+)\)", read_text(dp))
+            for raw in dlinks:
+                target = (dp.parent / urllib.parse.unquote(raw)).resolve()
+                if not target.exists():
+                    raise RuntimeError(f"Broken drawer link in {dp.name}: {raw}")
+
+    # 4. Verify zero missed lectures under 02_课程讲义_按用途阶段/
     disk_lectures = len(list((REPO_ROOT / "02_课程讲义_按用途阶段").rglob("*.md")))
     if expected_lectures < disk_lectures:
         raise RuntimeError(f"Missed lectures: indexed={expected_lectures} < on_disk={disk_lectures}")
@@ -205,12 +227,13 @@ def verify(content: str, expected_lectures: int) -> None:
 def main() -> int:
     try:
         content, n_acad, n_ref, n_lec = build_markdown()
-        verify(content, n_lec)
+        verify(content, n_acad, n_ref, n_lec)
         OUTPUT_PATH.write_text(content, encoding="utf-8")
+        kb = OUTPUT_PATH.stat().st_size / 1024
         print(
-            f"[OK] Generated {OUTPUT_PATH.name} "
-            f"(academies={n_acad}, refs={n_ref}, lectures={n_lec}) | "
-            f"Verified: 0 broken links, 0 missed lectures, 0 privacy leaks"
+            f"[OK] Generated {OUTPUT_PATH.name} ({kb:.1f} KB | "
+            f"academies={n_acad}, refs={n_ref}, lectures={n_lec}) | "
+            f"Verified: 0 broken links (catalog+drawers), 0 missed lectures, 0 privacy leaks"
         )
         return 0
     except Exception as exc:
