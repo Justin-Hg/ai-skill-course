@@ -1,0 +1,13 @@
+# AI 技能学院 (ai-skill-course)
+
+多学科静态学习站，按学科目录自动组织结构化讲义，并提供中文全文检索。
+
+## AI 工程学院 (ai-agent)
+
+- [提示词工程基础](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/prompt-basics/): 掌握清晰编写提示词的核心结构，通过角色、约束与输出格式稳定提升模型回答质量。
+- [上下文工程入门](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/context-engineering/): 理解上下文窗口的注意力分配机制，学会用分层资料与精简摘要控制任务边界。
+
+## 动漫视听语言 (anime)
+
+- [分镜设计基础](https://justin-hg.github.io/ai-skill-course/learn/anime/storyboard-basics/): 拆解动漫分镜的景别、轴线与节奏控制方法，将文字剧本转化为清晰的视觉叙事。
+- [镜头运镜语言](https://justin-hg.github.io/ai-skill-course/learn/anime/camera-movement/): 学习推、拉、摇、移、跟五类基础运镜的视听情绪表达，强化画面动态与空间引导。
