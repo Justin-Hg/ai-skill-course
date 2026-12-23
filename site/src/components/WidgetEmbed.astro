@@ -110,12 +110,36 @@ const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.
 <script>
 	const initWidgetEmbeds = () => {
 		const frames = document.querySelectorAll<HTMLElement>('[data-widget-frame]');
+		const doc = document as Document & {
+			webkitFullscreenEnabled?: boolean;
+			webkitFullscreenElement?: Element | null;
+			webkitExitFullscreen?: () => Promise<void> | void;
+		};
 
 		const getNativeFsElement = (): Element | null =>
-			document.fullscreenElement ||
-			(document as Document & { webkitFullscreenElement?: Element | null })
-				.webkitFullscreenElement ||
-			null;
+			doc.fullscreenElement || doc.webkitFullscreenElement || null;
+
+		const isNativeFsEnabled = (): boolean =>
+			doc.fullscreenEnabled !== false && doc.webkitFullscreenEnabled !== false;
+
+		const raceWithTimeout = (promise: Promise<unknown>, ms = 250): Promise<boolean> => {
+			let timer: number | undefined;
+			const timeoutPromise = new Promise<boolean>((resolve) => {
+				timer = window.setTimeout(() => resolve(false), ms);
+			});
+			const settledPromise = promise.then(
+				() => true,
+				() => false,
+			);
+			return Promise.race([settledPromise, timeoutPromise]).finally(() => {
+				if (timer !== undefined) window.clearTimeout(timer);
+			});
+		};
+
+		const syncOverflowLock = () => {
+			const anyPseudo = document.querySelector('[data-widget-frame].is-pseudo-fs') !== null;
+			document.documentElement.style.overflow = anyPseudo ? 'hidden' : '';
+		};
 
 		const syncButtonState = (frame: HTMLElement) => {
 			const btn = frame.querySelector<HTMLButtonElement>('[data-widget-fs]');
@@ -128,53 +152,64 @@ const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.
 
 		const setPseudoFs = (frame: HTMLElement, enable: boolean) => {
 			frame.classList.toggle('is-pseudo-fs', enable);
-			const anyPseudo = document.querySelector('[data-widget-frame].is-pseudo-fs') !== null;
-			document.documentElement.style.overflow = anyPseudo ? 'hidden' : '';
+			syncOverflowLock();
 			syncButtonState(frame);
 		};
 
 		const enterFullscreen = async (frame: HTMLElement) => {
-			const el = frame as HTMLElement & {
-				webkitRequestFullscreen?: () => Promise<void> | void;
-			};
-			const req = el.requestFullscreen || el.webkitRequestFullscreen;
-			if (typeof req === 'function') {
-				try {
-					const result = req.call(el);
-					if (result && typeof (result as Promise<void>).then === 'function') {
-						await result;
+			if (frame.dataset.widgetFsBusy === '1') return;
+			frame.dataset.widgetFsBusy = '1';
+			try {
+				const el = frame as HTMLElement & {
+					webkitRequestFullscreen?: () => Promise<void> | void;
+				};
+				const req = el.requestFullscreen || el.webkitRequestFullscreen;
+				if (isNativeFsEnabled() && typeof req === 'function') {
+					try {
+						const result = req.call(el);
+						if (result && typeof (result as Promise<unknown>).then === 'function') {
+							await raceWithTimeout(result as Promise<unknown>, 250);
+						}
+						if (getNativeFsElement() === frame) {
+							if (frame.classList.contains('is-pseudo-fs')) {
+								setPseudoFs(frame, false);
+							} else {
+								syncButtonState(frame);
+							}
+							return;
+						}
+					} catch {
+						// Fallback to pseudo-fullscreen below.
 					}
-					if (getNativeFsElement() === frame) {
-						syncButtonState(frame);
-						return;
-					}
-				} catch {
-					// Fallback to pseudo-fullscreen below.
 				}
+				setPseudoFs(frame, true);
+			} finally {
+				delete frame.dataset.widgetFsBusy;
 			}
-			setPseudoFs(frame, true);
 		};
 
 		const exitFullscreen = async (frame: HTMLElement) => {
-			if (frame.classList.contains('is-pseudo-fs')) {
-				setPseudoFs(frame, false);
-				return;
-			}
-			const doc = document as Document & {
-				webkitExitFullscreen?: () => Promise<void> | void;
-			};
-			const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
-			if (getNativeFsElement() === frame && typeof exit === 'function') {
-				try {
-					const result = exit.call(doc);
-					if (result && typeof (result as Promise<void>).then === 'function') {
-						await result;
-					}
-				} catch {
-					// Ignore exit error and resync state.
+			if (frame.dataset.widgetFsBusy === '1') return;
+			frame.dataset.widgetFsBusy = '1';
+			try {
+				if (frame.classList.contains('is-pseudo-fs')) {
+					setPseudoFs(frame, false);
 				}
+				const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
+				if (getNativeFsElement() === frame && typeof exit === 'function') {
+					try {
+						const result = exit.call(doc);
+						if (result && typeof (result as Promise<unknown>).then === 'function') {
+							await raceWithTimeout(result as Promise<unknown>, 250);
+						}
+					} catch {
+						// Ignore exit error and resync state.
+					}
+				}
+				syncButtonState(frame);
+			} finally {
+				delete frame.dataset.widgetFsBusy;
 			}
-			syncButtonState(frame);
 		};
 
 		frames.forEach((frame) => {
@@ -200,9 +235,14 @@ const frameTitle = typeof title === 'string' && title.trim().length > 0 ? title.
 		if (!win.__widgetFsListenersBound) {
 			win.__widgetFsListenersBound = true;
 			const syncAll = () => {
-				document
-					.querySelectorAll<HTMLElement>('[data-widget-frame]')
-					.forEach(syncButtonState);
+				const nativeEl = getNativeFsElement();
+				document.querySelectorAll<HTMLElement>('[data-widget-frame]').forEach((frame) => {
+					if (nativeEl && frame.classList.contains('is-pseudo-fs')) {
+						frame.classList.remove('is-pseudo-fs');
+					}
+					syncButtonState(frame);
+				});
+				syncOverflowLock();
 			};
 			document.addEventListener('fullscreenchange', syncAll);
 			document.addEventListener('webkitfullscreenchange', syncAll);
