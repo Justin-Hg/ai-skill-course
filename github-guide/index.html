@@ -342,7 +342,7 @@
         <div class="eyebrow">🐙 开源宝库与 GitHub 实战学院 · 独立大页</div>
         <a href="../index.html" style="font-size:12px;font-weight:800;color:#2563eb;background:#eff6ff;border:1px solid #bfdbfe;padding:4px 10px;border-radius:999px;text-decoration:none;">← 返回学习大厅</a>
       </div>
-      <h1>7 大实战阶段 + 80 闪卡 + 40 行话口令</h1>
+      <h1>7 大实战阶段 + 82 闪卡 + 41 行话口令</h1>
       <div class="sub">从 1 屏日常防忘 6 步工作流与 2 行防呆公式、挖宝信息雷达与挑包排雷，到本地 Git 规范存档与阶段 7 全套排雷收口，再到 Pages 建站、公私分库与 gh CLI 门禁卡直连。</div>
 
       <div id="global-search-wrap" class="gsearch-wrap">
@@ -352,8 +352,8 @@
 
       <!-- Level 1: Tools + 7 Core Stages + Expandable Deeper Tracks -->
       <div class="stage-nav" id="stage-nav">
-        <button class="stage-btn highlight" data-stage="flash">⚡ 80张专业闪卡</button>
-        <button class="stage-btn highlight" data-stage="prompts">📋 40条行话口令</button>
+        <button class="stage-btn highlight" data-stage="flash">⚡ 82张专业闪卡</button>
+        <button class="stage-btn highlight" data-stage="prompts">📋 41条行话口令</button>
         <button class="stage-btn active" data-stage="s1">🟢 阶段1·全景总图与门面</button>
         <button class="stage-btn" data-stage="s2">🔵 阶段2·下载挑包</button>
         <button class="stage-btn" data-stage="s3">🟠 阶段3·避坑与AI联动</button>
@@ -1274,6 +1274,32 @@
       </div>
     </div>
 
+    <!-- PANEL: Advanced Track K (Issue / PR Template + Standardized Review) -->
+    <div id="panel-g37" class="card panel">
+      <h2>➕ 进阶方向 K · Git 工程化标准模板（.github/ 需求单模具 + PR 交卷与三档规范批复）</h2>
+      <div class="sub">不管单人做还是多 AI 协同，没有统一填空模具就会写成一笔糊涂账！切换对比或拖动模板滑块（也可点画布 ①②③），体验「5 行需求单模具 + 带证据 PR 交卷表 + 批准/仅P0打回/建议不拦 3 档规范批复」！</div>
+      <div class="ctrl-bar">
+        <div class="btn-group">
+          <button id="g37-bad" type="button" class="btn">😵 自由发挥（格式全乱）</button>
+          <button id="g37-good" type="button" class="btn primary">😎 .github 模具 + 规范批复</button>
+          <button id="g37-replay" type="button" class="btn" title="重播当前画面">↻ 重播</button>
+        </div>
+        <label id="g37-slider-wrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--fg);">
+          <span>📐 模板</span>
+          <input id="g37-slider" type="range" min="0" max="2" step="1" value="1" style="width:92px;accent-color:var(--primary);cursor:pointer;" />
+          <span id="g37-tag" class="meter" style="min-width:86px;text-align:right;color:#a78bfa;">②PR交卷模板</span>
+        </label>
+      </div>
+      <div class="stage-box" id="stage-host-37" style="background:#080d1a;">
+        <canvas id="c37"></canvas>
+        <button id="fs-open-37" type="button" class="fs-btn">⛶ 全屏看</button>
+      </div>
+      <div class="legend">
+        <span><strong>Issue / PR Template</strong>（存进仓库的自动填空模具） · <strong>Standardized Review</strong>（批准 / 打回 / 建议三档标准批复）</span>
+        <span id="g37-hint" style="font-family:Consolas,monospace;">👆 拖滑块或点画布 ①②③ 体验工程化模具</span>
+      </div>
+    </div>
+
     <!-- PANEL: Upcoming Sub-lessons Preview -->
     <div id="panel-soon" class="card panel">
       <h2 id="soon-title">待细拆微课</h2>
@@ -1284,7 +1310,7 @@
     <!-- PANEL: Flashcards -->
     <div id="panel-flash" class="card panel">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <h2 style="margin:0;">⚡ 80 张专业词汇闪卡（点击翻面）</h2>
+        <h2 style="margin:0;">⚡ 82 张专业词汇闪卡（点击翻面）</h2>
         <button type="button" class="copy-btn" onclick="selectStage('prompts')">🔥 直达行话口令 →</button>
       </div>
       <div class="sub">不用死记硬背！认个眼熟，发给 AI 时顺手带进去，AI 立刻精准明白你想看哪一块。</div>
@@ -1404,6 +1430,7 @@
           { id: 'g34', label: '方向H · 方案定稿派人盯进度：Assignees + Projects' },
           { id: 'g35', label: '方向I · 折半查 Bug 与溯源：git bisect + blame' },
           { id: 'g36', label: '方向J · 放心放权双锁：主分支保护 + CODEOWNERS' },
+          { id: 'g37', label: '方向K · 工程化标准模板：Issue/PR 模具与规范批复' },
           {
             id: 'soon-open-track', soon: true, label: '➕ 随时追加新专题（按实际痛点开课）',
             title: '➕ 开放扩展位 · 随时按真实痛点加新课',
@@ -1494,7 +1521,9 @@
       { en: 'git bisect', cn: '二分折半查真凶', desc: '几十甚至上千次提交里突然冒出 Bug 时，只需标出“哪版好、哪版坏”，Git 自动折半排除，32 条仅 5 步、1000 条仅 10 步精准锁死改坏的那 1 次提交。' },
       { en: 'git blame', cn: '单行代码溯源', desc: '看到一行奇怪代码不敢乱删时，1 秒查清它是谁、哪天、为了修复什么问题写进去的，看清身世再决定改还是留。' },
       { en: 'Branch Protection', cn: '主分支保护锁', desc: '在仓库设置里把 main 锁死，彻底禁止任何人或 AI 直接推送，所有改动必须走 PR 且检查全绿才能合并。' },
-      { en: 'CODEOWNERS', cn: '模块负责人自动签字', desc: '在 .github/CODEOWNERS 里写清“谁负责哪个目录”；只要有人改到核心或设计目录，GitHub 自动 @你 审核签字，没点批准绝不能合并。' }
+      { en: 'CODEOWNERS', cn: '模块负责人自动签字', desc: '在 .github/CODEOWNERS 里写清“谁负责哪个目录”；只要有人改到核心或设计目录，GitHub 自动 @你 审核签字，没点批准绝不能合并。' },
+      { en: 'Issue / PR Template', cn: '仓库自带标准填空模具', desc: '把 5 行极简需求单模具（.github/ISSUE_TEMPLATE）与 PR 交卷表（PULL_REQUEST_TEMPLATE.md）放进仓库；不管单人还是多 AI 提单交卷，强制填齐目标、不做项、关联单号与实测证据。' },
+      { en: 'Standardized Review', cn: '三档标准审批批复', desc: 'PR 审批严禁写模糊的“看着还行”，固定按三档签批：Approve（绿灯合并）、Request Changes（仅因 P0 阻断打回并给修改指令）、Comment（非阻断建议不拦合并）。' }
     ];
 
     const PROMPTS = [
@@ -1657,6 +1686,10 @@
       {
         title: '🔐 招式 40：团队/多 AI 放权双保险配置（Branch Protection + .github/CODEOWNERS）',
         text: '这个仓库准备开放给团队成员或多个 AI 协作，请帮我配好「放心放权双保险」：① 生成一份极简的 .github/CODEOWNERS 文件，指定【核心目录/设计目录】改动必须由我（@我的用户名）审核签字；② 给我列出 3 步开启 main 分支 Branch Protection（禁止直推、必须提 PR 且需 Code Owner 批准）的清晰操作指引或 gh 命令，确保同事与 AI 放手干活绝不改崩正式版。'
+      },
+      {
+        title: '📐 招式 41：给项目一键装好 .github/ 轻量工程化模具（标准需求单 + PR 交卷 + 3 档审批规范）',
+        text: '我想让这个仓库不管是我单人做还是多 AI 协同，都按统一工程化标准稳定运转。请帮我在 .github/ 目录下生成两份极简（每份不超过 8 行，拒绝官僚长表）的填空模具：① ISSUE_TEMPLATE（强制带：1 句目标、本期不做项、3 条可验标准、责任人）；② PULL_REQUEST_TEMPLATE.md（强制带：Closes #单号、最小改动范围、实测验证证据与退出码）；并附 3 行 Standardized Review 审批批复规矩（Approve / 仅 P0 Request Changes / Comment 不拦合并），以后所有需求单、PR 和批复都严格照模具执行。'
       }
     ];
 
@@ -1804,6 +1837,10 @@
       g36: {
         tip: '要把仓库放权给同事或多个 AI 协作，又怕有人未测直推把正式版 main 改崩？复制下面口令一键配好主分支保护锁与按目录自动签字：',
         indices: [39, 37]
+      },
+      g37: {
+        tip: '想让仓库不管单人做还是多 AI 协作，提单、交卷、审批全按同一套轻量标准稳步运转？复制下面口令一键装好 .github/ 填空模具：',
+        indices: [40, 39]
       }
     };
 
@@ -1922,6 +1959,7 @@
       if (id === 'g34' && typeof syncDPR34 === 'function') { syncDPR34(); draw34(); }
       if (id === 'g35' && typeof syncDPR35 === 'function') { syncDPR35(); draw35(); }
       if (id === 'g36' && typeof syncDPR36 === 'function') { syncDPR36(); draw36(); }
+      if (id === 'g37' && typeof syncDPR37 === 'function') { syncDPR37(); draw37(); }
     }
 
     window.selectStage = function(key, targetLessonId) {
@@ -10751,6 +10789,250 @@
     btnReplay36.onclick = () => { setMode36(mode36); if (mode36 === 'good') ripple36 = 1; };
     bpSlider36.addEventListener('input', (e) => setStep36(e.target.value));
 
+    // ================= 29L. CANVAS 37: ISSUE/PR TEMPLATES + STANDARDIZED REVIEW =================
+    const canvas37 = document.getElementById('c37');
+    const ctx37 = canvas37.getContext('2d');
+    const btnBad37 = document.getElementById('g37-bad');
+    const btnGood37 = document.getElementById('g37-good');
+    const btnReplay37 = document.getElementById('g37-replay');
+    const sliderWrap37 = document.getElementById('g37-slider-wrap');
+    const tpSlider37 = document.getElementById('g37-slider');
+    const tpTag37 = document.getElementById('g37-tag');
+    const hint37 = document.getElementById('g37-hint');
+    let mode37 = 'good', step37 = 1, tick37 = 0, ripple37 = 0, raf37 = null, hitZones37 = [];
+
+    const STEPS37 = [
+      { short: '①需求单模具', col: '#38bdf8' },
+      { short: '②PR交卷模板', col: '#a78bfa' },
+      { short: '③3档规范批复', col: '#34d399' }
+    ];
+
+    function syncDPR37() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas37.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width * dpr)), ch = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas37.width !== cw || canvas37.height !== ch) { canvas37.width = cw; canvas37.height = ch; }
+      ctx37.setTransform(cw / W, 0, 0, ch / H, 0, 0);
+    }
+    function rr37(x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx37.beginPath(); ctx37.moveTo(x + rad, y);
+      ctx37.arcTo(x + w, y, x + w, y + h, rad); ctx37.arcTo(x + w, y + h, x, y + h, rad);
+      ctx37.arcTo(x, y + h, x, y, rad); ctx37.arcTo(x, y, x + w, y, rad); ctx37.closePath();
+    }
+    function drawBg37() {
+      const g = ctx37.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#070c18'); g.addColorStop(1, '#10182b');
+      ctx37.fillStyle = g; ctx37.fillRect(0, 0, W, H);
+      ctx37.fillStyle = 'rgba(148,163,184,0.1)';
+      for (let gx = 20; gx < W; gx += 32) for (let gy = 20; gy < H; gy += 32) ctx37.fillRect(gx, gy, 1.3, 1.3);
+    }
+    function drawBad37() {
+      drawBg37();
+      hitZones37 = [];
+      const sh = Math.sin(tick37 * 0.5) * 2.2;
+      const messy = [
+        { x: 24,  head: '需求单', body: '“改一下页面”', err: '缺边界和验收' },
+        { x: 200, head: 'PR 提交', body: '“改好了合并吧”', err: '缺测过啥的证据' },
+        { x: 376, head: '审批批复', body: '“看着行/再调下”', err: '不知过没过' }
+      ];
+
+      messy.forEach((m, i) => {
+        const y = 70 + Math.sin(tick37 * 0.09 + i * 2) * 2.5;
+        ctx37.save();
+        ctx37.shadowColor = '#f43f5e'; ctx37.shadowBlur = 12;
+        rr37(m.x + sh, y, 160, 144, 14);
+        ctx37.fillStyle = 'rgba(127,29,29,0.44)'; ctx37.fill();
+        ctx37.strokeStyle = '#fb7185'; ctx37.lineWidth = 1.8; ctx37.stroke();
+        ctx37.restore();
+
+        ctx37.textAlign = 'center';
+        ctx37.fillStyle = '#fca5a5'; ctx37.font = 'bold 11.4px sans-serif';
+        ctx37.fillText('😵 ' + m.head, m.x + 80 + sh, y + 36);
+        ctx37.fillStyle = '#fecdd3'; ctx37.font = 'bold 12px sans-serif';
+        ctx37.fillText(m.body, m.x + 80 + sh, y + 78);
+        ctx37.fillStyle = '#fda4af'; ctx37.font = '10.6px sans-serif';
+        ctx37.fillText('❌ ' + m.err, m.x + 80 + sh, y + 116);
+      });
+
+      ctx37.fillStyle = '#fda4af'; ctx37.font = 'bold 11.4px sans-serif';
+      ctx37.textAlign = 'center';
+      ctx37.fillText('没有标准模板，换个 AI 或过一周回看全是一笔糊涂账！', 280, 266);
+      ctx37.textAlign = 'left';
+    }
+    function drawGood37() {
+      drawBg37();
+      hitZones37 = [];
+      const p = (tick37 % 82) / 82;
+
+      STEPS37.forEach((st, idx) => {
+        const bx = 36 + idx * 168, by = 16, bw = 152, bh = 28;
+        const on = idx === step37;
+        rr37(bx, by, bw, bh, 8);
+        ctx37.fillStyle = on ? st.col : 'rgba(30,41,59,0.82)'; ctx37.fill();
+        ctx37.strokeStyle = on ? st.col : 'rgba(148,163,184,0.28)'; ctx37.lineWidth = on ? 1.8 : 1; ctx37.stroke();
+        ctx37.textAlign = 'center';
+        ctx37.fillStyle = on ? '#070c18' : '#cbd5e1';
+        ctx37.font = on ? 'bold 11.2px sans-serif' : '600 10.8px sans-serif';
+        ctx37.fillText(st.short, bx + bw / 2, by + 18);
+        hitZones37.push({ x: bx, y: by, w: bw, h: bh, idx });
+      });
+
+      if (step37 === 0) {
+        rr37(20, 76, 174, 146, 14);
+        ctx37.fillStyle = 'rgba(14,116,144,0.3)'; ctx37.fill();
+        ctx37.strokeStyle = '#38bdf8'; ctx37.lineWidth = 2; ctx37.stroke();
+        ctx37.textAlign = 'center';
+        ctx37.font = '26px sans-serif'; ctx37.fillText('📐', 107, 120);
+        ctx37.fillStyle = '#e0f2fe'; ctx37.font = 'bold 10.2px Consolas, monospace';
+        ctx37.fillText('.github/ISSUE_TEMPLATE', 107, 154);
+        ctx37.fillStyle = '#7dd3fc'; ctx37.font = '10.4px sans-serif';
+        ctx37.fillText('5 行极简填空模具', 107, 184);
+
+        ctx37.strokeStyle = '#38bdf8'; ctx37.lineWidth = 2.4;
+        ctx37.beginPath(); ctx37.moveTo(194, 149); ctx37.lineTo(248, 149); ctx37.stroke();
+        ctx37.beginPath(); ctx37.arc(194 + p * 54, 149, 4.2, 0, Math.PI * 2);
+        ctx37.fillStyle = '#ffffff'; ctx37.fill();
+
+        ctx37.save();
+        ctx37.shadowColor = '#38bdf8'; ctx37.shadowBlur = 14;
+        rr37(248, 66, 292, 166, 14);
+        ctx37.fillStyle = 'rgba(15,23,42,0.95)'; ctx37.fill();
+        ctx37.strokeStyle = '#38bdf8'; ctx37.lineWidth = 2; ctx37.stroke();
+        ctx37.restore();
+
+        ctx37.textAlign = 'left';
+        ctx37.fillStyle = '#7dd3fc'; ctx37.font = 'bold 11.4px sans-serif';
+        ctx37.fillText('🎫 标准需求单（人 / AI 照表一次填齐）', 264, 94);
+        const fields = ['① 目标：1 句话说清要交付啥', '② 边界：本期不做哪 2 件事', '③ 验收：3 条可验证过关标准', '④ 归属：唯一责任人 / 分支名'];
+        fields.forEach((f, i) => {
+          ctx37.fillStyle = '#e2e8f0'; ctx37.font = '11px sans-serif';
+          ctx37.fillText(f, 264, 126 + i * 28);
+        });
+      } else if (step37 === 1) {
+        rr37(20, 76, 174, 146, 14);
+        ctx37.fillStyle = 'rgba(76,29,149,0.34)'; ctx37.fill();
+        ctx37.strokeStyle = '#a78bfa'; ctx37.lineWidth = 2; ctx37.stroke();
+        ctx37.textAlign = 'center';
+        ctx37.font = '26px sans-serif'; ctx37.fillText('📦', 107, 120);
+        ctx37.fillStyle = '#f5f3ff'; ctx37.font = 'bold 10px Consolas, monospace';
+        ctx37.fillText('PULL_REQUEST_TEMPLATE', 107, 154);
+        ctx37.fillStyle = '#c4b5fd'; ctx37.font = '10.2px sans-serif';
+        ctx37.fillText('提 PR 自动弹出 3 项必答', 107, 184);
+
+        ctx37.strokeStyle = '#a78bfa'; ctx37.lineWidth = 2.4;
+        ctx37.beginPath(); ctx37.moveTo(194, 149); ctx37.lineTo(248, 149); ctx37.stroke();
+        ctx37.beginPath(); ctx37.arc(194 + p * 54, 149, 4.2, 0, Math.PI * 2);
+        ctx37.fillStyle = '#ffffff'; ctx37.fill();
+
+        ctx37.save();
+        ctx37.shadowColor = '#a78bfa'; ctx37.shadowBlur = 14;
+        rr37(248, 66, 292, 166, 14);
+        ctx37.fillStyle = 'rgba(15,23,42,0.95)'; ctx37.fill();
+        ctx37.strokeStyle = '#a78bfa'; ctx37.lineWidth = 2; ctx37.stroke();
+        ctx37.restore();
+
+        ctx37.textAlign = 'left';
+        ctx37.fillStyle = '#c4b5fd'; ctx37.font = 'bold 11.4px sans-serif';
+        ctx37.fillText('🚀 标准 PR 交卷单（杜绝“改好了”）', 264, 94);
+        const slots = [
+          { txt: '🔗 关联销单：Closes #12', col: '#38bdf8' },
+          { txt: '✂️ 最小改动：只动了 2 个文件', col: '#a78bfa' },
+          { txt: '🧪 实测证据：冒烟 0 报错 + 截图', col: '#34d399' }
+        ];
+        slots.forEach((s, i) => {
+          rr37(262, 110 + i * 38, 264, 30, 7);
+          ctx37.fillStyle = 'rgba(30,41,59,0.88)'; ctx37.fill();
+          ctx37.strokeStyle = s.col; ctx37.lineWidth = 1.4; ctx37.stroke();
+          ctx37.fillStyle = '#f8fafc'; ctx37.font = 'bold 10.8px sans-serif';
+          ctx37.fillText(s.txt, 272, 129 + i * 38);
+        });
+      } else {
+        const verdicts = [
+          { x: 24,  icon: '✅', title: 'Approve', sub: '绿灯批准合并', desc: '0 个 P0 · 验真通过', col: '#34d399' },
+          { x: 200, icon: '🔴', title: 'Request Changes', sub: '仅 P0 阻断打回', desc: '附具体修改指令', col: '#fb7185' },
+          { x: 376, icon: '💬', title: 'Comment', sub: '小建议不拦合并', desc: '记进下版优化', col: '#38bdf8' }
+        ];
+        verdicts.forEach((v, i) => {
+          const bob = Math.sin(tick37 * 0.08 + i * 1.4) * 2.5;
+          ctx37.save();
+          ctx37.shadowColor = v.col; ctx37.shadowBlur = i === 0 ? 18 : 10;
+          rr37(v.x, 72 + bob, 160, 152, 14);
+          ctx37.fillStyle = i === 0 ? 'rgba(6,78,59,0.44)' : 'rgba(15,23,42,0.95)'; ctx37.fill();
+          ctx37.strokeStyle = v.col; ctx37.lineWidth = 2; ctx37.stroke();
+          ctx37.restore();
+
+          ctx37.textAlign = 'center';
+          ctx37.font = '26px sans-serif'; ctx37.fillText(v.icon, v.x + 80, 114 + bob);
+          ctx37.fillStyle = v.col; ctx37.font = 'bold 11px Consolas, monospace';
+          ctx37.fillText(v.title, v.x + 80, 146 + bob);
+          ctx37.fillStyle = '#f8fafc'; ctx37.font = 'bold 11.2px sans-serif';
+          ctx37.fillText(v.sub, v.x + 80, 174 + bob);
+          ctx37.fillStyle = '#94a3b8'; ctx37.font = '10.2px sans-serif';
+          ctx37.fillText(v.desc, v.x + 80, 200 + bob);
+        });
+
+        if (ripple37 > 0) {
+          ctx37.beginPath();
+          ctx37.arc(104, 148, (1 - ripple37) * 56 + 18, 0, Math.PI * 2);
+          ctx37.strokeStyle = '#34d399'; ctx37.globalAlpha = ripple37; ctx37.lineWidth = 2.4; ctx37.stroke();
+          ctx37.globalAlpha = 1;
+          ripple37 = Math.max(0, ripple37 - 0.032);
+        }
+      }
+
+      const captions = [
+        '把 5 行需求模板放进 .github/，沟通完让 AI 按同一模具批量出单不漏项',
+        '把 PR 模板放进仓库，任何人或 AI 交卷必附关联单号、改动范围与实测证据',
+        '审批批复固定用「批准 / 仅P0打回 / 建议不拦」3 档，单人多 AI 永久稳如流水线！'
+      ];
+      ctx37.fillStyle = '#94a3b8'; ctx37.font = 'bold 10.6px sans-serif';
+      ctx37.textAlign = 'center';
+      ctx37.fillText(captions[step37], 280, 272);
+      ctx37.textAlign = 'left';
+    }
+    function setStep37(next) {
+      step37 = Number(next);
+      tpSlider37.value = String(step37);
+      tpTag37.textContent = STEPS37[step37].short;
+      tpTag37.style.color = STEPS37[step37].col;
+      ripple37 = 1; tick37 = 0;
+    }
+    function draw37() { syncDPR37(); if (mode37 === 'bad') drawBad37(); else drawGood37(); }
+    function loop37() { tick37++; draw37(); raf37 = requestAnimationFrame(loop37); }
+    function setMode37(next) {
+      mode37 = next; tick37 = 0;
+      btnBad37.className = next === 'bad' ? 'btn danger' : 'btn';
+      btnGood37.className = next === 'good' ? 'btn primary' : 'btn';
+      if (next === 'bad') {
+        sliderWrap37.style.opacity = '0.35';
+        sliderWrap37.style.pointerEvents = 'none';
+        hint37.textContent = '🎬 切右侧体验 .github 模具 + 规范批复';
+      } else {
+        sliderWrap37.style.opacity = '1';
+        sliderWrap37.style.pointerEvents = 'auto';
+        hint37.textContent = '👆 拖滑块或点画布 ①②③ 体验工程化模具';
+        ripple37 = 1;
+      }
+      if (!raf37) raf37 = requestAnimationFrame(loop37);
+    }
+    function toCanvasXY37(e) { const r = canvas37.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; }
+    canvas37.addEventListener('click', (e) => {
+      if (mode37 !== 'good') return;
+      const pt = toCanvasXY37(e);
+      for (const z of hitZones37) {
+        if (pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h) { setStep37(z.idx); break; }
+      }
+    });
+    canvas37.addEventListener('mousemove', (e) => {
+      const pt = toCanvasXY37(e);
+      canvas37.style.cursor = (mode37 === 'good' && hitZones37.some(z => pt.x >= z.x && pt.x <= z.x + z.w && pt.y >= z.y && pt.y <= z.y + z.h)) ? 'pointer' : 'default';
+    });
+    btnBad37.onclick = () => setMode37('bad');
+    btnGood37.onclick = () => setMode37('good');
+    btnReplay37.onclick = () => { setMode37(mode37); if (mode37 === 'good') ripple37 = 1; };
+    tpSlider37.addEventListener('input', (e) => setStep37(e.target.value));
+
     // ================= 30. FULLSCREEN THEATER (MULTI-CANVAS) =================
     const fsOverlay = document.getElementById('fs-overlay');
     const fsStage = document.getElementById('fs-stage');
@@ -10792,6 +11074,7 @@
     const stageHost34 = document.getElementById('stage-host-34');
     const stageHost35 = document.getElementById('stage-host-35');
     const stageHost36 = document.getElementById('stage-host-36');
+    const stageHost37 = document.getElementById('stage-host-37');
     const fsOpen = document.getElementById('fs-open');
     const fsOpen2 = document.getElementById('fs-open-2');
     const fsOpen3 = document.getElementById('fs-open-3');
@@ -10828,6 +11111,7 @@
     const fsOpen34 = document.getElementById('fs-open-34');
     const fsOpen35 = document.getElementById('fs-open-35');
     const fsOpen36 = document.getElementById('fs-open-36');
+    const fsOpen37 = document.getElementById('fs-open-37');
     const fsClose = document.getElementById('fs-close');
     const fsReplay = document.getElementById('fs-replay');
     let fsActive = null;
@@ -10889,6 +11173,7 @@
     fsOpen34.onclick = () => openFs({ title: '进阶方向 H · 方案定稿后怎么派人盯进度（Assignees + GitHub Projects 自动看板）', canvas: canvas34, host: stageHost34, btn: fsOpen34, drawFn: draw34, replayFn: () => { setMode34(mode34); if (mode34 === 'good') ripple34 = 1; } });
     fsOpen35.onclick = () => openFs({ title: '进阶方向 I · 折半 5 步查 Bug 与单行溯源（git bisect + git blame）', canvas: canvas35, host: stageHost35, btn: fsOpen35, drawFn: draw35, replayFn: () => { setMode35(mode35); if (mode35 === 'good') ripple35 = 1; } });
     fsOpen36.onclick = () => openFs({ title: '进阶方向 J · 放心放权双保险（Branch Protection + CODEOWNERS）', canvas: canvas36, host: stageHost36, btn: fsOpen36, drawFn: draw36, replayFn: () => { setMode36(mode36); if (mode36 === 'good') ripple36 = 1; } });
+    fsOpen37.onclick = () => openFs({ title: '进阶方向 K · Git 工程化标准模板（Issue/PR Template + Standardized Review）', canvas: canvas37, host: stageHost37, btn: fsOpen37, drawFn: draw37, replayFn: () => { setMode37(mode37); if (mode37 === 'good') ripple37 = 1; } });
     fsClose.onclick = () => {
       if (!fsActive) return;
       fsActive.host.insertBefore(fsActive.canvas, fsActive.btn);
@@ -10961,6 +11246,8 @@
     setMode35('good');
     setStep36(1);
     setMode36('good');
+    setStep37(1);
+    setMode37('good');
   </script>
 </body>
 </html>
