@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Learning System Canonical Registry Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "systems",
+    "modules",
+    "workflows",
+    "prompt_conflicts",
+    "growth_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "systems": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "order", "title", "en_title", "badge", "summary"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "order": { "type": "integer" },
+          "title": { "type": "string" },
+          "en_title": { "type": "string" },
+          "badge": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "system_id",
+          "dir",
+          "role",
+          "theme",
+          "icon",
+          "pill",
+          "title",
+          "en_title",
+          "description",
+          "tags",
+          "cta",
+          "frozen_content"
+        ],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "system_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "dir": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "role": { "type": "string", "enum": ["orchestration", "methods", "tooling", "domain"] },
+          "theme": { "type": "string", "enum": ["playbook", "ai", "github", "anime"] },
+          "icon": { "type": "string" },
+          "pill": { "type": "string" },
+          "title": { "type": "string" },
+          "en_title": { "type": "string" },
+          "description": { "type": "string" },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "cta": { "type": "string" },
+          "frozen_content": { "type": "boolean" }
+        }
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "short_label", "title", "en_title", "when_to_use", "stages", "prompt", "refs"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^wf-[a-z0-9-]+$" },
+          "short_label": { "type": "string" },
+          "title": { "type": "string" },
+          "en_title": { "type": "string" },
+          "when_to_use": { "type": "string" },
+          "stages": {
+            "type": "array",
+            "minItems": 3,
+            "items": { "type": "string" }
+          },
+          "prompt": { "type": "string" },
+          "refs": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["module_dir", "target", "label"],
+              "properties": {
+                "module_dir": { "type": "string", "enum": ["ai-agent", "github-guide", "playbook"] },
+                "target": { "type": "string", "pattern": "^(lesson=[a-z0-9]+|step-[0-7])$" },
+                "label": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "prompt_conflicts": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "conflict", "resolution"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "conflict": { "type": "string" },
+          "resolution": { "type": "string" }
+        }
+      }
+    },
+    "growth_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["staging_file", "graduation_threshold", "max_staging_items", "tiers"],
+      "properties": {
+        "staging_file": { "type": "string" },
+        "graduation_threshold": { "type": "integer" },
+        "max_staging_items": { "type": "integer" },
+        "tiers": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["level", "name", "action"],
+            "properties": {
+              "level": { "type": "string", "enum": ["L1", "L2", "L3"] },
+              "name": { "type": "string" },
+              "action": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

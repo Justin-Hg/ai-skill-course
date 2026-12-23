@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>🐙 开源宝库与 GitHub 实战学院 · 独立大页</title>
+  <title>Git 与 GitHub 工程</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -11274,6 +11274,28 @@
     setMode36('good');
     setStep37(1);
     setMode37('good');
+
+    function applyHashRoute() {
+      const raw = (location.hash || '').replace(/^#/, '');
+      if (!raw) return;
+      if (raw.startsWith('lesson=')) {
+        const target = decodeURIComponent(raw.slice(7));
+        for (const sk of Object.keys(STAGES)) {
+          const st = STAGES[sk];
+          if (st && Array.isArray(st.lessons) && st.lessons.some(l => l.id === target)) {
+            selectStage(sk, target);
+            const p = document.getElementById('panel-' + target);
+            if (p) setTimeout(() => p.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            break;
+          }
+        }
+      } else if (raw.startsWith('q=')) {
+        const inp = document.getElementById('global-lesson-search');
+        if (inp) { inp.value = decodeURIComponent(raw.slice(2)); inp.dispatchEvent(new Event('input')); }
+      }
+    }
+    window.addEventListener('hashchange', applyHashRoute);
+    applyHashRoute();
   </script>
 </body>
 </html>

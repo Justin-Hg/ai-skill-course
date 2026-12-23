@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AI 人机协作与实战工程学院</title>
+  <title>AI 协作与工程方法</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -9063,6 +9063,25 @@
       requestAnimationFrame(loop);
     }
     loop();
+
+    function applyHashRoute() {
+      const raw = (location.hash || '').replace(/^#/, '');
+      if (!raw) return;
+      if (raw.startsWith('lesson=')) {
+        const target = decodeURIComponent(raw.slice(7));
+        const hit = FLAT_LESSONS.find(x => x.tab === target);
+        if (hit) {
+          selectStage(hit.stage, hit.tab);
+          const p = document.getElementById('panel-' + hit.tab);
+          if (p) setTimeout(() => p.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+        }
+      } else if (raw.startsWith('q=')) {
+        const inp = document.getElementById('global-lesson-search');
+        if (inp) { inp.value = decodeURIComponent(raw.slice(2)); inp.dispatchEvent(new Event('input')); }
+      }
+    }
+    window.addEventListener('hashchange', applyHashRoute);
+    applyHashRoute();
   </script>
 </body>
 </html>

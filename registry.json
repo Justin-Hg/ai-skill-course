@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "systems": [
+    {
+      "id": "ai-engineering-system",
+      "order": 1,
+      "title": "AI 工程与协作体系",
+      "en_title": "AI Engineering & Collaboration System",
+      "badge": "体系一 · 调度层 + 方法层 + 工具层联动",
+      "summary": "以标准工作流为总入口，串联 AI 协作方法与 Git/GitHub 工程工具链，构成完整的日常研发与人机协作体系。"
+    },
+    {
+      "id": "independent-academies",
+      "order": 2,
+      "title": "独立专业学院",
+      "en_title": "Independent Domain Academies",
+      "badge": "体系二 · 独立垂直内容领域",
+      "summary": "与工程体系完全平行的垂直专业学科，各自保持独立课程结构与演进节奏，互不混放。"
+    }
+  ],
+  "modules": [
+    {
+      "id": "engineering-workflows",
+      "system_id": "ai-engineering-system",
+      "dir": "playbook",
+      "role": "orchestration",
+      "theme": "playbook",
+      "icon": "⚡",
+      "pill": "标准工作流 · 4 套场景流程 + 8 步交付链",
+      "title": "AI 工程标准工作流",
+      "en_title": "AI Engineering Workflows",
+      "description": "将单点方法按「定方向→动工→验收→沉淀」排成 4 套可直接复制的场景工作流与 5 条组合冲突规避规则，并衔接 Step 0–7 Git 工程化交付链。",
+      "tags": [
+        "4 套场景工作流",
+        "5 条冲突规避",
+        "8 步交付链 + 32 术语"
+      ],
+      "cta": "进入 AI 工程标准工作流 →",
+      "frozen_content": false
+    },
+    {
+      "id": "ai-collaboration-methods",
+      "system_id": "ai-engineering-system",
+      "dir": "ai-agent",
+      "role": "methods",
+      "theme": "ai",
+      "icon": "🤖",
+      "pill": "原子方法库 · 5 大阶段",
+      "title": "AI 协作与工程方法",
+      "en_title": "AI Collaboration & Prompt Engineering",
+      "description": "覆盖需求澄清、反向把关、结构化约束、脚本验真、回归评测、跨端记忆治理与多智能体协作的原子方法库，支持全局 1 秒检索直达。",
+      "tags": [
+        "全景总图 + 66 套动画",
+        "159 张专业词闪卡",
+        "62 条实用口令"
+      ],
+      "cta": "进入 AI 协作与工程方法 →",
+      "frozen_content": false
+    },
+    {
+      "id": "git-github-engineering",
+      "system_id": "ai-engineering-system",
+      "dir": "github-guide",
+      "role": "tooling",
+      "theme": "github",
+      "icon": "🐙",
+      "pill": "工程工具库 · 9 大阶段",
+      "title": "Git 与 GitHub 工程",
+      "en_title": "Git & GitHub Engineering",
+      "description": "涵盖开源项目评估与安装、本地版本控制、分支与 Worktree 多 AI 并行、PR 规范审阅、Pre-Commit 安全门禁与正式发版。",
+      "tags": [
+        "全景总图 + 36 套动画",
+        "88 张专业词闪卡",
+        "43 条工程口令"
+      ],
+      "cta": "进入 Git 与 GitHub 工程 →",
+      "frozen_content": false
+    },
+    {
+      "id": "audiovisual-language",
+      "system_id": "independent-academies",
+      "dir": "anime",
+      "role": "domain",
+      "theme": "anime",
+      "icon": "🎬",
+      "pill": "独立专业体系 · 4 大阶段",
+      "title": "动漫与视听语言",
+      "en_title": "Audiovisual & Animation Language",
+      "description": "独立于软件工程体系的影视动漫与音频制作专业学院，涵盖镜头节奏光影、角色表演口型、四轨混音与声画同步。",
+      "tags": [
+        "全景总图 + 11 套动画",
+        "18 张专业词闪卡",
+        "12 条专业口令"
+      ],
+      "cta": "进入动漫与视听语言 →",
+      "frozen_content": true
+    }
+  ],
+  "workflows": [
+    {
+      "id": "wf-scope-decision",
+      "short_label": "1. 需求拆解与决策",
+      "title": "复杂需求拆解与架构决策",
+      "en_title": "Scope Decomposition & Architectural Decision",
+      "when_to_use": "面对模糊综合问题、重大技术选型或需要重排架构，动工前先定方向与边界。",
+      "stages": [
+        "① 定方向：Pushback Guard + First Principles / Steelmanning（1 次轻质疑）",
+        "② 拆步骤：Task Decomposition（压成 3–4 步蓝图 + 验收标准）",
+        "③ 控风险：重大决策才跑 Fan-Out（安全/成本/体验 3 分身）+ 1 轮 Pre-Mortem",
+        "④ 冻边界：Assumption Surfacing + Confidence Calibration，确认后冻规格"
+      ],
+      "prompt": "我有一个复杂问题需要定方向：【用大白话描述目标与背景】。先不要改任何文件，请按标准决策工作流推进：1）开启 Pushback Guard，用 First Principles 拆出 2–3 条硬事实，并用 Steelmanning 给 2 条最强反方理由，同时标出关键前提与把握度；2）用 Task Decomposition 给出 <=4 步极简蓝图与验收线；3）仅当涉及重大或不可逆改造时，再由我决定是否启动 3 分身独立评审。请先输出 1 页精简蓝图等我确认。",
+      "refs": [
+        { "module_dir": "ai-agent", "target": "lesson=l29", "label": "任务拆解与编排" },
+        { "module_dir": "ai-agent", "target": "lesson=l37", "label": "反向拦截把关" },
+        { "module_dir": "ai-agent", "target": "lesson=l63", "label": "第一性原理与反方" },
+        { "module_dir": "ai-agent", "target": "lesson=l52", "label": "亮假设与置信度" },
+        { "module_dir": "ai-agent", "target": "lesson=l47", "label": "扇出分治与裁决" }
+      ]
+    },
+    {
+      "id": "wf-modify-verify",
+      "short_label": "2. 存量修改与验真",
+      "title": "存量工具修改与端到端验真",
+      "en_title": "Existing Tool Modification & Verification",
+      "when_to_use": "修改已有脚本、网页或自动化流程，需要控制爆炸半径并真机验证通过。",
+      "stages": [
+        "① 锁范围：Minimal Diff + Blast Radius（只改目标局部，不重写无关代码）",
+        "② 隔离试：Sandbox + Mocking（临时沙箱与假桩替身，绝不直连真实环境）",
+        "③ 防死磕：Circuit Breaker（同错最多 3 次自动熔断并 Checkpoint Rollback）",
+        "④ 真验收：Boundary Testing + End-to-End Smoke Test，修完沉淀 1 张 Runbook"
+      ],
+      "prompt": "请帮我修改现有【脚本 / 页面 / 工具】，目标为：【具体改动】。请严格按存量修改工作流执行：1）遵循 YAGNI 与 Minimal Diff，锁死爆炸半径不改无关逻辑；2）先用 Sandbox / Dry-Run 与假桩验证，同一报错满 3 次立即触发 Circuit Breaker 回滚并汇报；3）完成后执行 Boundary Testing 与 End-to-End Smoke Test（输出真实运行结果与退出码）；4）若本次修复了典型故障，顺手输出 <=5 行 Runbook 排障卡。",
+      "refs": [
+        { "module_dir": "ai-agent", "target": "lesson=l50", "label": "最小补丁与爆炸半径" },
+        { "module_dir": "ai-agent", "target": "lesson=l65", "label": "独立沙箱与假桩" },
+        { "module_dir": "ai-agent", "target": "lesson=l24", "label": "防死循环熔断" },
+        { "module_dir": "ai-agent", "target": "lesson=l61", "label": "边界极端输入测试" },
+        { "module_dir": "ai-agent", "target": "lesson=l64", "label": "无责复盘与排障卡" }
+      ]
+    },
+    {
+      "id": "wf-multi-agent-delivery",
+      "short_label": "3. 多 AI 工程交付",
+      "title": "单人 + 多 AI 工程化交付（衔接 Step 0–7）",
+      "en_title": "Solo + Multi-AI Engineering Delivery",
+      "when_to_use": "从零搭建新项目或开启多 AI 并行开发，需要完整的规格、分支隔离、PR 审阅与发版闭环。",
+      "stages": [
+        "① 开局冻规格：Step 0–2（Pre-Commit 护栏 + 2 行工程公式 + 空房间冷审冻 Tag）",
+        "② 分工并行：Step 3–4（Sub-issue 派单 + Ownership Split + git worktree 隔离）",
+        "③ 审阅把关：Step 5–6（PR Diff 审阅 + 高危动作触发 Approval Gate 人工放行）",
+        "④ 收口发版：Step 7（Scoped Polish 单维打磨 + 0 P0 触发 Ship Gate 发版拆工位）"
+      ],
+      "prompt": "现在启动一个新工程/大版本交付，请严格按「单人 + 多 AI」工程化工作流推进：Flow: Idea → ColdSpec(1x,P0) → Freeze(Tag) → Issue+Worktree → Smoke → ScopedPolish → ShipGate。Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ ApprovalGate(不可逆动作必停)。先做开局核对并输出 1 页冻结规格与风险清单，未经我确认不执行删文件、覆写主分支或对外发布。",
+      "refs": [
+        { "module_dir": "playbook", "target": "step-0", "label": "直达下方 Step 0 开局" },
+        { "module_dir": "ai-agent", "target": "lesson=l56", "label": "空房间冷审冻规格" },
+        { "module_dir": "github-guide", "target": "lesson=g11", "label": "Worktree 多工位并行" },
+        { "module_dir": "ai-agent", "target": "lesson=l48", "label": "高危闸口与审批" },
+        { "module_dir": "ai-agent", "target": "lesson=l60", "label": "单维打磨与发版线" }
+      ]
+    },
+    {
+      "id": "wf-rules-knowledge",
+      "short_label": "4. 规则治理与沉淀",
+      "title": "规则治理与跨端知识沉淀",
+      "en_title": "Rule Governance & Knowledge Persistence",
+      "when_to_use": "更新协议、整理长期记忆、消化持续学习产生的新知识或防规则文档膨胀。",
+      "stages": [
+        "① 判定归属：Living Constitution（顶层仅留跨场景底线）vs Scoped Profile（抽屉按需读）",
+        "② 3 级漏斗：一次性答疑不入库 → 可复用记入素材池 → 高频满 3 次晋升正式课",
+        "③ 原地合并：执行 Rule Compaction 删旧并新，严禁末尾堆叠补丁（Patch Bloat）",
+        "④ 零档校验：运行脚本刷新结构化总索引，扫净隐私路径与断链后再同步多端"
+      ],
+      "prompt": "请按规则治理与沉淀工作流处理这条新规范/新经验：【写明内容】。1）先判断它属于一次性答疑、轻素材池还是高频晋升条目，禁止强行课程化；2）若需写入协议或抽屉，严格遵守 Living Constitution 与 Scoped Profile 分层，并做 Rule Compaction 原地合并重写（严禁末尾追加补丁）；3）用脚本验证格式、相对链接与隐私扫描全绿后，用 1 句话报备合并结果。",
+      "refs": [
+        { "module_dir": "ai-agent", "target": "lesson=l27", "label": "宪法与场景抽屉" },
+        { "module_dir": "ai-agent", "target": "lesson=l26", "label": "原地合并防补丁膨胀" },
+        { "module_dir": "ai-agent", "target": "lesson=l32", "label": "分拣与经验晋升" },
+        { "module_dir": "ai-agent", "target": "lesson=l35", "label": "密钥隔离与安全安检" }
+      ]
+    }
+  ],
+  "prompt_conflicts": [
+    {
+      "id": "no-stacked-critique",
+      "conflict": "同一轮同时叠加 Pushback + 第一性原理 + 亮假设 + 事前验尸 4 层质疑",
+      "resolution": "定方向只合并做 1 次轻质疑；事前验尸挪到方案成型后且最多跑 1 轮，防止分析瘫痪。"
+    },
+    {
+      "id": "no-heavy-test-on-docs",
+      "conflict": "纯改文档、协议或命名时强行绑定「浏览器端到端真跑截图」",
+      "resolution": "按 Stage Matching 匹配验收手段：纯文本改用 0 档脚本核对 Schema、链接、行数与隐私正则。"
+    },
+    {
+      "id": "no-fanout-on-vague-idea",
+      "conflict": "需求还没说清或小改动就先派 3 个独立分身并行评审（Fan-Out）",
+      "resolution": "遵循 YAGNI：先出 1 页极简蓝图，仅重大改造或不可逆架构决策才启用 3 分身仲裁。"
+    },
+    {
+      "id": "no-direct-live-test",
+      "conflict": "跳过 Sandbox / Dry-Run 直接拿真实目录、真账号或主分支跑冒烟测试",
+      "resolution": "外部写操作与收费接口先走沙箱假桩；触及删除、覆写或对外发布必须过 Approval Gate。"
+    },
+    {
+      "id": "no-all-to-course",
+      "conflict": "把持续学习中遇到的每一次答疑和解释都直接制作成正式微课",
+      "resolution": "执行 3 级漏斗：一次答疑不入库 → 复用经验进素材池 → 满 3 次高频复现才晋升课程化。"
+    }
+  ],
+  "growth_policy": {
+    "staging_file": "01_速查与口令/04_零散疑问与素材蓄水池.md",
+    "graduation_threshold": 3,
+    "max_staging_items": 50,
+    "tiers": [
+      {
+        "level": "L1",
+        "name": "Ephemeral Q&A（一次性答疑）",
+        "action": "当场讲清即结束，不入仓库、不建文件，零上下文负担。"
+      },
+      {
+        "level": "L2",
+        "name": "Staging Pool（轻量素材池）",
+        "action": "具跨项目复用价值的解释静默追加 1 行标准条目至素材池，零页面大改。"
+      },
+      {
+        "level": "L3",
+        "name": "Curriculum Promotion（高频晋升课程）",
+        "action": "同类痛点累计满 3 次或阻塞核心工作流时才正式课程化，且优先原地精炼旧课。"
+      }
+    ]
+  }
+}

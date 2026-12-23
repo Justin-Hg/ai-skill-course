@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>🏛️ 我的个人跨领域学习学院 · 总大厅</title>
+  <title>跨领域互动实战学习体系 · 总大厅</title>
   <style>
     :root {
       --bg: #f4f7fb;
@@ -49,6 +49,28 @@
     .sub { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
 
     .sec-title { font-size: 15px; font-weight: 800; color: var(--fg); margin-top: 4px; display: flex; align-items: center; gap: 6px; }
+    .sys-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid var(--border);
+    }
+    .sys-block.sys-independent {
+      border-style: dashed;
+      background: rgba(255, 251, 235, 0.62);
+      border-color: #fcd34d;
+    }
+    .sys-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .sys-title { font-size: 16.5px; font-weight: 800; color: var(--fg); }
+    .sys-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: #e0e7ff; color: #3730a3;
+    }
+    .sys-independent .sys-badge { background: #fef3c7; color: #92400e; }
+    .sys-sub { font-size: 12.5px; color: var(--muted); }
 
     .grid {
       display: grid;
@@ -170,92 +192,111 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="badge">🏛️ 跨领域互动实战学习学院 · 总大厅</div>
-      <h1>不同领域独立成院，清清爽爽看动画学实战</h1>
-      <div class="sub">每个领域各自独立大页、按真实用途与阶段整理，手机与电脑随时打开即看；每课配直观交互动画、专业词闪卡与一键复制实用口令。</div>
+      <div class="badge">🏛️ 跨领域互动实战学习体系 · 总大厅</div>
+      <h1>双体系清晰分层，清清爽爽按需查学</h1>
+      <div class="sub">工程协作类三块联合成统一实战体系（标准工作流 + 原子方法库 + Git 工程库）；视听语言等垂直专业学院独立成体系、互不混放。</div>
     </section>
 
-    <div class="sec-title">🎓 选择进入对应学院（独立大页 · 互不串台）</div>
-    <section class="grid">
+    <!-- AUTO:HALL_SYSTEMS:START -->
+    <section class="sys-block" aria-label="AI 工程与协作体系">
+      <div class="sys-head">
+        <div class="sys-title">AI 工程与协作体系</div>
+        <span class="sys-badge">体系一 · 调度层 + 方法层 + 工具层联动</span>
+      </div>
+      <div class="sys-sub">以标准工作流为总入口，串联 AI 协作方法与 Git/GitHub 工程工具链，构成完整的日常研发与人机协作体系。</div>
+      <div class="grid">
+      <a class="academy playbook" href="./playbook/index.html" style="grid-column: 1 / -1;">
+        <div>
+          <div class="ac-top">
+            <span class="ac-icon">⚡</span>
+            <span class="ac-pill">标准工作流 · 4 套场景流程 + 8 步交付链</span>
+          </div>
+          <div class="ac-title">AI 工程标准工作流</div>
+          <div class="ac-desc">将单点方法按「定方向→动工→验收→沉淀」排成 4 套可直接复制的场景工作流与 5 条组合冲突规避规则，并衔接 Step 0–7 Git 工程化交付链。</div>
+          <div class="ac-tags">
+            <span class="ac-tag">4 套场景工作流</span>
+            <span class="ac-tag">5 条冲突规避</span>
+            <span class="ac-tag">8 步交付链 + 32 术语</span>
+          </div>
+        </div>
+        <div class="ac-cta">进入 AI 工程标准工作流 →</div>
+      </a>
+
       <a class="academy ai" href="./ai-agent/index.html">
         <div>
           <div class="ac-top">
             <span class="ac-icon">🤖</span>
-            <span class="ac-pill">独立大页 · 5 大阶段</span>
+            <span class="ac-pill">原子方法库 · 5 大阶段</span>
           </div>
-          <div class="ac-title">AI 协作与工具工程学院</div>
-          <div class="ac-desc">覆盖人机深度沟通、反向把关与雷达选型、脚本与工具防翻车、验真回归评测、跨端长期记忆，一直到多 AI 协作架构。</div>
+          <div class="ac-title">AI 协作与工程方法</div>
+          <div class="ac-desc">覆盖需求澄清、反向把关、结构化约束、脚本验真、回归评测、跨端记忆治理与多智能体协作的原子方法库，支持全局 1 秒检索直达。</div>
           <div class="ac-tags">
             <span class="ac-tag">全景总图 + 66 套动画</span>
             <span class="ac-tag">159 张专业词闪卡</span>
             <span class="ac-tag">62 条实用口令</span>
           </div>
         </div>
-        <div class="ac-cta">进入 AI 工程学院 →</div>
+        <div class="ac-cta">进入 AI 协作与工程方法 →</div>
       </a>
 
       <a class="academy github" href="./github-guide/index.html">
         <div>
           <div class="ac-top">
             <span class="ac-icon">🐙</span>
-            <span class="ac-pill">独立大页 · 9 大阶段</span>
+            <span class="ac-pill">工程工具库 · 9 大阶段</span>
           </div>
-          <div class="ac-title">开源宝库与 GitHub 实战学院</div>
-          <div class="ac-desc">从零学会去 GitHub 挖宝、Fork 备份、挑准安装包、排雷接 AI，到本地 Git 规范存档、Pages 建站与实战排雷收口，再到多 AI 与团队工程化及铁闸排雷与正式发版。</div>
+          <div class="ac-title">Git 与 GitHub 工程</div>
+          <div class="ac-desc">涵盖开源项目评估与安装、本地版本控制、分支与 Worktree 多 AI 并行、PR 规范审阅、Pre-Commit 安全门禁与正式发版。</div>
           <div class="ac-tags">
             <span class="ac-tag">全景总图 + 36 套动画</span>
             <span class="ac-tag">88 张专业词闪卡</span>
-            <span class="ac-tag">43 条行话双杀口令</span>
+            <span class="ac-tag">43 条工程口令</span>
           </div>
         </div>
-        <div class="ac-cta">进入 GitHub 实战学院 →</div>
+        <div class="ac-cta">进入 Git 与 GitHub 工程 →</div>
       </a>
+      </div>
+    </section>
 
+    <section class="sys-block sys-independent" aria-label="独立专业学院">
+      <div class="sys-head">
+        <div class="sys-title">独立专业学院</div>
+        <span class="sys-badge">体系二 · 独立垂直内容领域</span>
+      </div>
+      <div class="sys-sub">与工程体系完全平行的垂直专业学科，各自保持独立课程结构与演进节奏，互不混放。</div>
+      <div class="grid">
       <a class="academy anime" href="./anime/index.html">
         <div>
           <div class="ac-top">
             <span class="ac-icon">🎬</span>
-            <span class="ac-pill">独立大页 · 4 大阶段</span>
+            <span class="ac-pill">独立专业体系 · 4 大阶段</span>
           </div>
-          <div class="ac-title">动漫与视听制作学院</div>
-          <div class="ac-desc">从零掌握影视动漫与音频核心术语：一课吃透一个专业概念，涵盖节奏光影、角色口型眨眼、四轨调音与声画卡点。</div>
+          <div class="ac-title">动漫与视听语言</div>
+          <div class="ac-desc">独立于软件工程体系的影视动漫与音频制作专业学院，涵盖镜头节奏光影、角色表演口型、四轨混音与声画同步。</div>
           <div class="ac-tags">
             <span class="ac-tag">全景总图 + 11 套动画</span>
             <span class="ac-tag">18 张专业词闪卡</span>
-            <span class="ac-tag">12 条行话双杀口令</span>
+            <span class="ac-tag">12 条专业口令</span>
           </div>
         </div>
-        <div class="ac-cta">进入视听制作学院 →</div>
+        <div class="ac-cta">进入动漫与视听语言 →</div>
       </a>
 
-      <a class="academy playbook" href="./playbook/index.html">
+      <div class="academy future">
         <div>
           <div class="ac-top">
-            <span class="ac-icon">⚡</span>
-            <span class="ac-pill">实战剧本 · 8 大步骤</span>
+            <span class="ac-icon">➕</span>
+            <span class="ac-pill">持续扩展位</span>
           </div>
-          <div class="ac-title">单人 + 多 AI · Git 工程化实战总剧本</div>
-          <div class="ac-desc">把跨两院的真实开工动作串成 Step 0 到 Step 7 标准作战手册：每步配矢量图解、照着做的操作清单、3 套极简 .github/ 成品模具与进度打钩追踪。</div>
-          <div class="ac-tags">
-            <span class="ac-tag">8 步矢量图解</span>
-            <span class="ac-tag">3 套成品模具</span>
-            <span class="ac-tag">9 条实战口令</span>
-          </div>
+          <div class="ac-title" style="color:#475569;">更多独立垂直领域（按需建院）</div>
+          <div class="ac-desc">未来新增剪辑、设计、效率或跨学科专业领域时独立归入此体系，与 AI 工程体系彻底解耦。</div>
         </div>
-        <div class="ac-cta">进入工程化实战总剧本 →</div>
-      </a>
-
-      <div class="academy future" style="grid-column: 1 / -1;">
-        <div class="ac-top">
-          <span class="ac-icon">➕</span>
-          <span class="ac-pill">持续扩展方向</span>
-        </div>
-        <div class="ac-title" style="color:#475569;">更多新领域独立学院（按需生长）</div>
-        <div class="ac-desc">后续新增剪辑、视觉设计、效率工具或编程等全新领域时，各自独立成院、互不干扰，保持每个专题始终清爽易查。</div>
+      </div>
       </div>
     </section>
+    <!-- AUTO:HALL_SYSTEMS:END -->
 
-    <div class="footer">🏛️ 跨领域互动实战学习学院 · 手机在线与桌面离线同步可用 · 欢迎收藏与分享</div>
+    <div class="footer">🏛️ 跨领域互动实战学习体系 · 底层由 registry.json 统一治理 · 在线与离线同步可用</div>
   </div>
 </body>
 </html>

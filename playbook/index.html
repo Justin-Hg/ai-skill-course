@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>⚡ 单人 + 多 AI · Git 工程化实战总剧本（8 步体系化专科手册）</title>
+  <title>AI 工程标准工作流</title>
   <style>
     :root {
       --bg: #f6f3ea;
@@ -140,6 +140,54 @@
       flex-direction: column;
       gap: 8px;
     }
+
+    /* Canonical Scenario Workflow Switcher (Cream Paper Tactile Style) */
+    .wf-hub {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: 3px 3px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wf-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .wf-title { font-size: 14.5px; font-weight: 900; color: var(--fg); }
+    .wf-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wf-tab {
+      font-size: 12px; font-weight: 800; color: var(--ink);
+      background: var(--paper); border: 1.5px solid var(--ink);
+      padding: 5px 11px; border-radius: 999px; cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .wf-tab:hover { background: #ede9fe; transform: translateY(-1px); }
+    .wf-tab.on { background: #1e293b; color: #ffffff; }
+    .wf-panel { display: none; flex-direction: column; gap: 9px; padding-top: 2px; }
+    .wf-panel.on { display: flex; }
+    .wf-when { font-size: 12.5px; color: var(--muted); }
+    .wf-stages {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+      list-style: none;
+    }
+    .wf-stages li {
+      font-size: 12px; color: var(--fg); background: var(--paper);
+      border: 1.2px solid #cbd5e1; border-radius: 9px; padding: 6px 9px; line-height: 1.45;
+    }
+    .wf-refs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+    .wf-details {
+      border: 1.5px dashed #94a3b8; border-radius: 11px; background: var(--soft);
+      padding: 8px 12px; font-size: 12px; color: var(--fg);
+    }
+    .wf-details summary { cursor: pointer; font-weight: 800; color: #9f1239; list-style: none; }
+    .wf-details summary::-webkit-details-marker { display: none; }
+    .wf-conflicts { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .wf-conflict-item {
+      background: #ffffff; border: 1px solid #fecdd3; border-radius: 8px;
+      padding: 6px 9px; line-height: 1.5;
+    }
+    .wf-conflict-item strong { color: #be123c; }
+    @media (max-width: 640px) { .wf-stages { grid-template-columns: 1fr; } }
 
     /* Step Card */
     .step-card {
@@ -488,11 +536,11 @@
     <!-- TOP HERO -->
     <section class="hero">
       <div class="hero-top">
-        <span class="eyebrow">⚡ 体系化专科实战总剧本 · 清爽分格图解版</span>
+        <span class="eyebrow">⚡ AI 工程与协作体系 · 调度层总入口</span>
         <a class="back-link" href="../index.html">← 返回学习大厅</a>
       </div>
-      <h1>⚡ 单人 + 多 AI · Git 工程化实战总剧本</h1>
-      <div class="sub">原 3 所学院保留随时看动画；本页专把真开工必走的 <strong>Step 0 → Step 7</strong> 串成一本米白手绘分格作战手册——每步配高清矢量图解、照着做的清单、避坑红线、成品模具、中英专业词胶囊与一键复制口令，支持边做边打钩追踪。</div>
+      <h1>⚡ AI 工程标准工作流</h1>
+      <div class="sub">按场景与时机组合出招：上方 <strong>4 套标准场景工作流</strong>（一键复制 + 冲突规避 + 直达原子方法课）解决综合任务组合难题；下方衔接 <strong>Step 0 → Step 7</strong> 单人 + 多 AI Git 工程化交付全链路。</div>
 
       <!-- MASTER KICKOFF PROMPT -->
       <div class="master-card">
@@ -506,6 +554,122 @@ Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ (0 P0 → ShipGate) ∧
 请先完成 3 件开局准备：① 核对 Git 安装（打印 git --version）、全局防呆配置、.gitignore（只追加不删本地文件）、AGENTS.md 提交流程习惯与 0.1 秒 Pre-Commit 铁闸；② 先别写业务代码，帮我做反向拦截与主流查证后压出 2 行需求公式；③ 规格冻结后再生成极简 .github/ 需求单与 PR 交卷模具按单开工。</div>
       </div>
     </section>
+
+    <!-- AUTO:PLAYBOOK_WORKFLOWS:START -->
+    <section class="wf-hub" aria-label="4 套场景标准工作流与冲突规避">
+      <div class="wf-head">
+        <span class="wf-title">🧭 4 套场景工作流组合（告别一口气粘贴 11 条口令）</span>
+        <div class="wf-tabs">
+        <button type="button" class="wf-tab on" data-wf-tab="wf-scope-decision">1. 需求拆解与决策</button>
+        <button type="button" class="wf-tab" data-wf-tab="wf-modify-verify">2. 存量修改与验真</button>
+        <button type="button" class="wf-tab" data-wf-tab="wf-multi-agent-delivery">3. 多 AI 工程交付</button>
+        <button type="button" class="wf-tab" data-wf-tab="wf-rules-knowledge">4. 规则治理与沉淀</button>
+        </div>
+      </div>
+      <div class="wf-panel on" data-wf-panel="wf-scope-decision">
+        <div class="wf-when"><strong>适用时机：</strong>面对模糊综合问题、重大技术选型或需要重排架构，动工前先定方向与边界。</div>
+        <ul class="wf-stages">
+          <li>① 定方向：Pushback Guard + First Principles / Steelmanning（1 次轻质疑）</li>
+          <li>② 拆步骤：Task Decomposition（压成 3–4 步蓝图 + 验收标准）</li>
+          <li>③ 控风险：重大决策才跑 Fan-Out（安全/成本/体验 3 分身）+ 1 轮 Pre-Mortem</li>
+          <li>④ 冻边界：Assumption Surfacing + Confidence Calibration，确认后冻规格</li>
+        </ul>
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-title">📋 复杂需求拆解与架构决策 · 一键复制标准口令</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt-wf-scope-decision">📋 一键复制</button>
+          </div>
+          <div id="prompt-wf-scope-decision" class="prompt-txt">我有一个复杂问题需要定方向：【用大白话描述目标与背景】。先不要改任何文件，请按标准决策工作流推进：1）开启 Pushback Guard，用 First Principles 拆出 2–3 条硬事实，并用 Steelmanning 给 2 条最强反方理由，同时标出关键前提与把握度；2）用 Task Decomposition 给出 &lt;=4 步极简蓝图与验收线；3）仅当涉及重大或不可逆改造时，再由我决定是否启动 3 分身独立评审。请先输出 1 页精简蓝图等我确认。</div>
+        </div>
+        <div class="wf-refs"><span>直达对应原子课：</span>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l29">任务拆解与编排 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l37">反向拦截把关 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l63">第一性原理与反方 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l52">亮假设与置信度 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l47">扇出分治与裁决 →</a>
+        </div>
+      </div>
+      <div class="wf-panel" data-wf-panel="wf-modify-verify">
+        <div class="wf-when"><strong>适用时机：</strong>修改已有脚本、网页或自动化流程，需要控制爆炸半径并真机验证通过。</div>
+        <ul class="wf-stages">
+          <li>① 锁范围：Minimal Diff + Blast Radius（只改目标局部，不重写无关代码）</li>
+          <li>② 隔离试：Sandbox + Mocking（临时沙箱与假桩替身，绝不直连真实环境）</li>
+          <li>③ 防死磕：Circuit Breaker（同错最多 3 次自动熔断并 Checkpoint Rollback）</li>
+          <li>④ 真验收：Boundary Testing + End-to-End Smoke Test，修完沉淀 1 张 Runbook</li>
+        </ul>
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-title">📋 存量工具修改与端到端验真 · 一键复制标准口令</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt-wf-modify-verify">📋 一键复制</button>
+          </div>
+          <div id="prompt-wf-modify-verify" class="prompt-txt">请帮我修改现有【脚本 / 页面 / 工具】，目标为：【具体改动】。请严格按存量修改工作流执行：1）遵循 YAGNI 与 Minimal Diff，锁死爆炸半径不改无关逻辑；2）先用 Sandbox / Dry-Run 与假桩验证，同一报错满 3 次立即触发 Circuit Breaker 回滚并汇报；3）完成后执行 Boundary Testing 与 End-to-End Smoke Test（输出真实运行结果与退出码）；4）若本次修复了典型故障，顺手输出 &lt;=5 行 Runbook 排障卡。</div>
+        </div>
+        <div class="wf-refs"><span>直达对应原子课：</span>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l50">最小补丁与爆炸半径 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l65">独立沙箱与假桩 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l24">防死循环熔断 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l61">边界极端输入测试 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l64">无责复盘与排障卡 →</a>
+        </div>
+      </div>
+      <div class="wf-panel" data-wf-panel="wf-multi-agent-delivery">
+        <div class="wf-when"><strong>适用时机：</strong>从零搭建新项目或开启多 AI 并行开发，需要完整的规格、分支隔离、PR 审阅与发版闭环。</div>
+        <ul class="wf-stages">
+          <li>① 开局冻规格：Step 0–2（Pre-Commit 护栏 + 2 行工程公式 + 空房间冷审冻 Tag）</li>
+          <li>② 分工并行：Step 3–4（Sub-issue 派单 + Ownership Split + git worktree 隔离）</li>
+          <li>③ 审阅把关：Step 5–6（PR Diff 审阅 + 高危动作触发 Approval Gate 人工放行）</li>
+          <li>④ 收口发版：Step 7（Scoped Polish 单维打磨 + 0 P0 触发 Ship Gate 发版拆工位）</li>
+        </ul>
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-title">📋 单人 + 多 AI 工程化交付（衔接 Step 0–7） · 一键复制标准口令</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt-wf-multi-agent-delivery">📋 一键复制</button>
+          </div>
+          <div id="prompt-wf-multi-agent-delivery" class="prompt-txt">现在启动一个新工程/大版本交付，请严格按「单人 + 多 AI」工程化工作流推进：Flow: Idea → ColdSpec(1x,P0) → Freeze(Tag) → Issue+Worktree → Smoke → ScopedPolish → ShipGate。Guard: OutOfScope ∧ Diff≤Scope ∧ PreCommitHook ∧ ApprovalGate(不可逆动作必停)。先做开局核对并输出 1 页冻结规格与风险清单，未经我确认不执行删文件、覆写主分支或对外发布。</div>
+        </div>
+        <div class="wf-refs"><span>直达对应原子课：</span>
+          <a class="rev-link ai" href="#step-0">直达下方 Step 0 开局 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l56">空房间冷审冻规格 →</a>
+          <a class="rev-link gh" href="../github-guide/index.html#lesson=g11">Worktree 多工位并行 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l48">高危闸口与审批 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l60">单维打磨与发版线 →</a>
+        </div>
+      </div>
+      <div class="wf-panel" data-wf-panel="wf-rules-knowledge">
+        <div class="wf-when"><strong>适用时机：</strong>更新协议、整理长期记忆、消化持续学习产生的新知识或防规则文档膨胀。</div>
+        <ul class="wf-stages">
+          <li>① 判定归属：Living Constitution（顶层仅留跨场景底线）vs Scoped Profile（抽屉按需读）</li>
+          <li>② 3 级漏斗：一次性答疑不入库 → 可复用记入素材池 → 高频满 3 次晋升正式课</li>
+          <li>③ 原地合并：执行 Rule Compaction 删旧并新，严禁末尾堆叠补丁（Patch Bloat）</li>
+          <li>④ 零档校验：运行脚本刷新结构化总索引，扫净隐私路径与断链后再同步多端</li>
+        </ul>
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span class="prompt-title">📋 规则治理与跨端知识沉淀 · 一键复制标准口令</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt-wf-rules-knowledge">📋 一键复制</button>
+          </div>
+          <div id="prompt-wf-rules-knowledge" class="prompt-txt">请按规则治理与沉淀工作流处理这条新规范/新经验：【写明内容】。1）先判断它属于一次性答疑、轻素材池还是高频晋升条目，禁止强行课程化；2）若需写入协议或抽屉，严格遵守 Living Constitution 与 Scoped Profile 分层，并做 Rule Compaction 原地合并重写（严禁末尾追加补丁）；3）用脚本验证格式、相对链接与隐私扫描全绿后，用 1 句话报备合并结果。</div>
+        </div>
+        <div class="wf-refs"><span>直达对应原子课：</span>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l27">宪法与场景抽屉 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l26">原地合并防补丁膨胀 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l32">分拣与经验晋升 →</a>
+          <a class="rev-link ai" href="../ai-agent/index.html#lesson=l35">密钥隔离与安全安检 →</a>
+        </div>
+      </div>
+      <details class="wf-details">
+        <summary>⚠️ 展开查看：5 条口令组合冲突规避 + 持续学习 3 级防膨胀漏斗 ▾</summary>
+        <div class="wf-conflicts">
+          <div class="wf-conflict-item"><strong>避坑：</strong>同一轮同时叠加 Pushback + 第一性原理 + 亮假设 + 事前验尸 4 层质疑<br><strong>正解：</strong>定方向只合并做 1 次轻质疑；事前验尸挪到方案成型后且最多跑 1 轮，防止分析瘫痪。</div>
+          <div class="wf-conflict-item"><strong>避坑：</strong>纯改文档、协议或命名时强行绑定「浏览器端到端真跑截图」<br><strong>正解：</strong>按 Stage Matching 匹配验收手段：纯文本改用 0 档脚本核对 Schema、链接、行数与隐私正则。</div>
+          <div class="wf-conflict-item"><strong>避坑：</strong>需求还没说清或小改动就先派 3 个独立分身并行评审（Fan-Out）<br><strong>正解：</strong>遵循 YAGNI：先出 1 页极简蓝图，仅重大改造或不可逆架构决策才启用 3 分身仲裁。</div>
+          <div class="wf-conflict-item"><strong>避坑：</strong>跳过 Sandbox / Dry-Run 直接拿真实目录、真账号或主分支跑冒烟测试<br><strong>正解：</strong>外部写操作与收费接口先走沙箱假桩；触及删除、覆写或对外发布必须过 Approval Gate。</div>
+          <div class="wf-conflict-item"><strong>避坑：</strong>把持续学习中遇到的每一次答疑和解释都直接制作成正式微课<br><strong>正解：</strong>执行 3 级漏斗：一次答疑不入库 → 复用经验进素材池 → 满 3 次高频复现才晋升课程化。</div>
+          <div class="wf-conflict-item" style="border-color:#bbf7d0;"><strong>持续学习 3 级漏斗：</strong>L1 Ephemeral Q&amp;A（一次性答疑） → L2 Staging Pool（轻量素材池） → L3 Curriculum Promotion（高频晋升课程）（素材池满 3 条同类痛点再晋升正式微课）。</div>
+        </div>
+      </details>
+    </section>
+    <!-- AUTO:PLAYBOOK_WORKFLOWS:END -->
 
     <!-- INTERACTIVE PROGRESS TRACKER & JUMP NAV -->
     <section class="tracker" aria-label="实战步骤进度追踪">
@@ -1557,6 +1721,18 @@ Closes #单号
       document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           copyById(btn.getAttribute('data-copy-target'), btn);
+        });
+      });
+
+      document.querySelectorAll('.wf-tab[data-wf-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const targetId = tab.getAttribute('data-wf-tab');
+          document.querySelectorAll('.wf-tab[data-wf-tab]').forEach(function (t) {
+            t.classList.toggle('on', t.getAttribute('data-wf-tab') === targetId);
+          });
+          document.querySelectorAll('.wf-panel[data-wf-panel]').forEach(function (p) {
+            p.classList.toggle('on', p.getAttribute('data-wf-panel') === targetId);
+          });
         });
       });
 

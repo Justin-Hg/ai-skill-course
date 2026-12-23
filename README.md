@@ -3,13 +3,16 @@
 > 告别杂乱课号！按 **5 大真实用途阶段 + 独立专项赛道** 组织的持续学习库——不管你在哪个设备、找哪个 AI 学到的新知识，都能按用途整齐归位。  
 > **🤖 给新设备 / 新 AI 接班必读（顶层极简宪法）**：[`00_AI教学与人机沟通协议.md`](./00_AI教学与人机沟通协议.md)（顶层极简宪法 + 按需学院抽屉，跨设备与跨 AI 秒级对齐）
 
-## 📱 手机 / 电脑在线直看（1 个总大厅 × N 个独立领域大页）
+## 📱 手机 / 电脑在线直看（双体系分层 · 由 `registry.json` 统一治理）
 
-- 👉 **🏛️ 个人跨领域学习大厅（总入口）**：https://justin-hg.github.io/ai-skill-course/
-- 👉 **🤖 AI 协作与工具工程学院（独立大页 · 5 大阶段 · 全景总图 + 66 套动画 + 159 闪卡 + 62 口令）**：https://justin-hg.github.io/ai-skill-course/ai-agent/
-- 👉 **🐙 开源宝库与 GitHub 实战学院（独立大页 · 9 大阶段 · 全景总图 + 36 套动画 + 88 闪卡 + 43 口令）**：https://justin-hg.github.io/ai-skill-course/github-guide/
-- 👉 **🎬 动漫与视听制作学院（独立大页 · 4 大阶段 · 全景总图 + 11 套动画 + 18 闪卡 + 12 口令）**：https://justin-hg.github.io/ai-skill-course/anime/
-- 👉 **⚡ 单人 + 多 AI · Git 工程化实战总剧本（独立大页 · 8 步体系化手册 · 8 步矢量图解 + 3 套成品模具 + 9 条实战口令）**：https://justin-hg.github.io/ai-skill-course/playbook/
+- 👉 **🏛️ 跨领域互动实战学习体系 · 总大厅**：https://justin-hg.github.io/ai-skill-course/
+- **体系一 · AI 工程与协作体系**（调度层 + 方法层 + 工具层联动）：
+  - 👉 **⚡ AI 工程标准工作流（4 套场景工作流 + 5 条冲突规避 + 8 步交付链）**：https://justin-hg.github.io/ai-skill-course/playbook/
+  - 👉 **🤖 AI 协作与工程方法（5 大阶段 · 全景总图 + 66 套动画 + 159 闪卡 + 62 口令）**：https://justin-hg.github.io/ai-skill-course/ai-agent/
+  - 👉 **🐙 Git 与 GitHub 工程（9 大阶段 · 全景总图 + 36 套动画 + 88 闪卡 + 43 口令）**：https://justin-hg.github.io/ai-skill-course/github-guide/
+- **体系二 · 独立专业学院**（平行垂直内容领域）：
+  - 👉 **🎬 动漫与视听语言（4 大阶段 · 全景总图 + 11 套动画 + 18 闪卡 + 12 口令）**：https://justin-hg.github.io/ai-skill-course/anime/
+- 👉 **📦 底层规范真源**：[`registry.json`](./registry.json) · [`registry.schema.json`](./registry.schema.json) · [`00_全院课程总索引.md`](./00_全院课程总索引.md)
 
 ---
 
