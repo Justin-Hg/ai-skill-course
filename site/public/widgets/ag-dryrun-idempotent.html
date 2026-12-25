@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>批处理空跑预演与幂等重跑安全沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="批处理安全控制">
+<button class="w-btn is-warn" type="button" data-mode="raw" aria-pressed="false">直接裸跑</button>
+<button class="w-btn" type="button" data-mode="safe" aria-pressed="true">空跑+幂等</button>
+<button class="w-btn" type="button" id="rerunBtn" aria-pressed="false">🔁 再跑一遍</button>
+<span class="w-stat is-ok" id="stat">重跑 2 遍无重复</span>
+</header>
+<section class="w-stage" aria-label="空跑预演与幂等安全画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>空跑 + 幂等</strong>：先空跑看清单不碰原件，正式跑完再重跑十遍也绝不叠改写重。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'safe', runs: 2 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const rerunBtn = document.getElementById('rerunBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const safe = st.mode === 'safe';
+  statEl.className = 'w-stat ' + (safe ? 'is-ok' : 'is-warn');
+  statEl.textContent = safe ? `已跑${st.runs}遍 · 0重复` : `已跑${st.runs}遍 · 叠改乱套!`;
+  footEl.innerHTML = safe
+    ? `<strong>幂等安全</strong>：第 1 遍改好后，第 ${st.runs} 遍自动跳过已处理项，文件名永远保持干净。`
+    : `<strong>直接裸跑重跑</strong>：每重跑 1 遍就把已改文件又叠改 1 层（新_新_文件），彻底改乱！`;
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.runs = 2; sync(); });
+rerunBtn.addEventListener('click', () => { st.runs = st.runs >= 4 ? 1 : st.runs + 1; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const safe = st.mode === 'safe';
+
+    // Left: 3 files after N runs
+    rr(c, 18, 18, 376, 168, 12); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = safe ? '#34d399' : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, `连续执行 ${st.runs} 遍后的硬盘文件`, 206, 40, '#e2e8f0', 12);
+
+    for (let i = 0; i < 3; i++) {
+      const fy = 56 + i * 40;
+      const prefix = safe ? '新_' : '新_'.repeat(st.runs);
+      const messy = !safe && st.runs > 1;
+      rr(c, 32, fy, 348, 32, 7);
+      c.fillStyle = messy ? 'rgba(244,63,94,0.22)' : 'rgba(52,211,153,0.15)'; c.fill();
+      c.strokeStyle = messy ? '#fb7185' : '#34d399'; c.lineWidth = 1.4; c.stroke();
+      txt(c, `📄 ${prefix}报告0${i + 1}.md`, 44, fy + 20, messy ? '#fecdd3' : '#a7f3d0', 11.5, 'left');
+      txt(c, safe ? (st.runs > 1 ? '已处理·跳过' : '首次改好') : `叠改×${st.runs}!`, 368, fy + 20, messy ? '#fb7185' : '#34d399', 10, 'right');
+    }
+
+    // Right: Dry-Run + Idempotency Badge
+    rr(c, 412, 18, 190, 168, 12);
+    c.fillStyle = safe ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = safe ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, safe ? '🛡️' : '🌀', 507, 70, '#fff', 28);
+    txt(c, safe ? '重跑十遍稳' : '越重跑越乱!', 507, 110, safe ? '#34d399' : '#fda4af', 13);
+    txt(c, safe ? '先 Dry-Run 看清单' : '无空跑·无幂等', 507, 136, '#cbd5e1', 10.5);
+    txt(c, '点画布再跑一遍', 507, 164, '#64748b', 10);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 412) st.mode = st.mode === 'safe' ? 'raw' : 'safe';
+      else st.runs = st.runs >= 4 ? 1 : st.runs + 1;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

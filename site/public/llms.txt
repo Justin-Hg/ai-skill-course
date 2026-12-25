@@ -18,34 +18,50 @@
 - [上下文工程入门](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/context-engineering/): 理解单对话窗口只进不出的堆积真相，学会用物理分身进空房间干脏活、交 5 行纸条即销毁，让主脑始终保持清醒。 [widgets: ag-context-isolation] [含进阶深挖]
 - [大脑 vs 小机器：4 把武器精准分工，什么时候别写 Skill](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/brain-vs-machine-routing/): 不是所有事都该写 Skill：创意判断交大模型，100% 精准死活交确定性脚本，操控软件交 MCP，绝对红线交底层门禁。 [widgets: ag-brain-vs-machine]
 - [防 AI 胡说八道：幻觉根治 3 招](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/anti-hallucination/): 用事实锚定、先贴出处再给结论与明许说不知道三道硬闸，把大模型脱离事实凭空编造数据、路径与条款的幻觉率压到最低。 [widgets: ag-grounding-citation]
+- [错题本与自动铁闸机：昨天教的规矩，今天新窗口又忘了怎么办](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/04-memory/memory-and-auto-hook/): 开新窗口只清掉聊天临时细节，不丢好习惯与死红线；把 20 行高频偏好存进长期错题本，把高危红线锁进底层自动铁闸机。 [widgets: ag-memory-hook]
 - [告别审批疲劳与红黄绿权限分级](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/05-multi-agent/permission-tiering/): 用红黄绿三车道权限分级白名单把只读与本地测试放进绿灯直通，把宝贵注意力留给删改、动主干与外发等真正的高危红灯拍板。 [widgets: ag-permission-tiers]
 - [复杂大乱麻拆解与总导演编排](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/task-decomposition/): 面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。 [widgets: ag-task-decomposition]
 - [现成扫码枪与机器考卷：为什么天天嘱咐用脚本，AI 还肉眼硬算](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/script-scanner-eval/): 只靠嘴叮嘱用脚本，AI 手里没现成工具时天生偷懒切回肉眼硬读；必须把现成脚本塞进 Skill，验收只认机器吐出的数字考卷。 [widgets: ag-script-scanner]
 - [三振熔断与事实锚定](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/): 给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。 [widgets: ag-circuit-breaker]
+- [零囤积瘦身与项目作用域隔离：规矩不堆满、换项目不串台](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/04-memory/scoped-memory-pruning/): Hook 占案板 0%、错题本限 20 行末位淘汰，并坚持默认放当前项目的 Scoped Context 隔离，换项目不串台，甩一句 /learn 自动维护。 [widgets: ag-scoped-pruning]
 - [反向拦截与主流技术雷达](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/pushback-and-radar/): 授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。 [widgets: ag-pushback-radar]
 - [零代码老板治懒法则：不会写代码怎么治服偷懒 AI](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/nocode-boss-script-check/): 不用学写一行代码，零代码老板只要掌握下单要脚本、验收只看脚本路径和机器原始数字这两板斧，就能让 AI 乖乖落盘复用工具。 [widgets: ag-boss-evidence]
 - [网页文档藏毒指令怎么防：提示词注入与内容隔离](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/prompt-injection-isolation/): 外部网页、邮件或陌生文档可能暗藏诱骗 AI 越权的恶意指令；用数据与指令隔离把外部文本关进只读玻璃罩，只读资料绝不执行正文命令。 [widgets: ag-prompt-injection]
+- [跨设备与跨 AI 记忆同步：只养 1 份共享底座，全端秒同步零泄密](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/04-memory/cross-device-ssot-sync/): 告别在每个 AI 软件设置框里重复自我介绍；用唯一纯文本 .md 底座实现全设备全模型秒同步，并严守密钥卫生绝不让密码上云。 [widgets: ag-ssot-sync]
 - [新领域零门槛 2 招：AI 出选择题与先打 10% 小样](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/zero-barrier-discovery/): 面对陌生新领域写不出完美提示词时，别硬憋填空题——反客为主让 AI 先出大白话选择题排盲区，再先打 2 个 10% 小样让你一眼挑方向。 [widgets: ag-zero-barrier]
 - [Skill 精准 50 字封面：用反向排除句治好瞎抢答与叫不应](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/skill-frontmatter-trigger/): 80% 的 Skill 翻车是因为顶部 50 字 description 封面写太宽或太黑话；好封面必须写清专干什么、大白话触发词和反向排除句。 [widgets: ag-skill-trigger]
 - [公司表格合同怕泄密怎么用云端 AI：隐私打码与本地还原](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/privacy-redaction-roundtrip/): 先在本机用脚本把姓名、手机号与商业底价换成可逆占位符，对照表绝不出本地，只把脱敏版送上云端处理，拿回成品后一键还原。 [widgets: ag-privacy-redaction]
+- [规矩分抽屉：极简宪法 + 按需场景抽屉防撑爆案板](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/04-memory/constitution-and-drawers/): 学课、写代码、做动漫的规矩全摊一张纸必撑爆案板；顶层只留 1 页通用宪法，专属细则分进平时 0 占用的场景抽屉，干啥活拉哪格。 [widgets: ag-constitution-drawers]
 - [案板 vs 书架：为什么不能把所有规则全塞聊天框](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/board-vs-shelf/): AI 的上下文案板容量有限，全塞聊天框必导致 96% 爆满变笨；Skill 的本质是把资料放回书架，平时只留 50 字封面，命中才按需翻书。 [widgets: ag-board-shelf]
 - [MCP 万能插头：给 AI 装上手脚，告别当人肉复制粘贴员](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/mcp-universal-plug/): MCP 是 AI 界的 Type-C 万能插头，通过自动发现工具让 AI 直连外部软件，并配合最小权限与高危人工硬停守住安全底线。 [widgets: ag-mcp-plug]
 - [埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/minefield-fake-script-test/): 看不懂代码也不怕 AI 写死 PASS 糊弄过关；偷偷故意改错 1 处埋颗雷再跑脚本，抓不出来就是假脚本，抓红且撤雷变绿才是真铁证。 [widgets: ag-minefield-test]
+- [自动读入与免 U 盘多端同步：防隐形失忆与多端脑裂](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/04-memory/bootstrap-load-split-brain/): 建了长期记忆却换窗失忆、换电脑笔记不同步？打通开窗自动读入 Bootstrap Load 与私有云仓统一同步，彻底消除多端脑裂。 [widgets: ag-bootstrap-splitbrain]
 - [4 步接力与固定交接单：大活如何拆步防串台](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/): 复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。 [widgets: ag-four-step-handoff]
+- [MCP 装太多会变笨：治 Tool Bloat 与 CLI 优先](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/tool-bloat-cli-first/): 一口气装 10 个常驻 MCP 会让上百份工具说明书开场塞爆 AI 案板；坚持 CLI 优先跑脚本、真刚需只留 1–3 个并启用工具懒加载。 [widgets: ag-tool-bloat]
 - [防老好人敷衍与真软件试跑：不让 AI 顺着夸](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/real-runtime-verification/): 新会话 AI 天生爱当老好人顺着夸；把客气问法改成悬赏找茬，再把成果扔进真实软件或浏览器实跑一遍，硬伤当场露馅。 [widgets: ag-real-runtime]
+- [手机随手记直投云端收件箱：免 U 盘安全收集灵感](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/04-memory/mobile-inbox-least-privilege/): 在外用手机记灵感别再扔文件传输助手；按 Inbox Capture 只向私有仓收件箱追加纯文本，配一把最小权限专用钥匙随时可作废。 [widgets: ag-mobile-inbox]
 - [超长文档防漏看：治“中间失忆”与切片检索 RAG](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/long-doc-chunking-rag/): 大模型面对超长文档天生存在“两头记得清、中间看漏眼”的中间失忆缺陷；先切片建目录索引，再用脚本或 RAG 精准捞出命中片段送上案板。 [widgets: ag-long-doc-rag]
+- [什么时候自由聊、什么时候套硬模具：按需结构化输出](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/structured-output-mold/): 脑暴学新东西放开自由聊，但一旦结果要喂给 Excel 或下游脚本，必须套上 JSON Schema 硬模具，严禁多嘴写开场白导致下游崩溃。 [widgets: ag-structured-mold]
 - [安全 X 光安检：防越权、防降级与路径白名单](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/security-xray-whitelist/): 安全边界绝不能靠口头自称老板或文件名长得像；必须核验真凭证、锁死评审规则防策略降级，并用完整绝对路径白名单识破伪装程序。 [widgets: ag-security-xray]
+- [收件箱定期分拣与经验升级为活规矩：治笔记越攒越乱](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/04-memory/inbox-triage-rule-graduation/): 收件箱只是中转站而非杂物间；每周按扔、留、升 3 步做 Inbox Triage，只有反复验证满 3 次的经验才晋升进唯一活规矩并清空草稿。 [widgets: ag-inbox-triage]
 - [动手前先查雷达选主流：不造过时轮子也不盲追噱头](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/tech-radar-selection/): 无论自提方案还是社交爆款工具，动手前先过技术雷达查一手主流生态，再按当下真实规模贴合场景选型，省去半路返工。 [widgets: ag-tech-radar]
+- [治 AI 爱炫技乱加戏：防过度工程与极简克制](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/yagni-anti-overengineering/): 明明 20 行单文件脚本能搞定，别让 AI 顺手建五层目录套重型框架；严守 YAGNI 原则，用不到就不提前写，最小代码稳解决问题。 [widgets: ag-yagni-minimal]
 - [出错别让 AI 瞎蒙：抓根因与最小复现](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/root-cause-min-repro/): 报错时别甩整屏杂乱日志让 AI 东贴西补；先剥离干扰提炼出最短稳定复现路径，用大白话锁定第 1 处真病根再做最小修复。 [widgets: ag-min-repro]
+- [工具翻车后怎么炼成 10 秒救急卡：无责复盘与排障手册](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/04-memory/postmortem-and-runbook/): 故障修好别只口头说下次细心点；花 5 分钟做无责复盘拆黑匣子补防线，再压成 3–5 行极简 Runbook 救急卡，下次再撞 10 秒恢复。 [widgets: ag-runbook-postmortem]
 - [口令怎么正确搭积木：按阶段组合不打架、不空转](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/prompt-composition-stages/): 把常用口令按定方向、动工、验收、沉淀四个阶段拆分，每步只扣 1 块且严禁双写冲突，彻底告别口令打架与过度测试空转。 [widgets: ag-prompt-composition]
+- [批处理跑一半断了敢不敢重跑：空跑预演与幂等安全](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/dryrun-and-idempotency/): 批量改文件或导数据前先开 Dry-Run 空跑预演只看清单不碰原件，并内置 Idempotency 幂等性，中途断电重跑十遍也不重复改坏。 [widgets: ag-dryrun-idempotent]
 - [密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/env-secrets-gitignore/): 代码里只留环境变量空槽绝不写明文密码，把存真密钥的 .env 锁进 .gitignore 上云黑名单，推送前全仓扫描确保零密钥泄露。 [widgets: ag-env-vault]
 - [2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/compact-invariant-dsl/): 用箭头、小于等于、逻辑与和三目条件把 500 字口语要求压成 2 行零歧义工程伪公式，体积直降 80%，源头刹住过度工程与补丁膨胀。 [widgets: ag-compact-invariant]
+- [跑到 95% 突然断网限流怎么办：退避重试与断点续传](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/backoff-and-checkpointing/): 批量调接口遇 429 限流别狂刷重试触发封号，用 1s→2s→4s 指数退避错峰重试；每项落盘插旗断点续传，95% 断网重启接着跑不白烧额度。 [widgets: ag-backoff-checkpoint]
 - [后台脚本悄悄挂了却不知道：治静默失败与透明可观测](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/no-silent-failure-observability/): 后台定时任务最怕吞掉报错假装绿灯正常；强制失败立刻返回非 0 退出码并告警，每次跑完输出清晰「成功/跳过/失败」计数回执。 [widgets: ag-silent-fail]
 - [量化标尺与按尺自检：逼 AI 把 60 分水稿磨成 90 分定稿](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/rubric-self-critique/): 写方案或文案别空喊“写专业点”，先定 3 条可打分硬标尺并逼 AI 后台自检削掉最弱 2 处硬伤，一轮直出高分定稿。 [widgets: ag-rubric-critique]
+- [主力断网限流怎么不断电：优雅降级与兜底备胎](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/graceful-degradation-fallback/): 别把工具绑死在单一云端接口上；主线断网或 429 限流时关掉花哨项，自动无缝切到本地模型、缓存或纯脚本备胎，保住核心不断电。 [widgets: ag-graceful-fallback]
 - [改口令换模型不翻车：5 题黄金考卷与回归评测](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/golden-eval-regression/): 调完提示词或切换轻量模型时，别只随手试 1 句就放行；用固定 5 题黄金考卷跑一遍新旧回归对比，确认旧能力零退化再上线。 [widgets: ag-golden-eval]
 - [元提示词与反向拆解：把磨 6 轮的好结果变成 1 轮直出模板](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/reverse-meta-prompting/): 折腾多轮磨出满意成品后，别靠人脑硬背调教过程，直接把成品丢回给 AI 做反向倒模与元提示词提炼，下次 1 轮稳定复刻。 [widgets: ag-meta-prompting]
+- [新功能怕一上线搞崩全盘怎么办：功能开关与灰度试放](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/feature-flag-canary-rollout/): 把改动大的新功能包进默认关闭的 Feature Flag 开关，先拿 10% 小样本灰度试放，跑稳再全量放开，不对劲 1 秒拨闸关停零连累。 [widgets: ag-feature-flag]
 - [改 1 段话别把整篇改坏：最小补丁与爆炸半径](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/minimal-patch-blast-radius/): 修改正常运行的代码或定稿文档时，严禁让 AI 整篇重写顺带美化；锁死改动边界只动坏掉的那几行，把爆炸半径压到最小。 [widgets: ag-blast-radius]
 - [单双向门与代价权衡：小事 10 秒快试，大坑慢下验算](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/one-two-way-door-tradeoff/): 决策前先判定可退回的双向门还是难回头的单向门，并逼 AI 摊开每个选项永久牺牲的真实代价，彻底告别“各有优缺点”废话。 [widgets: ag-door-tradeoff]
+- [喂长资料问 10 轮怎么又快又省一半额度：提示词缓存与前缀稳定](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/prompt-caching-prefix-stability/): 把不变的系统规矩和长参考资料原封不动稳放开头，把每次变动的时间、编号和问题统一放末尾，自动命中提示词缓存又快又省一半费用。 [widgets: ag-prompt-cache]
 - [AI 拿不准却装 100% 笃定怎么办：显式亮假设与置信度校准](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/assumptions-confidence-calibration/): 面对信息不全的模糊问题，AI 常暗自默认 2–3 个假设却装作十成笃定；逼它先摊开隐含前提并按证据标出高/中/低把握度再拍板。 [widgets: ag-confidence-cal]
 - [第一性原理与最强反方辩护：跳出信息茧房的借脑法](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/first-principles-steelman/): 面对网上吵翻天的观点别顺着倾向让 AI 夸你，先用第一性原理剥出底层硬事实，再逼 AI 替对手打出最强反方牌，扛住才拍板。 [widgets: ag-first-principles]
 - [大项目动工前怎么炸出致命死角：事前验尸与红队攻防](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/premortem-red-team/): 动工前先假定 3 个月后项目已惨败，让 AI 切换成红队对手猛攻方案炸出最致命的 3 个死角并提前加固，但限 1–2 轮防分析瘫痪。 [widgets: ag-premortem-redteam]
@@ -89,31 +105,9 @@
 - 深度沉淀：针对已点亮课程的进阶追问与实战细节，优先原地扩充对应课底 `<details class="deep-dive">` 折叠抽屉，保持上半屏 1 分钟微课轻量易读。
 - 零散新疑问：跨课零散新疑问先记入蓄水池，同一主题反复触发满 3 次再升格为正式新课。
 
-## 待点亮课程路线图 (Pending Roadmap: 52)
+## 待点亮课程路线图 (Pending Roadmap: 36)
 
 ### AI 工程学院 (ai-agent)
-
-#### 阶段 2 · 治偷懒与造工具
-
-- [待点亮] MCP 装太多会变笨？ 治 Tool Bloat（工具臃肿）与 CLI 优先
-- [待点亮] 什么时候自由聊、什么时候套「硬模具」？（按需结构化输出）
-- [待点亮] 治 AI 爱炫技乱加戏：防过度工程与极简克制
-- [待点亮] 批处理跑一半断了敢不敢重跑？空跑预演与幂等安全
-- [待点亮] 跑到 95% 突然断网限流怎么办？退避重试与断点续传
-- [待点亮] 主力模型限流或外部接口突然断网，怎么让工具自动切换保底不断电？优雅降级与兜底备胎
-- [待点亮] 新功能怕一上线把整个工具搞崩怎么办？功能开关与小范围灰度试放
-- [待点亮] 为什么同样喂一大堆背景资料，高手问 10 轮又快又省一半额度？提示词缓存与前缀稳定
-
-#### 阶段 4 · 长期记忆与零囤积
-
-- [待点亮] 错题本与自动铁闸机：昨天教的规矩，今天新窗口又忘了？
-- [待点亮] 零囤积瘦身与项目作用域隔离：规则会不会堆满？需要我自己分吗？
-- [待点亮] 跨设备与跨 AI 记忆同步（只养 1 份共享底座，全端秒同步零泄密）
-- [待点亮] 规矩全是对的、但场景太多怎么分抽屉？（宪法 + 场景抽屉防撑爆）
-- [待点亮] 自动读入与免U盘多端同步（防隐形失忆与多端脑裂）
-- [待点亮] 手机随手记直投云端收件箱（手机免 U 盘安全收集灵感并自动回流私有云仓）
-- [待点亮] 收件箱定期分拣与经验升级为活规矩（治“试过就忘”与笔记越攒越乱）
-- [待点亮] 工具或流程真翻车一次后，怎么 5 分钟炼成下次 10 秒照抄的救急卡？无责复盘与排障手册
 
 #### 阶段 5 · 多 AI 协作与架构
 

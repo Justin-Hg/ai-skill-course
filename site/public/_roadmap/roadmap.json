@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "total": 117,
-  "lit": 65,
-  "pending": 52,
+  "lit": 81,
+  "pending": 36,
   "deep_dive_lit": 2,
   "academies": [
     {
@@ -40,8 +40,8 @@
       "order": 2,
       "url": "/ai-skill-course/learn/ai-agent/",
       "total": 66,
-      "lit": 42,
-      "pending": 24,
+      "lit": 58,
+      "pending": 8,
       "deep_dive_lit": 1,
       "stages": [
         {
@@ -164,8 +164,8 @@
           "label": "阶段 2 · 治偷懒与造工具",
           "order": 2,
           "total": 14,
-          "lit": 6,
-          "pending": 8,
+          "lit": 14,
+          "pending": 0,
           "items": [
             {
               "status": "lit",
@@ -210,44 +210,60 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "MCP 装太多会变笨？ 治 Tool Bloat（工具臃肿）与 CLI 优先",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "MCP 装太多会变笨：治 Tool Bloat 与 CLI 优先",
+              "summary": "一口气装 10 个常驻 MCP 会让上百份工具说明书开场塞爆 AI 案板；坚持 CLI 优先跑脚本、真刚需只留 1–3 个并启用工具懒加载。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/tool-bloat-cli-first/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "什么时候自由聊、什么时候套「硬模具」？（按需结构化输出）",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "什么时候自由聊、什么时候套硬模具：按需结构化输出",
+              "summary": "脑暴学新东西放开自由聊，但一旦结果要喂给 Excel 或下游脚本，必须套上 JSON Schema 硬模具，严禁多嘴写开场白导致下游崩溃。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/structured-output-mold/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
+              "status": "lit",
               "title": "治 AI 爱炫技乱加戏：防过度工程与极简克制",
-              "plannedStage": "02-tools"
+              "summary": "明明 20 行单文件脚本能搞定，别让 AI 顺手建五层目录套重型框架；严守 YAGNI 原则，用不到就不提前写，最小代码稳解决问题。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/yagni-anti-overengineering/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "批处理跑一半断了敢不敢重跑？空跑预演与幂等安全",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "批处理跑一半断了敢不敢重跑：空跑预演与幂等安全",
+              "summary": "批量改文件或导数据前先开 Dry-Run 空跑预演只看清单不碰原件，并内置 Idempotency 幂等性，中途断电重跑十遍也不重复改坏。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/dryrun-and-idempotency/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "跑到 95% 突然断网限流怎么办？退避重试与断点续传",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "跑到 95% 突然断网限流怎么办：退避重试与断点续传",
+              "summary": "批量调接口遇 429 限流别狂刷重试触发封号，用 1s→2s→4s 指数退避错峰重试；每项落盘插旗断点续传，95% 断网重启接着跑不白烧额度。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/backoff-and-checkpointing/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "主力模型限流或外部接口突然断网，怎么让工具自动切换保底不断电？优雅降级与兜底备胎",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "主力断网限流怎么不断电：优雅降级与兜底备胎",
+              "summary": "别把工具绑死在单一云端接口上；主线断网或 429 限流时关掉花哨项，自动无缝切到本地模型、缓存或纯脚本备胎，保住核心不断电。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/graceful-degradation-fallback/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "新功能怕一上线把整个工具搞崩怎么办？功能开关与小范围灰度试放",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "新功能怕一上线搞崩全盘怎么办：功能开关与灰度试放",
+              "summary": "把改动大的新功能包进默认关闭的 Feature Flag 开关，先拿 10% 小样本灰度试放，跑稳再全量放开，不对劲 1 秒拨闸关停零连累。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/feature-flag-canary-rollout/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "为什么同样喂一大堆背景资料，高手问 10 轮又快又省一半额度？提示词缓存与前缀稳定",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "喂长资料问 10 轮怎么又快又省一半额度：提示词缓存与前缀稳定",
+              "summary": "把不变的系统规矩和长参考资料原封不动稳放开头，把每次变动的时间、编号和问题统一放末尾，自动命中提示词缓存又快又省一半费用。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/prompt-caching-prefix-stability/",
+              "hasDeepDive": false
             }
           ]
         },
@@ -392,8 +408,8 @@
           "label": "阶段 4 · 长期记忆与零囤积",
           "order": 4,
           "total": 9,
-          "lit": 1,
-          "pending": 8,
+          "lit": 9,
+          "pending": 0,
           "items": [
             {
               "status": "lit",
@@ -403,44 +419,60 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "错题本与自动铁闸机：昨天教的规矩，今天新窗口又忘了？",
-              "plannedStage": "04-memory"
+              "status": "lit",
+              "title": "错题本与自动铁闸机：昨天教的规矩，今天新窗口又忘了怎么办",
+              "summary": "开新窗口只清掉聊天临时细节，不丢好习惯与死红线；把 20 行高频偏好存进长期错题本，把高危红线锁进底层自动铁闸机。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/memory-and-auto-hook/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "零囤积瘦身与项目作用域隔离：规则会不会堆满？需要我自己分吗？",
-              "plannedStage": "04-memory"
+              "status": "lit",
+              "title": "零囤积瘦身与项目作用域隔离：规矩不堆满、换项目不串台",
+              "summary": "Hook 占案板 0%、错题本限 20 行末位淘汰，并坚持默认放当前项目的 Scoped Context 隔离，换项目不串台，甩一句 /learn 自动维护。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/scoped-memory-pruning/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "跨设备与跨 AI 记忆同步（只养 1 份共享底座，全端秒同步零泄密）",
-              "plannedStage": "04-memory"
+              "status": "lit",
+              "title": "跨设备与跨 AI 记忆同步：只养 1 份共享底座，全端秒同步零泄密",
+              "summary": "告别在每个 AI 软件设置框里重复自我介绍；用唯一纯文本 .md 底座实现全设备全模型秒同步，并严守密钥卫生绝不让密码上云。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/cross-device-ssot-sync/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "规矩全是对的、但场景太多怎么分抽屉？（宪法 + 场景抽屉防撑爆）",
-              "plannedStage": "04-memory"
+              "status": "lit",
+              "title": "规矩分抽屉：极简宪法 + 按需场景抽屉防撑爆案板",
+              "summary": "学课、写代码、做动漫的规矩全摊一张纸必撑爆案板；顶层只留 1 页通用宪法，专属细则分进平时 0 占用的场景抽屉，干啥活拉哪格。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/constitution-and-drawers/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "自动读入与免U盘多端同步（防隐形失忆与多端脑裂）",
-              "plannedStage": "04-memory"
+              "status": "lit",
+              "title": "自动读入与免 U 盘多端同步：防隐形失忆与多端脑裂",
+              "summary": "建了长期记忆却换窗失忆、换电脑笔记不同步？打通开窗自动读入 Bootstrap Load 与私有云仓统一同步，彻底消除多端脑裂。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/bootstrap-load-split-brain/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "手机随手记直投云端收件箱（手机免 U 盘安全收集灵感并自动回流私有云仓）",
-              "plannedStage": "04-memory"
+              "status": "lit",
+              "title": "手机随手记直投云端收件箱：免 U 盘安全收集灵感",
+              "summary": "在外用手机记灵感别再扔文件传输助手；按 Inbox Capture 只向私有仓收件箱追加纯文本，配一把最小权限专用钥匙随时可作废。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/mobile-inbox-least-privilege/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "收件箱定期分拣与经验升级为活规矩（治“试过就忘”与笔记越攒越乱）",
-              "plannedStage": "04-memory"
+              "status": "lit",
+              "title": "收件箱定期分拣与经验升级为活规矩：治笔记越攒越乱",
+              "summary": "收件箱只是中转站而非杂物间；每周按扔、留、升 3 步做 Inbox Triage，只有反复验证满 3 次的经验才晋升进唯一活规矩并清空草稿。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/inbox-triage-rule-graduation/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "工具或流程真翻车一次后，怎么 5 分钟炼成下次 10 秒照抄的救急卡？无责复盘与排障手册",
-              "plannedStage": "04-memory"
+              "status": "lit",
+              "title": "工具翻车后怎么炼成 10 秒救急卡：无责复盘与排障手册",
+              "summary": "故障修好别只口头说下次细心点；花 5 分钟做无责复盘拆黑匣子补防线，再压成 3–5 行极简 Runbook 救急卡，下次再撞 10 秒恢复。",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/postmortem-and-runbook/",
+              "hasDeepDive": false
             }
           ]
         },

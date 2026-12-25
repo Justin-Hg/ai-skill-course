@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20 行瘦身与项目作用域隔离防串台沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="作用域隔离控制">
+<button class="w-btn is-warn" type="button" data-mode="global" aria-pressed="false">全塞全局</button>
+<button class="w-btn" type="button" data-mode="scoped" aria-pressed="true">按项目隔离</button>
+<button class="w-btn" type="button" id="swBtn" aria-pressed="false">🔄 切项目B</button>
+<span class="w-stat is-ok" id="stat">0 串台 · ≤20行</span>
+</header>
+<section class="w-stage" aria-label="项目作用域隔离与瘦身画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Project-First</strong>：专属规矩锁在各自项目文件夹，切项目自动失效绝不串台。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'scoped', proj: 'B' };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const swBtn = document.getElementById('swBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  swBtn.textContent = st.proj === 'B' ? '🔄 切项目A' : '🔄 切项目B';
+  const sc = st.mode === 'scoped';
+  statEl.className = 'w-stat ' + (sc ? 'is-ok' : 'is-warn');
+  statEl.textContent = sc ? `项目${st.proj} · 0串台` : `项目${st.proj} · 串台爆满!`;
+  footEl.innerHTML = sc
+    ? `<strong>项目隔离</strong>：当前在项目 ${st.proj}，只加载全局 5 条 + 项目 ${st.proj} 规矩，总计 ≤20 行零串台。`
+    : `<strong>全塞全局</strong>：项目 A 的动漫规矩串进项目 B 的财务表，还堆到 86 行撑爆案板！`;
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+swBtn.addEventListener('click', () => { st.proj = st.proj === 'B' ? 'A' : 'B'; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const sc = st.mode === 'scoped';
+
+    // Top: Global Scope
+    rr(c, 22, 16, 366, 56, 10);
+    c.fillStyle = sc ? 'rgba(56,189,248,0.16)' : 'rgba(244,63,94,0.24)'; c.fill();
+    c.strokeStyle = sc ? '#38bdf8' : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, sc ? '🌐 全局层：仅 5 条通用习惯（2%）' : '🌐 全局堆满 86 条：动漫+财务+代码混一锅！', 205, 48, sc ? '#7dd3fc' : '#fecdd3', 11.5);
+
+    // Bottom: Project A & Project B rooms
+    ['A', 'B'].forEach((id, i) => {
+      const px = 22 + i * 190, active = st.proj === id;
+      const polluted = !sc && active;
+      rr(c, px, 88, 176, 98, 10);
+      c.fillStyle = polluted ? 'rgba(68,16,32,0.88)' : active ? 'rgba(14,48,40,0.9)' : '#101d38'; c.fill();
+      c.strokeStyle = polluted ? '#fb7185' : active ? '#34d399' : 'rgba(148,163,184,0.28)'; c.lineWidth = active ? 2.4 : 1.3; c.stroke();
+      txt(c, id === 'A' ? '🎨 项目 A（动漫）' : '📊 项目 B（财务）', px + 88, 114, '#f8fafc', 11.5);
+      txt(c, active ? (polluted ? '💥 串台污染!' : '✅ 专属规矩生效') : '💤 隔离休眠', px + 88, 144, polluted ? '#fda4af' : active ? '#34d399' : '#64748b', 11.5);
+      txt(c, active ? (sc ? '≤20行 · 清爽' : '86行 · 混乱') : '0% 占用', px + 88, 170, '#94a3b8', 10);
+    });
+
+    // Right: /learn Auto-Maintainer
+    rr(c, 408, 16, 194, 170, 12);
+    c.fillStyle = sc ? 'rgba(14,48,40,0.9)' : 'rgba(68,16,32,0.9)'; c.fill();
+    c.strokeStyle = sc ? '#34d399' : '#fb7185'; c.lineWidth = 2.2; c.stroke();
+    txt(c, '/learn 自动分拣', 505, 46, '#e2e8f0', 12);
+    txt(c, sc ? '✂️' : '🗑️', 505, 88, '#fff', 28);
+    txt(c, sc ? '末位淘汰 ≤20行' : '规则越囤越胖', 505, 124, sc ? '#34d399' : '#fda4af', 12.5);
+    txt(c, sc ? '默认放当前项目' : '点左图切项目', 505, 152, '#cbd5e1', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 408) st.mode = st.mode === 'scoped' ? 'global' : 'scoped';
+      else st.proj = pt.x < 210 ? 'A' : 'B';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

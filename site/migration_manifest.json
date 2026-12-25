@@ -8,8 +8,9 @@
     "migrated_batch3_count": 12,
     "migrated_batch4_count": 12,
     "migrated_batch5_count": 15,
-    "migrated_total_count": 65,
-    "pending_count": 52
+    "migrated_batch6_count": 16,
+    "migrated_total_count": 81,
+    "pending_count": 36
   },
   "items": [
     {
@@ -728,180 +729,180 @@
       "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/07_MCP装太多会变笨_治ToolBloat与CLI优先.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "MCP 装太多会变笨？ 治 Tool Bloat（工具臃肿）与 CLI 优先"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/08_按需套硬模具_让AI乖乖填表不乱发挥.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "什么时候自由聊、什么时候套「硬模具」？（按需结构化输出）"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/09_治AI爱炫技乱加戏_防过度工程与极简克制.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "治 AI 爱炫技乱加戏：防过度工程与极简克制"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/10_批处理空跑预演与幂等安全_断了重跑也不翻车.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "批处理跑一半断了敢不敢重跑？空跑预演与幂等安全"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/02-tools/backoff-and-checkpointing.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/11_退避重试与断点续传_抗429限流与防95%断网白跑.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "跑到 95% 突然断网限流怎么办？退避重试与断点续传"
+      "widgets": [
+        "ag-backoff-checkpoint"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/12_主力断网限流怎么不断电_优雅降级与兜底备胎.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "主力模型限流或外部接口突然断网，怎么让工具自动切换保底不断电？优雅降级与兜底备胎"
+      "target_doc": "ai-agent/02-tools/dryrun-and-idempotency.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/10_批处理空跑预演与幂等安全_断了重跑也不翻车.md",
+      "widgets": [
+        "ag-dryrun-idempotent"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/02-tools/feature-flag-canary-rollout.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/13_新功能怕一上线搞崩全盘怎么办_功能开关与灰度试放.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "新功能怕一上线把整个工具搞崩怎么办？功能开关与小范围灰度试放"
+      "widgets": [
+        "ag-feature-flag"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/02-tools/graceful-degradation-fallback.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/12_主力断网限流怎么不断电_优雅降级与兜底备胎.md",
+      "widgets": [
+        "ag-graceful-fallback"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 6,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/02-tools/prompt-caching-prefix-stability.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/14_喂长资料问10轮怎么又快又省一半额度_提示词缓存与前缀稳定.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "为什么同样喂一大堆背景资料，高手问 10 轮又快又省一半额度？提示词缓存与前缀稳定"
+      "widgets": [
+        "ag-prompt-cache"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/01_错题本与自动铁闸机_跨窗不健忘.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-memory",
-      "title": "错题本与自动铁闸机：昨天教的规矩，今天新窗口又忘了？"
+      "target_doc": "ai-agent/02-tools/structured-output-mold.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/08_按需套硬模具_让AI乖乖填表不乱发挥.md",
+      "widgets": [
+        "ag-structured-mold"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/02_零囤积瘦身与项目隔离_不堆满不串台.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-memory",
-      "title": "零囤积瘦身与项目作用域隔离：规则会不会堆满？需要我自己分吗？"
+      "target_doc": "ai-agent/02-tools/tool-bloat-cli-first.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/07_MCP装太多会变笨_治ToolBloat与CLI优先.md",
+      "widgets": [
+        "ag-tool-bloat"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/03_跨设备与跨AI记忆同步.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-memory",
-      "title": "跨设备与跨 AI 记忆同步（只养 1 份共享底座，全端秒同步零泄密）"
+      "target_doc": "ai-agent/02-tools/yagni-anti-overengineering.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/09_治AI爱炫技乱加戏_防过度工程与极简克制.md",
+      "widgets": [
+        "ag-yagni-minimal"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/05_规矩分抽屉_宪法与场景抽屉防撑爆.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-memory",
-      "title": "规矩全是对的、但场景太多怎么分抽屉？（宪法 + 场景抽屉防撑爆）"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/04-memory/bootstrap-load-split-brain.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/06_自动读入与免U盘多端同步_防隐形失忆与多端脑裂.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-memory",
-      "title": "自动读入与免U盘多端同步（防隐形失忆与多端脑裂）"
+      "widgets": [
+        "ag-bootstrap-splitbrain"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/07_手机随手记直投云端收件箱_免U盘安全收集灵感.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-memory",
-      "title": "手机随手记直投云端收件箱（手机免 U 盘安全收集灵感并自动回流私有云仓）"
+      "target_doc": "ai-agent/04-memory/constitution-and-drawers.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/05_规矩分抽屉_宪法与场景抽屉防撑爆.md",
+      "widgets": [
+        "ag-constitution-drawers"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/04-memory/cross-device-ssot-sync.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/03_跨设备与跨AI记忆同步.md",
+      "widgets": [
+        "ag-ssot-sync"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 6,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/04-memory/inbox-triage-rule-graduation.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/08_收件箱定期分拣与经验升级为活规矩.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-memory",
-      "title": "收件箱定期分拣与经验升级为活规矩（治“试过就忘”与笔记越攒越乱）"
+      "widgets": [
+        "ag-inbox-triage"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 6,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/04-memory/memory-and-auto-hook.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/01_错题本与自动铁闸机_跨窗不健忘.md",
+      "widgets": [
+        "ag-memory-hook"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 6,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/04-memory/mobile-inbox-least-privilege.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/07_手机随手记直投云端收件箱_免U盘安全收集灵感.md",
+      "widgets": [
+        "ag-mobile-inbox"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 6,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/04-memory/postmortem-and-runbook.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/09_工具翻车后怎么炼成10秒救急卡_无责复盘与排障手册.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-memory",
-      "title": "工具或流程真翻车一次后，怎么 5 分钟炼成下次 10 秒照抄的救急卡？无责复盘与排障手册"
+      "widgets": [
+        "ag-runbook-postmortem"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 6,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/04-memory/scoped-memory-pruning.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/02_零囤积瘦身与项目隔离_不堆满不串台.md",
+      "widgets": [
+        "ag-scoped-pruning"
+      ],
+      "verified": true
     },
     {
       "batch": null,

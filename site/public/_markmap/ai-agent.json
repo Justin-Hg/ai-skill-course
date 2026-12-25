@@ -728,6 +728,270 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "0xmr0iz",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/tool-bloat-cli-first/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "MCP 装太多会变笨：治 Tool Bloat 与 CLI 优先"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1ik2txz",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "一口气装 10 个常驻 MCP 会让上百份工具说明书开场塞爆 AI 案板；坚持 CLI 优先跑脚本、真刚需只留 1–3 个并启用工具懒加载。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "052cyz7",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/structured-output-mold/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "什么时候自由聊、什么时候套硬模具：按需结构化输出"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0d4g1uk",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "脑暴学新东西放开自由聊，但一旦结果要喂给 Excel 或下游脚本，必须套上 JSON Schema 硬模具，严禁多嘴写开场白导致下游崩溃。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "145shnl",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/yagni-anti-overengineering/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "治 AI 爱炫技乱加戏：防过度工程与极简克制"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "14onqyt",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "明明 20 行单文件脚本能搞定，别让 AI 顺手建五层目录套重型框架；严守 YAGNI 原则，用不到就不提前写，最小代码稳解决问题。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1posogu",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/dryrun-and-idempotency/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "批处理跑一半断了敢不敢重跑：空跑预演与幂等安全"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0g0fte4",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "批量改文件或导数据前先开 Dry-Run 空跑预演只看清单不碰原件，并内置 Idempotency 幂等性，中途断电重跑十遍也不重复改坏。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0a1y3z3",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/backoff-and-checkpointing/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "跑到 95% 突然断网限流怎么办：退避重试与断点续传"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0d3m3ah",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "批量调接口遇 429 限流别狂刷重试触发封号，用 1s→2s→4s 指数退避错峰重试；每项落盘插旗断点续传，95% 断网重启接着跑不白烧额度。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0pxegf8",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/graceful-degradation-fallback/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "主力断网限流怎么不断电：优雅降级与兜底备胎"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0otrbra",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "别把工具绑死在单一云端接口上；主线断网或 429 限流时关掉花哨项，自动无缝切到本地模型、缓存或纯脚本备胎，保住核心不断电。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0e1rk70",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/feature-flag-canary-rollout/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "新功能怕一上线搞崩全盘怎么办：功能开关与灰度试放"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "17e17vx",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "把改动大的新功能包进默认关闭的 Feature Flag 开关，先拿 10% 小样本灰度试放，跑稳再全量放开，不对劲 1 秒拨闸关停零连累。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1vywqln",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/prompt-caching-prefix-stability/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "喂长资料问 10 轮怎么又快又省一半额度：提示词缓存与前缀稳定"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0dlyyun",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "把不变的系统规矩和长参考资料原封不动稳放开头，把每次变动的时间、编号和问题统一放末尾，自动命中提示词缓存又快又省一半费用。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -1376,6 +1640,270 @@
                 {
                   "type": "text",
                   "value": "禁止 AI 在长期文档末尾不断贴便签补丁，强制原地删旧并新并归类进场景抽屉，保清爽零冲突。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1e0x9fy",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/memory-and-auto-hook/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "错题本与自动铁闸机：昨天教的规矩，今天新窗口又忘了怎么办"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0timfxb",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "开新窗口只清掉聊天临时细节，不丢好习惯与死红线；把 20 行高频偏好存进长期错题本，把高危红线锁进底层自动铁闸机。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1qhmw3r",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/scoped-memory-pruning/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "零囤积瘦身与项目作用域隔离：规矩不堆满、换项目不串台"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0z8emqy",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "Hook 占案板 0%、错题本限 20 行末位淘汰，并坚持默认放当前项目的 Scoped Context 隔离，换项目不串台，甩一句 /learn 自动维护。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0tl63fv",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/cross-device-ssot-sync/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "跨设备与跨 AI 记忆同步：只养 1 份共享底座，全端秒同步零泄密"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1ubfage",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "告别在每个 AI 软件设置框里重复自我介绍；用唯一纯文本 .md 底座实现全设备全模型秒同步，并严守密钥卫生绝不让密码上云。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "091yxds",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/constitution-and-drawers/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "规矩分抽屉：极简宪法 + 按需场景抽屉防撑爆案板"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "16chf3w",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "学课、写代码、做动漫的规矩全摊一张纸必撑爆案板；顶层只留 1 页通用宪法，专属细则分进平时 0 占用的场景抽屉，干啥活拉哪格。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0jf6fnh",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/bootstrap-load-split-brain/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "自动读入与免 U 盘多端同步：防隐形失忆与多端脑裂"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0hv6mgl",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "建了长期记忆却换窗失忆、换电脑笔记不同步？打通开窗自动读入 Bootstrap Load 与私有云仓统一同步，彻底消除多端脑裂。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0uffikq",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/mobile-inbox-least-privilege/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "手机随手记直投云端收件箱：免 U 盘安全收集灵感"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "077h109",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "在外用手机记灵感别再扔文件传输助手；按 Inbox Capture 只向私有仓收件箱追加纯文本，配一把最小权限专用钥匙随时可作废。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1k8hjtg",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/inbox-triage-rule-graduation/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "收件箱定期分拣与经验升级为活规矩：治笔记越攒越乱"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1dgxxbe",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "收件箱只是中转站而非杂物间；每周按扔、留、升 3 步做 Inbox Triage，只有反复验证满 3 次的经验才晋升进唯一活规矩并清空草稿。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "038sj3q",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/postmortem-and-runbook/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "工具翻车后怎么炼成 10 秒救急卡：无责复盘与排障手册"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0pn3ho5",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "故障修好别只口头说下次细心点；花 5 分钟做无责复盘拆黑匣子补防线，再压成 3–5 行极简 Runbook 救急卡，下次再撞 10 秒恢复。"
                 }
               ],
               "notes": [],

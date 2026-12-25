@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 工具臃肿 vs CLI 优先与懒加载沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="工具加载控制">
+<button class="w-btn is-warn" type="button" data-mode="bloat" aria-pressed="false">装10个MCP</button>
+<button class="w-btn" type="button" data-mode="cli" aria-pressed="true">CLI+懒加载</button>
+<button class="w-btn" type="button" id="callBtn" aria-pressed="false">⚡ 派任务</button>
+<span class="w-stat is-ok" id="stat">案板仅占 8%</span>
+</header>
+<section class="w-stage" aria-label="工具臃肿与CLI优先画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>CLI + 懒加载</strong>：脚本占案板 0%，MCP 按需展开，AI 秒准选对工具。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'cli', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const callBtn = document.getElementById('callBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const cli = st.mode === 'cli';
+  statEl.className = 'w-stat ' + (cli ? 'is-ok' : 'is-warn');
+  statEl.textContent = cli ? '占用 8% · 秒命中' : '占用 68% · 选错!';
+  footEl.innerHTML = cli
+    ? '<strong>CLI 优先 + 懒加载</strong>：常驻脚本 0 占用，仅 2 个刚需 MCP 按需翻书，案板超清爽。'
+    : '<strong>装 10 个常驻 MCP</strong>：200 份说明书开场塞爆大半案板，AI 晕头转向老按错按钮！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+callBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.72;
+      if (st.t >= 1.25) { st.t = 1.25; st.running = false; }
+    }
+    const cli = st.mode === 'cli', p = Math.min(1, st.t);
+
+    // Left: Brain Capacity Tank
+    rr(c, 18, 18, 368, 168, 12);
+    c.fillStyle = cli ? '#101d38' : 'rgba(62,16,30,0.88)'; c.fill();
+    c.strokeStyle = cli ? '#34d399' : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, '🧠 AI 案板容量（开场工具说明书占比）', 202, 38, '#e2e8f0', 11.5);
+
+    if (!cli) {
+      // 20 crowded MCP schema bricks crushing the board
+      for (let i = 0; i < 15; i++) {
+        const bx = 30 + (i % 5) * 69, by = 48 + Math.floor(i / 5) * 32;
+        const j = Math.sin(time * 12 + i) * 1.4;
+        rr(c, bx + j, by, 63, 26, 5);
+        c.fillStyle = 'rgba(244,63,94,0.3)'; c.fill();
+        c.strokeStyle = '#fb7185'; c.lineWidth = 1.2; c.stroke();
+        txt(c, `MCP${i + 1}`, bx + 31.5 + j, by + 17, '#fecdd3', 9.5);
+      }
+      txt(c, '200+ 工具说明书塞满 68% 案板!', 202, 168, '#fda4af', 11);
+    } else {
+      // Clean CLI + 2 lazy chips
+      rr(c, 32, 54, 156, 52, 9); c.fillStyle = 'rgba(52,211,153,0.18)'; c.fill();
+      c.strokeStyle = '#34d399'; c.lineWidth = 2; c.stroke();
+      txt(c, '⚡ CLI / 脚本', 110, 77, '#34d399', 12);
+      txt(c, '占用 0%', 110, 96, '#a7f3d0', 10.5);
+
+      rr(c, 206, 54, 164, 52, 9); c.fillStyle = 'rgba(56,189,248,0.16)'; c.fill();
+      c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+      txt(c, '💤 懒加载 MCP', 288, 77, '#7dd3fc', 12);
+      txt(c, '用时才展开 (8%)', 288, 96, '#bae6fd', 10);
+
+      rr(c, 32, 120, 338, 48, 9); c.fillStyle = 'rgba(52,211,153,0.08)'; c.fill();
+      c.strokeStyle = 'rgba(52,211,153,0.45)'; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]);
+      txt(c, '✨ 92% 清爽留白专注思考', 201, 148, '#34d399', 12);
+    }
+
+    // Right: Execution Verdict
+    const done = p > 0.65;
+    rr(c, 404, 18, 198, 168, 12);
+    c.fillStyle = cli ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = cli ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, cli ? '🎯' : (done ? '😵' : '⏳'), 503, 74, '#fff', 30);
+    txt(c, cli ? '秒准调对工具' : '晕头选错按钮!', 503, 118, cli ? '#34d399' : '#fda4af', 13);
+    txt(c, cli ? '又快又省脑力' : 'Tool Bloat', 503, 146, '#94a3b8', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'cli' ? 'bloat' : 'cli'; go(); }
+  },
+});
+</script>
+</body>
+</html>

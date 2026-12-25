@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>功能开关 1 秒关闸与 10% 灰度试放沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="灰度发布控制">
+<button class="w-btn is-warn" type="button" data-mode="all" aria-pressed="false">一口气全上</button>
+<button class="w-btn" type="button" data-mode="canary" aria-pressed="true">开关+10%灰度</button>
+<button class="w-btn" type="button" id="killBtn" aria-pressed="false">🛑 1秒关闸</button>
+<span class="w-stat is-ok" id="stat">90% 零波及</span>
+</header>
+<section class="w-stage" aria-label="功能开关与灰度流量画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>功能开关 + 10% 灰度</strong>：先放 10% 小样本试水，遇暗病 1 秒关闸，90% 老盘零受伤。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'canary', killed: false };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const killBtn = document.getElementById('killBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const can = st.mode === 'canary';
+  killBtn.textContent = st.killed ? '▶ 重开灰度' : '🛑 1秒关闸';
+  killBtn.setAttribute('aria-pressed', st.killed ? 'true' : 'false');
+  statEl.className = 'w-stat ' + (can ? 'is-ok' : 'is-warn');
+  statEl.textContent = can ? (st.killed ? '已关闸 · 100%稳' : '10%试水 · 90%稳') : '100% 全盘崩溃!';
+  footEl.innerHTML = can
+    ? (st.killed ? '<strong>1 秒关闸止损</strong>：拨关 Feature Flag，全部流量瞬间回落旧稳版，不用急改代码！' : '<strong>10% 灰度试水</strong>：新功能藏有暗病，只波及 1 格小样本，9 格老业务纹丝不动！')
+    : '<strong>一口气全量上线</strong>：新功能暗病瞬间传染 10/10 全部用户，全盘崩溃手忙脚乱！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.killed = false; sync(); });
+killBtn.addEventListener('click', () => { st.mode = 'canary'; st.killed = !st.killed; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const can = st.mode === 'canary';
+
+    // 10 user/folder slots in 2x5 grid
+    for (let i = 0; i < 10; i++) {
+      const col = i % 5, row = Math.floor(i / 5);
+      const bx = 22 + col * 84, by = 28 + row * 82;
+      const inNew = !can || (!st.killed && i === 0);
+      const j = inNew ? Math.sin(time * 24 + i) * 2 : 0;
+      rr(c, bx + j, by, 74, 70, 10);
+      c.fillStyle = inNew ? 'rgba(244,63,94,0.28)' : 'rgba(52,211,153,0.16)'; c.fill();
+      c.strokeStyle = inNew ? '#fb7185' : '#34d399'; c.lineWidth = inNew ? 2.2 : 1.5; c.stroke();
+      txt(c, inNew ? '💥' : '✅', bx + 37 + j, by + 32, '#fff', 20);
+      txt(c, inNew ? '新功能病' : '旧稳版', bx + 37 + j, by + 56, inNew ? '#fecdd3' : '#a7f3d0', 10);
+    }
+
+    // Right: Feature Flag Switch Box
+    rr(c, 452, 24, 152, 158, 12);
+    c.fillStyle = can ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = can ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, 'Feature Flag', 528, 48, '#cbd5e1', 11);
+    txt(c, can ? (st.killed ? '🔒 OFF' : '🐤 10%') : '🔥 100%', 528, 94, can ? '#34d399' : '#fda4af', 22);
+    txt(c, can ? (st.killed ? '1秒回稳版' : '仅伤1格可控') : '全盘炸崩!', 528, 134, '#e2e8f0', 11.5);
+    txt(c, '点此拨开关', 528, 162, '#64748b', 10);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 452) { st.mode = 'canary'; st.killed = !st.killed; }
+      else st.mode = st.mode === 'canary' ? 'all' : 'canary';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

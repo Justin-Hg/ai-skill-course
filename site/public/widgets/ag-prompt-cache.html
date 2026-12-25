@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提示词缓存命中与前缀稳定省费沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="前缀顺序控制">
+<button class="w-btn is-warn" type="button" data-mode="break" aria-pressed="false">开头插时间</button>
+<button class="w-btn" type="button" data-mode="stable" aria-pressed="true">前缀锁死</button>
+<button class="w-btn" type="button" id="askBtn" aria-pressed="false">💬 再问1轮</button>
+<span class="w-stat is-ok" id="stat">命中缓存 · 省50%</span>
+</header>
+<section class="w-stage" aria-label="提示词缓存命中沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>前缀稳定</strong>：长资料稳放开头、变动问题放末尾，第 2 轮起直读高速底片省一半钱。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'stable', round: 2, t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const askBtn = document.getElementById('askBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function fire() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const stb = st.mode === 'stable';
+  statEl.className = 'w-stat ' + (stb ? 'is-ok' : 'is-warn');
+  statEl.textContent = stb ? `第${st.round}轮 · 缓存命中` : `第${st.round}轮 · 缓存击碎!`;
+  footEl.innerHTML = stb
+    ? `<strong>前缀稳定</strong>：长资料原封不动稳放最前面，第 ${st.round} 轮秒跳过前 85%，又快又省一半额度！`
+    : `<strong>开头插动态时间</strong>：每轮第 1 行都在变，缓存底片彻底作废，每轮重读全本狂烧钱！`;
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; fire(); });
+askBtn.addEventListener('click', () => { st.round = st.round >= 10 ? 2 : st.round + 1; fire(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * (st.mode === 'stable' ? 1.4 : 0.45);
+      if (st.t >= 1.2) { st.t = 1.2; st.running = false; }
+    }
+    const stb = st.mode === 'stable', p = Math.min(1, st.t);
+
+    // Prompt bar layout
+    const bx = 24, by = 42, bw = 572, bh = 58;
+    if (stb) {
+      // Static long prefix first (cached green!) + small dynamic tail
+      rr(c, bx, by, 444, bh, 10); c.fillStyle = 'rgba(52,211,153,0.22)'; c.fill();
+      c.strokeStyle = '#34d399'; c.lineWidth = 2.2; c.stroke();
+      txt(c, '⚡ 固定规矩 + 长资料（高速缓存秒跳过）', bx + 222, by + 34, '#34d399', 12.5);
+
+      rr(c, bx + 452, by, 120, bh, 10); c.fillStyle = 'rgba(56,189,248,0.22)'; c.fill();
+      c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+      txt(c, `第${st.round}轮新问`, bx + 512, by + 34, '#7dd3fc', 11.5);
+
+      // Fast scanner jumps straight to tail
+      const sx = bx + 452 + p * 118;
+      c.strokeStyle = '#fef08a'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(sx, by - 8); c.lineTo(sx, by + bh + 8); c.stroke();
+    } else {
+      // Dynamic timestamp at start shatters cache!
+      rr(c, bx, by, 114, bh, 10); c.fillStyle = 'rgba(251,191,36,0.26)'; c.fill();
+      c.strokeStyle = '#fbbf24'; c.lineWidth = 2; c.stroke();
+      txt(c, `18:3${st.round % 10} 动态头`, bx + 57, by + 34, '#fde68a', 10.5);
+
+      rr(c, bx + 122, by, 450, bh, 10); c.fillStyle = 'rgba(244,63,94,0.22)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2; c.stroke();
+      txt(c, '🔥 缓存作废！整份长资料每轮重读全价计费', bx + 347, by + 34, '#fecdd3', 12);
+
+      // Slow scanner grinding from 0
+      const sx = bx + p * bw;
+      c.strokeStyle = '#fb7185'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(sx, by - 8); c.lineTo(sx, by + bh + 8); c.stroke();
+    }
+
+    // Bottom Cost & Speed Comparison
+    rr(c, 24, 122, 276, 62, 10); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = stb ? '#34d399' : '#fb7185'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '响应速度', 82, 146, '#94a3b8', 10.5);
+    txt(c, stb ? '⚡ 0.8s 秒回' : '🐢 4.5s 重读', 206, 158, stb ? '#34d399' : '#fda4af', 14);
+
+    rr(c, 320, 122, 276, 62, 10); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = stb ? '#34d399' : '#fb7185'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '10 轮费用', 378, 146, '#94a3b8', 10.5);
+    txt(c, stb ? '💰 省 50%+ 额度' : '💸 全价 10× 狂烧', 502, 158, stb ? '#34d399' : '#fda4af', 14);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.y > 110) st.mode = st.mode === 'stable' ? 'break' : 'stable';
+      else st.round = st.round >= 10 ? 2 : st.round + 1;
+      fire();
+    }
+  },
+});
+</script>
+</body>
+</html>

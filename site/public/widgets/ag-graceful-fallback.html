@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主力断网不断电：优雅降级与备用电源沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="降级备胎控制">
+<button class="w-btn is-warn" type="button" data-mode="single" aria-pressed="false">单线死绑</button>
+<button class="w-btn" type="button" data-mode="fallback" aria-pressed="true">备胎降级</button>
+<button class="w-btn" type="button" id="cutBtn" aria-pressed="true">⚡ 掐断主力</button>
+<span class="w-stat is-ok" id="stat">备用线不断电</span>
+</header>
+<section class="w-stage" aria-label="主备电源优雅降级画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>优雅降级 + 备胎</strong>：主力云端断网瞬间秒切本地备胎，核心功能不断电。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'fallback', cut: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const cutBtn = document.getElementById('cutBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  cutBtn.textContent = st.cut ? '🔌 恢复主力' : '⚡ 掐断主力';
+  cutBtn.setAttribute('aria-pressed', st.cut ? 'true' : 'false');
+  const fb = st.mode === 'fallback';
+  if (!st.cut) {
+    statEl.className = 'w-stat is-ok'; statEl.textContent = '主力满血运行';
+    footEl.innerHTML = '<strong>主力在线</strong>：云端主力满血供电。点“掐断主力”模拟断网限流！';
+  } else if (fb) {
+    statEl.className = 'w-stat is-ok'; statEl.textContent = '降级备胎不断电';
+    footEl.innerHTML = '<strong>优雅降级</strong>：主力断网后秒切本地模型/缓存备胎，关掉特效但核心照常工作！';
+  } else {
+    statEl.className = 'w-stat is-warn'; statEl.textContent = '全站白屏罢工!';
+    footEl.innerHTML = '<strong>单线死绑</strong>：没有备用链路，主力一断网整个工具瞬间黑屏崩溃！';
+  }
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.cut = true; sync(); });
+cutBtn.addEventListener('click', () => { st.cut = !st.cut; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const fb = st.mode === 'fallback', dead = st.cut && !fb;
+
+    // Top source: Main Cloud AI
+    rr(c, 22, 22, 168, 66, 10);
+    c.fillStyle = st.cut ? 'rgba(68,16,32,0.85)' : 'rgba(14,48,68,0.92)'; c.fill();
+    c.strokeStyle = st.cut ? '#fb7185' : '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, st.cut ? '☁️ 主力断网 ⚡' : '☁️ 云端主力', 106, 52, st.cut ? '#fda4af' : '#7dd3fc', 12.5);
+    txt(c, st.cut ? '429 / 超时' : '满血在线', 106, 72, '#94a3b8', 10);
+
+    // Bottom source: Local Fallback
+    rr(c, 22, 114, 168, 66, 10);
+    c.fillStyle = fb ? (st.cut ? 'rgba(16,52,44,0.92)' : '#111c36') : 'rgba(30,41,59,0.35)'; c.fill();
+    c.strokeStyle = fb ? (st.cut ? '#34d399' : '#38bdf8') : 'rgba(148,163,184,0.22)'; c.lineWidth = fb && st.cut ? 2.4 : 1.4; c.stroke();
+    txt(c, fb ? '🔋 本地备胎' : '❌ 无备胎', 106, 144, fb ? (st.cut ? '#34d399' : '#cbd5e1') : '#64748b', 12.5);
+    txt(c, fb ? '缓存 / 轻脚本' : '未配置', 106, 164, '#94a3b8', 10);
+
+    // Wires to center switcher -> Right Tool
+    c.strokeStyle = !st.cut ? '#38bdf8' : 'rgba(251,113,133,0.4)'; c.lineWidth = !st.cut ? 4 : 2;
+    if (st.cut) c.setLineDash([5, 5]);
+    c.beginPath(); c.moveTo(190, 55); c.lineTo(380, 102); c.stroke(); c.setLineDash([]);
+
+    if (fb) {
+      const activeFb = st.cut;
+      c.strokeStyle = activeFb ? '#34d399' : 'rgba(148,163,184,0.25)'; c.lineWidth = activeFb ? 4 : 2;
+      c.beginPath(); c.moveTo(190, 147); c.lineTo(380, 102); c.stroke();
+      if (activeFb) {
+        const u = (time * 0.9) % 1;
+        c.fillStyle = '#34d399'; c.beginPath(); c.arc(190 + u * 190, 147 - u * 45, 6, 0, Math.PI * 2); c.fill();
+      }
+    }
+    if (!st.cut) {
+      const u = (time * 0.9) % 1;
+      c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(190 + u * 190, 55 + u * 47, 6, 0, Math.PI * 2); c.fill();
+    }
+
+    // Right: User Tool Box
+    rr(c, 382, 22, 218, 160, 12);
+    c.fillStyle = dead ? 'rgba(72,16,32,0.92)' : st.cut ? 'rgba(14,48,40,0.92)' : '#101d38'; c.fill();
+    c.strokeStyle = dead ? '#fb7185' : st.cut ? '#34d399' : '#38bdf8'; c.lineWidth = 2.4; c.stroke();
+    txt(c, dead ? '💀' : st.cut ? '💡' : '⚡', 491, 74, '#fff', 30);
+    txt(c, dead ? '白屏崩溃!' : st.cut ? '降级不断电' : '全功能在线', 491, 114, dead ? '#fda4af' : '#34d399', 14);
+    txt(c, dead ? '整套工具罢工' : st.cut ? '核心稳跑 · 关特效' : '点左图模拟断网', 491, 144, '#cbd5e1', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x <= 190 && pt.y <= 95) st.cut = !st.cut;
+      else st.mode = st.mode === 'fallback' ? 'single' : 'fallback';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>
