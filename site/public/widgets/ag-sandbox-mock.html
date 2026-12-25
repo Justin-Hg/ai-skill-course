@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>独立沙箱与假桩替身零风险试跑沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="沙箱与假桩控制">
+<button class="w-btn is-warn" type="button" data-mode="prod" aria-pressed="false">直连真环境</button>
+<button class="w-btn" type="button" data-mode="sbx" aria-pressed="true">沙箱+假桩</button>
+<button class="w-btn" type="button" id="testBtn" aria-pressed="false">🧪 启动试跑</button>
+<span class="w-stat is-ok" id="stat">真资产 0 损失</span>
+</header>
+<section class="w-stage" aria-label="沙箱与假桩开关画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>沙箱 + 假桩</strong>：闸刀切到隔离沙箱与假接口，测爆十次真目录/真邮箱/真钱包 0 损失。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'sbx', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const testBtn = document.getElementById('testBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const sbx = st.mode === 'sbx';
+  statEl.className = 'w-stat ' + (sbx ? 'is-ok' : 'is-warn');
+  statEl.textContent = sbx ? '0 损失 · 零花钱' : '删真档+烧真钱!';
+  footEl.innerHTML = sbx
+    ? '<strong>独立沙箱 + 假桩</strong>：真目录/真邮箱/真钱包彻底断连，在沙箱里放手试错 0 损失！'
+    : '<strong>直连真环境</strong>：新工具带 Bug 试跑，直接误删真文件、群发乱码邮件还扣真钱！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+testBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.65;
+      if (st.t >= 1.3) { st.t = 1.3; st.running = false; }
+    }
+    const p = Math.min(1, st.t), sbx = st.mode === 'sbx';
+    const hit = p > 0.65;
+
+    // Left: New Tool
+    rr(c, 18, 52, 114, 100, 12); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, '🧪', 75, 92, '#fff', 26);
+    txt(c, '待测新工具', 75, 126, '#e0f2fe', 12);
+
+    // Center Switch Lever
+    const swX = 204, swY = 102;
+    c.strokeStyle = !sbx ? '#fb7185' : 'rgba(148,163,184,0.22)'; c.lineWidth = !sbx ? 4 : 2;
+    c.beginPath(); c.moveTo(132, swY); c.lineTo(swX, swY); c.lineTo(298, 54); c.stroke();
+    c.strokeStyle = sbx ? '#34d399' : 'rgba(148,163,184,0.22)'; c.lineWidth = sbx ? 4 : 2;
+    c.beginPath(); c.moveTo(swX, swY); c.lineTo(298, 150); c.stroke();
+    c.fillStyle = sbx ? '#34d399' : '#fb7185';
+    c.beginPath(); c.arc(swX, swY, 10, 0, Math.PI * 2); c.fill();
+    txt(c, '闸刀', swX, 82, '#cbd5e1', 10.5);
+
+    // Flying pulse along selected wire
+    const px = 132 + p * 166;
+    const py = px < swX ? swY : swY + ((px - swX) / (298 - swX)) * (sbx ? 48 : -48);
+    c.fillStyle = sbx ? '#34d399' : '#fb7185';
+    c.beginPath(); c.arc(px, py, 7, 0, Math.PI * 2); c.fill();
+
+    // Top Right: REAL ASSETS (Danger!)
+    const j = !sbx && hit ? Math.sin(time * 32) * 3 : 0;
+    rr(c, 300 + j, 16, 302, 76, 12);
+    c.fillStyle = !sbx && hit ? 'rgba(72,16,32,0.92)' : 'rgba(15,28,54,0.7)'; c.fill();
+    c.strokeStyle = !sbx && hit ? '#fb7185' : 'rgba(148,163,184,0.35)'; c.lineWidth = !sbx && hit ? 2.4 : 1.4; c.stroke();
+    txt(c, sbx ? '🔒 真资产（已断连保护）' : '🚨 真环境（惨遭误伤！）', 451 + j, 38, !sbx && hit ? '#fda4af' : '#94a3b8', 11.5);
+    ['真目录', '真邮箱', '真钱包'].forEach((k, i) => {
+      const bx = 316 + i * 94 + j;
+      rr(c, bx, 48, 84, 32, 7);
+      c.fillStyle = !sbx && hit ? 'rgba(244,63,94,0.3)' : 'rgba(30,41,59,0.75)'; c.fill();
+      txt(c, !sbx && hit ? '💥 ' + k : k, bx + 42, 68, !sbx && hit ? '#fecdd3' : '#cbd5e1', 10.5);
+    });
+
+    // Bottom Right: SANDBOX + MOCKS (Safe!)
+    rr(c, 300, 112, 302, 76, 12);
+    c.fillStyle = sbx ? 'rgba(14,48,40,0.92)' : 'rgba(15,28,54,0.45)'; c.fill();
+    c.strokeStyle = sbx ? '#34d399' : 'rgba(148,163,184,0.22)'; c.lineWidth = sbx ? 2.2 : 1.2; c.stroke();
+    txt(c, '🛡️ 独立沙箱 + 假桩替身（0 损失）', 451, 134, sbx ? '#34d399' : '#64748b', 11.5);
+    ['假样本', '假邮桩', '假扣费'].forEach((k, i) => {
+      const bx = 316 + i * 94;
+      rr(c, bx, 144, 84, 32, 7);
+      c.fillStyle = sbx ? 'rgba(52,211,153,0.22)' : 'rgba(30,41,59,0.45)'; c.fill();
+      txt(c, sbx && hit ? '✅ ' + k : k, bx + 42, 164, sbx ? '#a7f3d0' : '#64748b', 10.5);
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 175 && pt.x <= 245) st.mode = st.mode === 'sbx' ? 'prod' : 'sbx';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>

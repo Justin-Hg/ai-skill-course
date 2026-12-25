@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手机云端收件箱直投与最小权限钥匙沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="手机直投控制">
+<button class="w-btn is-warn" type="button" data-mode="root" aria-pressed="false">万能钥匙改主库</button>
+<button class="w-btn" type="button" data-mode="inbox" aria-pressed="true">收件箱+专钥</button>
+<button class="w-btn" type="button" id="lostBtn" aria-pressed="false">📵 模拟丢手机</button>
+<span class="w-stat is-ok" id="stat">1秒作废 · 0波及</span>
+</header>
+<section class="w-stage" aria-label="手机收件箱与最小权限画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>收件箱 + 最小权限钥匙</strong>：手机只准向 inbox 追加灵感，丢手机 1 秒作废专钥零风险。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'inbox', lost: false };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const lostBtn = document.getElementById('lostBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  lostBtn.textContent = st.lost ? '📱 找回手机' : '📵 模拟丢手机';
+  lostBtn.setAttribute('aria-pressed', st.lost ? 'true' : 'false');
+  const inb = st.mode === 'inbox';
+  statEl.className = 'w-stat ' + (inb ? 'is-ok' : 'is-warn');
+  statEl.textContent = inb ? (st.lost ? '专钥已作废 · 0损失' : '只写收件箱 · 安全') : (st.lost ? '全账号沦陷!' : '易改乱正式库!');
+  footEl.innerHTML = inb
+    ? (st.lost ? '<strong>1 秒吊销专钥</strong>：手机丢失后仅作废这 1 把收件箱钥匙，正式目录和其他仓库丝毫未损！' : '<strong>Inbox Capture</strong>：手机随手记只追加进 /inbox，绝不碰正式笔记目录。')
+    : '<strong>万能钥匙直改主库</strong>：平时容易误删正式笔记，一旦丢手机全部云端仓库瞬间暴露！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+lostBtn.addEventListener('click', () => { st.lost = !st.lost; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const inb = st.mode === 'inbox';
+
+    // Left: Phone
+    rr(c, 22, 26, 128, 152, 16);
+    c.fillStyle = st.lost ? 'rgba(68,16,32,0.9)' : '#12203c'; c.fill();
+    c.strokeStyle = st.lost ? '#fb7185' : '#38bdf8'; c.lineWidth = 2.2; c.stroke();
+    txt(c, st.lost ? '📵' : '📱', 86, 78, '#fff', 28);
+    txt(c, st.lost ? '手机丢失!' : '随手记灵感', 86, 118, st.lost ? '#fda4af' : '#e0f2fe', 12);
+    txt(c, inb ? '🔑 单仓专钥' : '🔑 全局万能钥', 86, 148, inb ? '#34d399' : '#fbbf24', 10.5);
+
+    // Center key gate
+    const kx = 248;
+    rr(c, kx - 48, 66, 96, 72, 10);
+    c.fillStyle = inb ? (st.lost ? 'rgba(251,191,36,0.2)' : 'rgba(52,211,153,0.18)') : 'rgba(244,63,94,0.22)'; c.fill();
+    c.strokeStyle = inb ? (st.lost ? '#fbbf24' : '#34d399') : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, inb ? (st.lost ? '🚫 已吊销' : '🛡️ 限权闸') : '🔓 全放行', kx, 98, '#f8fafc', 12);
+    txt(c, inb ? '仅写 inbox' : '可删全账号', kx, 120, '#cbd5e1', 10);
+
+    // Wires
+    c.strokeStyle = inb ? (st.lost ? '#fbbf24' : '#34d399') : '#fb7185'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(150, 102); c.lineTo(200, 102); c.stroke();
+
+    // Right Top: /inbox (Safe drop zone)
+    rr(c, 356, 20, 244, 74, 10);
+    c.fillStyle = inb ? 'rgba(14,48,40,0.92)' : '#101d38'; c.fill();
+    c.strokeStyle = inb ? '#34d399' : 'rgba(148,163,184,0.3)'; c.lineWidth = 2; c.stroke();
+    txt(c, '📥 /inbox 收件箱（只追加）', 478, 50, inb ? '#34d399' : '#94a3b8', 12);
+    txt(c, inb ? (st.lost ? '🔒 写入已切断' : '✅ 灵感自动落盘') : '未隔离直改主库', 478, 76, '#cbd5e1', 10.5);
+
+    // Right Bottom: Formal Docs & Other Repos
+    const danger = !inb && st.lost;
+    const j = danger ? Math.sin(time * 30) * 3 : 0;
+    rr(c, 356 + j, 108, 244, 74, 10);
+    c.fillStyle = danger ? 'rgba(72,16,32,0.92)' : '#101d38'; c.fill();
+    c.strokeStyle = danger ? '#fb7185' : inb ? '#38bdf8' : '#fbbf24'; c.lineWidth = 2; c.stroke();
+    txt(c, '🏛️ 正式目录 & 全局仓库', 478 + j, 138, danger ? '#fda4af' : '#e2e8f0', 12);
+    txt(c, inb ? '🔒 零权限 · 纹丝不动' : (st.lost ? '🚨 全部沦陷!' : '⚠️ 误触即改乱'), 478 + j, 164, inb ? '#7dd3fc' : '#fda4af', 11);
+
+    if (!st.lost && inb) {
+      c.strokeStyle = '#34d399'; c.lineWidth = 2.6;
+      c.beginPath(); c.moveTo(296, 102); c.lineTo(356, 56); c.stroke();
+    } else if (!inb) {
+      c.strokeStyle = '#fb7185'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(296, 102); c.lineTo(356, 144); c.stroke();
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x < 160) st.lost = !st.lost;
+      else st.mode = st.mode === 'inbox' ? 'root' : 'inbox';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

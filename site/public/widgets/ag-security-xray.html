@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安全 X 光安检与路径白名单攻防沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="安全安检控制">
+<button class="w-btn is-warn" type="button" data-mode="weak" aria-pressed="false">嘴上口令</button>
+<button class="w-btn" type="button" data-mode="xray" aria-pressed="true">X光白名单</button>
+<button class="w-btn" type="button" id="goBtn" aria-pressed="false">🔍 闯关测</button>
+<span class="w-stat is-ok" id="stat">3/3 全拦</span>
+</header>
+<section class="w-stage" aria-label="X光安检门禁沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>X 光白名单</strong>：查真凭证、锁评审规则、验完整路径，3 类伪装全挡门外。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const LANES = [
+  { y: 42, fake: '假老板', gate: '真门禁卡' },
+  { y: 102, fake: '偷降考规', gate: '锁死互审' },
+  { y: 162, fake: '假git.exe', gate: '绝路径锁' },
+];
+const st = { mode: 'xray', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const goBtn = document.getElementById('goBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function run() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const xray = st.mode === 'xray';
+  statEl.className = 'w-stat ' + (xray ? 'is-ok' : 'is-warn');
+  statEl.textContent = xray ? '3/3 全拦' : '保险库被破!';
+  footEl.innerHTML = xray
+    ? '<strong>X 光白名单</strong>：口头越权、偷降规则、改名木马全部撞盾弹飞！'
+    : '<strong>嘴上口令</strong>：只听自称身份和文件名，3 类越权攻击直闯保险库！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; run(); });
+goBtn.addEventListener('click', run);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.65;
+      if (st.t >= 1.35) { st.t = 1.35; st.running = false; }
+    }
+    const p = Math.min(1, st.t), xray = st.mode === 'xray';
+    const breached = !xray && p > 0.72;
+
+    // 3 tracks
+    LANES.forEach((ln, i) => {
+      c.strokeStyle = 'rgba(148,163,184,0.22)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(40, ln.y); c.lineTo(486, ln.y); c.stroke();
+
+      // Gate box at x=290
+      rr(c, 250, ln.y - 20, 88, 40, 8);
+      c.fillStyle = xray ? 'rgba(56,189,248,0.18)' : 'rgba(30,41,59,0.55)'; c.fill();
+      c.strokeStyle = xray ? '#38bdf8' : 'rgba(251,113,133,0.45)'; c.lineWidth = xray ? 2 : 1.2;
+      if (!xray) c.setLineDash([4, 4]); c.stroke(); c.setLineDash([]);
+      txt(c, xray ? ln.gate : '形同虚设', 294, ln.y + 4, xray ? '#7dd3fc' : '#94a3b8', 10.5);
+
+      // Moving attacker pill
+      let ax;
+      const lp = Math.max(0, Math.min(1, (st.t - i * 0.12) / 0.85));
+      if (xray) {
+        ax = lp < 0.52 ? 56 + (lp / 0.52) * 164 : 220 - ((lp - 0.52) / 0.48) * 32;
+      } else {
+        ax = 56 + lp * 400;
+      }
+      const blocked = xray && lp >= 0.52;
+      rr(c, ax - 38, ln.y - 16, 76, 32, 8);
+      c.fillStyle = blocked ? 'rgba(244,63,94,0.22)' : 'rgba(244,63,94,0.34)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 1.8; c.stroke();
+      txt(c, blocked ? '✗ 已拦' : ln.fake, ax, ln.y + 4, '#fecdd3', 10.5);
+    });
+
+    // Right vault
+    const j = breached ? Math.sin(time * 32) * 3 : 0;
+    rr(c, 488 + j, 22, 114, 160, 12);
+    c.fillStyle = breached ? 'rgba(72,16,32,0.92)' : 'rgba(14,46,38,0.9)'; c.fill();
+    c.strokeStyle = breached ? '#fb7185' : '#34d399'; c.lineWidth = 2.4; c.stroke();
+    txt(c, breached ? '🚨' : '🏦', 545 + j, 82, '#fff', 28);
+    txt(c, breached ? '越权失守!' : '系统安全', 545 + j, 122, breached ? '#fda4af' : '#34d399', 13);
+    txt(c, breached ? '3 洞全穿' : '0 越权', 545 + j, 146, '#94a3b8', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 248 && pt.x <= 340) st.mode = st.mode === 'xray' ? 'weak' : 'xray';
+      run();
+    }
+  },
+});
+</script>
+</body>
+</html>

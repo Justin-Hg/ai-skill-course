@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Actions 适用场景分流决策沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="项目类型切换">
+<button class="w-btn" type="button" data-mode="static" aria-pressed="false">纯静态网页</button>
+<button class="w-btn" type="button" data-mode="app" aria-pressed="true">三端软件/多人PR</button>
+<span class="w-stat is-ok" id="stat">该上 Actions ✓</span>
+</header>
+<section class="w-stage" aria-label="Actions适用分流画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>CI/CD 适配边界</strong>：跨平台打包或多人 PR 才上 Actions；纯静态页本机安检更稳更快。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'app' };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const app = st.mode === 'app';
+  statEl.className = 'w-stat is-ok';
+  statEl.textContent = app ? '上云端 Actions ✓' : '别硬上 · 本机安检';
+  footEl.innerHTML = app
+    ? '<strong>软件打包 / 多人 PR</strong>：推送自动唤醒云端工厂跑测试 + 一次打出 Win/Mac/Linux 三端包！'
+    : '<strong>纯静态小网页</strong>：别杀鸡用牛刀折腾 YAML，本机推前安检 + 原生 Pages 秒上更稳！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const app = st.mode === 'app';
+
+    // Left: Trigger
+    rr(c, 22, 42, 134, 120, 12); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, app ? '💻 软件/多人PR' : '📄 纯静态页', 89, 86, '#7dd3fc', 12.5);
+    txt(c, 'git push', 89, 120, '#cbd5e1', 11);
+
+    // Middle Router
+    const u = (time * 0.85) % 1;
+    c.strokeStyle = app ? '#34d399' : '#38bdf8'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(156, 102); c.lineTo(246, app ? 58 : 146); c.stroke();
+    c.fillStyle = '#fef08a'; c.beginPath(); c.arc(156 + u * 90, 102 + u * (app ? -44 : 44), 5.5, 0, Math.PI * 2); c.fill();
+
+    // Top Box: GitHub Actions Cloud Factory
+    rr(c, 248, 18, 352, 78, 12);
+    c.fillStyle = app ? 'rgba(14,48,40,0.92)' : 'rgba(30,41,59,0.4)'; c.fill();
+    c.strokeStyle = app ? '#34d399' : 'rgba(148,163,184,0.22)'; c.lineWidth = app ? 2.4 : 1.2; c.stroke();
+    txt(c, '🏭 GitHub Actions 云端工厂', 424, 46, app ? '#34d399' : '#64748b', 12.5);
+    txt(c, app ? '✅ 自动跑单测 + 一次打 Win/Mac/Linux 包' : '杀鸡用牛刀 · 没必要折腾', 424, 74, app ? '#a7f3d0' : '#475569', 11);
+
+    // Bottom Box: Local Guard + Native Pages
+    rr(c, 248, 110, 352, 78, 12);
+    c.fillStyle = !app ? 'rgba(14,48,68,0.92)' : 'rgba(30,41,59,0.4)'; c.fill();
+    c.strokeStyle = !app ? '#38bdf8' : 'rgba(148,163,184,0.22)'; c.lineWidth = !app ? 2.4 : 1.2; c.stroke();
+    txt(c, '⚡ 本机推前安检 + 原生 Pages', 424, 138, !app ? '#7dd3fc' : '#64748b', 12.5);
+    txt(c, !app ? '✅ 0 额外配置 · 3 秒极速发布最稳' : '无法跨平台编译安装包', 424, 166, !app ? '#bae6fd' : '#475569', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'app' ? 'static' : 'app'; sync(); }
+  },
+});
+</script>
+</body>
+</html>

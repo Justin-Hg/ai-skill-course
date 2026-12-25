@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>需求单交卷表模具与 PR 三档标准签批沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="PR三档批复控制">
+<button class="w-btn" type="button" data-tier="approve" aria-pressed="true">✅ Approve</button>
+<button class="w-btn is-warn" type="button" data-tier="changes" aria-pressed="false">🛑 P0打回</button>
+<button class="w-btn" type="button" data-tier="comment" aria-pressed="false">💬 建议不拦</button>
+<span class="w-stat is-ok" id="stat">绿灯放行合并</span>
+</header>
+<section class="w-stage" aria-label="标准模板与三档审批画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>三档标准审批</strong>：拒绝模糊“看着还行”，固定按 Approve / 仅 P0 打回 / Comment 签批。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const TIERS = {
+  approve: { lbl: '✅ Approve', badge: '绿灯合并', col: '#34d399', msg: '0 P0 缺陷 + 实测证据齐备 → 正式盖章绿灯合并！' },
+  changes: { lbl: '🛑 Request Changes', badge: '仅 P0 阻断', col: '#fb7185', msg: '仅当发现 P0 致命缺陷时打回，并附明确修改指令！' },
+  comment: { lbl: '💬 Comment', badge: '建议不拦合并', col: '#38bdf8', msg: '命名/小优化等非阻断建议仅留言提醒，绝不卡死合并！' },
+};
+const st = { tier: 'approve' };
+const cv = document.getElementById('cv');
+const tBtns = [...document.querySelectorAll('[data-tier]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of tBtns) b.setAttribute('aria-pressed', b.dataset.tier === st.tier ? 'true' : 'false');
+  const cur = TIERS[st.tier];
+  statEl.className = 'w-stat ' + (st.tier === 'changes' ? 'is-warn' : 'is-ok');
+  statEl.textContent = cur.badge;
+  footEl.innerHTML = `<strong>${cur.lbl}</strong>：${cur.msg}`;
+}
+
+for (const b of tBtns) b.addEventListener('click', () => { st.tier = b.dataset.tier; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+
+    // Left: Standard 8-line Issue & PR Templates
+    rr(c, 18, 18, 224, 78, 10); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '📋 ISSUE_TEMPLATE', 130, 42, '#7dd3fc', 11.5);
+    txt(c, '目标 · 不做项 · 3验收 · 责任人', 130, 72, '#cbd5e1', 10);
+
+    rr(c, 18, 110, 224, 78, 10); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#a78bfa'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '📦 PR_TEMPLATE', 130, 134, '#c4b5fd', 11.5);
+    txt(c, 'Closes #N · 最小改动 · 实测码', 130, 164, '#cbd5e1', 10);
+
+    // Right: 3 Standardized Review Cards (click to switch!)
+    const keys = ['approve', 'changes', 'comment'];
+    keys.forEach((k, i) => {
+      const t = TIERS[k], on = st.tier === k, ry = 18 + i * 58;
+      rr(c, 274, ry, 328, 48, 10);
+      c.fillStyle = on ? 'rgba(56,189,248,0.18)' : '#101d38'; c.fill();
+      c.strokeStyle = on ? t.col : 'rgba(148,163,184,0.28)'; c.lineWidth = on ? 2.4 : 1.3; c.stroke();
+      txt(c, t.lbl, 368, ry + 28, on ? t.col : '#94a3b8', 12);
+      txt(c, t.badge, 536, ry + 28, on ? '#f8fafc' : '#64748b', 11);
+    });
+  },
+  onPointer(pt) {
+    const inRight = pt.x >= 274 && pt.x <= 602 && pt.y >= 18 && pt.y <= 186;
+    cv.style.cursor = inRight ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inRight) {
+      const idx = Math.min(2, Math.floor((pt.y - 18) / 58));
+      st.tier = ['approve', 'changes', 'comment'][idx];
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

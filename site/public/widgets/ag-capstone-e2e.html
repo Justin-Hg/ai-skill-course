@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 工程从 0 到 1 端到端交付串烧沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="交付链路模式">
+<button class="w-btn is-warn" type="button" data-mode="rush" aria-pressed="false">无章法盲冲</button>
+<button class="w-btn" type="button" data-mode="e2e" aria-pressed="true">✅ 6步端到端</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">▶ 跑全链路</button>
+<span class="w-stat is-ok" id="stat">1次稳交付</span>
+</header>
+<section class="w-stage" aria-label="端到端交付串烧画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>6 步端到端闭环</strong>：3行合同 → 算力路由 → 冷审冻结 → 隔离工位 → 冒烟验真 → 复盘入抽屉，从 0 到 1 稳交付！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const NODES = [
+  { x: 64, y: 58, t: '① 3行合同', sub: '锁边界', icon: '📜' },
+  { x: 224, y: 58, t: '② 算力路由', sub: '省80%', icon: '🧭' },
+  { x: 384, y: 58, t: '③ 冷审冻结', sub: '拦P0', icon: '🧊' },
+  { x: 544, y: 58, t: '④ 隔离工位', sub: '防撞车', icon: '🛤️' },
+  { x: 384, y: 148, t: '⑤ 冒烟验真', sub: '看数字', icon: '🧪' },
+  { x: 144, y: 148, t: '⑥ 复盘入抽屉', sub: '越用越顺', icon: '🗄️' },
+];
+const st = { mode: 'e2e', t: 0, run: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.run = true; sync(); }
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'e2e';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '1次稳交付' : '返工3次炸库!';
+  footEl.innerHTML = ok
+    ? '<strong>AI 学院 6 步串烧闭环</strong>：把 5 个阶段核心招式连成 1 条标准流水线，需求进来、稳定成品出去！'
+    : '<strong>无章法盲冲</strong>：没写合同、没隔工位、没跑真测试，结果直接把主干改崩反复返工！';
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.run) { st.t += dt * 0.55; if (st.t >= 1) { st.t = 1; st.run = false; } }
+    const ok = st.mode === 'e2e', p = st.t;
+
+    if (ok) {
+      // S-curve connectors
+      c.strokeStyle = 'rgba(56,189,248,0.45)'; c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(64, 58); c.lineTo(544, 58); c.lineTo(544, 148); c.lineTo(144, 148);
+      c.stroke();
+
+      NODES.forEach((n, i) => {
+        const lit = p >= i / 5.4;
+        rr(c, n.x - 54, n.y - 32, 108, 64, 10);
+        c.fillStyle = lit ? 'rgba(14,48,40,0.95)' : 'rgba(15,23,42,0.85)'; c.fill();
+        c.strokeStyle = lit ? '#34d399' : '#334155'; c.lineWidth = lit ? 2.2 : 1.4; c.stroke();
+        txt(c, `${n.icon} ${n.t}`, n.x, n.y - 4, lit ? '#f8fafc' : '#94a3b8', 11);
+        txt(c, n.sub, n.x, n.y + 18, lit ? '#6ee7b7' : '#64748b', 10);
+      });
+      if (p > 0.92) txt(c, '🎉 0 P0 干净发版!', 510, 188, '#34d399', 11.5);
+    } else {
+      rr(c, 50, 32, 520, 142, 12);
+      c.fillStyle = 'rgba(72,16,32,0.9)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2.4; c.stroke();
+      const bx = 90 + p * 380;
+      txt(c, '🗣️ 一句模糊需求 → 🤖 直接改 main → 💥 没测试上线炸裂 → 🔁 返工 3 轮!', 310, 82, '#fda4af', 12);
+      rr(c, bx - 44, 106, 88, 32, 8);
+      c.fillStyle = '#e11d48'; c.fill();
+      txt(c, p > 0.7 ? '💥 崩盘!' : '🏃 狂冲中', bx, 126, '#fff', 11);
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'e2e' ? 'rush' : 'e2e'; go(); }
+  },
+});
+</script>
+</body>
+</html>

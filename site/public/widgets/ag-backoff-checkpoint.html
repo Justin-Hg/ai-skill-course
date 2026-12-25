@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>429 限流指数退避与 95% 断点续传沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="断网续传控制">
+<button class="w-btn is-warn" type="button" data-mode="naive" aria-pressed="false">狂刷无断点</button>
+<button class="w-btn" type="button" data-mode="resilient" aria-pressed="true">退避+断点</button>
+<button class="w-btn" type="button" id="cutBtn" aria-pressed="false">⚡ 95%断网</button>
+<span class="w-stat is-ok" id="stat">95% 续跑→100%</span>
+</header>
+<section class="w-stage" aria-label="退避重试与断点续传画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>退避 + 断点</strong>：遇 429 按 1s→2s→4s 错峰等，95% 断网重启直接从旗子续跑完 100%。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'resilient', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const cutBtn = document.getElementById('cutBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const res = st.mode === 'resilient';
+  statEl.className = 'w-stat ' + (res ? 'is-ok' : 'is-warn');
+  statEl.textContent = res ? '95% 续跑成功' : '归零重烧额度!';
+  footEl.innerHTML = res
+    ? '<strong>退避 + 断点续传</strong>：1s→2s→4s 错峰抗住 429 限流，重启直接从 95% 插旗处跑到 100%！'
+    : '<strong>无防护脚本</strong>：95% 断网狂刷触发封禁，重启直接清零从 0% 重新烧一遍额度！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+cutBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.52;
+      if (st.t >= 1.5) { st.t = 1.5; st.running = false; }
+    }
+    const res = st.mode === 'resilient', p = st.t;
+
+    // Progress Track
+    const tx = 28, tw = 564, ty = 52;
+    rr(c, tx, ty, tw, 28, 14); c.fillStyle = '#15223e'; c.fill();
+    let pct;
+    if (p < 0.55) pct = (p / 0.55) * 0.95;
+    else if (res) pct = p < 1.05 ? 0.95 : Math.min(1, 0.95 + ((p - 1.05) / 0.35) * 0.05);
+    else pct = p < 0.85 ? 0.95 : Math.max(0.02, 0.95 - ((p - 0.85) / 0.3) * 0.93);
+
+    rr(c, tx, ty, tw * pct, 28, 14);
+    c.fillStyle = !res && p > 0.55 ? '#fb7185' : pct >= 1 ? '#34d399' : '#38bdf8'; c.fill();
+
+    // Checkpoint flags every 25%
+    if (res) {
+      [0.25, 0.5, 0.75, 0.95].forEach((f) => {
+        const fx = tx + tw * f;
+        txt(c, '🚩', fx, ty - 6, '#34d399', 13);
+      });
+    }
+    txt(c, `${Math.round(pct * 100)}%`, tx + tw * Math.min(0.96, Math.max(0.06, pct)), ty + 18, '#082f49', 11);
+
+    // 429 Lightning marker at 95%
+    if (p >= 0.55 && p < 1.1) {
+      txt(c, '⚡ 429限流/断网!', tx + tw * 0.9 - 14, ty - 24, '#fda4af', 11.5);
+    }
+
+    // Bottom comparison cards: Exponential Backoff steps vs Spam ban
+    const by = 104;
+    if (res) {
+      ['1s 等', '2s 等', '4s 等', '🚩 95%续跑', '✅ 100%完成'].forEach((lbl, i) => {
+        const bx = 28 + i * 116, on = p > 0.55 + i * 0.16;
+        rr(c, bx, by, 104, 68, 10);
+        c.fillStyle = on ? (i >= 3 ? 'rgba(52,211,153,0.22)' : 'rgba(56,189,248,0.2)') : '#111c36'; c.fill();
+        c.strokeStyle = on ? (i >= 3 ? '#34d399' : '#38bdf8') : 'rgba(148,163,184,0.25)'; c.lineWidth = on ? 2 : 1.2; c.stroke();
+        txt(c, lbl, bx + 52, by + 40, on ? '#f8fafc' : '#64748b', 11.5);
+      });
+    } else {
+      rr(c, 28, by, 564, 68, 12);
+      c.fillStyle = 'rgba(68,16,32,0.9)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2; c.stroke();
+      const j = p > 0.55 ? Math.sin(time * 28) * 3 : 0;
+      txt(c, '💥 疯狂重试被封号 → 无断点进度清零 → 从 0% 重烧额度！', 310 + j, by + 40, '#fecdd3', 12.5);
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'resilient' ? 'naive' : 'resilient'; go(); }
+  },
+});
+</script>
+</body>
+</html>

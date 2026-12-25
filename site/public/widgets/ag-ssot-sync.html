@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>唯一纯文本底座全端同步与密钥卫生沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="多端记忆同步控制">
+<button class="w-btn is-warn" type="button" data-mode="silo" aria-pressed="false">各自隐藏框</button>
+<button class="w-btn" type="button" data-mode="ssot" aria-pressed="true">1份.md底座</button>
+<button class="w-btn" type="button" id="syncBtn" aria-pressed="false">✨ 改1条规矩</button>
+<span class="w-stat is-ok" id="stat">全端秒同步 · 0密钥</span>
+</header>
+<section class="w-stage" aria-label="SSOT全端同步画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>SSOT 纯文本底座</strong>：只改 1 份共享 .md，电脑/手机/各家 AI 全端秒同步，密钥锁本地。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const NODES = [
+  { name: '💻 公司PC', x: 486, y: 40 },
+  { name: '🏠 家里PC', x: 486, y: 102 },
+  { name: '📱 手机/各AI', x: 486, y: 164 },
+];
+const st = { mode: 'ssot', ver: 2, t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const syncBtn = document.getElementById('syncBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ssot = st.mode === 'ssot';
+  statEl.className = 'w-stat ' + (ssot ? 'is-ok' : 'is-warn');
+  statEl.textContent = ssot ? `全端 v${st.ver} · 0密钥` : '各端打架失忆!';
+  footEl.innerHTML = ssot
+    ? `<strong>1 份 .md 底座</strong>：更新到 v${st.ver} 后，所有电脑和 AI 模型瞬间同步，密码永远留在本地保险箱！`
+    : '<strong>各自隐藏设置框</strong>：改了公司 PC，家里和手机还是旧版本，换 AI 又得重头自我介绍！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+syncBtn.addEventListener('click', () => { st.ver += 1; go(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.85;
+      if (st.t >= 1.2) { st.t = 1.2; st.running = false; }
+    }
+    const ssot = st.mode === 'ssot', p = Math.min(1, st.t);
+
+    // Left: Single Source .md Hub + Local Secret Safe
+    rr(c, 22, 22, 186, 98, 12);
+    c.fillStyle = ssot ? 'rgba(14,48,68,0.92)' : 'rgba(68,16,32,0.85)'; c.fill();
+    c.strokeStyle = ssot ? '#38bdf8' : '#fb7185'; c.lineWidth = 2.2; c.stroke();
+    txt(c, ssot ? `📄 唯一底座 v${st.ver}` : '❌ 无共享底座', 115, 56, ssot ? '#7dd3fc' : '#fda4af', 13);
+    txt(c, ssot ? '.md 纯文本 · 通用' : '5 份副本互相打架', 115, 86, '#cbd5e1', 10.5);
+
+    // Local secret safe below
+    rr(c, 22, 132, 186, 54, 10);
+    c.fillStyle = 'rgba(251,191,36,0.16)'; c.fill(); c.strokeStyle = '#fbbf24'; c.lineWidth = 1.6; c.stroke();
+    txt(c, '🔒 密钥保险箱（不上云）', 115, 163, '#fde68a', 11);
+
+    // Broadcast lines to 3 endpoints
+    NODES.forEach((n, i) => {
+      c.strokeStyle = ssot ? '#34d399' : 'rgba(251,113,133,0.35)';
+      c.lineWidth = ssot ? 2.6 : 1.5;
+      if (!ssot) c.setLineDash([5, 5]);
+      c.beginPath(); c.moveTo(208, 70); c.bezierCurveTo(295, 70, 315, n.y, 404, n.y); c.stroke();
+      c.setLineDash([]);
+
+      if (ssot && p < 1) {
+        const x = 208 + p * 196, y = 70 + p * (n.y - 70);
+        c.fillStyle = '#34d399'; c.beginPath(); c.arc(x, y, 6, 0, Math.PI * 2); c.fill();
+      }
+
+      const synced = ssot && p > 0.72;
+      rr(c, 406, n.y - 22, 194, 44, 9);
+      c.fillStyle = synced ? 'rgba(14,48,40,0.92)' : !ssot && i > 0 ? 'rgba(68,16,32,0.88)' : '#12203c';
+      c.fill();
+      c.strokeStyle = synced ? '#34d399' : !ssot && i > 0 ? '#fb7185' : '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+      txt(c, n.name, 468, n.y + 4, '#f8fafc', 11);
+      txt(c, ssot ? `v${st.ver} ✓` : (i === 0 ? `v${st.ver}` : '旧版 v1!'), 560, n.y + 4, ssot ? '#34d399' : (i === 0 ? '#fbbf24' : '#fda4af'), 11);
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x < 220) { st.ver += 1; }
+      else st.mode = st.mode === 'ssot' ? 'silo' : 'ssot';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>

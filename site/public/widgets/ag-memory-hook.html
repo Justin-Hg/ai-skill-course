@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长期错题本与自动铁闸机跨窗护航沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="跨窗记忆控制">
+<button class="w-btn is-warn" type="button" data-mode="chat" aria-pressed="false">只靠聊天记</button>
+<button class="w-btn" type="button" data-mode="layered" aria-pressed="true">错题本+闸机</button>
+<button class="w-btn" type="button" id="newBtn" aria-pressed="false">🪟 开新窗口</button>
+<span class="w-stat is-ok" id="stat">习惯留 · 红线拦</span>
+</header>
+<section class="w-stage" aria-label="开新窗口错题本与闸机画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>错题本 + 铁闸机</strong>：开新窗只清杂乱聊天，20 行错题本自动带入、死红线底层落杆。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'layered', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const newBtn = document.getElementById('newBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const lay = st.mode === 'layered';
+  statEl.className = 'w-stat ' + (lay ? 'is-ok' : 'is-warn');
+  statEl.textContent = lay ? '习惯留 · 红线拦' : '全忘光 · 误推!';
+  footEl.innerHTML = lay
+    ? '<strong>分层保存</strong>：开新窗清掉旧闲聊，20 行错题本自动带入，禁推 main 由底层 Hook 强制落杆！'
+    : '<strong>只写聊天框</strong>：一开新窗口记忆全清零，昨天叮嘱的好习惯和禁推红线瞬间忘光！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+newBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.68;
+      if (st.t >= 1.3) { st.t = 1.3; st.running = false; }
+    }
+    const p = Math.min(1, st.t), lay = st.mode === 'layered';
+
+    // Left: Yesterday Chat (fading)
+    c.save(); c.globalAlpha = Math.max(0.28, 1 - p * 0.72);
+    rr(c, 18, 22, 134, 160, 12); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#64748b'; c.lineWidth = 1.6; c.stroke();
+    txt(c, '昨日旧窗', 85, 50, '#cbd5e1', 12);
+    txt(c, '杂乱闲聊', 85, 88, '#94a3b8', 11);
+    txt(c, '已清扫 🧹', 85, 126, '#64748b', 11);
+    c.restore();
+
+    // Center: Two persistent bridges (top: 20-line memory, bottom: Hook barrier)
+    // Top lane: Persistent Memory
+    rr(c, 188, 24, 182, 68, 10);
+    c.fillStyle = lay ? 'rgba(56,189,248,0.18)' : 'rgba(30,41,59,0.4)'; c.fill();
+    c.strokeStyle = lay ? '#38bdf8' : 'rgba(148,163,184,0.25)'; c.lineWidth = lay ? 2 : 1.2; c.stroke();
+    txt(c, lay ? '📒 20行错题本' : '❌ 无错题本', 279, 52, lay ? '#7dd3fc' : '#64748b', 12);
+    txt(c, lay ? '自动轻载 (2%)' : '随旧窗蒸发', 279, 74, '#94a3b8', 10.5);
+
+    // Bottom lane: Hook barrier
+    rr(c, 188, 112, 182, 68, 10);
+    c.fillStyle = lay ? 'rgba(52,211,153,0.18)' : 'rgba(30,41,59,0.4)'; c.fill();
+    c.strokeStyle = lay ? '#34d399' : 'rgba(148,163,184,0.25)'; c.lineWidth = lay ? 2 : 1.2; c.stroke();
+    txt(c, lay ? '🚧 Hook 铁闸机' : '❌ 靠嘴叮嘱', 279, 140, lay ? '#34d399' : '#64748b', 12);
+    txt(c, lay ? '红线必落杆 (0%)' : '新窗立刻忘', 279, 162, '#94a3b8', 10.5);
+
+    // Right: Today New Window
+    const done = p > 0.65;
+    const j = !lay && done ? Math.sin(time * 28) * 3 : 0;
+    rr(c, 408 + j, 22, 194, 160, 12);
+    c.fillStyle = lay ? 'rgba(14,48,40,0.92)' : (done ? 'rgba(68,16,32,0.92)' : '#12203c'); c.fill();
+    c.strokeStyle = lay ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, '🪟 今日新窗口', 505 + j, 48, '#f8fafc', 12.5);
+    txt(c, lay ? '✅' : '🐠', 505 + j, 92, '#fff', 28);
+    txt(c, lay ? '清爽又记牢!' : '7秒金鱼脑!', 505 + j, 128, lay ? '#34d399' : '#fda4af', 13);
+    txt(c, lay ? '习惯在 · 红线稳' : '又误删/直推!', 505 + j, 154, '#cbd5e1', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'layered' ? 'chat' : 'layered'; go(); }
+  },
+});
+</script>
+</body>
+</html>

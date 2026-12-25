@@ -1,0 +1,32 @@
+---
+title: 2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀
+summary: 用箭头、小于等于、逻辑与和三目条件把 500 字口语要求压成 2 行零歧义工程伪公式，体积直降 80%，源头刹住过度工程与补丁膨胀。
+sidebar:
+  order: 15
+widgets: ['ag-compact-invariant']
+legacy_source: '02_课程讲义_按用途阶段/01_上手与高效沟通/11_2行工程伪公式控AI_压缩歧义防过度工程与补丁膨胀.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+口语小作文写 500 字既占满 AI 上下文脑容量，又处处藏着模糊地带——AI 一走神就顺手乱加戏（过度工程）或顺带改坏无关文件（补丁膨胀）。
+
+不需要任何生僻数学符号，**只用 `→`、`≤`、`∧`、`? :` 与精准英文词，把复杂规矩压成 2 行零歧义工程伪公式（`Compact Invariant`）**，篇幅直降 80%，执行精度直接拉满。
+
+<WidgetEmbed id="ag-compact-invariant" title="500 字小作文 vs 2 行工程伪公式压缩台" />
+
+## 2 行公式的标准骨架（`Constraint DSL`）
+
+1. **第 1 行 `Flow`（锁死先后顺序）**：用 `→` 串起唯一合法流向，例如 `Pull → Branch → Check → PR → Cleanup`，杜绝跳步。
+2. **第 2 行 `Guard`（锁死边界与分流）**：用 `≤` 锁改动上限、`∧` 并列硬红线、`? :` 写清条件分支，例如 `Diff ≤ Scope ∧ NoExtraFeature ∧ (Pushed ? Revert : Reset)`。
+
+## 只记 2 个词
+
+- **`Compact Invariant`（极简工程伪公式）**：仅用 `→`、`≤`、`∧`、`? :` 和精准英文词把长要求压成 2 行，体积直降 80% 且零歧义。
+- **`Constraint DSL`（约束微语言）**：用 `Flow` 锁顺序、`Guard` 锁边界与条件分流的超短规程写法，专治过度工程与补丁膨胀。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+别直接动工！我怕口语说太长导致 Over-Engineering（过度工程）和 Patch Bloat（补丁膨胀）。请先把我下面这段要求翻译成 2 行 Compact Invariant（工程伪公式，仅用 → / ≤ / ∧ / ? : 与精准英文词，严禁生僻数学符号）：第 1 行 Flow 写死先后步骤，第 2 行 Guard 写死最小改动边界与条件分流。发我确认后再严格按这 2 行公式执行：【写你的需求】
+```

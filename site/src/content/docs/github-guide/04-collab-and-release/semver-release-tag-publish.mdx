@@ -1,0 +1,25 @@
+---
+title: 用 Release Tag 给作品打正式版本号：SemVer 与一键上架安装包
+summary: 告别微信群发“最终版2.zip”；按 SemVer 三段号打 Git Tag 并一键发布 GitHub Release 柜台，自带更新日志与 /releases/latest 永久直达链接。
+sidebar:
+  order: 9
+widgets: ['gh-semver-release']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/29_用ReleaseTag给作品打正式版本号_SemVer与一键上架安装包.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+作品稳定后准备发给同事或用户时，千万别再往群里扔 `工具_最终版2.zip`（7 天过期、难分新旧、还没人知道改了啥）。按 **`SemVer`（三段语义化版本号）** 贴上 `Git Tag` 并上架 **`GitHub Release`** 柜台，一个 `/releases/latest` 永久链接自动指向最新版安装包和更新日志！
+
+<WidgetEmbed id="gh-semver-release" title="SemVer 三段版本号与 GitHub Release 上架沙盘" />
+
+## 只记 2 个词
+
+- **`SemVer`（三段语义化版本号）**：如 `v1.2.0`——第 1 位大改不兼容、第 2 位加新功能、第 3 位修小 Bug，看一眼数字就懂要不要升级。
+- **`GitHub Release`（正式发版柜台）**：基于稳定 `Git Tag` 生成对外发布页，自动附带更新日志与成品安装包附件，`/releases/latest` 永久直达不失效。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+当前版本已经自测稳定，请帮我做一次正式发版：① 按 SemVer（大改.新功能.修Bug）建议本次版本号（如 v1.0.0）并给我确认；② 自动汇总距上个版本的改动写成清晰中文更新日志；③ 用 gh release create 打上 Git Tag、发布 GitHub Release 并附上传好的成品安装包，最后给我 /releases/latest 永久下载链接。
+```

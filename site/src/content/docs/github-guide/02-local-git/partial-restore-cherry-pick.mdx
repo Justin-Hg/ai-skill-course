@@ -1,0 +1,25 @@
+---
+title: 局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退
+summary: 想拿回 v1 的配色、v4 的版式和 v9 的最新文案，别整盘回退抹掉心血；用 git restore --source 单文件穿越与 Cherry-Pick 单摘提交拼终稿。
+sidebar:
+  order: 8
+widgets: ['gh-cherry-pick']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/23_局部穿越与摘樱桃_多稿拼终稿不整盘回退.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+想同时保留 `v1` 的配色、`v4` 的排版和 `v9` 的最新文案，千万别一刀切整盘回退把后面心血全抹掉！用 **`git restore --source`（单文件精准穿越）** 只捞回指定旧文件，或者用 **`Cherry-Pick`（摘樱桃）** 从别的分支单摘那 1 次神来之笔，拼满意后拍成全新终稿！
+
+<WidgetEmbed id="gh-cherry-pick" title="单文件穿越与 Cherry-Pick 摘樱桃拼终稿沙盘" />
+
+## 只记 2 个词
+
+- **`git restore --source`（单文件精准穿越）**：不动其他最新文件，只把指定文件从早期某次提交精准捞回来拼稿。
+- **`Cherry-Pick`（摘樱桃）**：从历史记录或另一条分支里，只把最满意的那 1 次提交像摘樱桃一样单独贴进当前分支，不整盘合并。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+我不想整盘回退丢掉最新心血，只想局部拼稿：请用 git restore --source 帮我把【文件 A】单独恢复到【早期版本/提交号】，把【文件 B】恢复到【另一版本/提交号】，其余文件保持最新不动；拼好确认效果后，再帮我拍成一张全新的干净 Commit。
+```

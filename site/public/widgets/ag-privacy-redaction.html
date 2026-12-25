@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隐私打码上云与本地一键还原沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="隐私脱敏控制">
+<button class="w-btn is-warn" type="button" data-mode="raw" aria-pressed="false">直接上传</button>
+<button class="w-btn" type="button" data-mode="mask" aria-pressed="true">打码再传</button>
+<button class="w-btn" type="button" id="sendBtn" aria-pressed="false">📤 发合同</button>
+<span class="w-stat is-ok" id="stat">0 隐私上云</span>
+</header>
+<section class="w-stage" aria-label="隐私打码与本地还原沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>打码再传</strong>：本地换代号上云，对照本不出门，回传后本地一键还原。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'mask', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const sendBtn = document.getElementById('sendBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function send() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const safe = st.mode === 'mask';
+  statEl.className = 'w-stat ' + (safe ? 'is-ok' : 'is-warn');
+  statEl.textContent = safe ? '0 隐私上云' : '真隐私外泄!';
+  footEl.innerHTML = safe
+    ? '<strong>打码再传</strong>：姓名/手机/底价在本地换代号上云，对照本锁死本地，回传秒还原。'
+    : '<strong>直接上传</strong>：合同里的真实姓名、手机号与商业底价直接暴露在云端服务器！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; send(); });
+sendBtn.addEventListener('click', send);
+sync();
+
+function drawPacket(c, x, y, masked, done) {
+  const w = 96, h = 44;
+  rr(c, x - w / 2, y - h / 2, w, h, 9);
+  c.fillStyle = done ? '#0d2e26' : masked ? '#10253f' : '#3a1120'; c.fill();
+  c.strokeStyle = done ? '#34d399' : masked ? '#38bdf8' : '#fb7185'; c.lineWidth = 2; c.stroke();
+  const chips = masked ? ['[A]', '[B]', '[C]'] : ['姓名', '手机', '底价'];
+  chips.forEach((lbl, i) => {
+    const cx = x - 31 + i * 31;
+    rr(c, cx - 13, y - 10, 26, 20, 4);
+    c.fillStyle = done ? 'rgba(52,211,153,0.28)' : masked ? 'rgba(56,189,248,0.24)' : 'rgba(244,63,94,0.34)';
+    c.fill();
+    txt(c, lbl, cx, y + 4, done ? '#a7f3d0' : masked ? '#e0f2fe' : '#fecdd3', 9.5);
+  });
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const safe = st.mode === 'mask';
+    if (st.running) {
+      st.t += dt * 0.46;
+      if (st.t >= 1.55) { st.t = 1.55; st.running = false; }
+    }
+    const p = Math.min(1.55, st.t);
+    const leaked = !safe && p > 0.55;
+    const restored = safe && p > 1.28;
+
+    // Left Zone: Local Computer
+    rr(c, 14, 14, 246, 177, 12);
+    c.fillStyle = 'rgba(15,28,54,0.88)'; c.fill();
+    c.strokeStyle = 'rgba(56,189,248,0.42)'; c.lineWidth = 1.6; c.stroke();
+    txt(c, '💻 本地电脑', 72, 34, '#7dd3fc', 12);
+
+    // Local Vault (Mapping Table - never leaves!)
+    const vaultGlow = safe && ((p > 0.3 && p < 0.55) || (p > 1.05 && p < 1.38));
+    rr(c, 144, 126, 102, 52, 9);
+    c.fillStyle = vaultGlow ? 'rgba(251,191,36,0.22)' : 'rgba(15,23,42,0.92)'; c.fill();
+    c.strokeStyle = safe ? '#fbbf24' : 'rgba(148,163,184,0.25)'; c.lineWidth = vaultGlow ? 2.4 : 1.4; c.stroke();
+    txt(c, '🔒 对照本', 195, 148, safe ? '#fde68a' : '#64748b', 11.5);
+    txt(c, safe ? '绝不出本地' : '未启用', 195, 166, safe ? '#fbbf24' : '#475569', 9.5);
+
+    // Local Original / Final Card
+    rr(c, 26, 48, 102, 130, 10);
+    c.fillStyle = restored ? 'rgba(16,52,44,0.92)' : '#13203d'; c.fill();
+    c.strokeStyle = restored ? '#34d399' : '#38bdf8'; c.lineWidth = restored ? 2.2 : 1.5; c.stroke();
+    txt(c, restored ? '✅ 真成品' : '📄 原合同', 77, 72, restored ? '#34d399' : '#e0f2fe', 11.5);
+    ['姓名', '手机', '底价'].forEach((k, i) => {
+      rr(c, 38, 84 + i * 28, 78, 22, 5);
+      c.fillStyle = restored ? 'rgba(52,211,153,0.22)' : 'rgba(244,63,94,0.22)'; c.fill();
+      txt(c, k, 77, 99 + i * 28, restored ? '#a7f3d0' : '#fecdd3', 10.5);
+    });
+
+    // Center Boundary Gate
+    const gx = 310;
+    if (safe) {
+      rr(c, gx - 24, 18, 48, 169, 12);
+      c.fillStyle = 'rgba(52,211,153,0.14)'; c.fill();
+      c.strokeStyle = '#34d399'; c.lineWidth = 2.2; c.stroke();
+      txt(c, '本地', gx, 94, '#34d399', 12);
+      txt(c, '打码', gx, 112, '#34d399', 12);
+      txt(c, '还原', gx, 130, '#7dd3fc', 11);
+    } else {
+      c.strokeStyle = 'rgba(251,113,133,0.5)'; c.lineWidth = 2; c.setLineDash([6, 5]);
+      c.beginPath(); c.moveTo(gx, 18); c.lineTo(gx, 186); c.stroke(); c.setLineDash([]);
+      txt(c, '无遮挡', gx, 105, '#fb7185', 11);
+    }
+
+    // Right Zone: Cloud AI
+    const jx = leaked ? Math.sin(time * 32) * 3 : 0;
+    c.save(); c.translate(jx, 0);
+    rr(c, 360, 14, 246, 177, 12);
+    c.fillStyle = leaked ? 'rgba(66,16,32,0.9)' : 'rgba(15,28,54,0.88)'; c.fill();
+    c.strokeStyle = leaked ? '#fb7185' : 'rgba(52,211,153,0.45)'; c.lineWidth = leaked ? 2.4 : 1.6; c.stroke();
+    txt(c, '☁️ 云端 AI', 483, 38, leaked ? '#fda4af' : '#e2e8f0', 12.5);
+    rr(c, 412, 128, 142, 46, 9);
+    c.fillStyle = leaked ? 'rgba(244,63,94,0.28)' : 'rgba(52,211,153,0.16)'; c.fill();
+    c.strokeStyle = leaked ? '#fb7185' : '#34d399'; c.lineWidth = 1.6; c.stroke();
+    txt(c, leaked ? '🚨 隐私滞留!' : '🛡️ 0 隐私接触', 483, 155, leaked ? '#fecdd3' : '#34d399', 12);
+    c.restore();
+
+    // Animated Packet Path
+    if (!safe) {
+      const u = Math.min(1, p / 0.6);
+      drawPacket(c, 130 + u * 353, 82, false, false);
+    } else {
+      if (p < 0.72) {
+        // Outbound: Local -> Gate (morphs at gx) -> Cloud
+        const u = p / 0.72;
+        const px = 130 + u * 353;
+        drawPacket(c, px, 68, px >= gx, false);
+        if (Math.abs(px - gx) < 28) {
+          c.strokeStyle = '#fbbf24'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(gx, 90); c.lineTo(195, 126); c.stroke();
+        }
+      } else if (p < 0.92) {
+        // Processing inside Cloud
+        drawPacket(c, 483, 78 + Math.sin(time * 16) * 3, true, false);
+      } else if (p < 1.32) {
+        // Return: Cloud -> Gate -> Local (restores!)
+        const u = (p - 0.92) / 0.4;
+        const px = 483 - u * 353;
+        const isRestored = px <= 220;
+        drawPacket(c, px, 104, !isRestored, isRestored);
+        if (px <= 260 && px >= 160) {
+          c.strokeStyle = '#fbbf24'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(195, 126); c.lineTo(px, 104); c.stroke();
+        }
+      }
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 275 && pt.x <= 345) st.mode = st.mode === 'mask' ? 'raw' : 'mask';
+      send();
+    }
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按身份 3 条学习路线选路沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="学习身份路线切换">
+<button class="w-btn" type="button" data-role="starter" aria-pressed="true">🌱 零基础提效</button>
+<button class="w-btn" type="button" data-role="builder" aria-pressed="false">⚙️ 个人开发</button>
+<button class="w-btn" type="button" data-role="anime" aria-pressed="false">🎬 动漫视听</button>
+<span class="w-stat is-ok" id="stat">4步直达路线</span>
+</header>
+<section class="w-stage" aria-label="按身份选路沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>零基础提效线</strong>：先学 3 句话沟通与案板书架，再挑开源免费工具，最后装错题本，零代码 1 周上手！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const PATHS = {
+  starter: {
+    stat: '零代码 1 周上手', col: '#34d399',
+    foot: '<strong>零基础提效线</strong>：先学沟通边界与工具分工，再逛开源挑免费软件，最后配长期错题本！',
+    steps: [
+      { n: '① 清晰沟通', sub: 'AI 阶段1', icon: '💬' },
+      { n: '② 挑开源包', sub: 'GH 阶段1', icon: '📦' },
+      { n: '③ 验真防骗', sub: 'AI 阶段3', icon: '🔍' },
+      { n: '④ 养错题本', sub: 'AI 阶段4', icon: '📒' },
+    ],
+  },
+  builder: {
+    stat: '全链路工程闭环', col: '#38bdf8',
+    foot: '<strong>个人 + 多 AI 开发线</strong>：新机 Git 防呆 + 3 行合同 → Worktree 并行 → PR 门禁与消融瘦身！',
+    steps: [
+      { n: '① 合同+防呆', sub: 'AI3 + GH2', icon: '📜' },
+      { n: '② 脚本+MCP', sub: 'AI 阶段2', icon: '🛠️' },
+      { n: '③ 多工位并行', sub: 'GH3 + AI5', icon: '🛤️' },
+      { n: '④ 门禁+瘦身', sub: 'GH4 + AI4', icon: '🛡️' },
+    ],
+  },
+  anime: {
+    stat: 'L0→L3 成片闭环', col: '#f59e0b',
+    foot: '<strong>动漫视听创作线</strong>：4 阶全景地图 + 锁脸三视图 → 眨眼口型顿帧 → 四轨混音 → 跨镜拼缝！',
+    steps: [
+      { n: '① 地图+分镜', sub: '动漫 阶段1', icon: '🎞️' },
+      { n: '② 锁脸+表演', sub: '动漫 阶段2', icon: '🎭' },
+      { n: '③ 四轨混音', sub: '动漫 阶段3', icon: '🎧' },
+      { n: '④ 爬梯拼缝', sub: '动漫 阶段4', icon: '✨' },
+    ],
+  },
+};
+const st = { role: 'starter', t: 0 };
+const cv = document.getElementById('cv');
+const btns = [...document.querySelectorAll('[data-role]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function setRole(r) {
+  st.role = r; st.t = 0;
+  for (const b of btns) b.setAttribute('aria-pressed', b.dataset.role === r ? 'true' : 'false');
+  statEl.textContent = PATHS[r].stat;
+  footEl.innerHTML = PATHS[r].foot;
+}
+for (const b of btns) b.addEventListener('click', () => setRole(b.dataset.role));
+setRole('starter');
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    st.t = Math.min(1, st.t + dt * 1.15);
+    const cfg = PATHS[st.role], p = st.t;
+
+    // Progress beam
+    c.strokeStyle = 'rgba(148,163,184,0.22)'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(86, 102); c.lineTo(534, 102); c.stroke();
+    c.strokeStyle = cfg.col; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(86, 102); c.lineTo(86 + p * 448, 102); c.stroke();
+
+    cfg.steps.forEach((s, i) => {
+      const cx = 86 + i * 149;
+      const lit = p >= i / 3.4;
+      rr(c, cx - 60, 42, 120, 120, 12);
+      c.fillStyle = lit ? 'rgba(15,23,42,0.96)' : 'rgba(15,23,42,0.55)'; c.fill();
+      c.strokeStyle = lit ? cfg.col : '#334155'; c.lineWidth = lit ? 2.4 : 1.4; c.stroke();
+      txt(c, s.icon, cx, 82, '#fff', 24);
+      txt(c, s.n, cx, 114, lit ? '#f8fafc' : '#64748b', 12);
+      rr(c, cx - 44, 126, 88, 22, 6);
+      c.fillStyle = lit ? 'rgba(255,255,255,0.1)' : 'rgba(30,41,59,0.5)'; c.fill();
+      txt(c, s.sub, cx, 141, lit ? cfg.col : '#64748b', 10);
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      const order = ['starter', 'builder', 'anime'];
+      setRole(order[(order.indexOf(st.role) + 1) % 3]);
+    }
+  },
+});
+</script>
+</body>
+</html>

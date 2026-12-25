@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单维聚焦打磨与停手发版红线沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="打磨策略控制">
+<button class="w-btn is-warn" type="button" data-mode="whack" aria-pressed="false">乱改打地鼠</button>
+<button class="w-btn" type="button" data-mode="ship" aria-pressed="true">单维+停手</button>
+<button class="w-btn" type="button" id="stepBtn" aria-pressed="false">🚀 推进一步</button>
+<span class="w-stat is-ok" id="stat">0 P0 · 冻结发版</span>
+</header>
+<section class="w-stage" aria-label="发版停手线与单维打磨画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>单维 + 停手线</strong>：锁死核心业务，单维磨完踩中 0 P0 红线立刻冻结发版。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'ship', step: 3 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const stepBtn = document.getElementById('stepBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ship = st.mode === 'ship';
+  const done = ship && st.step >= 3;
+  statEl.className = 'w-stat ' + (ship ? 'is-ok' : 'is-warn');
+  statEl.textContent = ship ? (done ? '0 P0 · 冻结发版' : `单维打磨 ${st.step}/3`) : '卡 98% 打地鼠!';
+  footEl.innerHTML = ship
+    ? (done ? '<strong>🚀 冻结发版</strong>：0 P0 且核心全绿，立刻上线！零散小美化进 v1.1 待办。' : '<strong>单维聚焦</strong>：核心功能已上锁，本轮只磨 1 个维度并拍 Commit。')
+    : '<strong>乱改打地鼠</strong>：改排版顺手把核心改红，进度在 80%–98% 死循环永远发不了版！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.step = 3; sync(); });
+stepBtn.addEventListener('click', () => { st.mode = 'ship'; st.step = st.step >= 3 ? 1 : st.step + 1; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const ship = st.mode === 'ship';
+
+    // Top Progress Track with Ship Gate Flag
+    const tx = 30, tw = 560;
+    rr(c, tx, 28, tw, 24, 12); c.fillStyle = '#15223e'; c.fill();
+    const prog = ship ? [0.8, 0.88, 0.95, 1.0][st.step] : 0.85 + Math.sin(time * 5) * 0.09;
+    rr(c, tx, 28, tw * prog, 24, 12); c.fillStyle = ship ? '#34d399' : '#fb7185'; c.fill();
+
+    // Ship Gate Line at 92%
+    const gx = tx + tw * 0.92;
+    c.strokeStyle = '#fbbf24'; c.lineWidth = 2.5; c.setLineDash([4, 3]);
+    c.beginPath(); c.moveTo(gx, 16); c.lineTo(gx, 66); c.stroke(); c.setLineDash([]);
+    txt(c, '🚩 发版线(0 P0)', gx - 4, 13, '#fde68a', 10.5);
+
+    // 3 Module Cards below
+    const mods = [
+      { name: '核心业务', x: 30, locked: ship, bad: !ship && Math.sin(time * 5) > 0 },
+      { name: '排版间距', x: 224, locked: false, ok: ship && st.step >= 1 },
+      { name: '文案提示', x: 418, locked: false, ok: ship && st.step >= 2 },
+    ];
+    mods.forEach((m, i) => {
+      const broken = !ship && ((i === 0 && Math.sin(time * 4) > 0) || (i === 2 && Math.sin(time * 4) <= 0));
+      rr(c, m.x, 76, 172, 74, 10);
+      c.fillStyle = broken ? 'rgba(244,63,94,0.26)' : m.locked ? 'rgba(56,189,248,0.16)' : m.ok ? 'rgba(52,211,153,0.18)' : '#12203c';
+      c.fill();
+      c.strokeStyle = broken ? '#fb7185' : m.locked ? '#38bdf8' : m.ok ? '#34d399' : 'rgba(148,163,184,0.3)';
+      c.lineWidth = 2; c.stroke();
+      txt(c, m.name, m.x + 86, 102, '#f8fafc', 12.5);
+      txt(c, broken ? '💥 被改崩!' : m.locked ? '🔒 锁死不动' : m.ok ? '✅ 单维达标' : '待打磨', m.x + 86, 130, broken ? '#fda4af' : m.locked ? '#7dd3fc' : m.ok ? '#34d399' : '#94a3b8', 11.5);
+    });
+
+    // Bottom banner
+    rr(c, 30, 162, 560, 30, 8);
+    c.fillStyle = ship && st.step >= 3 ? 'rgba(52,211,153,0.2)' : 'rgba(15,23,42,0.9)'; c.fill();
+    c.strokeStyle = ship ? '#34d399' : '#fb7185'; c.lineWidth = 1.4; c.stroke();
+    txt(c, ship ? (st.step >= 3 ? '🚀 已过发版红线 → 立刻冻结发版，小美化入 v1.1' : '按步锁核心单维打磨，点击画布推进下一步') : '🔨 修东坏西无限微调，永远卡死在 98% 发不了版', 310, 181, ship ? '#34d399' : '#fda4af', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (st.mode === 'ship') st.step = st.step >= 3 ? 1 : st.step + 1;
+      else st.mode = 'ship';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

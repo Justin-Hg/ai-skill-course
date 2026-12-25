@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>静默失败吞错 vs 透明可观测回执沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="可观测模式控制">
+<button class="w-btn is-warn" type="button" data-mode="silent" aria-pressed="false">吞错静默</button>
+<button class="w-btn" type="button" data-mode="obs" aria-pressed="true">透明回执</button>
+<button class="w-btn" type="button" id="zapBtn" aria-pressed="false">⚡ 模拟断网</button>
+<span class="w-stat is-ok" id="stat">亮红告警</span>
+</header>
+<section class="w-stage" aria-label="后台脚本故障可观测画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>透明回执</strong>：后台一断网立刻给 exit=1 红灯告警 + 清晰计数，绝不假装正常。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'obs', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const zapBtn = document.getElementById('zapBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 12, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function zap() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const obs = st.mode === 'obs';
+  statEl.className = 'w-stat ' + (obs ? 'is-ok' : 'is-warn');
+  statEl.textContent = obs ? '秒报红 · exit=1' : '假绿灯 · 丢数据!';
+  footEl.innerHTML = obs
+    ? '<strong>透明可观测</strong>：断网瞬间立刻亮红告警并输出「成2 / 败1」回执，第一时间抢修。'
+    : '<strong>静默失败</strong>：报错被悄悄吞掉，表面仍亮绿灯，几天后才发现数据根本没同步！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; zap(); });
+zapBtn.addEventListener('click', zap);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.62;
+      if (st.t >= 1.35) { st.t = 1.35; st.running = false; }
+    }
+    const p = Math.min(1, st.t), obs = st.mode === 'obs';
+    const crashed = p > 0.42;
+
+    // Pipe
+    c.strokeStyle = crashed ? '#fb7185' : '#38bdf8'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(126, 102); c.lineTo(426, 102); c.stroke();
+
+    // Left: Cron job
+    rr(c, 18, 42, 108, 120, 12); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, '⚙️', 72, 86, '#fff', 26);
+    txt(c, '定时脚本', 72, 122, '#e0f2fe', 12);
+    txt(c, '3 项任务', 72, 144, '#94a3b8', 10.5);
+
+    // Center: Fault Lightning Strike
+    if (crashed) {
+      const glow = 0.65 + 0.35 * Math.sin(time * 14);
+      c.fillStyle = `rgba(244,63,94,${0.25 * glow})`;
+      c.beginPath(); c.arc(276, 102, 42, 0, Math.PI * 2); c.fill();
+      txt(c, '⚡', 276, 108, '#fef08a', 30);
+      txt(c, '断网报错!', 276, 152, '#fda4af', 11.5);
+    } else {
+      const ox = 132 + (p / 0.42) * 140;
+      c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(ox, 102, 8, 0, Math.PI * 2); c.fill();
+    }
+
+    // Right: Dashboard Status Lamp
+    const rx = 428, ry = 22, rw = 176, rh = 160;
+    const redOn = obs && crashed;
+    const fakeGreen = !obs && crashed;
+    rr(c, rx, ry, rw, rh, 12);
+    c.fillStyle = redOn ? 'rgba(68,16,32,0.92)' : fakeGreen ? 'rgba(18,44,36,0.9)' : '#12203c'; c.fill();
+    c.strokeStyle = redOn ? '#fb7185' : fakeGreen ? '#34d399' : '#38bdf8'; c.lineWidth = 2.4; c.stroke();
+    txt(c, '状态回执板', rx + rw / 2, ry + 26, '#cbd5e1', 11.5);
+
+    if (redOn) {
+      txt(c, '🔴', rx + rw / 2, ry + 70, '#fff', 28);
+      txt(c, 'exit=1 告警!', rx + rw / 2, ry + 104, '#fda4af', 13);
+      rr(c, rx + 18, ry + 118, rw - 36, 28, 6); c.fillStyle = 'rgba(244,63,94,0.24)'; c.fill();
+      txt(c, '成2 / 跳0 / 败1', rx + rw / 2, ry + 136, '#fecdd3', 11);
+    } else if (fakeGreen) {
+      txt(c, '🟢', rx + rw / 2, ry + 70, '#fff', 28);
+      txt(c, '假绿灯 0报错', rx + rw / 2, ry + 104, '#34d399', 12.5);
+      rr(c, rx + 18, ry + 118, rw - 36, 28, 6); c.fillStyle = 'rgba(251,191,36,0.22)'; c.fill();
+      txt(c, '实际: 丢数据!', rx + rw / 2, ry + 136, '#fde68a', 11);
+    } else {
+      txt(c, '⏳', rx + rw / 2, ry + 74, '#fff', 26);
+      txt(c, '同步运行中', rx + rw / 2, ry + 112, '#7dd3fc', 12);
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 428) st.mode = st.mode === 'obs' ? 'silent' : 'obs';
+      zap();
+    }
+  },
+});
+</script>
+</body>
+</html>

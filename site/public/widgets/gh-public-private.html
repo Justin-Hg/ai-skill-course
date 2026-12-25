@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公开库 vs 私有库隐私边界与额度账沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="公私仓分拣控制">
+<button class="w-btn is-warn" type="button" data-mode="mix" aria-pressed="false">放错库踩坑</button>
+<button class="w-btn" type="button" data-mode="split" aria-pressed="true">公私分家</button>
+<span class="w-stat is-ok" id="stat">0 泄密 · 0 收费</span>
+</header>
+<section class="w-stage" aria-label="公开库与私有库对比画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>公私分家</strong>：公开橱窗享免费 Pages + 无限 Actions；私人金库锁隐私，严守 2000 分/月。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'split' };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const sp = st.mode === 'split';
+  statEl.className = 'w-stat ' + (sp ? 'is-ok' : 'is-warn');
+  statEl.textContent = sp ? '0 泄密 · 全免费' : '隐私曝光+付费墙!';
+  footEl.innerHTML = sp
+    ? '<strong>公私精准分家</strong>：脱敏作品进公开库享免费 Pages 与无限额度，私密笔记锁进私有库！'
+    : '<strong>放错库双翻车</strong>：把公司笔记放公开库全网曝光，把展示页放免费私有库开不了 Pages！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const sp = st.mode === 'split';
+    const j = !sp ? Math.sin(time * 26) * 2.5 : 0;
+
+    // Left: Public Repo (Showcase)
+    rr(c, 22 + j, 20, 278, 164, 12);
+    c.fillStyle = sp ? 'rgba(14,48,68,0.9)' : 'rgba(68,16,32,0.9)'; c.fill();
+    c.strokeStyle = sp ? '#38bdf8' : '#fb7185'; c.lineWidth = 2.2; c.stroke();
+    txt(c, '🌍 Public 公开橱窗', 161 + j, 48, sp ? '#7dd3fc' : '#fda4af', 13);
+    txt(c, sp ? '✅ 学院 / 作品集 / 开源工具' : '🚨 误放：公司合同/密码!', 161 + j, 88, sp ? '#34d399' : '#fecdd3', 11.5);
+    txt(c, '免费 Pages 建站', 161 + j, 124, '#cbd5e1', 11);
+    txt(c, '云端 Actions 不限量', 161 + j, 152, '#34d399', 11);
+
+    // Right: Private Repo (Vault)
+    rr(c, 320 + j, 20, 278, 164, 12);
+    c.fillStyle = sp ? 'rgba(14,48,40,0.9)' : 'rgba(68,16,32,0.9)'; c.fill();
+    c.strokeStyle = sp ? '#34d399' : '#fb7185'; c.lineWidth = 2.2; c.stroke();
+    txt(c, '🔒 Private 私人金库', 459 + j, 48, sp ? '#34d399' : '#fda4af', 13);
+    txt(c, sp ? '✅ 私人工具 / 笔记 / 业务码' : '💳 误放官网：Pages 收费!', 459 + j, 88, sp ? '#a7f3d0' : '#fecdd3', 11.5);
+    txt(c, '无限免费建库 · 仅己可见', 459 + j, 124, '#cbd5e1', 11);
+    txt(c, 'Actions 2000分/月 (选Linux)', 459 + j, 152, '#fde68a', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'split' ? 'mix' : 'split'; sync(); }
+  },
+});
+</script>
+</body>
+</html>

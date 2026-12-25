@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源项目健康体检仪与 MCP 彩蛋接通沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="项目体检控制">
+<button class="w-btn is-warn" type="button" data-repo="dead" aria-pressed="false">3万星停更库</button>
+<button class="w-btn" type="button" data-repo="alive" aria-pressed="true">活跃+MCP库</button>
+<span class="w-stat is-ok" id="stat">活项目 · 可接AI</span>
+</header>
+<section class="w-stage" aria-label="开源体检与MCP彩蛋画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>装前 30 秒体检</strong>：看 Last Commit > Stars，扫 Issues 回复率，发现 skills/ 或 MCP 直接接 AI！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { repo: 'alive' };
+const cv = document.getElementById('cv');
+const rBtns = [...document.querySelectorAll('[data-repo]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of rBtns) b.setAttribute('aria-pressed', b.dataset.repo === st.repo ? 'true' : 'false');
+  const ok = st.repo === 'alive';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '健康活库 · 支持MCP' : '高星活化石 · 绕道!';
+  footEl.innerHTML = ok
+    ? '<strong>活跃好库</strong>：本周仍有提交、Issues 积极关闭，还带 .mcp.json 彩蛋可直接接进 AI 操控！'
+    : '<strong>高星烂尾坑</strong>：虽然有 3 万 Stars，但 3 年没更新、几百条报错没人管，装了必踩坑！';
+}
+
+for (const b of rBtns) b.addEventListener('click', () => { st.repo = b.dataset.repo; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const ok = st.repo === 'alive';
+
+    const cards = [
+      { title: '📅 Last Commit', val: ok ? '3 天前更新' : '3 年前停更!', good: ok },
+      { title: '💬 Issues 差评区', val: ok ? '作者秒回修复' : '380 报错没人管', good: ok },
+      { title: '🔌 MCP / skills/', val: ok ? '已带 AI 彩蛋!' : '无 AI 联动', good: ok },
+    ];
+    cards.forEach((cd, i) => {
+      const cx = 20 + i * 198;
+      rr(c, cx, 24, 184, 108, 12);
+      c.fillStyle = cd.good ? 'rgba(14,48,40,0.9)' : 'rgba(68,16,32,0.9)'; c.fill();
+      c.strokeStyle = cd.good ? '#34d399' : '#fb7185'; c.lineWidth = 2.2; c.stroke();
+      txt(c, cd.title, cx + 92, 54, '#cbd5e1', 11.5);
+      txt(c, cd.good ? '✅' : '🚨', cx + 92, 86, '#fff', 22);
+      txt(c, cd.val, cx + 92, 114, cd.good ? '#34d399' : '#fda4af', 11.5);
+    });
+
+    rr(c, 20, 146, 580, 44, 10);
+    c.fillStyle = ok ? 'rgba(14,48,68,0.9)' : 'rgba(68,16,32,0.85)'; c.fill();
+    c.strokeStyle = ok ? '#38bdf8' : '#fb7185'; c.lineWidth = 1.8; c.stroke();
+    txt(c, ok ? '🎁 体检结论：放心下载！还能接进 AI 助手自动帮你干活' : '🛑 体检结论：别被 3 万历史 Stars 骗了，立刻绕道换平替！', 310, 172, ok ? '#7dd3fc' : '#fecdd3', 12);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.repo = st.repo === 'alive' ? 'dead' : 'alive'; sync(); }
+  },
+});
+</script>
+</body>
+</html>

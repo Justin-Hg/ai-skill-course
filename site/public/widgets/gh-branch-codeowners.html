@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主分支保护锁与 CODEOWNERS 自动签字沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="保护锁控制">
+<button class="w-btn is-warn" type="button" data-mode="open" aria-pressed="false">裸奔无锁</button>
+<button class="w-btn" type="button" data-mode="locked" aria-pressed="true">保护锁+签字</button>
+<button class="w-btn" type="button" id="signBtn" aria-pressed="false">✍️ 老板签字</button>
+<span class="w-stat is-ok" id="stat">禁直推 · 须签字</span>
+</header>
+<section class="w-stage" aria-label="Branch Protection与CODEOWNERS画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>放心放权双保险</strong>：直推 main 当场被拒，动核心目录必须等你签字才能合入。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'locked', signed: false };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const signBtn = document.getElementById('signBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const lk = st.mode === 'locked';
+  signBtn.textContent = st.signed ? '🔒 撤回签字' : '✍️ 老板签字';
+  signBtn.setAttribute('aria-pressed', st.signed ? 'true' : 'false');
+  statEl.className = 'w-stat ' + (lk ? 'is-ok' : 'is-warn');
+  statEl.textContent = lk ? (st.signed ? '已签字 · 允许合入' : '未签字 · 禁合并') : '直推改崩 main!';
+  footEl.innerHTML = lk
+    ? (st.signed ? '<strong>CODEOWNERS 已批准</strong>：CI 全绿 + 你已签字 Approve，PR 安全合入 main！' : '<strong>双锁护体</strong>：直推 main 直接拒收；PR 改了核心目录自动 @你，未签字合并键灰锁！')
+    : '<strong>裸奔无锁</strong>：同事或 AI 没测完直接 git push main，正式版瞬间被改崩！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.signed = false; sync(); });
+signBtn.addEventListener('click', () => { st.mode = 'locked'; st.signed = !st.signed; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const lk = st.mode === 'locked';
+
+    // Top Attack: Direct push to main
+    rr(c, 22, 20, 174, 68, 10); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#fb7185'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '⚡ git push main', 109, 48, '#fecdd3', 12);
+    txt(c, '试图直推主干', 109, 72, '#94a3b8', 10);
+
+    // Bottom Path: PR touching core dir
+    rr(c, 22, 114, 174, 68, 10); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '🔀 PR 改核心目录', 109, 142, '#7dd3fc', 12);
+    txt(c, '已过 CI 冒烟 ✓', 109, 166, '#34d399', 10);
+
+    // Center 2 Locks
+    rr(c, 240, 20, 146, 68, 10);
+    c.fillStyle = lk ? 'rgba(52,211,153,0.18)' : 'rgba(244,63,94,0.22)'; c.fill();
+    c.strokeStyle = lk ? '#34d399' : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, lk ? '🔒 主分支锁' : '🔓 未开保护', 313, 48, lk ? '#34d399' : '#fda4af', 12);
+    txt(c, lk ? '直推一律拒收!' : '直推直接覆写!', 313, 72, '#e2e8f0', 10.5);
+
+    rr(c, 240, 114, 146, 68, 10);
+    c.fillStyle = lk ? (st.signed ? 'rgba(52,211,153,0.22)' : 'rgba(251,191,36,0.18)') : 'rgba(30,41,59,0.4)'; c.fill();
+    c.strokeStyle = lk ? (st.signed ? '#34d399' : '#fbbf24') : '#64748b'; c.lineWidth = 2; c.stroke();
+    txt(c, '✍️ CODEOWNERS', 313, 142, lk ? (st.signed ? '#34d399' : '#fde68a') : '#64748b', 11.5);
+    txt(c, lk ? (st.signed ? '老板已 Approve' : '等老板点签字') : '无人签字', 313, 166, '#cbd5e1', 10);
+
+    // Right: Protected main branch
+    const j = !lk ? Math.sin(time * 28) * 3 : 0;
+    rr(c, 428 + j, 22, 174, 160, 12);
+    c.fillStyle = lk ? 'rgba(14,48,40,0.92)' : 'rgba(72,16,32,0.92)'; c.fill();
+    c.strokeStyle = lk ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, lk ? '🏛️' : '💥', 515 + j, 76, '#fff', 30);
+    txt(c, lk ? (st.signed ? 'main 安全升级' : 'main 稳如泰山') : 'main 被改崩!', 515 + j, 118, lk ? '#34d399' : '#fda4af', 13);
+    txt(c, lk ? '放权绝不失控' : '快开双保险!', 515 + j, 146, '#cbd5e1', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 240 && pt.x <= 386 && pt.y >= 100) { st.mode = 'locked'; st.signed = !st.signed; }
+      else st.mode = st.mode === 'locked' ? 'open' : 'locked';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

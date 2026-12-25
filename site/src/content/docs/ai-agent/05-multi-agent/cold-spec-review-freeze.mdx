@@ -1,0 +1,27 @@
+---
+title: 多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁
+summary: 多 AI 并行开工前，把带不做清单的 SPEC.md 交给 0 记忆空房间分身冷审 1 轮（只拦 P0 不拦 P2），补完即冻结 spec-v1 放行开工。
+sidebar:
+  order: 2
+widgets: ['ag-cold-spec-freeze']
+legacy_source: '02_课程讲义_按用途阶段/05_多AI协作与系统架构/10_多AI开工前防跑偏_空房间冷审与规格冻结.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+聊了 30 轮敲定需求后，原对话 AI 已被记忆同化、自审只会靠脑补说“很清楚”；但如果派全新空房间分身冷审却不戴紧箍咒，它又会为了“显得敬业”抓着命名风格和未来扩展连卡 3 轮拖死项目。
+
+最优解法是 **`Cold Spec Review`（空房间冷审）+ 防连卡 3 把锁（`Out-of-Scope` 不做清单 + `Blocker-Only` 只拦 P0 + `1-Round Cap` 硬顶 1 轮）→ `Spec Freeze` 贴 `spec-v1` 放行开工**！
+
+<WidgetEmbed id="ag-cold-spec-freeze" title="空房间冷审防连卡 3 把锁与规格冻结沙盘" />
+
+## 只记 2 个词 + 防卡死 3 把锁
+
+- **`Cold Spec Review`（空房间冷审）**：把聊天记录留在门外，只把独立 `SPEC.md` 交给 0 记忆新分身挑出致命歧义，同时锁死 `Out-of-Scope`（本期不做清单）、`Blocker-Only`（只拦 P0 放过 P2）与 `1-Round Cap`（硬顶 1 轮）。
+- **`Spec Freeze`（规格冻结入库）**：补完 P0 盲区后立刻提交进 Git 并贴 `spec-v1` 书签，之后所有并行 AI 只认这份冻结蓝图绝不跑偏。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+需求讨论到此先停，别直接开工！请走防卡死版 Cold Spec Review（空房间冷审）与 Spec Freeze（规格冻结）：① 先把结论压成 1 份独立 SPEC.md，并在顶部必写 3 行 Out-of-Scope（本期故意不做清单）；② 派 1 个 0 记忆空房间分身只冷审 1 轮，且严格执行 Blocker-Only——只拦不改必做歪的 P0 致命歧义，风格/扩展等 P1/P2 一律放行绝不打回；③ 我补完 P0 后严禁二审三审，直接提交进 Git 贴 spec-v1 书签，由我拍板放行多 AI 开工。
+```

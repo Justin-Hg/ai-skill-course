@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>80Hz 高通去齿音与 EBU R128 响度防削波检测台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="音频精修与母带控制">
+<button class="w-btn is-warn" type="button" data-mode="raw" aria-pressed="false">原始炸麦</button>
+<button class="w-btn" type="button" data-mode="r128" aria-pressed="true">R128精修</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="hpfBtn" aria-pressed="true">80Hz+去齿</button>
+<span class="w-stat is-ok" id="stat">-14 LUFS · -1.5 dBTP</span>
+</header>
+<section class="w-stage" aria-label="频谱滤网与响度削波画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>EBU R128</strong>：80Hz 高通清隆隆声 + 6–8kHz 窄带去齿 + 母带稳在 -14 LUFS 防削波。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'r128', filter: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const hpfBtn = document.getElementById('hpfBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  hpfBtn.setAttribute('aria-pressed', st.filter ? 'true' : 'false');
+  const ok = st.mode === 'r128' && st.filter;
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = st.mode === 'r128' ? (st.filter ? '-14 LUFS · -1.5 dBTP' : '-14 LUFS · 含低噪齿音') : '-6 LUFS · 削波炸麦';
+  footEl.innerHTML = ok
+    ? '<strong>广播级精修</strong>：80Hz 低噪切除、6–8kHz 刺耳齿音柔压、母带峰值死守 ≤ -1.5 dBTP。'
+    : '<strong>警告</strong>：未滤波或强推母带会导致低频闷响、齿音扎耳与波形平顶削波失真。';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; if (st.mode === 'raw') st.filter = false; else st.filter = true; sync(); });
+hpfBtn.addEventListener('click', () => { st.filter = !st.filter; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+
+    // Left: EQ spectrum (HPF 80Hz + De-Esser 6-8kHz)
+    const lx = 14, ly = 12, lw = 290, lh = 181;
+    rr(c, lx, ly, lw, lh, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.25)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, 'VO 人声频谱：80Hz HPF + 6–8kHz 去齿', lx + 12, ly + 22, '#e2e8f0', 10.5);
+
+    const bars = 24, gx = lx + 14, gy = ly + 36, gw = lw - 28, gh = 116;
+    for (let i = 0; i < bars; i++) {
+      const isLow = i < 3, isEss = i >= 16 && i <= 19;
+      let val = 0.25 + 0.45 * Math.abs(Math.sin(time * 5 + i * 0.7));
+      if (isLow) val = st.filter ? 0.06 : 0.78 + 0.14 * Math.sin(time * 4 + i);
+      if (isEss) val = st.filter ? 0.34 : 0.88 + 0.1 * Math.cos(time * 9 + i);
+      const bh = val * gh, bx = gx + i * (gw / bars);
+      c.fillStyle = isLow ? (st.filter ? '#334155' : '#fb7185') : isEss ? (st.filter ? '#38bdf8' : '#fbbf24') : '#34d399';
+      c.fillRect(bx + 1, gy + gh - bh, gw / bars - 3, bh);
+    }
+    txt(c, '<80Hz 隆隆声', gx, ly + 170, st.filter ? '#64748b' : '#fb7185', 9);
+    txt(c, '1–4kHz 清晰区', gx + gw * 0.46, ly + 170, '#34d399', 9, 'center');
+    txt(c, '6–8kHz 齿音', gx + gw, ly + 170, st.filter ? '#38bdf8' : '#fbbf24', 9, 'right');
+
+    // Right: Master Waveform & EBU R128 ceiling
+    const rx = 316, ry = 12, rw = 290, rh = 181;
+    const raw = st.mode === 'raw';
+    rr(c, rx, ry, rw, rh, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = raw ? 'rgba(251,113,133,0.55)' : 'rgba(52,211,153,0.45)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, '总母带波形：EBU R128 真峰值限幅', rx + 12, ry + 22, '#e2e8f0', 10.5);
+
+    const wx = rx + 14, wy = ry + 38, ww = rw - 28, wh = 104, mid = wy + wh * 0.5;
+    // Ceiling lines
+    const ceilTop = wy + 12, ceilBot = wy + wh - 12;
+    c.strokeStyle = raw ? 'rgba(251,113,133,0.8)' : 'rgba(52,211,153,0.65)';
+    c.setLineDash([4, 3]); c.lineWidth = 1.2;
+    [ceilTop, ceilBot].forEach((cy) => { c.beginPath(); c.moveTo(wx, cy); c.lineTo(wx + ww, cy); c.stroke(); });
+    c.setLineDash([]);
+
+    // Waveform trace
+    c.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const u = i / 80, x = wx + u * ww;
+      let amp = (Math.sin(u * 26 - time * 6) * 0.65 + Math.sin(u * 54 - time * 9) * 0.35) * (raw ? 68 : 34);
+      const clipped = raw && Math.abs(amp) > 40;
+      if (clipped) amp = Math.sign(amp) * 40;
+      const y = mid + amp;
+      if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+    }
+    c.strokeStyle = raw ? '#fb7185' : '#34d399'; c.lineWidth = 2.1; c.stroke();
+
+    rr(c, rx + 14, ry + 150, rw - 28, 22, 6);
+    c.fillStyle = raw ? 'rgba(244,63,94,0.2)' : 'rgba(52,211,153,0.16)'; c.fill();
+    txt(c, raw ? '✗ 0.0 dBTP 平顶削波 · 声音发炸失真' : '✓ -14 LUFS / -1.5 dBTP · 清晰耐听', rx + rw / 2, ry + 164.5, raw ? '#fda4af' : '#34d399', 9.5, 'center');
+  },
+  onPointer(pt) {
+    const onLeft = pt.x >= 14 && pt.x <= 304 && pt.y >= 12 && pt.y <= 193;
+    const onRight = pt.x >= 316 && pt.x <= 606 && pt.y >= 12 && pt.y <= 193;
+    cv.style.cursor = (onLeft || onRight) ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown') {
+      if (onLeft) { st.filter = !st.filter; sync(); }
+      else if (onRight) { st.mode = st.mode === 'r128' ? 'raw' : 'r128'; sync(); }
+    }
+  },
+});
+</script>
+</body>
+</html>

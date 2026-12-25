@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案板 vs 书架：渐进式按需翻书对比台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="上下文加载模式">
+<button class="w-btn is-warn" type="button" data-mode="dump" aria-pressed="false">全塞聊天框</button>
+<button class="w-btn" type="button" data-mode="skill" aria-pressed="true">书架+封面</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="bookBtn" aria-pressed="false">换命中书</button>
+<span class="w-stat is-ok" id="stat">案板仅占 18%</span>
+</header>
+<section class="w-stage" aria-label="案板与书架容量画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Progressive Disclosure</strong>：平时只放 50 字 YAML 封面，命中哪本 Skill 才把哪本搬上案板。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const BOOKS = [
+  { name: '去重规范', tok: '12% · 封面50字', col: '#38bdf8' },
+  { name: '剧本规程', tok: '18% · 封面50字', col: '#a78bfa' },
+  { name: '分镜规范', tok: '16% · 封面50字', col: '#fbbf24' },
+  { name: '安检脚本', tok: '10% · 直跑0费', col: '#34d399' },
+];
+const st = { mode: 'skill', sel: 1 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const bookBtn = document.getElementById('bookBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const sk = st.mode === 'skill';
+  statEl.className = 'w-stat ' + (sk ? 'is-ok' : 'is-warn');
+  statEl.textContent = sk ? `案板仅占 18% · 命中[${BOOKS[st.sel].name}]` : '案板爆满 96% · 失忆瞎编';
+  footEl.innerHTML = sk
+    ? `<strong>书架按需翻书</strong>：书架存 4 本厚规程，当前只把命中的「${BOOKS[st.sel].name}」搬上案板，省 80%+ 脑力。`
+    : '<strong>全塞聊天框</strong>：把 4 本厚文档一股脑倒进案板，占用飙到 96%，AI 立刻顾头不顾尾、胡编乱造。';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+bookBtn.addEventListener('click', () => { st.mode = 'skill'; st.sel = (st.sel + 1) % BOOKS.length; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const sk = st.mode === 'skill';
+
+    // Left: Bookshelf
+    rr(c, 14, 14, 198, 177, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.26)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, '📚 书架（硬盘 Skill 库）', 26, 34, '#e2e8f0', 11);
+
+    BOOKS.forEach((bk, i) => {
+      const by = 46 + i * 34, active = sk && st.sel === i;
+      rr(c, 24, by, 178, 28, 6);
+      c.fillStyle = active ? 'rgba(56,189,248,0.2)' : sk ? 'rgba(30,41,59,0.82)' : 'rgba(30,41,59,0.28)';
+      c.fill();
+      c.strokeStyle = active ? bk.col : 'rgba(148,163,184,0.25)'; c.lineWidth = active ? 1.8 : 1; c.stroke();
+      txt(c, bk.name, 34, by + 18, sk ? (active ? '#f8fafc' : '#cbd5e1') : '#475569', 10);
+      txt(c, sk ? (active ? '已搬上案板 →' : '待命(仅封面)') : '已被掏空', 194, by + 18, active ? bk.col : '#64748b', 9, 'right', 600);
+    });
+
+    // Right: Context Window (Cutting Board)
+    const rx = 236, rw = 370;
+    rr(c, rx, 14, rw, 177, 10);
+    c.fillStyle = sk ? '#0e172f' : 'rgba(42,16,28,0.88)'; c.fill();
+    c.strokeStyle = sk ? 'rgba(52,211,153,0.48)' : 'rgba(251,113,133,0.7)'; c.lineWidth = 1.5; c.stroke();
+    txt(c, '🪵 AI 案板（Context Window 工作台）', rx + 14, 34, '#e2e8f0', 11);
+    txt(c, sk ? '占用 18% · 清爽专注' : '占用 96% · 严重过载', rx + rw - 14, 34, sk ? '#34d399' : '#fb7185', 10.5, 'right');
+
+    // Capacity meter bar
+    const pct = sk ? 0.18 : 0.96;
+    rr(c, rx + 14, 44, rw - 28, 14, 7); c.fillStyle = 'rgba(30,41,59,0.9)'; c.fill();
+    rr(c, rx + 14, 44, (rw - 28) * pct, 14, 7); c.fillStyle = sk ? '#34d399' : '#fb7185'; c.fill();
+
+    if (sk) {
+      // 4 tiny YAML frontmatter chips + 1 active open book
+      txt(c, '顶部常驻：4 张 50 字 YAML 封面标签（极省空间）', rx + 14, 76, '#94a3b8', 9.5);
+      BOOKS.forEach((bk, i) => {
+        const cx = rx + 14 + i * 87;
+        rr(c, cx, 84, 81, 22, 5);
+        c.fillStyle = i === st.sel ? 'rgba(56,189,248,0.22)' : 'rgba(30,41,59,0.75)'; c.fill();
+        c.strokeStyle = i === st.sel ? bk.col : 'rgba(148,163,184,0.25)'; c.stroke();
+        txt(c, bk.name, cx + 40.5, 98.5, i === st.sel ? '#f8fafc' : '#94a3b8', 9, 'center');
+      });
+      const cur = BOOKS[st.sel];
+      rr(c, rx + 14, 116, rw - 28, 62, 8);
+      c.fillStyle = 'rgba(52,211,153,0.12)'; c.fill(); c.strokeStyle = cur.col; c.lineWidth = 1.5; c.stroke();
+      txt(c, `📖 当前仅展开 1 本：${cur.name} 正文`, rx + 26, 138, '#f8fafc', 11);
+      txt(c, '其余 82% 案板留白 → 推理精准、零串台、零漏改', rx + 26, 159, '#34d399', 10, 'left', 500);
+    } else {
+      // Chaotic stacked heavy blocks
+      BOOKS.forEach((bk, i) => {
+        const bx = rx + 18 + (i % 2) * 168 + Math.sin(time * 12 + i) * 1.5;
+        const by = 68 + Math.floor(i / 2) * 56;
+        rr(c, bx, by, 162, 48, 7);
+        c.fillStyle = 'rgba(136,19,55,0.55)'; c.fill(); c.strokeStyle = '#fb7185'; c.lineWidth = 1.3; c.stroke();
+        txt(c, `厚重全本：${bk.name}`, bx + 81, by + 22, '#fecdd3', 10, 'center');
+        txt(c, '互相打架 · 挤爆内存', bx + 81, by + 38, '#fda4af', 9, 'center', 500);
+      });
+    }
+  },
+  onPointer(pt) {
+    const inBooks = pt.x >= 24 && pt.x <= 202 && pt.y >= 46 && pt.y <= 182;
+    cv.style.cursor = inBooks ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inBooks) {
+      st.mode = 'skill';
+      st.sel = Math.min(3, Math.floor((pt.y - 46) / 34));
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

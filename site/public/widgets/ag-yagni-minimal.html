@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>过度工程造航母 vs YAGNI 极简单文件沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="工程复杂度控制">
+<button class="w-btn is-warn" type="button" data-mode="over" aria-pressed="false">炫技造航母</button>
+<button class="w-btn" type="button" data-mode="yagni" aria-pressed="true">YAGNI 极简</button>
+<button class="w-btn" type="button" id="modBtn" aria-pressed="false">✏️ 改1个字</button>
+<span class="w-stat is-ok" id="stat">20 行 · 1 秒改完</span>
+</header>
+<section class="w-stage" aria-label="过度工程与极简克制画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>YAGNI 极简</strong>：用 1 个 20 行脚本解决眼下问题，改 1 个字 1 秒搞定零连累。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'yagni', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const modBtn = document.getElementById('modBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const min = st.mode === 'yagni';
+  statEl.className = 'w-stat ' + (min ? 'is-ok' : 'is-warn');
+  statEl.textContent = min ? '1 文件 · 1秒改完' : '5 层框架 · 全崩!';
+  footEl.innerHTML = min
+    ? '<strong>YAGNI 极简</strong>：1 个单文件原生脚本干净搞定，修改 1 个字瞬间生效 0 依赖。'
+    : '<strong>过度工程</strong>：为 20 行小活硬建 5 层抽象和重框架，改 1 个字引发连锁报错！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+modBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.72;
+      if (st.t >= 1.25) { st.t = 1.25; st.running = false; }
+    }
+    const min = st.mode === 'yagni', p = Math.min(1, st.t);
+
+    if (min) {
+      // Single clean 20-line script card
+      rr(c, 58, 34, 240, 136, 14); c.fillStyle = 'rgba(14,48,40,0.9)'; c.fill();
+      c.strokeStyle = '#34d399'; c.lineWidth = 2.4; c.stroke();
+      txt(c, '📄 1 个极简脚本', 178, 68, '#34d399', 14);
+      txt(c, '20 行原生代码 · 0 依赖', 178, 98, '#e2e8f0', 11.5);
+      rr(c, 102, 116, 152, 34, 8); c.fillStyle = 'rgba(52,211,153,0.22)'; c.fill();
+      txt(c, p > 0.45 ? '✅ 改1字 · 1秒绿' : '✏️ 修改中…', 178, 137, '#a7f3d0', 11.5);
+    } else {
+      // Over-engineered 5-layer domino tower
+      const layers = ['抽象工厂层', '插件总线层', '状态容器层', '重型框架层', '业务空壳层'];
+      layers.forEach((lbl, i) => {
+        const hit = p > 0.2 + i * 0.14;
+        const shake = hit ? Math.sin(time * 28 + i) * 3.5 : 0;
+        const bx = 42 + i * 14 + shake, by = 22 + i * 32;
+        rr(c, bx, by, 260, 26, 6);
+        c.fillStyle = hit ? 'rgba(244,63,94,0.32)' : '#1e293b'; c.fill();
+        c.strokeStyle = hit ? '#fb7185' : '#64748b'; c.lineWidth = 1.5; c.stroke();
+        txt(c, (hit ? '💥 ' : '📦 ') + lbl, bx + 130, by + 17, hit ? '#fecdd3' : '#cbd5e1', 10.5);
+      });
+    }
+
+    // Right verdict
+    rr(c, 390, 24, 212, 156, 12);
+    c.fillStyle = min ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = min ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, min ? '⚡' : '🚢', 496, 76, '#fff', 30);
+    txt(c, min ? '小巧稳交付' : '小事造航母!', 496, 118, min ? '#34d399' : '#fda4af', 14);
+    txt(c, min ? '用不到绝不写' : '改1字牵动5层', 496, 146, '#94a3b8', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'yagni' ? 'over' : 'yagni'; go(); }
+  },
+});
+</script>
+</body>
+</html>

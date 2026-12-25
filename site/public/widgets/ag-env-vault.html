@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>环境变量空槽与 .gitignore 密钥保险箱沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="密钥隔离控制">
+<button class="w-btn is-warn" type="button" data-mode="hard" aria-pressed="false">写死代码</button>
+<button class="w-btn" type="button" data-mode="vault" aria-pressed="true">保险箱隔离</button>
+<button class="w-btn" type="button" id="pushBtn" aria-pressed="false">☁️ 推送云端</button>
+<span class="w-stat is-ok" id="stat">0 密钥泄露</span>
+</header>
+<section class="w-stage" aria-label="密钥与gitignore隔离画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>保险箱隔离</strong>：代码只带 $KEY 空槽上云，真密钥锁在本地 .env 被 .gitignore 死死拦住。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'vault', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const pushBtn = document.getElementById('pushBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 12, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function push() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const safe = st.mode === 'vault';
+  statEl.className = 'w-stat ' + (safe ? 'is-ok' : 'is-warn');
+  statEl.textContent = safe ? '0 密钥泄露' : '公网泄露!';
+  footEl.innerHTML = safe
+    ? '<strong>保险箱隔离</strong>：代码只留 $API_KEY 空槽上云，.env 撞上 .gitignore 绿墙稳留本地。'
+    : '<strong>写死代码</strong>：真密钥粘在代码文件里一路飞上公网仓库，几秒就被爬虫盗刷！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; push(); });
+pushBtn.addEventListener('click', push);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.65;
+      if (st.t >= 1.3) { st.t = 1.3; st.running = false; }
+    }
+    const p = Math.min(1, st.t), safe = st.mode === 'vault';
+    const leaked = !safe && p > 0.72;
+
+    // Left: Local Workspace
+    rr(c, 16, 16, 224, 172, 12); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = 'rgba(56,189,248,0.45)'; c.lineWidth = 1.6; c.stroke();
+    txt(c, '💻 本地仓库', 74, 38, '#7dd3fc', 12);
+
+    // .gitignore Wall
+    const wx = 312;
+    if (safe) {
+      rr(c, wx - 26, 98, 52, 86, 10);
+      c.fillStyle = 'rgba(52,211,153,0.18)'; c.fill(); c.strokeStyle = '#34d399'; c.lineWidth = 2.2; c.stroke();
+      txt(c, '🛡️', wx, 128, '#fff', 18);
+      txt(c, '黑名单', wx, 152, '#34d399', 11);
+      txt(c, '拦 .env', wx, 170, '#a7f3d0', 10);
+    } else {
+      c.strokeStyle = 'rgba(251,113,133,0.45)'; c.lineWidth = 2; c.setLineDash([5, 5]);
+      c.beginPath(); c.moveTo(wx, 24); c.lineTo(wx, 184); c.stroke(); c.setLineDash([]);
+    }
+
+    // Right: Public Cloud Repo
+    const j = leaked ? Math.sin(time * 32) * 3 : 0;
+    rr(c, 404 + j, 16, 200, 172, 12);
+    c.fillStyle = leaked ? 'rgba(68,16,32,0.92)' : '#101d38'; c.fill();
+    c.strokeStyle = leaked ? '#fb7185' : '#34d399'; c.lineWidth = 2.2; c.stroke();
+    txt(c, '☁️ 云端仓库', 504 + j, 40, leaked ? '#fda4af' : '#e2e8f0', 12.5);
+    txt(c, leaked ? '🚨 密钥曝光!' : (p > 0.72 ? '✅ 仅干净代码' : '等待推送'), 504 + j, 162, leaked ? '#fecdd3' : '#34d399', 12);
+
+    // Flying code file (top lane y=72)
+    const cx = 128 + p * 374;
+    rr(c, cx - 54, 54, 108, 42, 8);
+    c.fillStyle = safe ? '#13284a' : '#4a1224'; c.fill();
+    c.strokeStyle = safe ? '#38bdf8' : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, safe ? '📄 $KEY空槽' : '📄 🔑明文!', cx, 79, safe ? '#7dd3fc' : '#fecdd3', 11.5);
+
+    // Local .env key box (bottom lane y=140)
+    if (safe) {
+      const ex = p < 0.48 ? 128 + (p / 0.48) * 116 : 244 - ((p - 0.48) / 0.52) * 96;
+      rr(c, ex - 52, 120, 104, 42, 8);
+      c.fillStyle = 'rgba(251,191,36,0.22)'; c.fill(); c.strokeStyle = '#fbbf24'; c.lineWidth = 2; c.stroke();
+      txt(c, '🔑 .env 真钥', ex, 145, '#fde68a', 11);
+    } else {
+      rr(c, 74, 120, 108, 42, 8);
+      c.fillStyle = 'rgba(30,41,59,0.5)'; c.fill(); c.strokeStyle = 'rgba(148,163,184,0.25)'; c.stroke();
+      txt(c, '未建保险箱', 128, 145, '#64748b', 10.5);
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 280 && pt.x <= 344) st.mode = st.mode === 'vault' ? 'hard' : 'vault';
+      push();
+    }
+  },
+});
+</script>
+</body>
+</html>

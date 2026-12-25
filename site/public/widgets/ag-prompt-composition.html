@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 阶段口令积木组合与防打架校验台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="口令搭积木模式切换">
+<button class="w-btn is-warn" type="button" data-mode="clash" aria-pressed="false">乱堆打架</button>
+<button class="w-btn" type="button" data-mode="clean" aria-pressed="true">按阶段扣1块</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="nextBtn" aria-pressed="false">切下一阶段</button>
+<span class="w-stat is-ok" id="stat">0冲突 · 1步1块</span>
+</header>
+<section class="w-stage" aria-label="口令积木画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot"></footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const STAGES = [
+  { id: '① 定方向', block: '3行验收合同', check: '先定清边界再动工', col: '#38bdf8' },
+  { id: '② 动工', block: '极简克制路由', check: '小活不套重框架', col: '#a78bfa' },
+  { id: '③ 验收', block: '按产物对口查', check: '改文字核行数不跑截图', col: '#fbbf24' },
+  { id: '④ 沉淀', block: '唯一真相源', check: '严禁同时双写两处', col: '#34d399' },
+];
+const st = { mode: 'clean', sel: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const nextBtn = document.getElementById('nextBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+function setFoot(lead, desc) {
+  const b = document.createElement('strong'); b.textContent = lead;
+  footEl.replaceChildren(b, document.createTextNode('：' + desc));
+}
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'clean', cur = STAGES[st.sel];
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? `${cur.id} · 0 冲突` : '目标打架 · 空转烧算力';
+  if (ok) {
+    setFoot(`${cur.id} 扣入【${cur.block}】`, `${cur.check}，每步只扣最轻 1 块，绝不互相打架。`);
+  } else {
+    setFoot('乱堆口令翻车', '同轮硬塞“写进宪法+写进本地笔记”还对纯文字跑浏览器截图，AI 直接空转！');
+  }
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+nextBtn.addEventListener('click', () => { st.mode = 'clean'; st.sel = (st.sel + 1) % 4; sync(); });
+sync();
+
+const slotOf = (i) => ({ x: 16 + i * 150, y: 20, w: 138, h: 112 });
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const ok = st.mode === 'clean';
+
+    for (let i = 0; i < 3; i++) {
+      const a = slotOf(i), b = slotOf(i + 1), y = a.y + 56;
+      c.strokeStyle = ok ? 'rgba(56,189,248,0.45)' : 'rgba(251,113,133,0.65)';
+      c.lineWidth = 1.6; c.beginPath(); c.moveTo(a.x + a.w, y); c.lineTo(b.x, y); c.stroke();
+    }
+
+    STAGES.forEach((s, i) => {
+      const r = slotOf(i), on = ok && st.sel === i;
+      const dx = ok ? 0 : Math.sin(time * 14 + i * 2) * 2;
+      rr(c, r.x + dx, r.y, r.w, r.h, 10);
+      c.fillStyle = ok ? (on ? 'rgba(56,189,248,0.18)' : '#0e172f') : 'rgba(42,16,28,0.88)';
+      c.fill();
+      c.lineWidth = on ? 2.2 : 1.2;
+      c.strokeStyle = ok ? (on ? s.col : 'rgba(148,163,184,0.3)') : '#fb7185';
+      c.stroke();
+
+      txt(c, s.id, r.x + dx + 10, r.y + 22, ok ? s.col : '#fda4af', 10.5);
+      txt(c, ok ? '1 块' : '3 块撞车', r.x + dx + r.w - 10, r.y + 22, ok ? '#34d399' : '#fb7185', 9, 'right');
+
+      rr(c, r.x + dx + 10, r.y + 38, r.w - 20, 32, 6);
+      c.fillStyle = ok ? 'rgba(30,41,59,0.92)' : 'rgba(136,19,55,0.55)'; c.fill();
+      txt(c, ok ? s.block : '目标冲突/双写', r.x + dx + r.w / 2, r.y + 58, ok ? '#f8fafc' : '#fecdd3', 10.5, 'center');
+      txt(c, ok ? s.check : '杀鸡用牛刀空转', r.x + dx + r.w / 2, r.y + 92, ok ? '#94a3b8' : '#fda4af', 9, 'center', 500);
+    });
+
+    rr(c, 16, 146, 588, 44, 9);
+    c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = ok ? 'rgba(52,211,153,0.45)' : 'rgba(251,113,133,0.55)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, ok
+      ? '✓ Prompt Composition 唯一真相源 · ✓ Stage Matching 改代码才真试跑，改文字只核行数'
+      : '✗ 3 句口令塞一轮互相覆盖 · ✗ 改 1 行文字硬跑截图测试，白烧 5 倍算力',
+      310, 172, ok ? '#34d399' : '#fda4af', 10.8, 'center');
+  },
+  onPointer(pt) {
+    let hit = -1;
+    for (let i = 0; i < 4; i++) {
+      const r = slotOf(i);
+      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) { hit = i; break; }
+    }
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) { st.mode = 'clean'; st.sel = hit; sync(); }
+  },
+});
+</script>
+</body>
+</html>

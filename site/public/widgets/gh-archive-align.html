@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旧试错封存冷库与唯一主线对齐对比台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="收口策略控制">
+<button class="w-btn is-warn" type="button" data-mode="force" aria-pressed="false">直接硬合并</button>
+<button class="w-btn" type="button" data-mode="archive" aria-pressed="true">先封存冷库</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="stepBtn" aria-pressed="false">演示收口</button>
+<span class="w-stat is-ok" id="stat">0 冲突 · 冷库留底</span>
+</header>
+<section class="w-stage" aria-label="分支收口与冷库对齐画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Archive Branch</strong>：本机旧试错先入独立冷库留底不丢稿，再让工作区清爽对齐唯一主线。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'archive', step: 2 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const stepBtn = document.getElementById('stepBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const arc = st.mode === 'archive';
+  statEl.className = 'w-stat ' + (arc ? 'is-ok' : 'is-warn');
+  statEl.textContent = arc ? (st.step >= 2 ? '0 冲突 · 已对齐 main' : '步骤1 · 打包进冷库') : '冲突爆炸 × 14 处';
+  footEl.innerHTML = arc
+    ? '<strong>安全收口</strong>：旧实验全部封存入 archive/2026-exp 冷库，本机工作区 0 冲突对齐最新 main。'
+    : '<strong>硬合翻车</strong>：把陈旧试错直接往最新 main 上硬撞，触发满屏 Merge Conflict 冲坏好规则。';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.step = 2; sync(); });
+stepBtn.addEventListener('click', () => { st.mode = 'archive'; st.step = st.step >= 2 ? 1 : 2; sync(); });
+sync();
+
+function dot(c, x, y, r, col) {
+  c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.stroke();
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const arc = st.mode === 'archive';
+
+    // Top lane: origin/main
+    const my = 52;
+    c.strokeStyle = '#34d399'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(40, my); c.lineTo(420, my); c.stroke();
+    [70, 160, 260, 360].forEach((x, i) => {
+      dot(c, x, my, 7, '#34d399');
+      txt(c, i === 3 ? 'origin/main 最新' : `M${i + 1}`, x, my - 14, '#a7f3d0', 9.5, 'center');
+    });
+
+    // Bottom lane: local old experiments
+    const ey = 148;
+    c.strokeStyle = '#fbbf24'; c.lineWidth = 2.6;
+    c.beginPath(); c.moveTo(160, my); c.bezierCurveTo(185, my + 48, 195, ey, 225, ey); c.lineTo(340, ey); c.stroke();
+    [225, 290, 340].forEach((x, i) => {
+      dot(c, x, ey, 6.5, '#fbbf24');
+      txt(c, `旧试错${i + 1}`, x, ey + 18, '#fde68a', 9, 'center');
+    });
+
+    if (!arc) {
+      // Force merge collision explosion
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2.5; c.setLineDash([5, 4]);
+      c.beginPath(); c.moveTo(340, ey); c.lineTo(392, my); c.stroke(); c.setLineDash([]);
+      const j = Math.sin(time * 20) * 2.5;
+      rr(c, 354 + j, 76, 114, 48, 8);
+      c.fillStyle = 'rgba(136,19,55,0.92)'; c.fill(); c.strokeStyle = '#fb7185'; c.lineWidth = 1.8; c.stroke();
+      txt(c, '💥 Merge Conflict', 411 + j, 97, '#fecdd3', 10, 'center');
+      txt(c, '<<<<<<< HEAD 满屏报错', 411 + j, 113, '#fda4af', 8.5, 'center');
+    } else {
+      // Step 1: Archive vault box
+      rr(c, 368, 124, 146, 52, 9);
+      c.fillStyle = 'rgba(56,189,248,0.16)'; c.fill(); c.strokeStyle = '#38bdf8'; c.lineWidth = 1.6; c.stroke();
+      txt(c, '🧊 Archive 冷库分支', 441, 145, '#7dd3fc', 10, 'center');
+      txt(c, 'archive/local-backup ✓', 441, 162, '#cbd5e1', 9, 'center');
+      c.strokeStyle = '#38bdf8'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(347, ey); c.lineTo(368, ey); c.stroke();
+
+      // Step 2: Clean align to main
+      if (st.step >= 2) {
+        const px = 420 + ((time * 42) % 44);
+        c.strokeStyle = '#34d399'; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(420, my); c.lineTo(478, my); c.stroke();
+        c.fillStyle = '#fef08a'; c.beginPath(); c.arc(px, my, 3, 0, Math.PI * 2); c.fill();
+        rr(c, 478, 28, 128, 48, 9);
+        c.fillStyle = 'rgba(52,211,153,0.16)'; c.fill(); c.strokeStyle = '#34d399'; c.lineWidth = 1.6; c.stroke();
+        txt(c, '本机干净对齐', 542, 49, '#34d399', 10.5, 'center');
+        txt(c, '0 冲突 · 唯一主线', 542, 65, '#a7f3d0', 9, 'center');
+      }
+    }
+
+    // Status pill bottom left
+    rr(c, 16, 114, 152, 68, 9);
+    c.fillStyle = '#0e172f'; c.fill(); c.strokeStyle = 'rgba(148,163,184,0.25)'; c.lineWidth = 1.1; c.stroke();
+    txt(c, '安全收口两步口诀', 26, 134, '#e2e8f0', 10);
+    txt(c, '① 旧试错打包进冷库', 26, 152, '#38bdf8', 9.5);
+    txt(c, '② 本机干净对齐主线', 26, 169, '#34d399', 9.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      st.mode = st.mode === 'archive' ? 'force' : 'archive';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

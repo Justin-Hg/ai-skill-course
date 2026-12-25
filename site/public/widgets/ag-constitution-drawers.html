@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 页宪法与按需场景抽屉分流沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="抽屉分流控制">
+<button class="w-btn is-warn" type="button" data-mode="pile" aria-pressed="false">全摊一张纸</button>
+<button class="w-btn" type="button" data-mode="drawer" aria-pressed="true">宪法+抽屉</button>
+<button class="w-btn" type="button" id="swBtn" aria-pressed="false">📂 换场景</button>
+<span class="w-stat is-ok" id="stat">案板仅占 16%</span>
+</header>
+<section class="w-stage" aria-label="1页宪法与按需抽屉画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>宪法 + 抽屉</strong>：顶层只留 1 页底线，干啥活才拉开对应场景抽屉，其余抽屉 0% 占用。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const DRAWERS = [
+  { name: '🎓 教学抽屉', col: '#38bdf8' },
+  { name: '💻 工程抽屉', col: '#34d399' },
+  { name: '🎬 视听抽屉', col: '#a78bfa' },
+];
+const st = { mode: 'drawer', active: 1 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const swBtn = document.getElementById('swBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const dr = st.mode === 'drawer';
+  statEl.className = 'w-stat ' + (dr ? 'is-ok' : 'is-warn');
+  statEl.textContent = dr ? `仅开[${DRAWERS[st.active].name.slice(2)}] · 16%` : '全摊开 · 占 86%!';
+  footEl.innerHTML = dr
+    ? `<strong>按需拉抽屉</strong>：顶层 1 页宪法 + 仅拉开「${DRAWERS[st.active].name}」，另外 2 格紧闭占 0%！`
+    : '<strong>全摊一张纸</strong>：教学、工程、视听规矩全堆首页，还没干活案板先爆满 86%！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+swBtn.addEventListener('click', () => { st.mode = 'drawer'; st.active = (st.active + 1) % 3; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const dr = st.mode === 'drawer';
+
+    // Top: 1-Page Living Constitution
+    rr(c, 22, 16, 376, 48, 10);
+    c.fillStyle = dr ? 'rgba(56,189,248,0.18)' : 'rgba(244,63,94,0.28)'; c.fill();
+    c.strokeStyle = dr ? '#38bdf8' : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, dr ? '📜 顶层 1 页宪法（5 条跨场景底线）' : '📜 巨无霸总协议（100 条全堆一起 · 占 86%！）', 210, 44, dr ? '#7dd3fc' : '#fecdd3', 11.5);
+
+    // 3 Drawers below
+    DRAWERS.forEach((d, i) => {
+      const open = !dr || st.active === i;
+      const dx = 22 + i * 128, dy = open ? 76 : 112, dh = open ? 110 : 74;
+      rr(c, dx, dy, 120, dh, 10);
+      c.fillStyle = open ? (dr ? 'rgba(14,48,40,0.9)' : 'rgba(68,16,32,0.88)') : '#101d38'; c.fill();
+      c.strokeStyle = open ? (dr ? d.col : '#fb7185') : 'rgba(148,163,184,0.28)'; c.lineWidth = open ? 2.2 : 1.3; c.stroke();
+      txt(c, d.name, dx + 60, dy + 28, '#f8fafc', 11);
+      txt(c, open ? (dr ? '📂 已拉开' : '🔥 全倒出') : '🔒 紧闭', dx + 60, dy + 56, open ? (dr ? d.col : '#fda4af') : '#64748b', 11.5);
+      if (open) txt(c, dr ? '仅占 10%' : '挤爆案板', dx + 60, dy + 86, '#cbd5e1', 10);
+    });
+
+    // Right meter
+    rr(c, 416, 16, 186, 170, 12);
+    c.fillStyle = dr ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = dr ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, '开场案板占用', 509, 44, '#cbd5e1', 11.5);
+    txt(c, dr ? '16%' : '86%', 509, 98, dr ? '#34d399' : '#fda4af', 34);
+    txt(c, dr ? '宽敞留白 84%' : '只剩 14% 干活!', 509, 134, '#e2e8f0', 11.5);
+    txt(c, '点抽屉切换场景', 509, 164, '#64748b', 10);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 416) st.mode = st.mode === 'drawer' ? 'pile' : 'drawer';
+      else if (pt.y >= 72) { st.mode = 'drawer'; st.active = Math.min(2, Math.floor((pt.x - 22) / 128)); }
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

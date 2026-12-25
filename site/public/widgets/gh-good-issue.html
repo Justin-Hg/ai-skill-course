@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>规范 Issue 3 步复现与报错脱敏提单沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="Issue质量控制">
+<button class="w-btn is-warn" type="button" data-mode="bad" aria-pressed="false">喊“点不开”</button>
+<button class="w-btn" type="button" data-mode="good" aria-pressed="true">3步复现+脱敏</button>
+<button class="w-btn" type="button" id="sendBtn" aria-pressed="false">📮 提交 Issue</button>
+<span class="w-stat is-ok" id="stat">10秒必现 · 当天修</span>
+</header>
+<section class="w-stage" aria-label="规范Issue反馈沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Repro + Redacted Log</strong>：环境版本 + 3 步复现 + 抹掉本机路径密钥，作者秒复现优先修。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'good', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const sendBtn = document.getElementById('sendBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'good';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '作者秒现 · 优先修' : '无法复现 · 秒关!';
+  footEl.innerHTML = ok
+    ? '<strong>规范 Issue 3 件套</strong>：系统版本 + 3 步最小复现 + 脱敏日志，作者 10 秒定位当天修！'
+    : '<strong>无头苍蝇反馈</strong>：只喊“点不开快修”，还贴着明文路径密钥，作者直接标无效关闭！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+sendBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.72;
+      if (st.t >= 1.25) { st.t = 1.25; st.running = false; }
+    }
+    const ok = st.mode === 'good', p = Math.min(1, st.t);
+
+    // Left: Issue Card
+    rr(c, 22, 20, 316, 164, 12); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = ok ? '#38bdf8' : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, ok ? '📋 规范 Issue 工单' : '💬 模糊抱怨贴', 180, 44, ok ? '#7dd3fc' : '#fda4af', 12.5);
+
+    if (ok) {
+      ['① 环境：Win11 / v2.1.0', '② 3步：点A → 输B → 闪退', '③ 脱敏日志（已抹路径密钥）'].forEach((s, i) => {
+        const on = p > 0.18 + i * 0.18;
+        rr(c, 38, 58 + i * 38, 284, 30, 7);
+        c.fillStyle = on ? 'rgba(52,211,153,0.18)' : '#0d1930'; c.fill();
+        txt(c, s, 180, 77 + i * 38, on ? '#a7f3d0' : '#94a3b8', 11);
+      });
+    } else {
+      txt(c, '“软件点不开，快修一下！”', 180, 96, '#fecdd3', 13);
+      txt(c, '❌ 无版本号 · 无步骤', 180, 130, '#fb7185', 11);
+      txt(c, '⚠️ 截图还暴露本机密钥', 180, 158, '#fbbf24', 11);
+    }
+
+    // Arrow
+    c.strokeStyle = ok ? '#34d399' : '#fb7185'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(338, 102); c.lineTo(400, 102); c.stroke();
+
+    // Right: Author Reply
+    const done = p > 0.7;
+    rr(c, 402, 24, 198, 156, 12);
+    c.fillStyle = ok ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = ok ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, ok ? '⚡' : '🚫', 501, 74, '#fff', 30);
+    txt(c, ok ? (done ? '10秒复现已修!' : '作者查验中…') : '已标无效秒关!', 501, 118, ok ? '#34d399' : '#fda4af', 13);
+    txt(c, ok ? '0 隐私泄露' : 'cannot reproduce', 501, 146, '#cbd5e1', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'good' ? 'bad' : 'good'; go(); }
+  },
+});
+</script>
+</body>
+</html>

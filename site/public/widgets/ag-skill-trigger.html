@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill 50 字封面触发雷达与反向排除测试台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="Skill封面类型切换">
+<button class="w-btn is-warn" type="button" data-i="0" aria-pressed="false">糊涂宽封面</button>
+<button class="w-btn is-warn" type="button" data-i="1" aria-pressed="false">内部黑话封面</button>
+<button class="w-btn" type="button" data-i="2" aria-pressed="true">3要素精准封面</button>
+<span class="w-stat is-ok" id="stat">100% 精准命中 · 0抢答</span>
+</header>
+<section class="w-stage" aria-label="封面触发测试画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot"></footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const COVERS = [
+  { name: '糊涂宽封面（爱抢答）', ok: false, tag: 'False Positive 误触发', col: '#fb7185',
+    desc: 'description: "处理各种文档、图片和日常文件问题"',
+    res: [
+      { q: '日常闲聊：今天吃啥？', hit: '✕ 冲出来抢答！(误触发)', ok: false },
+      { q: '帮我写封请假邮件', hit: '✕ 乱抢麦占案板！(误触发)', ok: false },
+      { q: '把截图按日期重命名', hit: '✓ 勉强触发', ok: true },
+    ],
+    tip: '写得太宽泛，啥事都弹出抢麦，把上下文案板占满！' },
+  { name: '内部黑话封面（叫不应）', ok: false, tag: 'False Negative 漏触发', col: '#fbbf24',
+    desc: 'description: "执行 MediaAsset Schema 完整性与命名规范化"',
+    res: [
+      { q: '日常闲聊：今天吃啥？', hit: '✓ 静默不打扰', ok: true },
+      { q: '帮我查查有没有漏图', hit: '✕ 听不懂大白话！(漏触发)', ok: false },
+      { q: '把截图按日期重命名', hit: '✕ 叫不应！(漏触发)', ok: false },
+    ],
+    tip: '满嘴内部黑话，你用平时口语提问时 AI 雷达根本匹配不上！' },
+  { name: '3 要素精准封面 + 反向排除句', ok: true, tag: '精准命中 · 0误0漏', col: '#34d399',
+    desc: '专干截图按日期改名/查漏图；绝不用于闲聊、修图或写文章。',
+    res: [
+      { q: '日常闲聊：今天吃啥？', hit: '✓ Negative Trigger 拦截', ok: true },
+      { q: '帮我查查有没有漏图', hit: '✓ 秒中大白话触发！', ok: true },
+      { q: '把截图按日期重命名', hit: '✓ 秒中单一职责触发！', ok: true },
+    ],
+    tip: '写清「做什么 + 大白话词 + 绝不用于什么」，彻底治好瞎抢答与叫不应！' },
+];
+const st = { sel: 2 };
+const cv = document.getElementById('cv');
+const btns = [...document.querySelectorAll('[data-i]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+function setFoot(lead, desc) {
+  const b = document.createElement('strong'); b.textContent = lead;
+  footEl.replaceChildren(b, document.createTextNode('：' + desc));
+}
+function sync() {
+  const cur = COVERS[st.sel];
+  for (const b of btns) b.setAttribute('aria-pressed', Number(b.dataset.i) === st.sel ? 'true' : 'false');
+  statEl.className = 'w-stat ' + (cur.ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = cur.tag;
+  setFoot(cur.name, cur.tip);
+}
+for (const b of btns) b.addEventListener('click', () => { st.sel = Number(b.dataset.i); sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const cur = COVERS[st.sel];
+
+    // Top cover card
+    rr(c, 16, 12, 588, 56, 9); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = cur.col; c.lineWidth = 1.5; c.stroke();
+    txt(c, `🏷️ YAML Frontmatter 封面 · ${cur.name}`, 28, 32, cur.col, 10.5);
+    txt(c, cur.desc, 28, 54, '#f8fafc', 11, 'left', 500);
+
+    // 3 test user queries
+    cur.res.forEach((row, i) => {
+      const y = 78 + i * 38;
+      rr(c, 16, y, 276, 32, 7); c.fillStyle = 'rgba(30,41,59,0.85)'; c.fill();
+      txt(c, `用户说：“${row.q}”`, 28, y + 20, '#e2e8f0', 10, 'left', 500);
+
+      c.strokeStyle = row.ok ? '#34d399' : '#fb7185'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(292, y + 16); c.lineTo(324, y + 16); c.stroke();
+
+      rr(c, 324, y, 280, 32, 7);
+      c.fillStyle = row.ok ? 'rgba(16,185,129,0.15)' : 'rgba(244,63,94,0.18)'; c.fill();
+      c.strokeStyle = row.ok ? '#34d399' : '#fb7185'; c.lineWidth = 1.1; c.stroke();
+      txt(c, row.hit, 336, y + 20, row.ok ? '#34d399' : '#fda4af', 10);
+    });
+  },
+  onPointer(pt) {
+    const inTop = pt.x >= 16 && pt.x <= 604 && pt.y >= 12 && pt.y <= 68;
+    cv.style.cursor = inTop ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inTop) { st.sel = (st.sel + 1) % COVERS.length; sync(); }
+  },
+});
+</script>
+</body>
+</html>

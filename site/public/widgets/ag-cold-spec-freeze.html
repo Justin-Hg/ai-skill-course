@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空房间冷审防连卡 3 把锁与规格冻结沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="冷审防卡控制">
+<button class="w-btn is-warn" type="button" data-mode="loop" aria-pressed="false">无锁连卡3轮</button>
+<button class="w-btn" type="button" data-mode="locks" aria-pressed="true">3把锁+冻结</button>
+<button class="w-btn" type="button" id="revBtn" aria-pressed="false">🧊 开始冷审</button>
+<span class="w-stat is-ok" id="stat">1轮过 · spec-v1</span>
+</header>
+<section class="w-stage" aria-label="空房间冷审防卡3锁画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>防连卡 3 把锁</strong>：不做清单 + 只拦 P0 + 硬顶 1 轮，补完立刻贴 spec-v1 冻结开工。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'locks', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const revBtn = document.getElementById('revBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const lk = st.mode === 'locks';
+  statEl.className = 'w-stat ' + (lk ? 'is-ok' : 'is-warn');
+  statEl.textContent = lk ? '1轮冻结 · 放行开工' : '抓P2连卡3轮!';
+  footEl.innerHTML = lk
+    ? '<strong>3 把防卡锁</strong>：写死不做清单、只拦 P0 放过 P2、硬顶 1 轮，补完贴 spec-v1 直接开工！'
+    : '<strong>无锁冷审</strong>：空房间分身为刷敬业 KPI 抓命名和未来扩展反复打回，项目拖死不开工！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+revBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.68;
+      if (st.t >= 1.3) { st.t = 1.3; st.running = false; }
+    }
+    const lk = st.mode === 'locks', p = Math.min(1, st.t);
+
+    // Left: SPEC.md
+    rr(c, 18, 34, 120, 136, 12); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, '📄 SPEC.md', 78, 66, '#7dd3fc', 12);
+    txt(c, lk ? '含不做清单' : '缺不做清单', 78, 102, lk ? '#34d399' : '#fbbf24', 11);
+    txt(c, '0 记忆冷审', 78, 134, '#94a3b8', 10.5);
+
+    // Center: 3 Anti-Stall Locks vs Infinite Nitpick Loop
+    if (lk) {
+      const locks = ['🔒1 不做清单', '🔒2 只拦P0', '🔒3 硬顶1轮'];
+      locks.forEach((l, i) => {
+        const on = p > 0.2 + i * 0.18;
+        rr(c, 186, 24 + i * 54, 184, 42, 9);
+        c.fillStyle = on ? 'rgba(52,211,153,0.18)' : '#101d38'; c.fill();
+        c.strokeStyle = on ? '#34d399' : '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+        txt(c, l, 278, 49 + i * 54, on ? '#a7f3d0' : '#cbd5e1', 11.5);
+      });
+    } else {
+      const j = Math.sin(time * 18) * 3;
+      rr(c, 176 + j, 34, 206, 136, 12);
+      c.fillStyle = 'rgba(68,16,32,0.9)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2.2; c.stroke();
+      txt(c, '🔁 无限挑刺死循环', 279 + j, 68, '#fda4af', 12.5);
+      txt(c, '第1轮: 命名不好听打回', 279 + j, 102, '#fecdd3', 10.5);
+      txt(c, '第2轮: 缺未来扩展打回', 279 + j, 126, '#fecdd3', 10.5);
+      txt(c, '第3轮: 排版不美再打回', 279 + j, 150, '#fb7185', 10.5);
+    }
+
+    // Right: Freeze Tag vs Stalled
+    const frozen = lk && p > 0.72;
+    rr(c, 420, 30, 182, 144, 12);
+    c.fillStyle = frozen ? 'rgba(14,48,40,0.92)' : !lk ? 'rgba(68,16,32,0.92)' : '#12203c'; c.fill();
+    c.strokeStyle = frozen ? '#34d399' : !lk ? '#fb7185' : '#38bdf8'; c.lineWidth = 2.4; c.stroke();
+    txt(c, frozen ? '🧊' : !lk ? '🛑' : '⏳', 511, 78, '#fff', 28);
+    txt(c, frozen ? 'spec-v1 冻结!' : !lk ? '永不开工!' : '冷审 1 轮中', 511, 118, frozen ? '#34d399' : !lk ? '#fda4af' : '#7dd3fc', 13);
+    txt(c, frozen ? '多 AI 并行开工' : !lk ? '死于 P2 扯皮' : '只查致命 P0', 511, 146, '#cbd5e1', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'locks' ? 'loop' : 'locks'; go(); }
+  },
+});
+</script>
+</body>
+</html>

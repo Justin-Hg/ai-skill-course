@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 类极端边界样本压力测试沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="边界测试控制">
+<button class="w-btn is-warn" type="button" data-mode="happy" aria-pressed="false">只测正常</button>
+<button class="w-btn" type="button" data-mode="edge" aria-pressed="true">兜住3边界</button>
+<button class="w-btn" type="button" id="dropBtn" aria-pressed="false">💥 扔怪样本</button>
+<span class="w-stat is-ok" id="stat">3/3 优雅兜住</span>
+</header>
+<section class="w-stage" aria-label="极端边界样本传送带画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>3 类怪样本</strong>：0B 空文件、生僻字/符号、10 万行超大表撞一遍，优雅提示不崩才交付。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const CASES = [
+  { y: 42, lbl: '0B 空文件', col: '#38bdf8' },
+  { y: 102, lbl: '生僻字/引号', col: '#a78bfa' },
+  { y: 162, lbl: '10万行大表', col: '#fbbf24' },
+];
+const st = { mode: 'edge', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const dropBtn = document.getElementById('dropBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const edge = st.mode === 'edge';
+  statEl.className = 'w-stat ' + (edge ? 'is-ok' : 'is-warn');
+  statEl.textContent = edge ? '3/3 不崩溃' : '遇怪即崩!';
+  footEl.innerHTML = edge
+    ? '<strong>边界压力测试</strong>：空文件、生僻符号、超大表全部温柔接住并给清晰提示，0 闪退！'
+    : '<strong>只测正常样例</strong>：平时假绿灯，一碰上空文件或 10 万行表格直接当场爆红崩溃！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+dropBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.62;
+      if (st.t >= 1.35) { st.t = 1.35; st.running = false; }
+    }
+    const edge = st.mode === 'edge';
+    const hitMachine = st.t > 0.6;
+
+    // 3 Conveyor belts with extreme samples
+    CASES.forEach((cs, i) => {
+      c.strokeStyle = 'rgba(148,163,184,0.22)'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(24, cs.y); c.lineTo(350, cs.y); c.stroke();
+      const lp = Math.max(0, Math.min(1, (st.t - i * 0.1) / 0.65));
+      const bx = 68 + lp * 224;
+      rr(c, bx - 48, cs.y - 17, 96, 34, 8);
+      c.fillStyle = '#142342'; c.fill();
+      c.strokeStyle = cs.col; c.lineWidth = 2; c.stroke();
+      txt(c, cs.lbl, bx, cs.y + 4, '#f8fafc', 10.5);
+    });
+
+    // Right Tool Machine
+    const crashed = !edge && hitMachine;
+    const j = crashed ? Math.sin(time * 34) * 3.5 : 0;
+    rr(c, 356 + j, 22, 246, 160, 14);
+    c.fillStyle = crashed ? 'rgba(72,16,32,0.92)' : edge && hitMachine ? 'rgba(14,48,40,0.92)' : '#12203c';
+    c.fill();
+    c.strokeStyle = crashed ? '#fb7185' : edge ? '#34d399' : '#38bdf8'; c.lineWidth = 2.6; c.stroke();
+    txt(c, crashed ? '💥' : edge ? '🛡️' : '⚙️', 479 + j, 76, '#fff', 30);
+    txt(c, crashed ? '闪退崩溃!' : edge && hitMachine ? '3/3 优雅兜住' : '待检工具机', 479 + j, 118, crashed ? '#fda4af' : '#34d399', 14);
+    txt(c, crashed ? '未做边界防护' : '空值/符号/大表全通', 479 + j, 148, '#cbd5e1', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 356) st.mode = st.mode === 'edge' ? 'happy' : 'edge';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>

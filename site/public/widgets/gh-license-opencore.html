@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>识破 Pro 引流壳与 3 大开源 License 沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="License切换">
+<button class="w-btn" type="button" data-lic="mit" aria-pressed="true">MIT 宽松</button>
+<button class="w-btn" type="button" data-lic="apache" aria-pressed="false">Apache 2.0</button>
+<button class="w-btn" type="button" data-lic="gpl" aria-pressed="false">GPL / AGPL</button>
+<span class="w-stat is-ok" id="stat">个人自用 100% 免费</span>
+</header>
+<section class="w-stage" aria-label="Open Core与License透视画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Open Core 透视</strong>：顶部 Pro 按钮只是商业增值壳，下翻去 Releases 照样免费用开源版！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const LICS = {
+  mit: { name: 'MIT 许可证', self: '✅ 个人/公司免费用', biz: '✅ 改代码商用几乎不限', col: '#34d399' },
+  apache: { name: 'Apache 2.0', self: '✅ 个人/公司免费用', biz: '🛡️ 商用还送专利保护盾', col: '#38bdf8' },
+  gpl: { name: 'GPL / AGPL', self: '✅ 普通人自用 100% 免费', biz: '⚠️ 魔改卖服务须同步开源', col: '#fbbf24' },
+};
+const st = { lic: 'mit' };
+const cv = document.getElementById('cv');
+const lBtns = [...document.querySelectorAll('[data-lic]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of lBtns) b.setAttribute('aria-pressed', b.dataset.lic === st.lic ? 'true' : 'false');
+  const cur = LICS[st.lic];
+  statEl.textContent = cur.self.replace('✅ ', '');
+  footEl.innerHTML = `<strong>${cur.name}</strong>：${cur.self} ｜ ${cur.biz}`;
+}
+
+for (const b of lBtns) b.addEventListener('click', () => { st.lic = b.dataset.lic; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+
+    // Left: Open Core X-Ray
+    rr(c, 20, 18, 268, 168, 12); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '🔍 识破 Open Core 双版本', 154, 42, '#7dd3fc', 12);
+    rr(c, 38, 56, 232, 46, 9); c.fillStyle = 'rgba(251,191,36,0.22)'; c.fill();
+    c.strokeStyle = '#fbbf24'; c.lineWidth = 1.6; c.stroke();
+    txt(c, '👑 Pro 7天试用（商业壳）', 154, 78, '#fde68a', 11.5);
+    txt(c, '卖云同步 / 省心托管，可跳过', 154, 96, '#cbd5e1', 9.5);
+    rr(c, 38, 114, 232, 56, 9); c.fillStyle = 'rgba(52,211,153,0.18)'; c.fill();
+    c.strokeStyle = '#34d399'; c.lineWidth = 2; c.stroke();
+    txt(c, '🎁 本地开源版（免费核心）', 154, 138, '#34d399', 12);
+    txt(c, '直接去 Releases 下安装包 0 元用!', 154, 160, '#a7f3d0', 10);
+
+    // Right: Active License Card
+    const cur = LICS[st.lic];
+    rr(c, 308, 18, 294, 168, 12); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = cur.col; c.lineWidth = 2.4; c.stroke();
+    txt(c, `📜 ${cur.name}`, 455, 52, cur.col, 15);
+    rr(c, 330, 72, 250, 42, 8); c.fillStyle = 'rgba(52,211,153,0.16)'; c.fill();
+    txt(c, cur.self, 455, 97, '#34d399', 12);
+    rr(c, 330, 124, 250, 42, 8); c.fillStyle = 'rgba(30,41,59,0.85)'; c.fill();
+    txt(c, cur.biz, 455, 149, '#e2e8f0', 11.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      const order = ['mit', 'apache', 'gpl'];
+      st.lic = order[(order.indexOf(st.lic) + 1) % 3];
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

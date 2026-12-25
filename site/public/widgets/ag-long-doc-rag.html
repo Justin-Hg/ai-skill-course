@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>超长文档中间失忆 U 型曲线与 RAG 切片检索台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="长文档喂法切换">
+<button class="w-btn is-warn" type="button" data-mode="stuff" aria-pressed="false">整本硬塞</button>
+<button class="w-btn" type="button" data-mode="rag" aria-pressed="true">切片+RAG</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="pageBtn" aria-pressed="false">查第52页</button>
+<span class="w-stat is-ok" id="stat">案板 4% · 命中 100%</span>
+</header>
+<section class="w-stage" aria-label="中间失忆与切片检索画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Chunking + RAG</strong>：先切片建目录，再精准捞出命中的中段原文放到案板前排，根治中间失忆。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'rag', targetPage: 52 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const pageBtn = document.getElementById('pageBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const rag = st.mode === 'rag';
+  pageBtn.textContent = `查第${st.targetPage}页`;
+  statEl.className = 'w-stat ' + (rag ? 'is-ok' : 'is-warn');
+  statEl.textContent = rag ? '案板 4% · 命中 100%' : '案板 92% · 中段漏看';
+  footEl.innerHTML = rag
+    ? `<strong>切片 + RAG</strong>：精准捞出第 ${st.targetPage} 页原始条款置顶喂给 AI，命中率 100% 且仅占 4% 案板。`
+    : `<strong>整本 100 页硬塞</strong>：陷入 Lost in the Middle U 型低谷，第 ${st.targetPage} 页关键条款被直接看漏！`;
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+pageBtn.addEventListener('click', () => { st.targetPage = st.targetPage === 52 ? 41 : st.targetPage === 41 ? 64 : 52; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const rag = st.mode === 'rag';
+
+    // Left: 100-page Attention U-curve or RAG Hit Spike
+    const lx = 14, ly = 14, lw = 360, lh = 177;
+    rr(c, lx, ly, lw, lh, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = rag ? 'rgba(56,189,248,0.45)' : 'rgba(251,113,133,0.55)'; c.lineWidth = 1.3; c.stroke();
+    txt(c, rag ? '切片索引 + RAG 精准检索命中' : '整本 100 页硬塞：U 型注意力曲线', lx + 12, ly + 22, '#e2e8f0', 11);
+
+    const gx = lx + 18, gy = ly + 36, gw = lw - 36, gh = 108;
+    // Middle danger zone highlight
+    c.fillStyle = rag ? 'rgba(52,211,153,0.06)' : 'rgba(244,63,94,0.12)';
+    c.fillRect(gx + gw * 0.25, gy, gw * 0.5, gh);
+    c.strokeStyle = 'rgba(148,163,184,0.18)'; c.strokeRect(gx, gy, gw, gh);
+
+    if (!rag) {
+      c.beginPath();
+      for (let i = 0; i <= 100; i += 2) {
+        const u = i / 100, att = 0.2 + 0.75 * Math.pow((u - 0.5) * 2, 2);
+        const x = gx + u * gw, y = gy + gh - att * gh;
+        if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+      }
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2.6; c.stroke();
+      txt(c, '🌫️ 中间失忆低谷 (P26–P74)', gx + gw * 0.5, gy + 38, '#fda4af', 10, 'center');
+    } else {
+      // 10 chunk blocks
+      for (let i = 0; i < 10; i++) {
+        const cx = gx + 4 + i * (gw / 10), hit = Math.floor((st.targetPage - 1) / 10) === i;
+        rr(c, cx, gy + (hit ? 14 : 68), gw / 10 - 5, hit ? 88 : 34, 4);
+        c.fillStyle = hit ? 'rgba(52,211,153,0.34)' : 'rgba(30,41,59,0.75)'; c.fill();
+        c.strokeStyle = hit ? '#34d399' : 'rgba(148,163,184,0.25)'; c.lineWidth = hit ? 1.8 : 1; c.stroke();
+        if (hit) txt(c, '🧲', cx + (gw / 10 - 5) / 2, gy + 50, '#fef08a', 12, 'center');
+      }
+    }
+
+    // Target page pin
+    const px = gx + (st.targetPage / 100) * gw;
+    const py = rag ? gy + 24 : gy + gh - (0.2 + 0.75 * Math.pow((st.targetPage / 100 - 0.5) * 2, 2)) * gh;
+    c.fillStyle = '#fef08a'; c.beginPath(); c.arc(px, py, 4.5 + Math.sin(time * 6) * 0.8, 0, Math.PI * 2); c.fill();
+    txt(c, `关键条款 P${st.targetPage}`, px, Math.max(gy + 12, py - 8), '#fef08a', 9.5, 'center');
+    txt(c, '第 1 页', gx, ly + 162, '#94a3b8', 9);
+    txt(c, '点击图区移动目标页码', gx + gw * 0.5, ly + 162, '#64748b', 9, 'center', 500);
+    txt(c, '第 100 页', gx + gw, ly + 162, '#94a3b8', 9, 'right');
+
+    // Right: Result card
+    const rx = 386, ry = 14, rw = 220, rh = 177;
+    rr(c, rx, ry, rw, rh, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = rag ? 'rgba(52,211,153,0.5)' : 'rgba(251,113,133,0.55)'; c.lineWidth = 1.3; c.stroke();
+    txt(c, '案板回执对比', rx + 14, ry + 24, '#e2e8f0', 11);
+
+    const rows = [
+      { k: '送入案板体积', v: rag ? '仅 4%（2段原文）' : '92%（整本100页）', ok: rag },
+      { k: `P${st.targetPage} 细节命中`, v: rag ? '100% 附页码出处' : '漏看 / 凭空脑补', ok: rag },
+      { k: '推荐执行顺序', v: rag ? '切片建目 → 捞段作答' : '整本粘贴（高危）', ok: rag },
+    ];
+    rows.forEach((row, i) => {
+      const by = ry + 38 + i * 44;
+      rr(c, rx + 12, by, rw - 24, 36, 7);
+      c.fillStyle = row.ok ? 'rgba(52,211,153,0.12)' : 'rgba(244,63,94,0.14)'; c.fill();
+      txt(c, row.k, rx + 20, by + 14, '#cbd5e1', 9.5);
+      txt(c, row.v, rx + 20, by + 29, row.ok ? '#34d399' : '#fda4af', 10);
+    });
+  },
+  onPointer(pt) {
+    const inside = pt.x >= 32 && pt.x <= 356 && pt.y >= 50 && pt.y <= 158;
+    cv.style.cursor = inside ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inside) {
+      st.targetPage = Math.max(5, Math.min(95, Math.round(((pt.x - 32) / 324) * 100)));
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

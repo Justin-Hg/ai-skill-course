@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无责复盘拆黑匣子与 10 秒救急卡沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="故障复盘控制">
+<button class="w-btn is-warn" type="button" data-mode="blame" aria-pressed="false">口头说细心</button>
+<button class="w-btn" type="button" data-mode="runbook" aria-pressed="true">复盘+救急卡</button>
+<button class="w-btn" type="button" id="hitBtn" aria-pressed="false">⚡ 再次撞坑</button>
+<span class="w-stat is-ok" id="stat">10 秒照抄恢复</span>
+</header>
+<section class="w-stage" aria-label="黑匣子复盘与10秒救急卡画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>无责复盘 + Runbook</strong>：修完花 5 分钟补防线并压成 3 行救急卡，下次撞坑 10 秒恢复。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'runbook', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const hitBtn = document.getElementById('hitBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const rb = st.mode === 'runbook';
+  statEl.className = 'w-stat ' + (rb ? 'is-ok' : 'is-warn');
+  statEl.textContent = rb ? '10 秒照抄复活' : '又熬 2 小时!';
+  footEl.innerHTML = rb
+    ? '<strong>无责复盘 + 救急卡</strong>：拆黑匣子补好防线，留 3 行 Runbook 卡片，下次再遇 10 秒秒修！'
+    : '<strong>口头说“下次细心”</strong>：不留排障卡不补护栏，下个月再遇同类故障照样重熬 2 小时！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+hitBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.72;
+      if (st.t >= 1.25) { st.t = 1.25; st.running = false; }
+    }
+    const rb = st.mode === 'runbook', p = Math.min(1, st.t);
+
+    // Step 1: Incident occurs again
+    rr(c, 20, 38, 128, 128, 12); c.fillStyle = 'rgba(68,16,32,0.88)'; c.fill();
+    c.strokeStyle = '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, '⚡', 84, 82, '#fef08a', 28);
+    txt(c, '同类故障', 84, 118, '#fecdd3', 12);
+    txt(c, '下月复发', 84, 144, '#fda4af', 10.5);
+
+    // Arrow 1 -> 2
+    c.strokeStyle = rb ? '#38bdf8' : '#fb7185'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(148, 102); c.lineTo(198, 102); c.stroke();
+
+    // Step 2: Blackbox Runbook Card vs Blame Fog
+    rr(c, 200, 22, 202, 160, 12);
+    c.fillStyle = rb ? 'rgba(14,44,68,0.92)' : 'rgba(52,24,18,0.9)'; c.fill();
+    c.strokeStyle = rb ? '#38bdf8' : '#fbbf24'; c.lineWidth = 2.2; c.stroke();
+    if (rb) {
+      txt(c, '📇 10 秒救急卡', 301, 48, '#7dd3fc', 12.5);
+      ['① 看报错现象', '② 抄恢复命令', '③ 验绿灯复活'].forEach((s, i) => {
+        const on = p > 0.25 + i * 0.2;
+        rr(c, 220, 62 + i * 36, 162, 28, 6);
+        c.fillStyle = on ? 'rgba(52,211,153,0.22)' : '#12203c'; c.fill();
+        txt(c, s, 301, 80 + i * 36, on ? '#34d399' : '#94a3b8', 11);
+      });
+    } else {
+      txt(c, '😵 两眼一抹黑', 301, 64, '#fde68a', 13);
+      txt(c, '“上次怎么修来着?”', 301, 106, '#fda4af', 11.5);
+      txt(c, '到处翻旧聊天重查…', 301, 142, '#94a3b8', 10.5);
+    }
+
+    // Arrow 2 -> 3
+    c.strokeStyle = rb ? '#34d399' : '#fb7185'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(402, 102); c.lineTo(444, 102); c.stroke();
+
+    // Step 3: Recovery Time Verdict
+    const done = p > 0.72;
+    const j = !rb && done ? Math.sin(time * 24) * 2.5 : 0;
+    rr(c, 446 + j, 34, 156, 136, 12);
+    c.fillStyle = rb ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = rb ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, rb ? '⏱️ 10 秒' : '⏳ 2 小时', 524 + j, 86, rb ? '#34d399' : '#fda4af', 22);
+    txt(c, rb ? '满血复活 ✓' : '通宵重排雷!', 524 + j, 124, '#f8fafc', 12.5);
+    txt(c, rb ? '护栏已补牢' : '记忆靠不住', 524 + j, 148, '#94a3b8', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 446) st.mode = st.mode === 'runbook' ? 'blame' : 'runbook';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>

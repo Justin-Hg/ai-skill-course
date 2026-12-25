@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分身超时闸门与额度封顶防跑飞沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="防跑飞双闸控制">
+<button class="w-btn is-warn" type="button" data-mode="wild" aria-pressed="false">无上限盲跑</button>
+<button class="w-btn" type="button" data-mode="cap" aria-pressed="true">超时+额度闸</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">▶ 派分身干活</button>
+<span class="w-stat is-ok" id="stat">触线停机 · 保钱包</span>
+</header>
+<section class="w-stage" aria-label="超时闸门与额度封顶画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>双红线拉闸</strong>：最长 5 分钟或最多 10 轮，任意触线立刻停机并交回 5 行进度。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'cap', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const cap = st.mode === 'cap';
+  statEl.className = 'w-stat ' + (cap ? 'is-ok' : 'is-warn');
+  statEl.textContent = cap ? '10轮拉闸 · 守预算' : '狂烧 100% 额度!';
+  footEl.innerHTML = cap
+    ? '<strong>超时 + 额度封顶</strong>：遇死循环到第 10 轮立刻拉闸，交回 5 行卡点，保住 85% 余额！'
+    : '<strong>无上限盲跑</strong>：分身卡进死循环空转一整晚，天亮一看周额度被烧成 0%！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.58;
+      if (st.t >= 1.4) { st.t = 1.4; st.running = false; }
+    }
+    const cap = st.mode === 'cap', p = Math.min(1, st.t);
+    const hitCap = cap && p >= 0.45;
+    const burned = !cap && p >= 0.82;
+
+    // Two gauges on left: Time & Budget
+    const drawGauge = (y, lbl, valPct, capAt, textVal) => {
+      rr(c, 22, y, 366, 72, 10); c.fillStyle = '#101d38'; c.fill();
+      c.strokeStyle = 'rgba(148,163,184,0.28)'; c.lineWidth = 1.4; c.stroke();
+      txt(c, lbl, 86, y + 26, '#e2e8f0', 11.5);
+      txt(c, textVal, 344, y + 26, !cap && valPct > 0.6 ? '#fda4af' : '#34d399', 11.5);
+      rr(c, 36, y + 40, 338, 18, 9); c.fillStyle = '#1e293b'; c.fill();
+      rr(c, 36, y + 40, 338 * valPct, 18, 9);
+      c.fillStyle = !cap && valPct > 0.5 ? '#fb7185' : hitCap ? '#fbbf24' : '#38bdf8'; c.fill();
+      if (cap) {
+        const lx = 36 + 338 * capAt;
+        c.strokeStyle = '#34d399'; c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(lx, y + 34); c.lineTo(lx, y + 64); c.stroke();
+      }
+    };
+
+    const pct = cap ? Math.min(0.32, p * 0.72) : p;
+    drawGauge(22, '⏱️ 耗时闸门', pct, 0.32, cap ? (hitCap ? '5m 触线停!' : '运行中') : `${Math.round(pct * 90)} 分钟!`);
+    drawGauge(110, '💰 额度封顶', pct, 0.32, cap ? (hitCap ? '10轮拉闸 ✓' : '受控') : `已烧 ${Math.round(pct * 100)}%!`);
+
+    // Right verdict
+    const j = burned ? Math.sin(time * 28) * 3 : 0;
+    rr(c, 408 + j, 22, 194, 160, 12);
+    c.fillStyle = cap ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = cap ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, cap ? '🛑' : '🔥', 505 + j, 74, '#fff', 30);
+    txt(c, cap ? '自动拉闸止损' : '余额烧穿归零!', 505 + j, 114, cap ? '#34d399' : '#fda4af', 13.5);
+    txt(c, cap ? '交回 5 行进度' : '死循环空转整晚', 505 + j, 144, '#cbd5e1', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'cap' ? 'wild' : 'cap'; go(); }
+  },
+});
+</script>
+</body>
+</html>

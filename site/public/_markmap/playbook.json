@@ -42,6 +42,39 @@
           "children": []
         }
       ]
+    },
+    {
+      "id": "0rm4nia",
+      "type": "listItem",
+      "content": [
+        {
+          "type": "link",
+          "url": "/ai-skill-course/learn/playbook/learning-paths-by-role/",
+          "children": [
+            {
+              "type": "text",
+              "value": "全站按身份 3 条学习路线：零基础提效、个人开发与动漫视听"
+            }
+          ]
+        }
+      ],
+      "notes": [],
+      "data": {},
+      "children": [
+        {
+          "id": "0z45w6l",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "text",
+              "value": "面对全站 116 节实战课不知道从哪开看？按零基础提效、个人+多AI开发与动漫视听 3 条身份路线直达，按步打卡不迷路。"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": []
+        }
+      ]
     }
   ]
 }

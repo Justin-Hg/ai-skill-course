@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git Tag 定稿书签与 Log 按词检索沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="找旧稿方式">
+<button class="w-btn is-warn" type="button" data-mode="blind" aria-pressed="false">翻哈希乱码</button>
+<button class="w-btn" type="button" data-mode="tag" aria-pressed="true">🏷️ 点 Tag 书签</button>
+<button class="w-btn" type="button" data-mode="search" aria-pressed="false">🔎 按词搜旧稿</button>
+<span class="w-stat is-ok" id="stat">1秒直达定稿</span>
+</header>
+<section class="w-stage" aria-label="Tag与Log检索画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Git Tag 定稿书签</strong>：给里程碑贴上 v1.0 / v2.0 书签，不用背 7 位乱码，一点直达！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const LOGS = [
+  { hash: 'a9f3c1e', msg: '微调按钮边距', tag: '', hit: false },
+  { hash: '7b2e04d', msg: '改配色方案', tag: '🏷️ v2.0上线', hit: false },
+  { hash: '4c81a9f', msg: '删掉旧版折扣价', tag: '', hit: true },
+  { hash: '1d0f62b', msg: '首版公开上线', tag: '🏷️ v1.0定稿', hit: false },
+];
+const st = { mode: 'tag', t: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function setMode(m) {
+  st.mode = m; st.t = 0;
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false');
+  statEl.className = 'w-stat ' + (m === 'blind' ? 'is-warn' : 'is-ok');
+  statEl.textContent = m === 'blind' ? '大海捞针' : (m === 'tag' ? '1秒直达定稿' : '3秒命中真身');
+  footEl.innerHTML = m === 'blind'
+    ? '<strong>盲翻哈希乱码</strong>：上百条 7 位十六进制编号长得一模一样，找旧文案像大海捞针！'
+    : (m === 'tag'
+      ? '<strong>Git Tag 书签</strong>：重要定稿钉上 v1.0 / v2.0 书签，永不随新提交漂移，一点直达！'
+      : '<strong>git log -S "折扣价"</strong>：哪怕忘了哪天删的，按正文关键词 3 秒筛出唯一改动提交！');
+}
+for (const b of mBtns) b.addEventListener('click', () => setMode(b.dataset.mode));
+setMode('tag');
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    st.t += dt;
+    const m = st.mode;
+
+    // Top query banner
+    rr(c, 20, 12, 580, 28, 7);
+    c.fillStyle = m === 'blind' ? 'rgba(244,63,94,0.18)' : 'rgba(56,189,248,0.16)'; c.fill();
+    c.strokeStyle = m === 'blind' ? '#fb7185' : '#38bdf8'; c.lineWidth = 1.6; c.stroke();
+    txt(c, m === 'blind' ? '😵 肉眼逐条点开 200 条哈希编号…' : (m === 'tag' ? '🏷️ git checkout v1.0  → 按人话书签秒跳里程碑' : '🔎 git log -S "折扣价"  → 按消失的关键词精准捞人'), 310, 30, '#f8fafc', 11);
+
+    // 4 Commit rows
+    LOGS.forEach((row, i) => {
+      const y = 52 + i * 37;
+      const focus = (m === 'tag' && row.tag) || (m === 'search' && row.hit);
+      const dim = m !== 'blind' && !focus;
+      c.globalAlpha = dim ? 0.3 : 1;
+      rr(c, 26, y, 568, 30, 7);
+      c.fillStyle = focus ? 'rgba(16,185,129,0.22)' : 'rgba(30,41,59,0.85)'; c.fill();
+      c.strokeStyle = focus ? '#34d399' : '#334155'; c.lineWidth = focus ? 2 : 1.2; c.stroke();
+      txt(c, row.hash, 74, y + 19, '#94a3b8', 11, 'center', 600);
+      txt(c, row.msg, 224, y + 19, '#f8fafc', 11.5);
+      if (row.tag && m !== 'blind') {
+        rr(c, 412, y + 4, 114, 22, 6);
+        c.fillStyle = '#d97706'; c.fill();
+        txt(c, row.tag, 469, y + 19, '#fff', 10.5);
+      }
+      if (m === 'search' && row.hit) {
+        rr(c, 412, y + 4, 152, 22, 6);
+        c.fillStyle = '#059669'; c.fill();
+        txt(c, '🎯 命中关键词"折扣价"', 488, y + 19, '#fff', 10.2);
+      }
+      if (m === 'blind') {
+        const scan = Math.floor(st.t * 4) % 4 === i;
+        txt(c, scan ? '❓是这条吗' : '···', 515, y + 19, scan ? '#fda4af' : '#64748b', 10.5);
+      }
+      c.globalAlpha = 1;
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      const order = ['tag', 'search', 'blind'];
+      setMode(order[(order.indexOf(st.mode) + 1) % 3]);
+    }
+  },
+});
+</script>
+</body>
+</html>

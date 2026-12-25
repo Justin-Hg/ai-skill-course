@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单人与多 AI 端到端 5 步总路线沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="5步总路线控制">
+<button class="w-btn" type="button" id="prevBtn" aria-pressed="false">← 上一步</button>
+<button class="w-btn" type="button" id="nextBtn" aria-pressed="false">下一步 →</button>
+<span class="w-stat is-ok" id="stat">第3步 · 并行干</span>
+</header>
+<section class="w-stage" aria-label="端到端5步总路线画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>端到端 5 步</strong>：点击画布 5 个阶段节点，串通「磨需求→冻规格→并行干→验真假→发版」。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const STEPS = [
+  { id: '①', name: '磨需求', range: '0→0.5', desc: '先发散不碰 Git：反向拦截 + 技术雷达 + 2行公式锁清边界', col: '#38bdf8' },
+  { id: '②', name: '冻规格', range: '0.5', desc: '写3行不做清单 + 空房间冷审1轮(只拦P0) → 贴 spec-v1 入库', col: '#a78bfa' },
+  { id: '③', name: '并行干', range: '0.5→0.8', desc: '1张工单配1个 Worktree 工位 + Pre-Commit 铁闸防误传', col: '#fbbf24' },
+  { id: '④', name: '验真假', range: '0.8→0.9', desc: '埋雷验脚本 + 真软件冒烟 + 5题黄金考卷回归评测', col: '#f472b6' },
+  { id: '⑤', name: '磨&发版', range: '0.9→1.0', desc: '单维打磨 + 0 P0 踩 Ship Gate 贴 Release Tag + 拆工位收口', col: '#34d399' },
+];
+const st = { cur: 2 };
+const cv = document.getElementById('cv');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  const s = STEPS[st.cur];
+  statEl.textContent = `${s.id} ${s.name} (${s.range})`;
+  footEl.innerHTML = `<strong>${s.id} ${s.name}</strong>：${s.desc}`;
+}
+
+prevBtn.addEventListener('click', () => { st.cur = (st.cur + 4) % 5; sync(); });
+nextBtn.addEventListener('click', () => { st.cur = (st.cur + 1) % 5; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+
+    // Connecting line
+    c.strokeStyle = 'rgba(148,163,184,0.3)'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(64, 72); c.lineTo(556, 72); c.stroke();
+
+    STEPS.forEach((s, i) => {
+      const cx = 68 + i * 121, active = i === st.cur, done = i < st.cur;
+      if (i < 4) {
+        const px = cx + 52 + ((time * 1.1 + i * 0.2) % 1) * 18;
+        if (done) { c.fillStyle = '#34d399'; c.beginPath(); c.arc(px, 72, 2.8, 0, Math.PI * 2); c.fill(); }
+      }
+      rr(c, cx - 52, 26, 104, 92, 11);
+      c.fillStyle = active ? 'rgba(56,189,248,0.22)' : done ? 'rgba(14,48,40,0.85)' : '#12203c'; c.fill();
+      c.strokeStyle = active ? s.col : done ? '#34d399' : 'rgba(148,163,184,0.3)'; c.lineWidth = active ? 2.4 : 1.4; c.stroke();
+      txt(c, s.id, cx, 52, active ? s.col : done ? '#34d399' : '#94a3b8', 14);
+      txt(c, s.name, cx, 78, '#f8fafc', 13);
+      txt(c, done ? '✓ 已过' : s.range, cx, 102, done ? '#34d399' : '#cbd5e1', 10.5);
+    });
+
+    // Bottom active detail card
+    const cur = STEPS[st.cur];
+    rr(c, 16, 134, 588, 56, 10); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = cur.col; c.lineWidth = 1.8; c.stroke();
+    txt(c, `${cur.id} ${cur.name}（进度 ${cur.range}）`, 310, 155, cur.col, 12);
+    txt(c, cur.desc, 310, 177, '#e2e8f0', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown' && pt.y <= 122) {
+      st.cur = Math.max(0, Math.min(4, Math.floor((pt.x - 16) / 121)));
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>
