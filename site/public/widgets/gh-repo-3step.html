@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陌生 GitHub 仓库 3 步拿包全景沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="仓库3步控制">
+<button class="w-btn is-warn" type="button" data-mode="lost" aria-pressed="false">硬闯代码后厨</button>
+<button class="w-btn" type="button" data-mode="pro" aria-pressed="true">老手3步直拿</button>
+<button class="w-btn" type="button" id="nextBtn" aria-pressed="false">下一步 →</button>
+<span class="w-stat is-ok" id="stat">第3步 · 秒拿 .exe</span>
+</header>
+<section class="w-stage" aria-label="仓库3步全景画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>3 步直拿</strong>：跳过顶上代码后厨 → 看门面 README → 进 /releases 展 Assets → 拿 .exe！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const STEPS = [
+  { id: '①', name: '看门面 README', sub: '切中文 + 看大图 + 扫 License', col: '#38bdf8' },
+  { id: '②', name: '进 /releases', sub: '网址加 /releases 展 Assets', col: '#a78bfa' },
+  { id: '③', name: '三刀挑 .exe', sub: '砍 KB 碎片 · 认 .exe + x64', col: '#34d399' },
+];
+const st = { mode: 'pro', step: 2 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const nextBtn = document.getElementById('nextBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const pro = st.mode === 'pro';
+  statEl.className = 'w-stat ' + (pro ? 'is-ok' : 'is-warn');
+  statEl.textContent = pro ? `${STEPS[st.step].id} ${STEPS[st.step].name}` : '迷失代码后厨!';
+  footEl.innerHTML = pro
+    ? `<strong>${STEPS[st.step].id} ${STEPS[st.step].name}</strong>：${STEPS[st.step].sub}`
+    : '<strong>硬闯代码后厨</strong>：点进 src/ 和 package.json 一头雾水，误下 Source Code 源码打不开！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+nextBtn.addEventListener('click', () => { st.mode = 'pro'; st.step = (st.step + 1) % 3; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const pro = st.mode === 'pro';
+
+    // Top bar: Kitchen code trap (skipped in pro mode!)
+    rr(c, 20, 14, 580, 44, 9);
+    c.fillStyle = pro ? 'rgba(30,41,59,0.45)' : 'rgba(72,16,32,0.9)'; c.fill();
+    c.strokeStyle = pro ? 'rgba(148,163,184,0.28)' : '#fb7185'; c.lineWidth = pro ? 1.2 : 2.2; c.stroke();
+    txt(c, pro ? '🚫 顶上 src/ server/ package.json 是后厨 → 直接跳过！' : '😵 误闯代码后厨：点了 Download ZIP 下回来一堆源码打不开！', 310, 40, pro ? '#64748b' : '#fecdd3', 11.5);
+
+    // 3 Step Cards below
+    STEPS.forEach((s, i) => {
+      const sx = 20 + i * 198, active = pro && st.step === i, done = pro && i < st.step;
+      rr(c, sx, 74, 184, 114, 12);
+      c.fillStyle = active ? 'rgba(56,189,248,0.18)' : done ? 'rgba(14,48,40,0.88)' : '#12203c'; c.fill();
+      c.strokeStyle = active ? s.col : done ? '#34d399' : 'rgba(148,163,184,0.28)'; c.lineWidth = active ? 2.4 : 1.4; c.stroke();
+      txt(c, s.id, sx + 92, 102, active ? s.col : done ? '#34d399' : '#94a3b8', 15);
+      txt(c, s.name, sx + 92, 132, '#f8fafc', 13);
+      txt(c, s.sub, sx + 92, 162, '#cbd5e1', 10);
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.y < 60) st.mode = st.mode === 'pro' ? 'lost' : 'pro';
+      else { st.mode = 'pro'; st.step = Math.min(2, Math.floor((pt.x - 20) / 198)); }
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

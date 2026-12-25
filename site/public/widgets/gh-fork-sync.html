@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star 变 404 vs Fork 备份与 Sync Fork 追新沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="备份方式控制">
+<button class="w-btn is-warn" type="button" data-mode="star" aria-pressed="false">只点 Star</button>
+<button class="w-btn" type="button" data-mode="fork" aria-pressed="true">Fork 个人备份</button>
+<button class="w-btn" type="button" id="delBtn" aria-pressed="true">💣 作者删库</button>
+<span class="w-stat is-ok" id="stat">备份完好可用</span>
+</header>
+<section class="w-stage" aria-label="Fork防删库与同步新版画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Fork + Sync Fork</strong>：完整复刻进自己账号，原库删了照样稳用，原库发新版点 Sync 一键追平。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'fork', deleted: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const delBtn = document.getElementById('delBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  delBtn.textContent = st.deleted ? '✨ 模拟原库发新版' : '💣 模拟作者删库';
+  const fk = st.mode === 'fork';
+  statEl.className = 'w-stat ' + (fk || !st.deleted ? 'is-ok' : 'is-warn');
+  statEl.textContent = st.deleted ? (fk ? '独立备份完好 ✓' : '收藏变 404!') : (fk ? 'Sync Fork 追平' : '仅快捷方式');
+  footEl.innerHTML = st.deleted
+    ? (fk ? '<strong>Fork 防删库</strong>：原作者删库了，但你账号下的完整复刻版照样能用！' : '<strong>只点 Star 变 404</strong>：Star 只是快捷方式，原作者一删库收藏瞬间灰飞烟灭！')
+    : (fk ? '<strong>Sync Fork 追新版</strong>：上游原库发了 v2 新版，点一下 Sync Fork 立刻一键同步追平！' : '<strong>原库在线</strong>：点“模拟作者删库”看看只点 Star 会发生什么！');
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+delBtn.addEventListener('click', () => { st.deleted = !st.deleted; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const fk = st.mode === 'fork', lost = !fk && st.deleted;
+
+    // Left: Author Upstream Repo
+    rr(c, 22, 32, 220, 140, 12);
+    c.fillStyle = st.deleted ? 'rgba(68,16,32,0.88)' : '#12203c'; c.fill();
+    c.strokeStyle = st.deleted ? '#fb7185' : '#38bdf8'; c.lineWidth = 2.2; c.stroke();
+    txt(c, '上游原库 (Upstream)', 132, 60, '#cbd5e1', 11.5);
+    txt(c, st.deleted ? '💥 404 已删库' : '✨ v2.0 新版上线', 132, 108, st.deleted ? '#fda4af' : '#7dd3fc', 15);
+    txt(c, st.deleted ? '作者跑路/改收费' : '持续更新中', 132, 144, '#94a3b8', 10.5);
+
+    // Middle link
+    c.strokeStyle = fk ? '#34d399' : '#fb7185'; c.lineWidth = 2.6;
+    if (st.deleted) c.setLineDash([5, 5]);
+    c.beginPath(); c.moveTo(242, 102); c.lineTo(356, 102); c.stroke(); c.setLineDash([]);
+    txt(c, fk ? (st.deleted ? '独立副本' : 'Sync Fork →') : '仅快捷方式', 299, 90, fk ? '#34d399' : '#fbbf24', 10.5);
+
+    // Right: My Account
+    rr(c, 358, 32, 240, 140, 12);
+    c.fillStyle = lost ? 'rgba(72,16,32,0.92)' : 'rgba(14,48,40,0.92)'; c.fill();
+    c.strokeStyle = lost ? '#fb7185' : '#34d399'; c.lineWidth = 2.4; c.stroke();
+    txt(c, fk ? '🍴 我的 Fork 仓库' : '⭐ 我的 Star 收藏', 478, 60, '#e2e8f0', 12);
+    txt(c, lost ? '❌ 404 失效!' : fk ? (st.deleted ? '✅ 备份完好可用' : '✅ 已同步 v2.0') : '⚠️ 依赖原库活着', 478, 108, lost ? '#fda4af' : '#34d399', 14);
+    txt(c, fk ? '永不丢失 · 随时微调' : '点画布切换状态', 478, 144, '#cbd5e1', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x < 250) st.deleted = !st.deleted;
+      else st.mode = st.mode === 'fork' ? 'star' : 'fork';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

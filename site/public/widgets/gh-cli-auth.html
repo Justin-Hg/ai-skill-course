@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub CLI 与安全门禁卡沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="授权方式切换">
+<button class="w-btn is-warn" type="button" data-mode="pwd" aria-pressed="false">明文密码</button>
+<button class="w-btn" type="button" data-mode="gh" aria-pressed="true">gh 一次授权</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">⚡ 调 AI 建仓</button>
+<span class="w-stat is-ok" id="stat">门禁卡已锁柜</span>
+</header>
+<section class="w-stage" aria-label="GitHub CLI安全门禁画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>gh auth login</strong>：网页点一次授权，门禁卡锁进系统保险柜，AI 秒管仓库不碰真密码！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'gh', t: 0, run: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.run = true; sync(); }
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'gh';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '门禁卡已锁柜' : '报错且易泄密';
+  footEl.innerHTML = ok
+    ? '<strong>gh 门禁卡</strong>：浏览器一次验证后凭证锁进系统钥匙串，AI 调 gh 命令 0 弹窗、0 泄密！'
+    : '<strong>明文输密码</strong>：GitHub 已停用终端密码登录，硬把 Token 贴进聊天或代码还会直接泄密！';
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.run) { st.t += dt * 0.78; if (st.t >= 1.2) { st.t = 1.2; st.run = false; } }
+    const ok = st.mode === 'gh', p = Math.min(1, st.t);
+
+    // Left: User + AI Terminal
+    rr(c, 22, 34, 134, 136, 12);
+    c.fillStyle = 'rgba(30,41,59,0.92)'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, '🤖 终端 / AI', 89, 76, '#f8fafc', 12.5);
+    txt(c, ok ? 'gh pr create' : '输入账号密码', 89, 108, ok ? '#38bdf8' : '#fda4af', 11);
+    txt(c, ok ? '免手填密码' : '密码已废除', 89, 138, '#94a3b8', 10);
+
+    // Center: System Keychain Vault vs Plaintext Leak
+    rr(c, 232, 30, 156, 144, 12);
+    c.fillStyle = ok ? 'rgba(14,48,40,0.92)' : 'rgba(72,16,32,0.92)'; c.fill();
+    c.strokeStyle = ok ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, ok ? '🔐' : '🚨', 310, 74, '#fff', 26);
+    txt(c, ok ? '系统凭证保险柜' : '403 拒绝 + 裸奔', 310, 108, ok ? '#34d399' : '#fda4af', 12);
+    txt(c, ok ? '门禁卡限时限权' : 'Token贴聊天=泄密', 310, 138, '#cbd5e1', 10);
+
+    // Right: GitHub Cloud
+    const pass = ok && p > 0.75;
+    rr(c, 464, 34, 134, 136, 12);
+    c.fillStyle = pass ? 'rgba(14,48,40,0.92)' : 'rgba(15,23,42,0.92)'; c.fill();
+    c.strokeStyle = pass ? '#34d399' : (ok ? '#475569' : '#fb7185'); c.lineWidth = 2.2; c.stroke();
+    txt(c, pass ? '✅' : (ok ? '🐙' : '⛔'), 531, 78, '#fff', 26);
+    txt(c, pass ? '秒建仓库/PR' : (ok ? 'GitHub 云端' : '被门卫拦截'), 531, 114, pass ? '#34d399' : '#e2e8f0', 12);
+    txt(c, pass ? '随时可一键作废' : '等待安全通行', 531, 142, '#94a3b8', 10);
+
+    // Moving Token packet
+    const maxX = ok ? 464 : 292;
+    const bx = 156 + p * (maxX - 156);
+    c.strokeStyle = ok ? 'rgba(52,211,153,0.45)' : 'rgba(251,113,133,0.45)'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(156, 102); c.lineTo(464, 102); c.stroke();
+    rr(c, bx - 30, 86, 60, 30, 8);
+    c.fillStyle = ok ? '#059669' : '#e11d48'; c.fill();
+    txt(c, ok ? '🪪 通行' : '🔑 裸奔', bx, 105, '#fff', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'gh' ? 'pwd' : 'gh'; go(); }
+  },
+});
+</script>
+</body>
+</html>

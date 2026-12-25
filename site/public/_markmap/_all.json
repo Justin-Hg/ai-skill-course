@@ -2459,6 +2459,600 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "1alnsij",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/repo-3-step-overview/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "3 步全景总图：看懂陌生 GitHub 仓库与秒挑安装包"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1q9pswv",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "跳过顶上一堆英文代码后厨，按门面 README、柜台 Releases/Assets、三刀锁死 .exe 与 x64 的 3 步动线，3 分钟拿下任何开源安装包。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "02omru6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/readme-free-vs-pro-license/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "门面 README 与真免费辨别：识破 Pro 按钮与看懂 License"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1ywqt6j",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "看到首页显眼的 Pro 试用大按钮别慌，那是常见的 Open Core 双版本引流壳；看懂 MIT、Apache 与 GPL/AGPL 许可证，本地开源版安心零成本用。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1x2b3jf",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/filename-suffix-chip-picker/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "后缀钥匙孔与芯片暗号：5 块积木拆解文件名，3 秒挑准安装包"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1go3m2h",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "附件列表里二十个文件名全是「软件-版本-系统-芯片.后缀」拼成的；砍掉 KB 碎片后按设备认准 .exe/.dmg 与 x64/arm64，3 秒锁死唯一包。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0c4tj1h",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/native-cross-cli-forms/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "单平台 vs 跨平台 vs 命令行：为什么有的软件连 .exe 都没有"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1wmpvdu",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "GitHub 软件分单系统原生、跨平台一芯三壳与网页/CLI/Docker 全通吃三种形态；遇 0 个 .exe 别以为坏了，直接交给 AI 一键配环境跑起来。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "04frglg",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/issues-health-mcp-egg/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Issues 避坑验货与 AI 联动彩蛋：识破烂尾坑并认出 MCP"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0kcelrd",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "装开源软件前别只看几万 Stars，花 30 秒查 Last Commit 活跃度与 Issues 回复率排雷，顺手认出 skills/ 与 .mcp.json 彩蛋接进 AI。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1wksjfm",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/trending-radar-alternatives/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "信息雷达：被动刷热榜、主动捞平替与无打扰追更"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0ycoyh2",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "用 GitHub Trending 与 Awesome List 被动挖宝，加 stars:>500 暗号或让 AI 当买手主动捞开源平替，并用 Watch 只勾 Releases 零打扰追更。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1qtbrha",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/fuzzy-landscape-topics/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "模糊方向破冰：零词汇也能摸清整个赛道"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "161k7tp",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "对着 GitHub 搜索框不知道输啥英文词？先让 AI 画赛道楼层图，再用蓝色 Topics 标签一键传送同类高星货架，顺手偷看高手公开 Stars。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "19jm4uz",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/fork-backup-sync-upstream/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Fork 个人备份与同步更新：防删库还能一键追原版"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1tg1mo6",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "只点 Star 只是存个快捷方式，原作者删库就变 404；一键 Fork 完整复刻进自己名下永久留底，上游发新版时点 Sync Fork 秒追平。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0ixkoah",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/gitignore-env-gate/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": ".gitignore 自动门禁：拦住隐私密码与超大缓存不上云"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1iglkd7",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "把存放真实密钥的 .env 和几百 MB 临时缓存写进根目录 .gitignore 黑名单，存档和推送时自动安全留在本机，绝不误传上公网。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0aajalr",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/ignored-files-machine-move/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "被拦截文件怎么搬家：换电脑删垃圾、带钥匙、新机秒复活"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0zofqfx",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "换电脑时别把被 .gitignore 拦下的缓存拷爆 U 盘也别误删真密码；再生缓存直接删、真密钥走保险箱、仓库留 .env.example 空模板，30 秒无缝复活。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0dp2in6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/github-cli-token-auth/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0j85wui",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "GitHub 已禁用命令行直输密码推送；配好锁进系统凭证库的 Token/SSH 门禁卡与官方 gh 遥控器，点一次网页授权，以后 AI 建库查 PR 秒通行。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "11beqds",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/stage-and-stash-drafts/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1croifz",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "改了一堆文件时用 Stage 购物车只挑成品单独拍干净 Commit；临时要切分支改急件时用 Stash 把半成品藏进草稿抽屉，回来一秒原样掏出。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "012g4nf",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/partial-restore-cherry-pick/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1g8qn35",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "想拿回 v1 的配色、v4 的版式和 v9 的最新文案，别整盘回退抹掉心血；用 git restore --source 单文件穿越与 Cherry-Pick 单摘提交拼终稿。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "15ckara",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/git-tag-log-search/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 秒捞"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "09vspso",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "改了十几稿翻哈希乱码像大海捞针？拍板节点立刻贴 Git Tag 永久书签按名直达，忘了版本号用 git log -S 按词 3 秒筛出历史提交。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1eer3q9",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/new-pc-git-foolproof-config/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "新电脑 Git 防呆配置：防中文乱码、跨系统换行与默认 main 主线"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0dw3sfw",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "新电脑装完 Git 花 10 秒配好 git config --global 三大防呆开关：关闭中文路径八进制乱码、统一跨系统换行换算、默认新建 main 主线。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0n5v0qw",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/large-files-lfs-external/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "大文件防撑爆：Git LFS 提货券边界与视频/模型外存"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1acz6ih",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "按体积三档分流大文件：<5MB 进 Git，5–50MB 按需用 Git LFS 并盯紧 1GB 免费上限，>100MB 视频和模型一律外存网盘或 Release。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0npv8kp",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/emergency-secret-scrub-history/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "误传密钥与大文件紧急洗史：先吊销换新，再彻底抹净历史"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0pv2ewy",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "误把密钥或大视频推上 GitHub 后，只删最新文件毫无用处；第一秒立刻去官网吊销换新密钥，再用 git filter-repo 彻底洗净全历史。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1s7gqps",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/git-bisect-and-blame/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "几十次提交里突然报错怎么 5 步抓真凶：git bisect 与 git blame"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1blobyz",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "上百次提交里突然冒 Bug 别肉眼逐条翻；用 git bisect 二分折半 5 步锁死首次改坏的那次提交，再配 git blame 一秒查清某行代码身世。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },

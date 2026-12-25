@@ -89,16 +89,34 @@
 - [真后悔药选型：Reset 回退与 Revert 留痕](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/undo-reset-revert/): 按提交是否已推送云端精准选型后悔药：本地草稿用 Reset 无痕回退，已推团队主线用 Revert 留痕撤销，误删还能靠 Reflog 急救。 [widgets: gh-undo-selector]
 - [多条试错路线怎么收口：封存旧路对齐唯一主线](https://justin-hg.github.io/ai-skill-course/learn/github-guide/02-branch-and-worktree/archive-branch-align-main/): 电脑里残存旧试错分支、云端已跑出最新稳定版时，先将本机旧改打包进 Archive Branch 冷库留底，再干净对齐唯一主线，杜绝硬合冲突。 [widgets: gh-archive-align]
 - [GitHub Pages 免费建站：0 成本永久网址与防缓存](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/github-pages-free-hosting/): 把带 index.html 的网页仓库推上 GitHub Pages，0 成本自动生成手机电脑直开的永久 HTTPS 网址，更新后加 ?v= 参数防缓存秒看新版。 [widgets: gh-pages-hosting]
+- [3 步全景总图：看懂陌生 GitHub 仓库与秒挑安装包](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/repo-3-step-overview/): 跳过顶上一堆英文代码后厨，按门面 README、柜台 Releases/Assets、三刀锁死 .exe 与 x64 的 3 步动线，3 分钟拿下任何开源安装包。 [widgets: gh-repo-3step]
 - [分支与 Worktree 拆工位收口：告别僵尸分支](https://justin-hg.github.io/ai-skill-course/learn/github-guide/02-branch-and-worktree/cleanup-branch-worktree/): PR 合并后用 git branch -d 安全回收已合并旧分支，用 git worktree remove 与 prune 规范拆工位清幽灵残留，告别僵尸分支堆积。 [widgets: gh-cleanup-worktree]
 - [GitHub Actions 云端自动流水线：何时用、何时别硬上](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/github-actions-when-to-use/): 多人 PR 自动验错或跨平台打三端安装包才真需要 GitHub Actions；纯静态小网页切忌杀鸡用牛刀，本机推前安检加原生 Pages 更稳更快。 [widgets: gh-actions-fit]
+- [门面 README 与真免费辨别：识破 Pro 按钮与看懂 License](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/readme-free-vs-pro-license/): 看到首页显眼的 Pro 试用大按钮别慌，那是常见的 Open Core 双版本引流壳；看懂 MIT、Apache 与 GPL/AGPL 许可证，本地开源版安心零成本用。 [widgets: gh-license-opencore]
 - [公开库 vs 私有库：隐私边界与免费额度账](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/public-vs-private-repos/): 公开库免费送 GitHub Pages 与无限云端额度但严禁放隐私密码；私有库无限免费建库锁牢私人资料，但免费版不开 Pages 且云端限 2000 分钟。 [widgets: gh-public-private]
+- [后缀钥匙孔与芯片暗号：5 块积木拆解文件名，3 秒挑准安装包](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/filename-suffix-chip-picker/): 附件列表里二十个文件名全是「软件-版本-系统-芯片.后缀」拼成的；砍掉 KB 碎片后按设备认准 .exe/.dmg 与 x64/arm64，3 秒锁死唯一包。 [widgets: gh-chip-suffix]
 - [给开源作者提秒回的规范 Issue 反馈：3 步复现与脱敏模板](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/normative-issue-bug-report/): 提 Bug 别只喊“点不开快修”导致被秒关；配齐环境版本、3 步最小复现与抹掉路径密钥的脱敏日志，作者 10 秒必现优先修复。 [widgets: gh-good-issue]
+- [单平台 vs 跨平台 vs 命令行：为什么有的软件连 .exe 都没有](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/native-cross-cli-forms/): GitHub 软件分单系统原生、跨平台一芯三壳与网页/CLI/Docker 全通吃三种形态；遇 0 个 .exe 别以为坏了，直接交给 AI 一键配环境跑起来。 [widgets: gh-app-forms]
 - [用 Release Tag 给作品打正式版本号：SemVer 与一键上架安装包](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/semver-release-tag-publish/): 告别微信群发“最终版2.zip”；按 SemVer 三段号打 Git Tag 并一键发布 GitHub Release 柜台，自带更新日志与 /releases/latest 永久直达链接。 [widgets: gh-semver-release]
+- [Issues 避坑验货与 AI 联动彩蛋：识破烂尾坑并认出 MCP](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/issues-health-mcp-egg/): 装开源软件前别只看几万 Stars，花 30 秒查 Last Commit 活跃度与 Issues 回复率排雷，顺手认出 skills/ 与 .mcp.json 彩蛋接进 AI。 [widgets: gh-issues-health]
 - [本地多 AI 防误传铁闸：Pre-Commit 钩子与只传变量名交接](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/precommit-hook-refonly-handoff/): 本地多 AI 协作光靠嘴嘱咐挡不住走神把密钥写进正文；装一道 0.1 秒扫描的 Pre-Commit 本地铁闸并坚持只传变量名交接，脏提交进不了历史。 [widgets: gh-precommit-refonly]
+- [信息雷达：被动刷热榜、主动捞平替与无打扰追更](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/trending-radar-alternatives/): 用 GitHub Trending 与 Awesome List 被动挖宝，加 stars:>500 暗号或让 AI 当买手主动捞开源平替，并用 Watch 只勾 Releases 零打扰追更。 [widgets: gh-radar-watch]
 - [单人与本地多 AI 端到端 5 步总路线：从磨需求到冻结发版](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/solo-multi-ai-e2e-5steps/): 把磨需求、冷审冻规格、工单加 Worktree 并行、冒烟回归验收与单维打磨发版串成 1 条标准闭环，开局 2 行公式直接驱动全链路。 [widgets: gh-e2e-5steps]
+- [模糊方向破冰：零词汇也能摸清整个赛道](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/fuzzy-landscape-topics/): 对着 GitHub 搜索框不知道输啥英文词？先让 AI 画赛道楼层图，再用蓝色 Topics 标签一键传送同类高星货架，顺手偷看高手公开 Stars。 [widgets: gh-topics-map]
 - [方案定稿后怎么派人盯进度：Assignees 与 Projects 自动看板](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/assignees-projects-auto-board/): 告别群聊口头 @ 人被刷没的盲盒进度；每张工单锁死 1 个唯一 Assignee 责任人并挂入 GitHub Projects 自动看板，合并 PR 自动推卡刷新。 [widgets: gh-projects-board]
+- [Fork 个人备份与同步更新：防删库还能一键追原版](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/fork-backup-sync-upstream/): 只点 Star 只是存个快捷方式，原作者删库就变 404；一键 Fork 完整复刻进自己名下永久留底，上游发新版时点 Sync Fork 秒追平。 [widgets: gh-fork-sync]
 - [放心放权双保险：主分支保护锁与 CODEOWNERS 自动签字](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/branch-protection-codeowners/): 开放团队或多 AI 协作时，用 Branch Protection 锁死 main 禁直推、再写 3 行 CODEOWNERS 强制核心目录须你签字批准，放权绝不改崩正式版。 [widgets: gh-branch-codeowners]
+- [.gitignore 自动门禁：拦住隐私密码与超大缓存不上云](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/gitignore-env-gate/): 把存放真实密钥的 .env 和几百 MB 临时缓存写进根目录 .gitignore 黑名单，存档和推送时自动安全留在本机，绝不误传上公网。 [widgets: gh-gitignore-gate]
 - [Git 工程化标准模板：需求单模具与 PR 规范审批批复](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/issue-pr-templates-standard-review/): 用极简 ISSUE_TEMPLATE 与 PULL_REQUEST_TEMPLATE 统一需求单和交卷表，审批固定按 Approve / 仅 P0 打回 / Comment 三档签批，告别糊涂账。 [widgets: gh-standard-templates]
+- [被拦截文件怎么搬家：换电脑删垃圾、带钥匙、新机秒复活](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/ignored-files-machine-move/): 换电脑时别把被 .gitignore 拦下的缓存拷爆 U 盘也别误删真密码；再生缓存直接删、真密钥走保险箱、仓库留 .env.example 空模板，30 秒无缝复活。 [widgets: gh-machine-move]
+- [GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/github-cli-token-auth/): GitHub 已禁用命令行直输密码推送；配好锁进系统凭证库的 Token/SSH 门禁卡与官方 gh 遥控器，点一次网页授权，以后 AI 建库查 PR 秒通行。 [widgets: gh-cli-auth]
+- [三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/stage-and-stash-drafts/): 改了一堆文件时用 Stage 购物车只挑成品单独拍干净 Commit；临时要切分支改急件时用 Stash 把半成品藏进草稿抽屉，回来一秒原样掏出。 [widgets: gh-stage-stash]
+- [局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/partial-restore-cherry-pick/): 想拿回 v1 的配色、v4 的版式和 v9 的最新文案，别整盘回退抹掉心血；用 git restore --source 单文件穿越与 Cherry-Pick 单摘提交拼终稿。 [widgets: gh-cherry-pick]
+- [定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 秒捞](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/git-tag-log-search/): 改了十几稿翻哈希乱码像大海捞针？拍板节点立刻贴 Git Tag 永久书签按名直达，忘了版本号用 git log -S 按词 3 秒筛出历史提交。 [widgets: gh-tag-logsearch]
+- [新电脑 Git 防呆配置：防中文乱码、跨系统换行与默认 main 主线](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/new-pc-git-foolproof-config/): 新电脑装完 Git 花 10 秒配好 git config --global 三大防呆开关：关闭中文路径八进制乱码、统一跨系统换行换算、默认新建 main 主线。 [widgets: gh-newpc-config]
+- [大文件防撑爆：Git LFS 提货券边界与视频/模型外存](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/large-files-lfs-external/): 按体积三档分流大文件：<5MB 进 Git，5–50MB 按需用 Git LFS 并盯紧 1GB 免费上限，>100MB 视频和模型一律外存网盘或 Release。 [widgets: gh-lfs-boundary]
+- [误传密钥与大文件紧急洗史：先吊销换新，再彻底抹净历史](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/emergency-secret-scrub-history/): 误把密钥或大视频推上 GitHub 后，只删最新文件毫无用处；第一秒立刻去官网吊销换新密钥，再用 git filter-repo 彻底洗净全历史。 [widgets: gh-secret-scrub]
+- [几十次提交里突然报错怎么 5 步抓真凶：git bisect 与 git blame](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/git-bisect-and-blame/): 上百次提交里突然冒 Bug 别肉眼逐条翻；用 git bisect 二分折半 5 步锁死首次改坏的那次提交，再配 git blame 一秒查清某行代码身世。 [widgets: gh-bisect-blame]
 
 ## 动漫视听语言 (anime)
 
@@ -122,28 +140,3 @@
 - 广度定位：收到新问题先对照本索引的已点亮课程与下方待点亮路线图定位归属，不盲目重开重复课。
 - 深度沉淀：针对已点亮课程的进阶追问与实战细节，优先原地扩充对应课底 `<details class="deep-dive">` 折叠抽屉，保持上半屏 1 分钟微课轻量易读。
 - 零散新疑问：跨课零散新疑问先记入蓄水池，同一主题反复触发满 3 次再升格为正式新课。
-
-## 待点亮课程路线图 (Pending Roadmap: 18)
-
-### Git 与 GitHub 工程 (github-guide)
-
-#### 阶段 1 · 看懂仓库与本地时光机
-
-- [待点亮] 3 步全景总图：看懂陌生 GitHub 仓库与秒挑安装包
-- [待点亮] 门面 README 与真免费辨别：识破 Pro 按钮与看懂 License
-- [待点亮] 后缀钥匙孔与芯片暗号：5 块积木拆解文件名，3 秒挑准安装包
-- [待点亮] 单平台 vs 跨平台 vs 命令行：为什么有的软件挑系统，有的连 .exe 都没有？
-- [待点亮] Issues 避坑验货 & AI 联动彩蛋：识破烂尾坑，认出 skills/ 与 MCP
-- [待点亮] 信息雷达：被动刷热榜 + 主动捞免费平替 + 追更不迷路
-- [待点亮] 模糊方向破冰：零词汇也能摸清整个赛道
-- [待点亮] Fork 个人备份与同步更新：防删库还能一键追原版
-- [待点亮] .gitignore 自动门禁：拦住隐私密码与超大缓存不上云
-- [待点亮] 被拦截文件怎么搬家：删掉再生垃圾，带走真钥匙，新电脑秒复活
-- [待点亮] GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库不卡登录
-- [待点亮] 三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉
-- [待点亮] 局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退
-- [待点亮] 定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 按词秒捞
-- [待点亮] 新电脑 Git 防呆配置：防中文乱码、跨系统换行与默认 main 主线
-- [待点亮] 大文件防撑爆：Git LFS 提货券边界与视频/模型外存
-- [待点亮] 误传密钥与大文件紧急洗史：先吊销换新，再彻底抹净历史
-- [待点亮] 几十次提交里突然报错怎么 5 步抓真凶？git bisect 与 git blame 破案法

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>.gitignore 自动门禁拦截密码与超大缓存沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="门禁开关控制">
+<button class="w-btn is-warn" type="button" data-mode="none" aria-pressed="false">无门禁</button>
+<button class="w-btn" type="button" data-mode="gate" aria-pressed="true">开 .gitignore</button>
+<button class="w-btn" type="button" id="pushBtn" aria-pressed="false">☁️ 推送上云</button>
+<span class="w-stat is-ok" id="stat">只推干净代码</span>
+</header>
+<section class="w-stage" aria-label="gitignore自动门禁画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>.gitignore 自动门禁</strong>：.env 密码和 500MB 缓存自动留本机，只有干净代码飞上云端。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const ITEMS = [
+  { y: 42, lbl: '📄 index.html', secret: false },
+  { y: 102, lbl: '🔑 .env 密码', secret: true },
+  { y: 162, lbl: '📦 500MB缓存', secret: true },
+];
+const st = { mode: 'gate', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const pushBtn = document.getElementById('pushBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const g = st.mode === 'gate';
+  statEl.className = 'w-stat ' + (g ? 'is-ok' : 'is-warn');
+  statEl.textContent = g ? '密码+缓存全拦' : '泄密又撑爆!';
+  footEl.innerHTML = g
+    ? '<strong>.gitignore 自动门禁</strong>：.env 真密码与 500MB 缓存稳留本地，云端只收干净代码！'
+    : '<strong>无门禁裸推</strong>：密码和 500MB 垃圾缓存全冲上 GitHub，既泄密又撑爆仓库！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+pushBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.72;
+      if (st.t >= 1.25) { st.t = 1.25; st.running = false; }
+    }
+    const g = st.mode === 'gate', p = Math.min(1, st.t);
+
+    // Center .gitignore Gate (blocks rows 1 & 2)
+    if (g) {
+      rr(c, 272, 76, 76, 114, 10); c.fillStyle = 'rgba(52,211,153,0.18)'; c.fill();
+      c.strokeStyle = '#34d399'; c.lineWidth = 2.4; c.stroke();
+      txt(c, '🛡️', 310, 118, '#fff', 22);
+      txt(c, '.gitignore', 310, 146, '#34d399', 10.5);
+      txt(c, '自动拦截', 310, 168, '#a7f3d0', 10);
+    }
+
+    // 3 Moving items
+    ITEMS.forEach((it) => {
+      c.strokeStyle = 'rgba(148,163,184,0.2)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(40, it.y); c.lineTo(476, it.y); c.stroke();
+      const blocked = g && it.secret;
+      const ix = blocked ? (p < 0.5 ? 76 + (p / 0.5) * 140 : 216 - ((p - 0.5) / 0.5) * 32) : 76 + p * 372;
+      rr(c, ix - 52, it.y - 16, 104, 32, 7);
+      c.fillStyle = it.secret ? 'rgba(244,63,94,0.26)' : 'rgba(56,189,248,0.22)'; c.fill();
+      c.strokeStyle = it.secret ? '#fb7185' : '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+      txt(c, blocked && p >= 0.5 ? '🔒 留本地' : it.lbl, ix, it.y + 4, '#f8fafc', 10.5);
+    });
+
+    // Right Cloud Repo
+    const bad = !g && p > 0.72;
+    rr(c, 478, 22, 124, 160, 12);
+    c.fillStyle = bad ? 'rgba(72,16,32,0.92)' : 'rgba(14,48,40,0.92)'; c.fill();
+    c.strokeStyle = bad ? '#fb7185' : '#34d399'; c.lineWidth = 2.4; c.stroke();
+    txt(c, bad ? '🚨' : '☁️', 540, 78, '#fff', 28);
+    txt(c, bad ? '泄密+撑爆!' : '干净云端库', 540, 118, bad ? '#fda4af' : '#34d399', 12.5);
+    txt(c, bad ? '全传上去了' : '0 隐私 0 垃圾', 540, 146, '#cbd5e1', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'gate' ? 'none' : 'gate'; go(); }
+  },
+});
+</script>
+</body>
+</html>

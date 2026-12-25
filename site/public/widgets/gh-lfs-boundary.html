@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大文件三档分流与 Git LFS 边界沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="大文件存放方式">
+<button class="w-btn is-warn" type="button" data-mode="stuff" aria-pressed="false">全硬塞 Git</button>
+<button class="w-btn" type="button" data-mode="route" aria-pressed="true">三档分流</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">🚀 测推送</button>
+<span class="w-stat is-ok" id="stat">仓库轻巧不爆</span>
+</header>
+<section class="w-stage" aria-label="大文件三档分流画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>三档分流铁律</strong>：&lt;5MB 进 Git，5–50MB 按需 LFS（盯 1GB 免费线），&gt;100MB 放网盘/Release！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const FILES = [
+  { y: 40, lbl: '📄 2MB 源码图', dest: '✅ 直进 Git', col: '#34d399', big: false },
+  { y: 102, lbl: '🎨 25MB 素材', dest: '🎫 LFS 提货券', col: '#fbbf24', big: false },
+  { y: 164, lbl: '🎬 180MB 视频', dest: '☁️ 网盘/Release', col: '#38bdf8', big: true },
+];
+const st = { mode: 'route', t: 0, run: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.run = true; sync(); }
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'route';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '仓库轻巧不爆' : '超100MB拒收!';
+  footEl.innerHTML = ok
+    ? '<strong>三档智能分流</strong>：Git 只管轻源码，中文件用 LFS 提货券（防超 1GB 账单），大视频外存！'
+    : '<strong>硬塞 180MB 进 Git</strong>：GitHub 超过 100MB 直接拒收报错，还把仓库历史永久撑爆！';
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.run) { st.t += dt * 0.78; if (st.t >= 1.2) { st.t = 1.2; st.run = false; } }
+    const ok = st.mode === 'route', p = Math.min(1, st.t);
+
+    // Right destinations
+    if (ok) {
+      FILES.forEach((f) => {
+        rr(c, 444, f.y - 22, 156, 44, 9);
+        c.fillStyle = 'rgba(15,23,42,0.94)'; c.fill();
+        c.strokeStyle = f.col; c.lineWidth = 2; c.stroke();
+        txt(c, f.dest, 522, f.y + 4, f.col, 11.5);
+      });
+    } else {
+      rr(c, 444, 24, 156, 156, 12);
+      c.fillStyle = 'rgba(72,16,32,0.92)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2.4; c.stroke();
+      txt(c, p > 0.65 ? '💥' : '🐙', 522, 78, '#fff', 28);
+      txt(c, p > 0.65 ? '拒收 >100MB!' : 'Git 主仓库', 522, 116, '#fda4af', 12);
+      txt(c, '推送失败+撑爆', 522, 144, '#fecdd3', 10.5);
+    }
+
+    // Moving file bars
+    FILES.forEach((f) => {
+      c.strokeStyle = 'rgba(148,163,184,0.22)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(30, f.y); c.lineTo(442, f.y); c.stroke();
+      const bounce = !ok && f.big && p > 0.65;
+      const fx = bounce ? 360 - (p - 0.65) * 140 : 80 + p * 300;
+      rr(c, fx - 58, f.y - 16, 116, 32, 7);
+      c.fillStyle = bounce ? 'rgba(244,63,94,0.32)' : 'rgba(30,41,59,0.95)'; c.fill();
+      c.strokeStyle = bounce ? '#fb7185' : f.col; c.lineWidth = 1.8; c.stroke();
+      txt(c, bounce ? '⛔ 180MB被弹回' : f.lbl, fx, f.y + 4, '#f8fafc', 10.5);
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'route' ? 'stuff' : 'route'; go(); }
+  },
+});
+</script>
+</body>
+</html>

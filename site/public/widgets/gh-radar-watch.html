@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源信息雷达与 Watch 只订 Releases 防轰炸沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="追更通知控制">
+<button class="w-btn is-warn" type="button" data-watch="all" aria-pressed="false">Watch 全部动态</button>
+<button class="w-btn" type="button" data-watch="rel" aria-pressed="true">只勾 Releases</button>
+<span class="w-stat is-ok" id="stat">0 轰炸 · 新版必达</span>
+</header>
+<section class="w-stage" aria-label="信息雷达与追更通知画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Watch → Releases Only</strong>：平时零打扰，一发新版安装包精准提醒！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { watch: 'rel' };
+const cv = document.getElementById('cv');
+const wBtns = [...document.querySelectorAll('[data-watch]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of wBtns) b.setAttribute('aria-pressed', b.dataset.watch === st.watch ? 'true' : 'false');
+  const rel = st.watch === 'rel';
+  statEl.className = 'w-stat ' + (rel ? 'is-ok' : 'is-warn');
+  statEl.textContent = rel ? '0 垃圾邮件' : '日收 99+ 轰炸!';
+  footEl.innerHTML = rel
+    ? '<strong>只勾 Releases</strong>：平时静悄悄，只有作者发布新版安装包时精准弹出 1 条通知！'
+    : '<strong>All Activity</strong>：程序员每聊一句 Bug 都给你发邮件，邮箱瞬间被 99+ 封轰炸！';
+}
+
+for (const b of wBtns) b.addEventListener('click', () => { st.watch = b.dataset.watch; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const rel = st.watch === 'rel';
+
+    // Left: 2 Discovery Radar Cards
+    rr(c, 20, 20, 260, 74, 10); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '🔥 被动挖宝：Trending + Awesome', 150, 48, '#7dd3fc', 11.5);
+    txt(c, '每周 2 分钟刷刚火神器', 150, 74, '#cbd5e1', 10.5);
+
+    rr(c, 20, 110, 260, 74, 10); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#a78bfa'; c.lineWidth = 1.8; c.stroke();
+    txt(c, '🎯 主动捞平替：stars:>500', 150, 138, '#c4b5fd', 11.5);
+    txt(c, '或直接让 AI 当选品买手', 150, 164, '#cbd5e1', 10.5);
+
+    // Right: Notification Mailbox
+    const j = !rel ? Math.sin(time * 28) * 3 : 0;
+    rr(c, 304 + j, 20, 296, 164, 12);
+    c.fillStyle = rel ? 'rgba(14,48,40,0.92)' : 'rgba(72,16,32,0.92)'; c.fill();
+    c.strokeStyle = rel ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, rel ? '🔔 Watch → 只勾 Releases' : '📧 Watch → All Activity', 452 + j, 52, rel ? '#34d399' : '#fda4af', 13);
+    txt(c, rel ? '📦 v2.0 新版已发布 (1条)' : '💥 99+ 条修Bug吵架邮件!', 452 + j, 104, '#f8fafc', 14);
+    txt(c, rel ? '零打扰 · 追更不迷路 ✓' : '邮箱爆炸 · 立刻切只勾Releases', 452 + j, 148, rel ? '#a7f3d0' : '#fecdd3', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.watch = st.watch === 'rel' ? 'all' : 'rel'; sync(); }
+  },
+});
+</script>
+</body>
+</html>

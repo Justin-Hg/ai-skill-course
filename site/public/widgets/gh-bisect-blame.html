@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>git bisect 折半5步查Bug与 Blame 溯源沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="查Bug模式切换">
+<button class="w-btn is-warn" type="button" data-mode="linear" aria-pressed="false">逐条死翻</button>
+<button class="w-btn" type="button" data-mode="bisect" aria-pressed="true">✂️ 折半5步破案</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">🔍 重新排查</button>
+<span class="w-stat is-ok" id="stat">5步锁定真凶</span>
+</header>
+<section class="w-stage" aria-label="git bisect和blame画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>git bisect 二分折半</strong>：32 次提交每次切一半（32→16→8→4→2→1），最多 5 步揪出真凶提交，再 blame 指认那一行！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const N = 32, BUG = 21; // 0..20 good, 21..31 bad (21 is culprit)
+const STEPS = [[0, 31, 15], [16, 31, 23], [16, 22, 19], [20, 22, 21], [21, 21, 21]];
+const st = { mode: 'bisect', step: 0, acc: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.step = 0; st.acc = 0; sync(); }
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'bisect';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '5步锁定真凶' : '要翻22次!';
+  footEl.innerHTML = ok
+    ? '<strong>bisect 折半 + blame</strong>：32 次提交只需 5 步锁死第 #22 号真凶提交，再用 git blame 精准定位那 1 行！'
+    : '<strong>逐条肉眼翻</strong>：从第 1 次提交挨个测到第 22 次，100 次提交更要测到天荒地老！';
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const ok = st.mode === 'bisect';
+    st.acc += dt;
+    const rate = ok ? 0.55 : 0.14;
+    if (st.acc >= rate) {
+      st.acc = 0;
+      const maxS = ok ? STEPS.length - 1 : BUG;
+      if (st.step < maxS) st.step++;
+    }
+
+    // Header status
+    const cur = ok ? STEPS[Math.min(st.step, STEPS.length - 1)] : [0, N - 1, st.step];
+    const [lo, hi, mid] = cur;
+    const found = mid === BUG && (ok ? st.step === STEPS.length - 1 : true);
+    txt(c, ok
+      ? `✂️ 第 ${st.step + 1} 步折半：检测 #${mid + 1}（剩余候选 ${hi - lo + 1} 条）`
+      : `🐢 逐条死翻：已测 ${st.step + 1} / 32 条提交…`, 310, 28, found ? '#34d399' : '#38bdf8', 12.5);
+
+    // 32 Commit bars
+    for (let i = 0; i < N; i++) {
+      const x = 22 + i * 18.2;
+      const inRange = ok ? (i >= lo && i <= hi) : (i >= st.step);
+      const isMid = i === mid;
+      const isCulprit = found && i === BUG;
+      rr(c, x, isMid ? 50 : 62, 13.5, isMid ? 68 : 56, 4);
+      c.fillStyle = isCulprit ? '#f59e0b'
+        : isMid ? '#38bdf8'
+        : !inRange ? (i < BUG ? 'rgba(16,185,129,0.28)' : 'rgba(244,63,94,0.28)')
+        : 'rgba(148,163,184,0.55)';
+      c.fill();
+      if (isCulprit) txt(c, '🐛', x + 7, 45, '#fff', 13);
+    }
+
+    // Bottom git blame panel
+    rr(c, 22, 138, 576, 50, 9);
+    c.fillStyle = found ? 'rgba(14,48,40,0.92)' : 'rgba(30,41,59,0.75)'; c.fill();
+    c.strokeStyle = found ? '#34d399' : '#334155'; c.lineWidth = 2; c.stroke();
+    txt(c, found
+      ? `🎯 破案！真凶=提交 #22 · git blame 锁定第 48 行（${ok ? '仅用5步!' : '累死翻了22次'}）`
+      : '⏳ 正在缩小嫌疑区间… 锁定真凶提交后用 git blame 指认具体代码行', 310, 168, found ? '#6ee7b7' : '#94a3b8', 11.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'bisect' ? 'linear' : 'bisect'; go(); }
+  },
+});
+</script>
+</body>
+</html>

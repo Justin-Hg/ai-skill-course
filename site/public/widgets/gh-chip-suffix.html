@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按设备后缀与芯片暗号 3 秒磁吸挑包沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="设备型号切换">
+<button class="w-btn" type="button" data-dev="win" aria-pressed="true">🪟 Win x64</button>
+<button class="w-btn" type="button" data-dev="mac" aria-pressed="false">🍎 Mac M芯片</button>
+<button class="w-btn" type="button" data-dev="lin" aria-pressed="false">🐧 Linux</button>
+<span class="w-stat is-ok" id="stat">磁吸锁定唯一包</span>
+</header>
+<section class="w-stage" aria-label="后缀与芯片磁吸挑包画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>3 秒磁吸挑包</strong>：切你的电脑型号，自动排除 .blockmap/.yml 碎片与错架构包！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const FILES = [
+  { name: 'App-2.1-win-x64.exe', sz: '86 MB', dev: 'win', tag: 'Win 常规 64位' },
+  { name: 'App-2.1-darwin-arm64.dmg', sz: '92 MB', dev: 'mac', tag: 'Mac M1–M4 芯片' },
+  { name: 'App-2.1-linux-x86_64.AppImage', sz: '88 MB', dev: 'lin', tag: 'Linux 通用包' },
+  { name: 'latest.yml / .blockmap', sz: '12 KB', dev: 'junk', tag: '自动更新碎片·砍掉' },
+];
+const st = { dev: 'win' };
+const cv = document.getElementById('cv');
+const dBtns = [...document.querySelectorAll('[data-dev]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of dBtns) b.setAttribute('aria-pressed', b.dataset.dev === st.dev ? 'true' : 'false');
+  const hit = FILES.find((f) => f.dev === st.dev);
+  statEl.textContent = `唯一选中: ${hit.name.split('.').pop()}`;
+  footEl.innerHTML = `<strong>🧲 磁吸锁定</strong>：${hit.name}（${hit.sz} · ${hit.tag}），其余碎片与错系统包自动排斥！`;
+}
+
+for (const b of dBtns) b.addEventListener('click', () => { st.dev = b.dataset.dev; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+
+    FILES.forEach((f, i) => {
+      const fy = 18 + i * 44, hit = f.dev === st.dev, junk = f.dev === 'junk';
+      rr(c, 22, fy, 424, 36, 8);
+      c.fillStyle = hit ? 'rgba(52,211,153,0.22)' : junk ? 'rgba(244,63,94,0.12)' : 'rgba(15,23,42,0.85)'; c.fill();
+      c.strokeStyle = hit ? '#34d399' : junk ? 'rgba(251,113,133,0.45)' : 'rgba(148,163,184,0.25)'; c.lineWidth = hit ? 2.2 : 1.2; c.stroke();
+      txt(c, (hit ? '🧲 ' : junk ? '🗑️ ' : '⬜ ') + f.name, 36, fy + 22, hit ? '#a7f3d0' : junk ? '#fda4af' : '#94a3b8', 11.5, 'left');
+      txt(c, f.sz, 434, fy + 22, hit ? '#34d399' : '#64748b', 10.5, 'right');
+    });
+
+    // Right: 5-block anatomy decoder
+    rr(c, 460, 18, 144, 168, 12); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, '🔑 认准钥匙孔', 532, 46, '#7dd3fc', 12);
+    const rules = st.dev === 'win'
+      ? ['后缀: .exe', '芯片: x64/amd64', '砍掉: KB碎片']
+      : st.dev === 'mac'
+        ? ['后缀: .dmg', '芯片: arm64', '系统: darwin']
+        : ['后缀: .AppImage', '芯片: x86_64', '砍掉: KB碎片'];
+    rules.forEach((r, i) => {
+      rr(c, 474, 64 + i * 38, 116, 28, 6); c.fillStyle = 'rgba(52,211,153,0.16)'; c.fill();
+      txt(c, r, 532, 82 + i * 38, '#34d399', 10.5);
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      const order = ['win', 'mac', 'lin'];
+      st.dev = order[(order.indexOf(st.dev) + 1) % 3];
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

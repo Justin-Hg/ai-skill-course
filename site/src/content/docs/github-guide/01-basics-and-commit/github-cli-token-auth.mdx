@@ -1,0 +1,25 @@
+---
+title: GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库
+summary: GitHub 已禁用命令行直输密码推送；配好锁进系统凭证库的 Token/SSH 门禁卡与官方 gh 遥控器，点一次网页授权，以后 AI 建库查 PR 秒通行。
+sidebar:
+  order: 14
+widgets: ['gh-cli-auth']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/20_GitHub_CLI与安全门禁卡_一次授权让AI秒管仓库.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+GitHub 早就禁用了命令行直接输账号密码推送，所以一推就弹框报错。配好 **`Token / SSH`（专属门禁卡锁进系统凭证库）** + 官方 **`GitHub CLI (gh)`** 遥控器，只需网页点一次授权，以后你和 AI 建仓库、查 Issue、提 PR 全程秒通行不卡登录，换机还能随时一键作废旧卡！
+
+<WidgetEmbed id="gh-cli-auth" title="GitHub CLI 一次授权与系统凭证库门禁卡沙盘" />
+
+## 只记 2 个词
+
+- **`GitHub CLI (gh)`（官方命令行遥控器）**：网页点一次授权后，AI 直接用命令行建库、查 PR、发 Release，比操作浏览器快 10 倍。
+- **`Token / SSH`（专属数字门禁卡）**：替代账号密码锁进本机系统凭证库（绝不写明文进项目文件），离职或换机随时可在网页一键作废。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+请帮我检查本机是否装好官方 GitHub CLI（gh）并已通过安全的 Token 或 SSH 门禁卡完成授权；如果还没连上，引导我只点一次网页授权并锁进系统凭证库（严禁把明文密钥写进任何项目文件），以后由你直接用 gh 帮我管理仓库和 PR。
+```

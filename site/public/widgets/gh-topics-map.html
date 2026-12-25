@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赛道楼层图与蓝色 Topics 标签传送门沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="破冰步骤控制">
+<button class="w-btn" type="button" data-st="0" aria-pressed="true">① AI楼层图</button>
+<button class="w-btn" type="button" data-st="1" aria-pressed="false">② 蓝Topics</button>
+<button class="w-btn" type="button" data-st="2" aria-pressed="false">③ 偷看Stars</button>
+<span class="w-stat is-ok" id="stat">0 英文词摸清赛道</span>
+</header>
+<section class="w-stage" aria-label="模糊方向破冰3招画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>零词汇破冰</strong>：AI 先画赛道楼层图 → 点蓝 Topics 标签传送 → 顺手抄高手公开 Stars！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const STEPS = [
+  { t: '① AI 画商场楼层图', d: '把模糊方向拆成 3–4 个大白话品类，每类只看 1 个顶流代表', col: '#38bdf8' },
+  { t: '② 点蓝色 Topics 传送', d: '不用敲英文！点项目右侧 #ai-agent 蓝标签直达同类高星货架', col: '#a78bfa' },
+  { t: '③ 偷看作者公开 Stars', d: '点进好项目作者主页的 Stars，直接抄高手私藏宝藏清单', col: '#34d399' },
+];
+const st = { idx: 0 };
+const cv = document.getElementById('cv');
+const sBtns = [...document.querySelectorAll('[data-st]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of sBtns) b.setAttribute('aria-pressed', Number(b.dataset.st) === st.idx ? 'true' : 'false');
+  statEl.textContent = STEPS[st.idx].t;
+  footEl.innerHTML = `<strong>${STEPS[st.idx].t}</strong>：${STEPS[st.idx].d}`;
+}
+
+for (const b of sBtns) b.addEventListener('click', () => { st.idx = Number(b.dataset.st); sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+
+    STEPS.forEach((s, i) => {
+      const sx = 20 + i * 198, on = st.idx === i;
+      rr(c, sx, 22, 184, 108, 12);
+      c.fillStyle = on ? 'rgba(56,189,248,0.2)' : '#12203c'; c.fill();
+      c.strokeStyle = on ? s.col : 'rgba(148,163,184,0.28)'; c.lineWidth = on ? 2.4 : 1.3; c.stroke();
+      txt(c, s.t, sx + 92, 54, on ? s.col : '#cbd5e1', 12);
+      txt(c, i === 0 ? '🏢' : i === 1 ? '🏷️' : '⭐', sx + 92, 96, '#fff', 26);
+    });
+
+    const cur = STEPS[st.idx];
+    rr(c, 20, 144, 580, 44, 10); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = cur.col; c.lineWidth = 1.8; c.stroke();
+    txt(c, cur.d, 310, 170, '#f8fafc', 11.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.idx = Math.min(2, Math.floor((pt.x - 20) / 198)); sync(); }
+  },
+});
+</script>
+</body>
+</html>

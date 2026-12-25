@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新电脑 Git 三大防呆开关沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="Git防呆开关">
+<button class="w-btn is-warn" type="button" data-mode="raw" aria-pressed="false">出厂裸配</button>
+<button class="w-btn" type="button" data-mode="safe" aria-pressed="true">开 3 条防呆</button>
+<span class="w-stat is-ok" id="stat">中文/换行全绿</span>
+</header>
+<section class="w-stage" aria-label="新电脑Git防呆配置画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>新机 3 条防呆配置</strong>：中文正常显示、Win/Mac 换行不假红、默认主线统一为 main！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const CARDS = [
+  { x: 18, t: '中文文件名', cmd: 'quotepath false', bad: '\\344\\270\\255\\346\\226\\207', good: '✅ 课程大纲.md' },
+  { x: 218, t: '跨系统换行', cmd: 'autocrlf true', bad: '🔴 全文假红改200行', good: '✅ 仅改真实1行' },
+  { x: 418, t: '默认主分支', cmd: 'defaultBranch main', bad: '⚠️ master / main分叉', good: '✅ 统一 main 对齐' },
+];
+const st = { mode: 'safe', t: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function setMode(m) {
+  st.mode = m; st.t = 0;
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false');
+  const ok = m === 'safe';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '中文/换行全绿' : '3大暗坑触发!';
+  footEl.innerHTML = ok
+    ? '<strong>3条全局防呆生效</strong>：新电脑装完 Git 只敲一次，终身免踩中文乱码、假红与分支分叉坑！'
+    : '<strong>出厂裸配暗坑</strong>：中文变八进制火星文、Win/Mac 互传全屏假红、本地 master 与云端 main 打架！';
+}
+for (const b of mBtns) b.addEventListener('click', () => setMode(b.dataset.mode));
+setMode('safe');
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    st.t = Math.min(1, st.t + dt * 2.2);
+    const ok = st.mode === 'safe', pulse = 0.85 + 0.15 * st.t;
+
+    CARDS.forEach((d) => {
+      rr(c, d.x, 18, 184, 168, 12);
+      c.fillStyle = ok ? 'rgba(14,48,40,0.9)' : 'rgba(72,16,32,0.9)'; c.fill();
+      c.strokeStyle = ok ? '#34d399' : '#fb7185'; c.lineWidth = 2.2; c.stroke();
+
+      txt(c, d.t, d.x + 92, 46, '#f8fafc', 13);
+      // Toggle pill
+      rr(c, d.x + 56, 62, 72, 26, 13);
+      c.fillStyle = ok ? '#10b981' : '#e11d48'; c.fill();
+      c.beginPath(); c.arc(d.x + (ok ? 115 : 69), 75, 10, 0, Math.PI * 2);
+      c.fillStyle = '#fff'; c.fill();
+
+      // Command chip
+      rr(c, d.x + 14, 102, 156, 26, 6);
+      c.fillStyle = 'rgba(15,23,42,0.85)'; c.fill();
+      txt(c, d.cmd, d.x + 92, 119, ok ? '#38bdf8' : '#94a3b8', 10.5);
+
+      // Output preview
+      c.globalAlpha = pulse;
+      txt(c, ok ? d.good : d.bad, d.x + 92, 158, ok ? '#6ee7b7' : '#fda4af', 11);
+      c.globalAlpha = 1;
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') setMode(st.mode === 'safe' ? 'raw' : 'safe');
+  },
+});
+</script>
+</body>
+</html>

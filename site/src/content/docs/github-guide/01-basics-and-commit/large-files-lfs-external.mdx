@@ -1,0 +1,25 @@
+---
+title: 大文件防撑爆：Git LFS 提货券边界与视频/模型外存
+summary: 按体积三档分流大文件：<5MB 进 Git，5–50MB 按需用 Git LFS 并盯紧 1GB 免费上限，>100MB 视频和模型一律外存网盘或 Release。
+sidebar:
+  order: 19
+widgets: ['gh-lfs-boundary']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/30_大文件防撑爆_GitLFS提货券边界与视频模型外存.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+普通 Git 专为轻量纯文本设计，一旦把 180 MB 视频、PSD 或 AI 模型硬塞进去，不仅会被 GitHub 100 MB 硬红线拒收，每次修改还会整份复制撑爆历史！按体积做好 **3 档分流**：`<5MB` 进 Git、`5–50MB` 按需用 **`Git LFS`**（盯紧免费 1 GB 上限）、`>100MB` 一律进 **`External Storage`（外存网盘 / NAS / Release）**！
+
+<WidgetEmbed id="gh-lfs-boundary" title="大文件体积三档分流与 Git LFS 边界沙盘" />
+
+## 只记 2 个词
+
+- **`Git LFS`（大文件提货券代管）**：把几十 MB 设计资产移到独立存储仓，Git 库只留 130 字节指针防膨胀，但免费版仅限 1 GB 存储与 1 GB 月流量。
+- **`External Storage`（超大素材外存清单）**：超 100 MB 的视频、PSD 和模型一律用 `.gitignore` 拦截，外存网盘/NAS 或单包最高 2 GB 的 Release 附件。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+请先扫描当前项目目录里所有大于 5 MB 的文件，按「3 档分流」给我把关：① 小于 5 MB 的常规文件直接留给 Git；② 5–50 MB 且总和稳控在免费 1 GB 内的设计资产，评估是否启用 Git LFS；③ 超过 50–100 MB 的视频、PSD、压缩包或 AI 模型，立刻加入 .gitignore 拦截，帮我改成网盘/NAS/Release 外链清单，严禁硬塞进 Git 撑爆仓库或爆 LFS 免费额度。
+```

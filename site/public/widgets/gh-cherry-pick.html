@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>局部穿越与摘樱桃拼终稿沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="局部穿越模式">
+<button class="w-btn is-warn" type="button" data-mode="reset" aria-pressed="false">整盘回退</button>
+<button class="w-btn" type="button" data-mode="pick" aria-pressed="true">🍒 单摘好改法</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">▶ 重播演示</button>
+<span class="w-stat is-ok" id="stat">保住最新心血</span>
+</header>
+<section class="w-stage" aria-label="局部穿越和摘樱桃画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Cherry-Pick 摘樱桃</strong>：只把实验分支里那 1 颗「🍒 完美排版」摘进主线，最新心血一滴不丢！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'pick', t: 0, run: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.run = true; sync(); }
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'pick';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '保住最新心血' : '3天心血蒸发!';
+  footEl.innerHTML = ok
+    ? '<strong>局部穿越 / 摘樱桃</strong>：只取旧版单个文件或单次神来之笔拼进主线，最新进度零损失！'
+    : '<strong>盲目整盘回退</strong>：reset --hard 把整个项目时光倒流，后 3 天辛辛苦苦写好的模块全蒸发！';
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.run) { st.t += dt * 0.78; if (st.t >= 1.2) { st.t = 1.2; st.run = false; } }
+    const ok = st.mode === 'pick', p = Math.min(1, st.t);
+
+    // Top main line
+    txt(c, '主线 main', 52, 54, '#34d399', 11.5);
+    c.strokeStyle = '#334155'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(116, 50); c.lineTo(540, 50); c.stroke();
+    const mains = [
+      { x: 140, lbl: 'V1 旧版', alive: true },
+      { x: 260, lbl: 'V2 新功能', alive: ok || p < 0.45 },
+      { x: 380, lbl: 'V3 最新稿', alive: ok || p < 0.7 },
+    ];
+    mains.forEach((n) => {
+      c.globalAlpha = n.alive ? 1 : 0.25;
+      c.beginPath(); c.arc(n.x, 50, 16, 0, Math.PI * 2);
+      c.fillStyle = n.alive ? '#059669' : '#e11d48'; c.fill();
+      txt(c, n.alive ? '✓' : '✕', n.x, 54, '#fff', 13);
+      txt(c, n.lbl, n.x, 82, n.alive ? '#a7f3d0' : '#fda4af', 10.5);
+      c.globalAlpha = 1;
+    });
+
+    // Bottom experiment line
+    txt(c, '实验分支', 52, 152, '#fbbf24', 11.5);
+    c.strokeStyle = '#334155'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(140, 66); c.lineTo(190, 148); c.lineTo(420, 148); c.stroke();
+    [
+      { x: 230, lbl: '实验废稿', star: false },
+      { x: 340, lbl: '🍒 完美排版', star: true },
+    ].forEach((n) => {
+      c.beginPath(); c.arc(n.x, 148, 16, 0, Math.PI * 2);
+      c.fillStyle = n.star ? '#d97706' : '#475569'; c.fill();
+      txt(c, n.star ? '🍒' : '·', n.x, 153, '#fff', 13);
+      txt(c, n.lbl, n.x, 180, n.star ? '#fde68a' : '#94a3b8', 10.5);
+    });
+
+    if (ok) {
+      // Cherry flies from (340,148) to (500,50)
+      const cx = 340 + p * 160, cy = 148 - p * 98 - Math.sin(p * Math.PI) * 28;
+      c.strokeStyle = 'rgba(251,191,36,0.65)'; c.setLineDash([5, 4]); c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(340, 132); c.quadraticCurveTo(440, 62, 500, 50); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.arc(cx, cy, 17, 0, Math.PI * 2);
+      c.fillStyle = '#f59e0b'; c.fill();
+      txt(c, '🍒', cx, cy + 5, '#fff', 14);
+      if (p > 0.85) txt(c, '✨ 终稿=V3+🍒', 514, 84, '#34d399', 11);
+    } else {
+      // Red rewind arrow erasing V2 & V3
+      const rx = 380 - p * 240;
+      c.strokeStyle = '#fb7185'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(380, 24); c.lineTo(rx, 24); c.stroke();
+      txt(c, '⏪ 整盘倒退抹平V2/V3!', 320, 18, '#fda4af', 11);
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'pick' ? 'reset' : 'pick'; go(); }
+  },
+});
+</script>
+</body>
+</html>

@@ -10,8 +10,9 @@
     "migrated_batch5_count": 15,
     "migrated_batch6_count": 16,
     "migrated_batch7_count": 18,
-    "migrated_total_count": 99,
-    "pending_count": 18
+    "migrated_total_count": 117,
+    "pending_count": 0,
+    "migrated_batch8_count": 18
   },
   "items": [
     {
@@ -1104,202 +1105,202 @@
       "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/repo-3-step-overview.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/01_3步全景总图_看懂陌生GitHub仓库与秒挑安装包.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "3 步全景总图：看懂陌生 GitHub 仓库与秒挑安装包"
+      "widgets": [
+        "gh-repo-3step"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/readme-free-vs-pro-license.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/02_门面README与真免费辨别_识破Pro按钮与看懂License.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "门面 README 与真免费辨别：识破 Pro 按钮与看懂 License"
+      "widgets": [
+        "gh-license-opencore"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/filename-suffix-chip-picker.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/04_后缀钥匙孔与芯片暗号_3刀秒挑exe与x64.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "后缀钥匙孔与芯片暗号：5 块积木拆解文件名，3 秒挑准安装包"
+      "widgets": [
+        "gh-chip-suffix"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/native-cross-cli-forms.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/05_单平台vs跨平台vs命令行_为啥有的库连exe都没有.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "单平台 vs 跨平台 vs 命令行：为什么有的软件挑系统，有的连 .exe 都没有？"
+      "widgets": [
+        "gh-app-forms"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/issues-health-mcp-egg.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/06_Issues避坑验货与AI联动彩蛋_识破烂尾坑并认出MCP.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "Issues 避坑验货 & AI 联动彩蛋：识破烂尾坑，认出 skills/ 与 MCP"
+      "widgets": [
+        "gh-issues-health"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/trending-radar-alternatives.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/07_信息雷达_被动刷热榜与主动捞平替.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "信息雷达：被动刷热榜 + 主动捞免费平替 + 追更不迷路"
+      "widgets": [
+        "gh-radar-watch"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/fuzzy-landscape-topics.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/08_模糊方向破冰_零词汇摸清整个赛道.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "模糊方向破冰：零词汇也能摸清整个赛道"
+      "widgets": [
+        "gh-topics-map"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/fork-backup-sync-upstream.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/13_Fork个人备份与同步更新_防删库追新版.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "Fork 个人备份与同步更新：防删库还能一键追原版"
+      "widgets": [
+        "gh-fork-sync"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/gitignore-env-gate.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/14_gitignore自动门禁_拦住密码与超大缓存不上云.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": ".gitignore 自动门禁：拦住隐私密码与超大缓存不上云"
+      "widgets": [
+        "gh-gitignore-gate"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/ignored-files-machine-move.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/15_被拦截文件怎么搬家_换电脑删垃圾带钥匙.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "被拦截文件怎么搬家：删掉再生垃圾，带走真钥匙，新电脑秒复活"
+      "widgets": [
+        "gh-machine-move"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/github-cli-token-auth.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/20_GitHub_CLI与安全门禁卡_一次授权让AI秒管仓库.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库不卡登录"
+      "widgets": [
+        "gh-cli-auth"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/stage-and-stash-drafts.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/21_三区挑选与临时草稿箱_Stage与Stash.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉"
+      "widgets": [
+        "gh-stage-stash"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/partial-restore-cherry-pick.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/23_局部穿越与摘樱桃_多稿拼终稿不整盘回退.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退"
+      "widgets": [
+        "gh-cherry-pick"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/git-tag-log-search.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/24_定稿书签与按词找旧稿_GitTag与Log检索.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 按词秒捞"
+      "widgets": [
+        "gh-tag-logsearch"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/new-pc-git-foolproof-config.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/26_新电脑Git防呆配置_中文乱码换行与默认主线.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "新电脑 Git 防呆配置：防中文乱码、跨系统换行与默认 main 主线"
+      "widgets": [
+        "gh-newpc-config"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/large-files-lfs-external.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/30_大文件防撑爆_GitLFS提货券边界与视频模型外存.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "大文件防撑爆：Git LFS 提货券边界与视频/模型外存"
+      "widgets": [
+        "gh-lfs-boundary"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/emergency-secret-scrub-history.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/31_误传密钥与大文件紧急洗史_先吊销换新再彻底抹净历史.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "误传密钥与大文件紧急洗史：先吊销换新，再彻底抹净历史"
+      "widgets": [
+        "gh-secret-scrub"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 8,
+      "status": "migrated",
       "subject": "github-guide",
-      "target_doc": null,
+      "target_doc": "github-guide/01-basics-and-commit/git-bisect-and-blame.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/35_折半5步查Bug与单行溯源_gitBisect与Blame破案法.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-basics-and-commit",
-      "title": "几十次提交里突然报错怎么 5 步抓真凶？git bisect 与 git blame 破案法"
+      "widgets": [
+        "gh-bisect-blame"
+      ],
+      "verified": true
     }
   ]
 }
