@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 轮磨合 vs 反向倒模 1 轮复刻演示台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="提示词复刻模式">
+<button class="w-btn is-warn" type="button" data-mode="grind" aria-pressed="false">每次硬磨6轮</button>
+<button class="w-btn" type="button" data-mode="mold" aria-pressed="true">反向倒模1轮直出</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">重播倒模</button>
+<span class="w-stat is-ok" id="stat">下次 1 轮直出 · 省 83% 轮次</span>
+</header>
+<section class="w-stage" aria-label="反向倒模流程画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot"></footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'mold', pulse: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+function setFoot(lead, desc) {
+  const b = document.createElement('strong'); b.textContent = lead;
+  footEl.replaceChildren(b, document.createTextNode('：' + desc));
+}
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const m = st.mode === 'mold';
+  statEl.className = 'w-stat ' + (m ? 'is-ok' : 'is-warn');
+  statEl.textContent = m ? '反向倒模 · 下次 1 轮直出' : '失忆重磨 · 每次拉扯 6 轮';
+  if (m) {
+    setFoot('Reverse & Meta-Prompting', '把满意定稿丢回给 AI 抽出约束与【变量槽位】，铸成标准模具，下次填空 1 轮直出！');
+  } else {
+    setFoot('每次从头教 AI', '磨了 6 轮才出好结果却没留模具，下周遇到同类活只能把弯路重新踩一遍。');
+  }
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+runBtn.addEventListener('click', () => { st.mode = 'mold'; st.pulse = 1; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.pulse > 0) st.pulse = Math.max(0, st.pulse - dt * 0.9);
+    const m = st.mode === 'mold';
+
+    // Left box: 6-round history
+    rr(c, 16, 16, 174, 126, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.28)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, '1. 历史 6 轮拉扯', 28, 36, '#cbd5e1', 10.5);
+    for (let i = 0; i < 6; i++) {
+      const y = 46 + i * 15, last = i === 5;
+      rr(c, 28, y, 150, 11, 4);
+      c.fillStyle = last ? 'rgba(52,211,153,0.32)' : 'rgba(251,113,133,0.18)'; c.fill();
+      txt(c, last ? '第6轮：终于满意定稿 ✓' : `第${i + 1}轮：偏题 / 返工 / 补约束`, 34, y + 8.5, last ? '#34d399' : '#94a3b8', 8, 'left', 600);
+    }
+
+    if (m) {
+      // Middle: Reverse extraction mold
+      rr(c, 218, 16, 178, 126, 10);
+      c.fillStyle = st.pulse > 0 ? 'rgba(56,189,248,0.22)' : '#0e172f'; c.fill();
+      c.strokeStyle = '#38bdf8'; c.lineWidth = 1.6; c.stroke();
+      txt(c, '2. 反向倒模提取模具', 230, 36, '#38bdf8', 10.5);
+      txt(c, '• 抽出有效语气与结构', 230, 62, '#e2e8f0', 9.5, 'left', 500);
+      txt(c, '• 沉淀 3 条踩坑硬约束', 230, 84, '#e2e8f0', 9.5, 'left', 500);
+      rr(c, 230, 98, 154, 30, 6); c.fillStyle = 'rgba(15,23,42,0.9)'; c.fill();
+      txt(c, '挖出【待填变量】槽位', 307, 117, '#fbbf24', 10, 'center');
+
+      // Right: 1-shot reuse
+      rr(c, 424, 16, 180, 126, 10); c.fillStyle = 'rgba(16,185,129,0.12)'; c.fill();
+      c.strokeStyle = '#34d399'; c.lineWidth = 1.8; c.stroke();
+      txt(c, '3. 下周同类任务', 436, 36, '#34d399', 10.5);
+      txt(c, '填变量 → 1 轮直出', 514, 78, '#f8fafc', 14, 'center');
+      txt(c, '同等 95 分水准 · 零弯路', 514, 104, '#34d399', 10, 'center', 600);
+
+      // Animated flow arrows
+      [190, 396].forEach((x, idx) => {
+        c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8;
+        c.beginPath(); c.moveTo(x, 79); c.lineTo(x + 28, 79); c.stroke();
+        const px = x + ((time * 1.4 + idx * 0.4) % 1) * 28;
+        c.fillStyle = '#34d399'; c.beginPath(); c.arc(px, 79, 3, 0, Math.PI * 2); c.fill();
+      });
+    } else {
+      rr(c, 218, 16, 386, 126, 10); c.fillStyle = 'rgba(42,16,28,0.88)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 1.5; c.stroke();
+      txt(c, '下周同类任务：忘记上次怎么教的 → 再次从第 1 轮重踩 6 轮坑！', 411, 70, '#fecdd3', 11.5, 'center');
+      txt(c, '时间与算力损耗 ×6 倍 · 产出质量全凭当天运气', 411, 98, '#fb7185', 10.5, 'center');
+    }
+
+    rr(c, 16, 152, 588, 38, 8); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = m ? 'rgba(52,211,153,0.4)' : 'rgba(251,113,133,0.4)'; c.stroke();
+    txt(c, m ? '✓ 好成品不是终点，而是铸造下次 1 轮直出模具的最佳原料' : '✗ 不做反向拆解，每次好结果都是一次性运气', 310, 175, m ? '#34d399' : '#fda4af', 10.5, 'center');
+  },
+  onPointer(pt) {
+    const inMid = pt.x >= 218 && pt.x <= 604 && pt.y >= 16 && pt.y <= 142;
+    cv.style.cursor = inMid ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inMid) {
+      st.mode = st.mode === 'mold' ? 'grind' : 'mold';
+      st.pulse = 1;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

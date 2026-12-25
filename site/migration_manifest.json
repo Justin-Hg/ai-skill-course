@@ -6,8 +6,9 @@
     "migrated_batch1_count": 14,
     "migrated_batch2_count": 10,
     "migrated_batch3_count": 12,
-    "migrated_total_count": 38,
-    "pending_count": 79
+    "migrated_batch4_count": 12,
+    "migrated_total_count": 50,
+    "pending_count": 67
   },
   "items": [
     {
@@ -429,136 +430,136 @@
       "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/tech-radar-selection.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/09_刷到爆款先让AI验货_技术雷达与贴合场景选型.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "动手前先查雷达选主流：不造过时轮子也不盲追噱头"
+      "widgets": [
+        "ag-tech-radar"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/prompt-composition-stages.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/10_口令怎么正确搭积木_按阶段组合不打架不空转.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "口令怎么正确搭积木：按阶段组合不打架、不杀鸡用牛刀"
+      "widgets": [
+        "ag-prompt-composition"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/compact-invariant-dsl.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/11_2行工程伪公式控AI_压缩歧义防过度工程与补丁膨胀.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀"
+      "widgets": [
+        "ag-compact-invariant"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/rubric-self-critique.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/12_嫌AI写得水怎么逼出高分定稿_量化标尺与按尺自检.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "嫌 AI 写方案太水，喊「写专业点」反而废话更多怎么办？量化标尺与按尺自检"
+      "widgets": [
+        "ag-rubric-critique"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/reverse-meta-prompting.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/13_磨6轮才出好结果怎么1轮复刻_元提示词与反向拆解.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "磨了 6 轮才出好结果，下次又要从头教 AI 怎么办？元提示词与反向拆解"
+      "widgets": [
+        "ag-meta-prompting"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/one-two-way-door-tradeoff.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/14_纠结小事却草率踩大坑怎么办_单双向门与代价权衡.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "可逆小事纠结半天，不可逆大坑却草率拍板怎么办？单双向门与代价权衡"
+      "widgets": [
+        "ag-door-tradeoff"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/first-principles-steelman.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/15_网上吵翻天怕掉信息茧房怎么办_第一性原理与最强反方辩护.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "网上两种说法吵翻天、怕自己掉进信息茧房怎么办？第一性原理与最强反方辩护"
+      "widgets": [
+        "ag-first-principles"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/02-tools/brain-vs-machine-routing.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/01_大脑vs小机器_4把武器精准分工.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "大脑 vs 小机器：什么时候别写 Skill？"
+      "widgets": [
+        "ag-brain-vs-machine"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/02-tools/script-scanner-eval.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/02_现成扫码枪与机器考卷_防肉眼硬算.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "现成扫码枪与机器考卷：为啥天天嘱咐用脚本，AI 还肉眼硬算？"
+      "widgets": [
+        "ag-script-scanner"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/02-tools/nocode-boss-script-check.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/03_零代码老板治懒法则_要脚本看数字.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "零代码老板治懒法则：不会写代码怎么治服偷懒 AI？"
+      "widgets": [
+        "ag-boss-evidence"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/02-tools/skill-frontmatter-trigger.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/04_Skill精准50字封面_治瞎抢答与叫不应.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "精准触发封面与反向排除句：为什么 Skill 要么叫不应，要么瞎抢答？"
+      "widgets": [
+        "ag-skill-trigger"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 4,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/02-tools/mcp-universal-plug.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/06_MCP万能插头_给AI装上手脚告别复制粘贴.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-tools",
-      "title": "MCP 万能插头：给 AI 装上手脚，告别当人肉复制粘贴员"
+      "widgets": [
+        "ag-mcp-plug"
+      ],
+      "verified": true
     },
     {
       "batch": null,

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 万能插头与最小权限 HITL 安检台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="MCP操作与权限模式">
+<button class="w-btn" type="button" data-i="0" aria-pressed="true">读文档(只读)</button>
+<button class="w-btn" type="button" data-i="1" aria-pressed="false">查表格(只读)</button>
+<button class="w-btn is-warn" type="button" data-i="2" aria-pressed="false">删旧文件(高危)</button>
+<button class="w-btn is-warn" type="button" data-i="3" aria-pressed="false">外发消息(高危)</button>
+<span class="w-stat is-ok" id="stat">只读放行 · 自动直连</span>
+</header>
+<section class="w-stage" aria-label="MCP万能插头画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot"></footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const ACTIONS = [
+  { name: 'read_doc() 读项目文档', server: '文档 MCP Server', safe: true,
+    status: '✓ 只读放行 · 自动直连读取', desc: '通过 Tool Discovery 自动认按钮读取，人类告别 Ctrl+C / Ctrl+V！' },
+  { name: 'query_table() 查统计表', server: '表格 MCP Server', safe: true,
+    status: '✓ 只读放行 · 自动汇总输出', desc: 'Least Privilege 最小权限允许只读查询自动跑完，不打扰人类。' },
+  { name: 'delete_files() 删旧素材', server: '本地文件 MCP Server', safe: false,
+    status: '🛑 HITL 硬停 · 等人工拍板', desc: '涉及删除覆盖的破坏性动作被最小权限拦截，必须人工确认后才放行！' },
+  { name: 'send_msg() 对外发消息', server: '通讯 MCP Server', safe: false,
+    status: '🛑 HITL 硬停 · 等人工拍板', desc: '对外发送属于不可逆单向门，严禁 AI 越权静默执行，强制弹出审批！' },
+];
+const st = { sel: 0 };
+const cv = document.getElementById('cv');
+const btns = [...document.querySelectorAll('[data-i]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+function setFoot(lead, desc) {
+  const b = document.createElement('strong'); b.textContent = lead;
+  footEl.replaceChildren(b, document.createTextNode('：' + desc));
+}
+function sync() {
+  const cur = ACTIONS[st.sel];
+  for (const b of btns) b.setAttribute('aria-pressed', Number(b.dataset.i) === st.sel ? 'true' : 'false');
+  statEl.className = 'w-stat ' + (cur.safe ? 'is-ok' : 'is-warn');
+  statEl.textContent = cur.status;
+  setFoot(cur.name, cur.desc);
+}
+for (const b of btns) b.addEventListener('click', () => { st.sel = Number(b.dataset.i); sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const cur = ACTIONS[st.sel], col = cur.safe ? '#34d399' : '#fb7185';
+
+    // Left: AI MCP Client
+    rr(c, 16, 22, 152, 114, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 1.5; c.stroke();
+    txt(c, '🧠 AI (MCP Client)', 92, 48, '#38bdf8', 11, 'center');
+    txt(c, 'Type-C 万能插头', 92, 70, '#f8fafc', 11, 'center');
+    txt(c, 'Tool Discovery', 92, 94, '#94a3b8', 9.5, 'center', 500);
+    txt(c, '自动识别可用按钮', 92, 112, '#94a3b8', 9, 'center', 500);
+
+    // Middle: Least Privilege + HITL Gate
+    rr(c, 224, 22, 172, 114, 10);
+    c.fillStyle = cur.safe ? 'rgba(16,185,129,0.12)' : 'rgba(42,16,28,0.88)'; c.fill();
+    c.strokeStyle = col; c.lineWidth = 1.8; c.stroke();
+    txt(c, '🛡️ 最小权限安检门', 310, 46, col, 11, 'center');
+    txt(c, cur.safe ? '只读 · 绿灯直通' : '高危 · HITL 人工硬停', 310, 76, '#f8fafc', 11.5, 'center');
+    rr(c, 238, 92, 144, 28, 6); c.fillStyle = 'rgba(15,23,42,0.9)'; c.fill();
+    txt(c, cur.name, 310, 110, col, 9.5, 'center');
+
+    // Right: External MCP Server
+    rr(c, 452, 22, 152, 114, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = cur.safe ? '#34d399' : 'rgba(148,163,184,0.35)'; c.lineWidth = 1.5; c.stroke();
+    txt(c, '🔌 外部软件插座', 528, 48, '#a78bfa', 11, 'center');
+    txt(c, cur.server, 528, 74, '#f8fafc', 10.5, 'center');
+    txt(c, cur.safe ? '已执行并返回数据' : '未授权 · 已隔离保护', 528, 106, cur.safe ? '#34d399' : '#fda4af', 9.5, 'center');
+
+    // Connectors
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(168, 79); c.lineTo(224, 79); c.stroke();
+    const p1 = 168 + ((time * 1.4) % 1) * 56;
+    c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(p1, 79, 3, 0, Math.PI * 2); c.fill();
+
+    c.strokeStyle = cur.safe ? '#34d399' : 'rgba(251,113,133,0.45)';
+    c.setLineDash(cur.safe ? [] : [4, 4]);
+    c.beginPath(); c.moveTo(396, 79); c.lineTo(452, 79); c.stroke();
+    c.setLineDash([]);
+    if (cur.safe) {
+      const p2 = 396 + ((time * 1.4 + 0.3) % 1) * 56;
+      c.fillStyle = '#34d399'; c.beginPath(); c.arc(p2, 79, 3, 0, Math.PI * 2); c.fill();
+    } else {
+      txt(c, '✕', 424, 84, '#fb7185', 14, 'center');
+    }
+
+    // Bottom status bar
+    rr(c, 16, 150, 588, 40, 8); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = col; c.lineWidth = 1.2; c.stroke();
+    txt(c, `${cur.status} ｜ ${cur.desc}`, 310, 174, col, 10, 'center');
+  },
+  onPointer(pt) {
+    const inGate = pt.x >= 224 && pt.x <= 396 && pt.y >= 22 && pt.y <= 136;
+    cv.style.cursor = inGate ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inGate) { st.sel = (st.sel + 1) % ACTIONS.length; sync(); }
+  },
+});
+</script>
+</body>
+</html>

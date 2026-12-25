@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口头叮嘱 vs 现成扫码枪与机器考卷对比台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="核对方式切换">
+<button class="w-btn is-warn" type="button" data-mode="eye" aria-pressed="false">口头叮嘱(肉眼硬读)</button>
+<button class="w-btn" type="button" data-mode="scan" aria-pressed="true">递现成扫码枪</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="rescanBtn" aria-pressed="false">重新扫描</button>
+<span class="w-stat is-ok" id="stat">0.2s · 524/524 零漏检</span>
+</header>
+<section class="w-stage" aria-label="扫码枪与机器考卷画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot"></footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'scan', progress: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const rescanBtn = document.getElementById('rescanBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+function setFoot(lead, desc) {
+  const b = document.createElement('strong'); b.textContent = lead;
+  footEl.replaceChildren(b, document.createTextNode('：' + desc));
+}
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const sc = st.mode === 'scan';
+  statEl.className = 'w-stat ' + (sc ? 'is-ok' : 'is-warn');
+  statEl.textContent = sc ? '0.2s · exit_code: 0' : '狂烧Token · 暗漏 3 处旧名';
+  if (sc) {
+    setFoot('Script-First + EDD 考卷', '自带 scripts/check.py 直接扫完全部 524 条路径，吐出机器数字考卷，不认口头保证！');
+  } else {
+    setFoot('口头叮嘱的偷懒陷阱', 'AI 手里没现成脚本时嘴上答应、背后偷偷肉眼硬读，狂烧 Token 还漏检 3 处旧名！');
+  }
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.progress = 0; sync(); });
+rescanBtn.addEventListener('click', () => { st.progress = 0; });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const sc = st.mode === 'scan';
+    st.progress = Math.min(1, st.progress + dt * (sc ? 1.8 : 0.35));
+
+    // Left: 524 paths grid being scanned
+    rr(c, 16, 14, 290, 177, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = sc ? 'rgba(52,211,153,0.45)' : 'rgba(251,113,133,0.5)'; c.lineWidth = 1.4; c.stroke();
+    txt(c, sc ? '🔫 scripts/check.py 激光扫码 (524条)' : '👀 大模型肉眼逐行硬读 (524条)', 28, 35, '#e2e8f0', 10.5);
+
+    const rows = 6, cols = 12, cellW = 19, cellH = 17;
+    const scanCol = st.progress * cols;
+    for (let r = 0; r < rows; r++) {
+      for (let col = 0; col < cols; col++) {
+        const x = 30 + col * (cellW + 3), y = 48 + r * (cellH + 4);
+        const passed = col < scanCol;
+        const missedBug = !sc && ((r === 1 && col === 4) || (r === 3 && col === 9) || (r === 5 && col === 2));
+        rr(c, x, y, cellW, cellH, 3);
+        c.fillStyle = !passed ? 'rgba(30,41,59,0.75)' : missedBug ? 'rgba(251,113,133,0.75)' : sc ? 'rgba(52,211,153,0.42)' : 'rgba(251,191,36,0.32)';
+        c.fill();
+      }
+    }
+    // Scan laser line
+    const lx = 30 + Math.min(cols, scanCol) * 22;
+    if (st.progress < 1) {
+      c.strokeStyle = sc ? '#34d399' : '#fb7185'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(lx, 46); c.lineTo(lx, 174); c.stroke();
+    }
+    txt(c, sc ? '耗时 0.2s · 算力消耗 ¥0' : '耗时 18s · 消耗 12,400 Tokens (红块漏检)', 28, 184, sc ? '#34d399' : '#fda4af', 9.2, 'left', 600);
+
+    // Right: Machine JSON scorecard vs verbal promise
+    rr(c, 320, 14, 284, 177, 10);
+    c.fillStyle = sc ? '#0e172f' : 'rgba(42,16,28,0.88)'; c.fill();
+    c.strokeStyle = sc ? '#34d399' : '#fb7185'; c.lineWidth = 1.5; c.stroke();
+
+    if (sc) {
+      txt(c, '📋 EDD 机器数字考卷（唯一验收凭证）', 334, 36, '#34d399', 10.5);
+      rr(c, 334, 48, 256, 104, 7); c.fillStyle = 'rgba(15,23,42,0.95)'; c.fill();
+      const lines = ['old_names : 0  ✓', 'missing   : 0  ✓', 'paths_ok  : 524 ✓', 'exit_code : 0  ✓'];
+      lines.forEach((ln, idx) => txt(c, ln, 348, 72 + idx * 21, '#34d399', 11.5));
+      txt(c, '结论：机器数字 100% 全绿，秒速放行', 334, 174, '#cbd5e1', 9.8);
+    } else {
+      txt(c, '💬 口头保证书（无数字证据）', 334, 36, '#fb7185', 10.5);
+      rr(c, 334, 48, 256, 86, 7); c.fillStyle = 'rgba(127,29,29,0.38)'; c.fill();
+      txt(c, '“亲，我已经非常仔细地全部', 348, 76, '#fecdd3', 11);
+      txt(c, '核对过啦，完全没有问题哦！”', 348, 98, '#fecdd3', 11);
+      txt(c, '真相：实际漏改 3 处旧名，上线翻车！', 334, 158, '#fb7185', 10.5);
+      txt(c, '→ 立即打回，要求递脚本出考卷', 334, 177, '#fda4af', 9.5, 'left', 500);
+    }
+  },
+  onPointer(pt) {
+    const inBox = pt.x >= 16 && pt.x <= 306 && pt.y >= 14 && pt.y <= 191;
+    cv.style.cursor = inBox ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inBox) { st.progress = 0; }
+  },
+});
+</script>
+</body>
+</html>

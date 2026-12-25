@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>500 字小作文 vs 2 行工程伪公式压缩台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="约束表达模式切换">
+<button class="w-btn is-warn" type="button" data-mode="prose" aria-pressed="false">500字小作文</button>
+<button class="w-btn" type="button" data-mode="dsl" aria-pressed="true">2行伪公式</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="opBtn" aria-pressed="false">换符号精讲</button>
+<span class="w-stat is-ok" id="stat">体积 -80% · 0歧义</span>
+</header>
+<section class="w-stage" aria-label="工程伪公式画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot"></footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const OPS = [
+  { sym: '→', name: '严格先后顺序', ex: 'Pull → Branch → Check → PR', desc: '锁死流水线先后步骤，AI 绝不能跳步抢跑。', col: '#38bdf8' },
+  { sym: '≤', name: '最小改动上限', ex: 'Diff ≤ TaskScope', desc: '锁死补丁最大范围，源头刹住 Patch Bloat 补丁膨胀。', col: '#34d399' },
+  { sym: '∧', name: '硬约束且关系', ex: 'NoExtraFeature ∧ HooksPass', desc: '多个底线同时必须成立，缺一立刻拦截，防 Over-Engineering。', col: '#a78bfa' },
+  { sym: '? :', name: '条件分流路由', ex: 'Pushed ? Revert : Reset', desc: '一句话写死“已推用 revert / 未推用 reset”，零口语歧义。', col: '#fbbf24' },
+];
+const st = { mode: 'dsl', op: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const opBtn = document.getElementById('opBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+function setFoot(lead, desc) {
+  const b = document.createElement('strong'); b.textContent = lead;
+  footEl.replaceChildren(b, document.createTextNode('：' + desc));
+}
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const dsl = st.mode === 'dsl', cur = OPS[st.op];
+  statEl.className = 'w-stat ' + (dsl ? 'is-ok' : 'is-warn');
+  statEl.textContent = dsl ? '体积 -80% · 0 歧义' : '500字口语 · 过度工程风险';
+  if (dsl) {
+    setFoot(`符号 ${cur.sym} (${cur.name})`, `${cur.ex} —— ${cur.desc}`);
+  } else {
+    setFoot('长篇口语小作文', '反复叮嘱“尽量别改别的地方”，既占脑容量又留歧义，AI 随手多改 8 个无关文件！');
+  }
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+opBtn.addEventListener('click', () => { st.mode = 'dsl'; st.op = (st.op + 1) % OPS.length; sync(); });
+sync();
+
+const chipOf = (i) => ({ x: 18 + i * 149, y: 126, w: 138, h: 64 });
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const dsl = st.mode === 'dsl';
+
+    // Top comparison card
+    rr(c, 16, 12, 588, 102, 10);
+    c.fillStyle = dsl ? '#0e172f' : 'rgba(42,16,28,0.88)'; c.fill();
+    c.strokeStyle = dsl ? 'rgba(52,211,153,0.5)' : 'rgba(251,113,133,0.65)'; c.lineWidth = 1.5; c.stroke();
+
+    if (dsl) {
+      txt(c, '⚡ Compact Invariant · 2 行零歧义工程伪公式（仅 20% 篇幅）', 30, 34, '#34d399', 11);
+      rr(c, 30, 44, 560, 26, 6); c.fillStyle = 'rgba(15,23,42,0.92)'; c.fill();
+      txt(c, 'Flow:  Pull → Branch → Check → PR → Cleanup', 42, 61, '#38bdf8', 11.5);
+      rr(c, 30, 76, 560, 26, 6); c.fillStyle = 'rgba(15,23,42,0.92)'; c.fill();
+      txt(c, 'Guard: Diff ≤ TaskScope ∧ NoExtraFeature ∧ (Pushed ? Revert : Reset)', 42, 93, '#fbbf24', 11);
+    } else {
+      txt(c, '📝 500 字口语小作文（占 100% 篇幅 · 歧义丛生）', 30, 34, '#fda4af', 11);
+      const j = Math.sin(time * 9) * 1.5;
+      txt(c, '“你先拉一下最新代码再建个分支哈，尽量别改别的文件，顺便帮我优化一下架构……”', 30 + j, 60, '#fecdd3', 10.5, 'left', 500);
+      txt(c, '→ AI 误读“顺便优化”：触发 Over-Engineering（乱加戏）+ Patch Bloat（顺手改坏 6 处）', 30, 86, '#fb7185', 10.5);
+    }
+
+    // Bottom 4 operator cards
+    OPS.forEach((op, i) => {
+      const r = chipOf(i), on = dsl && st.op === i;
+      rr(c, r.x, r.y, r.w, r.h, 8);
+      c.fillStyle = on ? 'rgba(56,189,248,0.18)' : '#0e172f'; c.fill();
+      c.lineWidth = on ? 2 : 1;
+      c.strokeStyle = on ? op.col : 'rgba(148,163,184,0.25)'; c.stroke();
+      txt(c, op.sym, r.x + 12, r.y + 26, op.col, 15);
+      txt(c, op.name, r.x + 42, r.y + 24, '#f8fafc', 10);
+      txt(c, op.ex, r.x + 12, r.y + 48, '#94a3b8', 8.5, 'left', 500);
+    });
+  },
+  onPointer(pt) {
+    let hit = -1;
+    for (let i = 0; i < OPS.length; i++) {
+      const r = chipOf(i);
+      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) { hit = i; break; }
+    }
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) { st.mode = 'dsl'; st.op = hit; sync(); }
+  },
+});
+</script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "total": 117,
-  "lit": 38,
-  "pending": 79,
+  "lit": 50,
+  "pending": 67,
   "deep_dive_lit": 2,
   "academies": [
     {
@@ -40,8 +40,8 @@
       "order": 2,
       "url": "/ai-skill-course/learn/ai-agent/",
       "total": 66,
-      "lit": 15,
-      "pending": 51,
+      "lit": 27,
+      "pending": 39,
       "deep_dive_lit": 1,
       "stages": [
         {
@@ -49,8 +49,8 @@
           "label": "阶段 1 · 上手与高效沟通",
           "order": 1,
           "total": 15,
-          "lit": 8,
-          "pending": 7,
+          "lit": 15,
+          "pending": 0,
           "items": [
             {
               "status": "lit",
@@ -109,39 +109,53 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
+              "status": "lit",
               "title": "动手前先查雷达选主流：不造过时轮子也不盲追噱头",
-              "plannedStage": "01-communicate"
+              "summary": "无论自提方案还是社交爆款工具，动手前先过技术雷达查一手主流生态，再按当下真实规模贴合场景选型，省去半路返工。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/tech-radar-selection/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "口令怎么正确搭积木：按阶段组合不打架、不杀鸡用牛刀",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "口令怎么正确搭积木：按阶段组合不打架、不空转",
+              "summary": "把常用口令按定方向、动工、验收、沉淀四个阶段拆分，每步只扣 1 块且严禁双写冲突，彻底告别口令打架与过度测试空转。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/prompt-composition-stages/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
+              "status": "lit",
               "title": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀",
-              "plannedStage": "01-communicate"
+              "summary": "用箭头、小于等于、逻辑与和三目条件把 500 字口语要求压成 2 行零歧义工程伪公式，体积直降 80%，源头刹住过度工程与补丁膨胀。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/compact-invariant-dsl/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "嫌 AI 写方案太水，喊「写专业点」反而废话更多怎么办？量化标尺与按尺自检",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "量化标尺与按尺自检：逼 AI 把 60 分水稿磨成 90 分定稿",
+              "summary": "写方案或文案别空喊“写专业点”，先定 3 条可打分硬标尺并逼 AI 后台自检削掉最弱 2 处硬伤，一轮直出高分定稿。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/rubric-self-critique/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "磨了 6 轮才出好结果，下次又要从头教 AI 怎么办？元提示词与反向拆解",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "元提示词与反向拆解：把磨 6 轮的好结果变成 1 轮直出模板",
+              "summary": "折腾多轮磨出满意成品后，别靠人脑硬背调教过程，直接把成品丢回给 AI 做反向倒模与元提示词提炼，下次 1 轮稳定复刻。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/reverse-meta-prompting/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "可逆小事纠结半天，不可逆大坑却草率拍板怎么办？单双向门与代价权衡",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "单双向门与代价权衡：小事 10 秒快试，大坑慢下验算",
+              "summary": "决策前先判定可退回的双向门还是难回头的单向门，并逼 AI 摊开每个选项永久牺牲的真实代价，彻底告别“各有优缺点”废话。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/one-two-way-door-tradeoff/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "网上两种说法吵翻天、怕自己掉进信息茧房怎么办？第一性原理与最强反方辩护",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "第一性原理与最强反方辩护：跳出信息茧房的借脑法",
+              "summary": "面对网上吵翻天的观点别顺着倾向让 AI 夸你，先用第一性原理剥出底层硬事实，再逼 AI 替对手打出最强反方牌，扛住才拍板。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/first-principles-steelman/",
+              "hasDeepDive": false
             }
           ]
         },
@@ -150,8 +164,8 @@
           "label": "阶段 2 · 治偷懒与造工具",
           "order": 2,
           "total": 14,
-          "lit": 1,
-          "pending": 13,
+          "lit": 6,
+          "pending": 8,
           "items": [
             {
               "status": "lit",
@@ -161,29 +175,39 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "大脑 vs 小机器：什么时候别写 Skill？",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "大脑 vs 小机器：4 把武器精准分工，什么时候别写 Skill",
+              "summary": "不是所有事都该写 Skill：创意判断交大模型，100% 精准死活交确定性脚本，操控软件交 MCP，绝对红线交底层门禁。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/brain-vs-machine-routing/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "现成扫码枪与机器考卷：为啥天天嘱咐用脚本，AI 还肉眼硬算？",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "现成扫码枪与机器考卷：为什么天天嘱咐用脚本，AI 还肉眼硬算",
+              "summary": "只靠嘴叮嘱用脚本，AI 手里没现成工具时天生偷懒切回肉眼硬读；必须把现成脚本塞进 Skill，验收只认机器吐出的数字考卷。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/script-scanner-eval/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "零代码老板治懒法则：不会写代码怎么治服偷懒 AI？",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "零代码老板治懒法则：不会写代码怎么治服偷懒 AI",
+              "summary": "不用学写一行代码，零代码老板只要掌握下单要脚本、验收只看脚本路径和机器原始数字这两板斧，就能让 AI 乖乖落盘复用工具。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/nocode-boss-script-check/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "精准触发封面与反向排除句：为什么 Skill 要么叫不应，要么瞎抢答？",
-              "plannedStage": "02-tools"
+              "status": "lit",
+              "title": "Skill 精准 50 字封面：用反向排除句治好瞎抢答与叫不应",
+              "summary": "80% 的 Skill 翻车是因为顶部 50 字 description 封面写太宽或太黑话；好封面必须写清专干什么、大白话触发词和反向排除句。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/skill-frontmatter-trigger/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
+              "status": "lit",
               "title": "MCP 万能插头：给 AI 装上手脚，告别当人肉复制粘贴员",
-              "plannedStage": "02-tools"
+              "summary": "MCP 是 AI 界的 Type-C 万能插头，通过自动发现工具让 AI 直连外部软件，并配合最小权限与高危人工硬停守住安全底线。",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/mcp-universal-plug/",
+              "hasDeepDive": false
             },
             {
               "status": "pending",

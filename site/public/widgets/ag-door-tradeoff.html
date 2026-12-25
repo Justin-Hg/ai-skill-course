@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单双向门定性与代价权衡决策台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="决策场景切换">
+<button class="w-btn" type="button" data-i="0" aria-pressed="true">改按钮文案</button>
+<button class="w-btn" type="button" data-i="1" aria-pressed="false">试新本地脚本</button>
+<button class="w-btn is-warn" type="button" data-i="2" aria-pressed="false">删生产原件</button>
+<button class="w-btn is-warn" type="button" data-i="3" aria-pressed="false">改公共API协议</button>
+<span class="w-stat is-ok" id="stat">双向门 · 10秒快试</span>
+</header>
+<section class="w-stage" aria-label="单双向门画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot"></footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const CASES = [
+  { name: '改页面按钮文案与配色', twoWay: true, pace: '10 秒快试', cost: '几乎为 0（Git 1 秒回滚）',
+    lossA: '方案A 极简版：牺牲部分炫酷视觉层次', lossB: '方案B 丰富版：牺牲首屏加载速度', rec: '双向门别纠结，直接发预览看真实反馈！' },
+  { name: '临时分支试新解析脚本', twoWay: true, pace: '2 分钟小样验证', cost: '低（分支隔离，不碰主干）',
+    lossA: '方案A 正则脚本：牺牲极端语法兼容', lossB: '方案B AST解析：牺牲 15 分钟写脚本时间', rec: '双向门先拿 5 个样例跑通再决定！' },
+  { name: '批量清理或删除原始素材', twoWay: false, pace: '强制慢下 + 备份核验', cost: '极高（误删即永久丢失）',
+    lossA: '方案A 直接删：永久失去未备份原件', lossB: '方案B 先归档只读库：多占 2GB 磁盘空间', rec: '单向门硬停：先移入隔离区校验 7 天再清！' },
+  { name: '修改已公开 API 或历史记录', twoWay: false, pace: '慎重验算 + 兼容迁移', cost: '极高（下游全线断联）',
+    lossA: '方案A 强改现接口：下游旧脚本立刻全崩', lossB: '方案B 开 v2 新路径：需短期双版本维护', rec: '单向门严禁硬冲：走 v2 并行过渡期！' },
+];
+const st = { sel: 0 };
+const cv = document.getElementById('cv');
+const btns = [...document.querySelectorAll('[data-i]')];
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+function setFoot(lead, desc) {
+  const b = document.createElement('strong'); b.textContent = lead;
+  footEl.replaceChildren(b, document.createTextNode('：' + desc));
+}
+function sync() {
+  const cur = CASES[st.sel];
+  for (const b of btns) b.setAttribute('aria-pressed', Number(b.dataset.i) === st.sel ? 'true' : 'false');
+  statEl.className = 'w-stat ' + (cur.twoWay ? 'is-ok' : 'is-warn');
+  statEl.textContent = `${cur.twoWay ? '双向门' : '单向门'} · ${cur.pace}`;
+  setFoot(cur.name, cur.rec);
+}
+for (const b of btns) b.addEventListener('click', () => { st.sel = Number(b.dataset.i); sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const cur = CASES[st.sel], col = cur.twoWay ? '#34d399' : '#fb7185';
+
+    // Left: Door diagram
+    rr(c, 16, 14, 198, 177, 10);
+    c.fillStyle = cur.twoWay ? '#0e172f' : 'rgba(42,16,28,0.88)'; c.fill();
+    c.strokeStyle = col; c.lineWidth = 1.6; c.stroke();
+    txt(c, cur.twoWay ? '🚪 双向门 (可退回)' : '🔒 单向门 (难回头)', 115, 38, col, 12, 'center');
+
+    // Door frame
+    rr(c, 74, 52, 82, 76, 8); c.fillStyle = 'rgba(15,23,42,0.9)'; c.fill();
+    c.strokeStyle = col; c.lineWidth = 1.5; c.stroke();
+    const dx = Math.sin(time * 3) * 8;
+    txt(c, cur.twoWay ? '⇄' : '→ ✕', 115 + (cur.twoWay ? dx * 0.4 : 0), 99, col, 26, 'center');
+    txt(c, `建议节奏：${cur.pace}`, 115, 150, '#f8fafc', 10, 'center');
+    txt(c, `回滚代价：${cur.cost}`, 115, 172, '#94a3b8', 9, 'center', 500);
+
+    // Right: Trade-off Analysis panel
+    rr(c, 228, 14, 376, 177, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.28)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, '⚖️ Trade-off Analysis（摊开永久牺牲代价，拒绝和稀泥）', 242, 36, '#38bdf8', 10.5);
+    txt(c, cur.name, 242, 60, '#f8fafc', 13);
+
+    rr(c, 242, 72, 348, 32, 6); c.fillStyle = 'rgba(30,41,59,0.82)'; c.fill();
+    txt(c, cur.lossA, 252, 92, '#fda4af', 10, 'left', 500);
+
+    rr(c, 242, 110, 348, 32, 6); c.fillStyle = 'rgba(30,41,59,0.82)'; c.fill();
+    txt(c, cur.lossB, 252, 130, '#fbbf24', 10, 'left', 500);
+
+    rr(c, 242, 148, 348, 30, 6); c.fillStyle = cur.twoWay ? 'rgba(16,185,129,0.16)' : 'rgba(244,63,94,0.16)'; c.fill();
+    txt(c, '唯一建议：' + cur.rec, 252, 167, col, 10, 'left', 700);
+  },
+  onPointer(pt) {
+    const inDoor = pt.x >= 16 && pt.x <= 214 && pt.y >= 14 && pt.y <= 191;
+    cv.style.cursor = inDoor ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inDoor) { st.sel = (st.sel + 1) % CASES.length; sync(); }
+  },
+});
+</script>
+</body>
+</html>

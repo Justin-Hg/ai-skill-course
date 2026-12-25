@@ -1,0 +1,32 @@
+---
+title: MCP 万能插头：给 AI 装上手脚，告别当人肉复制粘贴员
+summary: MCP 是 AI 界的 Type-C 万能插头，通过自动发现工具让 AI 直连外部软件，并配合最小权限与高危人工硬停守住安全底线。
+sidebar:
+  order: 6
+widgets: ['ag-mcp-plug']
+legacy_source: '02_课程讲义_按用途阶段/02_治偷懒与造工具/06_MCP万能插头_给AI装上手脚告别复制粘贴.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+没接 MCP 的大模型只是“缸中之脑”，逼着人类在浏览器、表格、文件夹和聊天框之间来回 `Ctrl+C / Ctrl+V`。**MCP（Model Context Protocol）就是 AI 界的 Type-C 万能插头**：外部软件暴露标准插座（`MCP Server`），任意 AI 自带插头（`MCP Client`），一插即通、换 AI 也能直接复用。
+
+<WidgetEmbed id="ag-mcp-plug" title="MCP 万能插头与最小权限 HITL 安检台" />
+
+## 用好 MCP 的 3 个核心要点
+
+1. **标准插头插座（`MCP Server / Client`）**：不用为每个 AI 重复写胶水代码，只要装好标准插座，任意兼容客户端即插即用。
+2. **自动认按钮（`Tool Discovery`）**：插上后 AI 自动列出并理解插座提供了哪些工具（读文档、查表格、截屏），无需人工逐条教 API。
+3. **最小权限 + 高危硬停（`Least Privilege` + `HITL`）**：查、看、读类操作放手让 AI 自动跑；删文件、改配置、对外发消息或付款必须触发人工审批硬停！
+
+## 只记 3 个词
+
+- **`MCP Server / Client`（外设插座与插头）**：Model Context Protocol 标准接口，外部软件开插座、AI 接插头，实现跨软件跨 AI 万能互通。
+- **`Tool Discovery`（工具自动发现）**：连上 MCP 后 AI 自动识别可用工具清单与参数，告别人工手写调用说明。
+- **`Least Privilege`（最小权限原则）**：默认只开放完成任务所需的只读权限，任何删除、覆盖或外发动作必须经 `HITL` 人工拍板。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+这件事不要让我手动复制粘贴！请先做 Tool Discovery 检查当前已连接的 MCP Server（如浏览器/桌面/文档），直接通过 MCP 帮我读取并整理；同时严格遵守 Least Privilege（最小权限）：只读查询自动完成，涉及删除、覆盖或对外发送前必须触发 HITL 等我拍板！
+```

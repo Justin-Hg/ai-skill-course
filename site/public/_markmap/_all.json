@@ -356,6 +356,237 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "16hmgee",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/tech-radar-selection/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "动手前先查雷达选主流：不造过时轮子也不盲追噱头"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0hm7avu",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "无论自提方案还是社交爆款工具，动手前先过技术雷达查一手主流生态，再按当下真实规模贴合场景选型，省去半路返工。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1wciu3x",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/prompt-composition-stages/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "口令怎么正确搭积木：按阶段组合不打架、不空转"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1u8abp9",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "把常用口令按定方向、动工、验收、沉淀四个阶段拆分，每步只扣 1 块且严禁双写冲突，彻底告别口令打架与过度测试空转。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0li6wwk",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/compact-invariant-dsl/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0qh5xlg",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "用箭头、小于等于、逻辑与和三目条件把 500 字口语要求压成 2 行零歧义工程伪公式，体积直降 80%，源头刹住过度工程与补丁膨胀。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0ny8tkn",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/rubric-self-critique/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "量化标尺与按尺自检：逼 AI 把 60 分水稿磨成 90 分定稿"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0bxzm29",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "写方案或文案别空喊“写专业点”，先定 3 条可打分硬标尺并逼 AI 后台自检削掉最弱 2 处硬伤，一轮直出高分定稿。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "05pp18j",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/reverse-meta-prompting/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "元提示词与反向拆解：把磨 6 轮的好结果变成 1 轮直出模板"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0jdlbt8",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "折腾多轮磨出满意成品后，别靠人脑硬背调教过程，直接把成品丢回给 AI 做反向倒模与元提示词提炼，下次 1 轮稳定复刻。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1la6lpo",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/one-two-way-door-tradeoff/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "单双向门与代价权衡：小事 10 秒快试，大坑慢下验算"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0rm8fxg",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "决策前先判定可退回的双向门还是难回头的单向门，并逼 AI 摊开每个选项永久牺牲的真实代价，彻底告别“各有优缺点”废话。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "11d9oq2",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/first-principles-steelman/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "第一性原理与最强反方辩护：跳出信息茧房的借脑法"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "19snj5g",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "面对网上吵翻天的观点别顺着倾向让 AI 夸你，先用第一性原理剥出底层硬事实，再逼 AI 替对手打出最强反方牌，扛住才拍板。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },
@@ -396,6 +627,171 @@
                     {
                       "type": "text",
                       "value": "按任务难度启用 0 档脚本到 3 档顶配的四档算力分流，用顶配画蓝图、脚本和轻量模型干杂活，省 80% 算力。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "13jnxol",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/02-tools/brain-vs-machine-routing/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "大脑 vs 小机器：4 把武器精准分工，什么时候别写 Skill"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "01hg52h",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "不是所有事都该写 Skill：创意判断交大模型，100% 精准死活交确定性脚本，操控软件交 MCP，绝对红线交底层门禁。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0g641ln",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/02-tools/script-scanner-eval/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "现成扫码枪与机器考卷：为什么天天嘱咐用脚本，AI 还肉眼硬算"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1yhuvxc",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "只靠嘴叮嘱用脚本，AI 手里没现成工具时天生偷懒切回肉眼硬读；必须把现成脚本塞进 Skill，验收只认机器吐出的数字考卷。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0xv4x8g",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/02-tools/nocode-boss-script-check/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "零代码老板治懒法则：不会写代码怎么治服偷懒 AI"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1fa5ezt",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "不用学写一行代码，零代码老板只要掌握下单要脚本、验收只看脚本路径和机器原始数字这两板斧，就能让 AI 乖乖落盘复用工具。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1d816o3",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/02-tools/skill-frontmatter-trigger/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Skill 精准 50 字封面：用反向排除句治好瞎抢答与叫不应"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1w9n29d",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "80% 的 Skill 翻车是因为顶部 50 字 description 封面写太宽或太黑话；好封面必须写清专干什么、大白话触发词和反向排除句。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "19mlqyn",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/02-tools/mcp-universal-plug/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "MCP 万能插头：给 AI 装上手脚，告别当人肉复制粘贴员"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0g1d1gw",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "MCP 是 AI 界的 Type-C 万能插头，通过自动发现工具让 AI 直连外部软件，并配合最小权限与高危人工硬停守住安全底线。"
                     }
                   ],
                   "notes": [],

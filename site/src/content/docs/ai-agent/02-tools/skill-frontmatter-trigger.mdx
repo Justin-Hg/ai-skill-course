@@ -1,0 +1,35 @@
+---
+title: Skill 精准 50 字封面：用反向排除句治好瞎抢答与叫不应
+summary: 80% 的 Skill 翻车是因为顶部 50 字 description 封面写太宽或太黑话；好封面必须写清专干什么、大白话触发词和反向排除句。
+sidebar:
+  order: 5
+widgets: ['ag-skill-trigger']
+legacy_source: '02_课程讲义_按用途阶段/02_治偷懒与造工具/04_Skill精准50字封面_治瞎抢答与叫不应.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+80% 的 Skill 翻车并不是正文规程写得差，而是顶部那 50 字的 `description` 封面没写准：
+
+- **糊涂宽封面**（例如“处理各种文档和文件”）→ 连日常闲聊都冲出来抢答，白占案板（误触发 `False Positive`）。
+- **内部黑话封面**（例如“执行 Schema 完整性校验”）→ 你用大白话说“查查有没有漏图”时，AI 听不懂，永远叫不应（漏触发 `False Negative`）。
+
+<WidgetEmbed id="ag-skill-trigger" title="Skill 50 字封面触发雷达与反向排除测试台" />
+
+## 好封面 3 句话万能公式
+
+1. **做什么**：精准限定单一职责（如“把凌乱截图按日期统一重命名”）。
+2. **听懂什么大白话**：写上你平时真正会脱口而出的口语关键词（如“整理截图、按日期改名、查漏图”）。
+3. **绝对不要用于什么（`Negative Trigger`）**：明确划清边界（如“绝不用于日常闲聊、修图或改写文章”），彻底杜绝抢麦撞车。
+
+## 只记 3 个词
+
+- **`False Positive`（误触发 / 爱抢答）**：封面写得太宽泛，不该出场时乱弹出来占满案板。
+- **`False Negative`（漏触发 / 叫不应）**：封面写满内部黑话，真该干活时 AI 听不懂你的大白话。
+- **`Negative Trigger`（反向排除句）**：在封面显式写明“绝不用于……”，一刀切掉所有串台抢答。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+帮我重写这个 Skill 顶部的 YAML Frontmatter（description 封面），控制在 60 字以内，彻底杜绝 False Positive（误触发）和 False Negative（漏触发）：必须写清 ① 专干什么；② 我平时会说的大白话关键词；③ 明确的 Negative Trigger（反向排除句：“绝不用于……”）。
+```
