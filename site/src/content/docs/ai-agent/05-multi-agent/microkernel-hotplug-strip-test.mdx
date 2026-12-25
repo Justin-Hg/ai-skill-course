@@ -1,0 +1,28 @@
+---
+title: 主板热插拔微内核：真解耦 vs 改名换壳假解耦
+summary: 真解耦绝不是改字段名换壳，而是把上层插件物理拔光后裸主板仍能 0 报错通电运行；靠标准插槽依赖倒置与物理剥离冷测验真身。
+sidebar:
+  order: 3
+widgets: ['ag-microkernel']
+legacy_source: '02_课程讲义_按用途阶段/05_多AI协作与系统架构/01_主板热插拔微内核_真解耦vs改名换壳.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+想让一套底座同时支撑不同学科或不同 AI 插件，最容易掉进 **`Rename Laundering`（改名换壳假解耦）**——表面把业务词改成通用词，底座代码里却依然焊死具体业务字段，一拔掉插件整块主板当场报错冒烟。
+
+检验真假解耦只有一招物理铁证：**`Physical Strip Test`（物理剥离冷测）**——把上层插件目录物理清空后通电启动，裸主板 0 报错、0 业务词泄露才算真正的 **`Microkernel Architecture`（微内核）**。
+
+<WidgetEmbed id="ag-microkernel" title="主板热插拔微内核与物理剥离冷测沙盘" />
+
+## 只记 3 个词
+
+- **`Microkernel Architecture`（真微内核）**：底座只管通用数据、日志与锁，业务能力全部做成可插拔插件，通过 **`Dependency Inversion (Hooks)`** 挂载。
+- **`Rename Laundering`（改名换壳假解耦）**：只把表层字段改个通用名，底层仍反向依赖或硬编码业务词，一拔插件就穿帮。
+- **`Physical Strip Test`（物理剥离冷测）**：把 `plugins/` 物理删空后直接启动裸底座跑自检，0 报错 0 泄露才是真解耦铁证。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+请采用真正的 Microkernel Architecture（微内核底座 + 插件插槽）设计：内核只管通用数据、日志与锁，通过 Dependency Inversion (Hooks) 让业务插件挂载，底层严禁反向导入上层，拒绝 Rename Laundering；完成后请现场做一次 Physical Strip Test（物理清空插件目录后启动裸底座自检），把 0 报错、0 业务词泄露的原始日志贴给我验收。
+```

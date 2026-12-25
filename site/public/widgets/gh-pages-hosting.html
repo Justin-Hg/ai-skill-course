@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Pages 免费建站与防缓存强刷沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="静态建站控制">
+<button class="w-btn is-warn" type="button" data-mode="zip" aria-pressed="false">发压缩包</button>
+<button class="w-btn" type="button" data-mode="pages" aria-pressed="true">Pages 托管</button>
+<button class="w-btn" type="button" id="verBtn" aria-pressed="false">🔄 加 ?v=2</button>
+<span class="w-stat is-ok" id="stat">HTTPS 秒看新版</span>
+</header>
+<section class="w-stage" aria-label="GitHub Pages与防缓存画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>GitHub Pages</strong>：0 成本 HTTPS 永久网址，刚发新版若遇旧缓存加 ?v= 秒看最新。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'pages', ver: 2 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const verBtn = document.getElementById('verBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  verBtn.textContent = st.ver === 1 ? '🔄 加 ?v=2' : '🔄 切回无参';
+  const pg = st.mode === 'pages';
+  statEl.className = 'w-stat ' + (pg ? 'is-ok' : 'is-warn');
+  statEl.textContent = pg ? (st.ver > 1 ? '?v=2 秒看新版' : '命中旧缓存 v1') : '手机打不开过期!';
+  footEl.innerHTML = pg
+    ? (st.ver > 1 ? '<strong>?v=2 防缓存强刷</strong>：绕开旧浏览器缓存，手机电脑一秒直开最新 v2 页面！' : '<strong>浏览器缓存提示</strong>：刚发新版却看到旧 v1？点“加 ?v=2”强制拉取最新版！')
+    : '<strong>群发压缩包</strong>：改 1 个字重打 1 个 zip，手机打不开、7 天还过期失效！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+verBtn.addEventListener('click', () => { st.mode = 'pages'; st.ver = st.ver === 1 ? 2 : 1; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const pg = st.mode === 'pages';
+
+    // Left: index.html Repo
+    rr(c, 20, 34, 150, 136, 12); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, '📄 index.html', 95, 68, '#7dd3fc', 12.5);
+    txt(c, '新版内容 v2', 95, 106, '#34d399', 12);
+    txt(c, pg ? '推上 gh-pages' : '打包 .zip 发群', 95, 140, '#94a3b8', 10.5);
+
+    // Arrow
+    c.strokeStyle = pg ? '#34d399' : '#fb7185'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(170, 102); c.lineTo(234, 102); c.stroke();
+
+    // Right: Browser / Phone Preview
+    rr(c, 236, 20, 366, 164, 12);
+    c.fillStyle = pg ? '#101d38' : 'rgba(68,16,32,0.9)'; c.fill();
+    c.strokeStyle = pg ? (st.ver > 1 ? '#34d399' : '#fbbf24') : '#fb7185'; c.lineWidth = 2.2; c.stroke();
+
+    if (pg) {
+      // Address bar
+      rr(c, 254, 34, 330, 30, 8); c.fillStyle = '#091022'; c.fill();
+      txt(c, st.ver > 1 ? '🔒 .../site/?v=2' : '🔒 .../site/  (旧缓存)', 419, 53, st.ver > 1 ? '#34d399' : '#fde68a', 11.5);
+      txt(c, st.ver > 1 ? '✨ 秒看新版 v2！' : '⏳ 仍显示旧版 v1', 419, 112, st.ver > 1 ? '#34d399' : '#fbbf24', 18);
+      txt(c, st.ver > 1 ? '手机 / 电脑 0 成本永久直开' : '点上方“加 ?v=2”一键强刷最新', 419, 152, '#cbd5e1', 11);
+    } else {
+      txt(c, '📦 最终版_v2.zip（已过期）', 419, 76, '#fda4af', 14);
+      txt(c, '❌ 手机无法直接预览', 419, 116, '#fecdd3', 12);
+      txt(c, '❌ 改1个字又要重发全群', 419, 148, '#fb7185', 11.5);
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (st.mode === 'pages') st.ver = st.ver === 1 ? 2 : 1;
+      else st.mode = 'pages';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

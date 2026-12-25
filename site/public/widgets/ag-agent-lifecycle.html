@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动态成员入驻与墓碑冷库封存沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="成员生命周期控制">
+<button class="w-btn is-warn" type="button" data-mode="hard" aria-pressed="false">暴力硬删</button>
+<button class="w-btn" type="button" data-mode="tomb" aria-pressed="true">排空+冷库</button>
+<button class="w-btn" type="button" id="retireBtn" aria-pressed="false">📦 退场旧AI</button>
+<span class="w-stat is-ok" id="stat">0 僵尸锁 · 历史全在</span>
+</header>
+<section class="w-stage" aria-label="成员下线与墓碑冷库画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>优雅排空 + 墓碑冷库</strong>：先交接清锁再封存，@all 不误唤醒且历史证据 100% 可查。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'tomb', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const retireBtn = document.getElementById('retireBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'tomb';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '0 锁 · 历史完好' : '留僵尸锁+丢史!';
+  footEl.innerHTML = ok
+    ? '<strong>排空 + 墓碑冷库</strong>：先安全交接并解锁目录，再封存进冷库——@all 不误叫、历史 100% 可查。'
+    : '<strong>暴力硬删</strong>：半路摔活、目录被僵尸锁死卡住新人，历史发言和审计证据全蒸发！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+retireBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.72;
+      if (st.t >= 1.25) { st.t = 1.25; st.running = false; }
+    }
+    const ok = st.mode === 'tomb', done = st.t > 0.65;
+
+    // 3 Lifecycle Outcome Pillars
+    const cols = [
+      { title: '在手任务', okTxt: '✅ 已交接新人', badTxt: '💥 半路摔活', x: 20 },
+      { title: '目录文件锁', okTxt: '🔓 全部释放', badTxt: '🧟 僵尸锁死!', x: 218 },
+      { title: '历史证据库', okTxt: '🧊 冷库 100%可查', badTxt: '🗑️ 彻底蒸发!', x: 416 },
+    ];
+    cols.forEach((col, i) => {
+      const active = st.t > 0.2 + i * 0.2;
+      rr(c, col.x, 22, 184, 114, 12);
+      c.fillStyle = active ? (ok ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)') : '#12203c'; c.fill();
+      c.strokeStyle = active ? (ok ? '#34d399' : '#fb7185') : '#38bdf8'; c.lineWidth = 2.2; c.stroke();
+      txt(c, col.title, col.x + 92, 50, '#cbd5e1', 12);
+      txt(c, active ? (ok ? col.okTxt : col.badTxt) : '处理中…', col.x + 92, 94, active ? (ok ? '#34d399' : '#fda4af') : '#7dd3fc', 13);
+    });
+
+    // Bottom: @all ping test
+    rr(c, 20, 148, 580, 42, 10);
+    c.fillStyle = ok ? 'rgba(14,44,68,0.9)' : 'rgba(68,16,32,0.85)'; c.fill();
+    c.strokeStyle = ok ? '#38bdf8' : '#fb7185'; c.lineWidth = 1.6; c.stroke();
+    txt(c, ok ? '📣 后续 @all 广播：已自动跳过 archived 冷库成员，新成员热插拔无缝顶岗！' : '🚨 后续故障：新 AI 接管目录报错“被已删成员锁死”，审计记录彻底找不回！', 310, 173, ok ? '#7dd3fc' : '#fecdd3', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'tomb' ? 'hard' : 'tomb'; go(); }
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pre-Commit 自动铁闸与只传变量名交接沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="本地铁闸控制">
+<button class="w-btn is-warn" type="button" data-mode="raw" aria-pressed="false">无铁闸直提</button>
+<button class="w-btn" type="button" data-mode="hook" aria-pressed="true">铁闸+只传变量</button>
+<button class="w-btn" type="button" id="tryBtn" aria-pressed="false">🚀 模拟脏提交</button>
+<span class="w-stat is-ok" id="stat">0.1秒拒收 · 0洗史</span>
+</header>
+<section class="w-stage" aria-label="Pre-Commit铁闸与Ref-Only画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Pre-Commit + Ref-Only</strong>：交接只写 $API_KEY 变量名，铁闸 0.1 秒拒收脏提交防熬夜洗史。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'hook', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const tryBtn = document.getElementById('tryBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const hk = st.mode === 'hook';
+  statEl.className = 'w-stat ' + (hk ? 'is-ok' : 'is-warn');
+  statEl.textContent = hk ? '0.1秒硬拦截!' : '污染历史需洗史!';
+  footEl.innerHTML = hk
+    ? '<strong>本地铁闸 + 只传变量</strong>：夹带密钥/大文件的提交 0.1 秒被 Pre-Commit 拒之门外，历史永远干净！'
+    : '<strong>无铁闸</strong>：某个 AI 走神把密钥写进正文直接 commit，历史被永久污染只能熬夜洗史！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+tryBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.72;
+      if (st.t >= 1.3) { st.t = 1.3; st.running = false; }
+    }
+    const hk = st.mode === 'hook', p = Math.min(1, st.t);
+
+    // Top lane: Ref-Only clean handoff
+    rr(c, 20, 20, 392, 62, 10); c.fillStyle = 'rgba(14,48,68,0.88)'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8; c.stroke();
+    txt(c, hk ? '📋 黑板交接（Ref-Only）：只写读取 $API_KEY' : '📋 黑板交接：直接贴了明文 ghp_xxxx!', 216, 56, hk ? '#7dd3fc' : '#fde68a', 11.5);
+
+    // Bottom lane: Dirty commit approaching Pre-Commit Gate
+    c.strokeStyle = 'rgba(148,163,184,0.28)'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(40, 140); c.lineTo(436, 140); c.stroke();
+
+    // Gate at x=290
+    rr(c, 250, 102, 86, 76, 10);
+    c.fillStyle = hk ? 'rgba(52,211,153,0.18)' : 'rgba(30,41,59,0.45)'; c.fill();
+    c.strokeStyle = hk ? '#34d399' : 'rgba(251,113,133,0.4)'; c.lineWidth = hk ? 2.4 : 1.2;
+    if (!hk) c.setLineDash([4, 4]); c.stroke(); c.setLineDash([]);
+    txt(c, hk ? '🚧 铁闸' : '无铁闸', 293, 134, hk ? '#34d399' : '#94a3b8', 12);
+    txt(c, hk ? '0.1s 扫雷' : '直通', 293, 156, '#cbd5e1', 10);
+
+    // Flying dirty commit
+    const cx = hk ? (p < 0.5 ? 72 + (p / 0.5) * 144 : 216 - ((p - 0.5) / 0.5) * 32) : 72 + p * 356;
+    rr(c, cx - 48, 120, 96, 40, 8); c.fillStyle = 'rgba(244,63,94,0.3)'; c.fill();
+    c.strokeStyle = '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, hk && p >= 0.5 ? '✗ 拒收!' : '🔑 脏提交', cx, 144, '#fecdd3', 11);
+
+    // Right: Git History Vault
+    const tainted = !hk && p > 0.72;
+    const j = tainted ? Math.sin(time * 28) * 3 : 0;
+    rr(c, 434 + j, 20, 168, 164, 12);
+    c.fillStyle = tainted ? 'rgba(72,16,32,0.92)' : 'rgba(14,48,40,0.92)'; c.fill();
+    c.strokeStyle = tainted ? '#fb7185' : '#34d399'; c.lineWidth = 2.4; c.stroke();
+    txt(c, tainted ? '☢️' : '🏛️', 518 + j, 76, '#fff', 30);
+    txt(c, tainted ? '历史已污染!' : '历史 0 污染', 518 + j, 118, tainted ? '#fda4af' : '#34d399', 13);
+    txt(c, tainted ? '只能熬夜洗史' : '脏提交进不来', 518 + j, 146, '#cbd5e1', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 245 && pt.x <= 340) st.mode = st.mode === 'hook' ? 'raw' : 'hook';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>

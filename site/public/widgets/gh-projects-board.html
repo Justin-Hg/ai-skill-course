@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assignees 唯一责任人与 Projects 自动看板沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="自动看板控制">
+<button class="w-btn is-warn" type="button" data-mode="chat" aria-pressed="false">群聊口头@</button>
+<button class="w-btn" type="button" data-mode="board" aria-pressed="true">Projects看板</button>
+<button class="w-btn" type="button" id="mergeBtn" aria-pressed="false">✅ 合并1个PR</button>
+<span class="w-stat is-ok" id="stat">自动滑进已完成</span>
+</header>
+<section class="w-stage" aria-label="Projects自动看板画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Assignees + Projects</strong>：每单锁死 1 个责任人，合并 PR 卡片自动滑进已完成、进度条秒刷新。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'board', doneCount: 1 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const mergeBtn = document.getElementById('mergeBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const bd = st.mode === 'board';
+  statEl.className = 'w-stat ' + (bd ? 'is-ok' : 'is-warn');
+  statEl.textContent = bd ? `Milestone ${st.doneCount}/3` : '群聊99+盲盒!';
+  footEl.innerHTML = bd
+    ? `<strong>自动看板</strong>：已合 ${st.doneCount}/3 单，每单锁死唯一 Assignee，PR 合并自动推卡零催活！`
+    : '<strong>群聊口头 @</strong>：需求被 99+ 条闲聊刷没，谁负责、卡在哪全靠嘴问！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+mergeBtn.addEventListener('click', () => { st.mode = 'board'; st.doneCount = st.doneCount >= 3 ? 1 : st.doneCount + 1; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const bd = st.mode === 'board';
+
+    if (!bd) {
+      rr(c, 40, 24, 540, 156, 14); c.fillStyle = 'rgba(68,16,32,0.88)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2.2; c.stroke();
+      txt(c, '💬 工作群（99+ 未读闲聊已淹没需求）', 310, 64, '#fda4af', 14);
+      txt(c, '“@所有人 谁把那个改一下” → 无人认领、互相推诿', 310, 108, '#fecdd3', 12);
+      txt(c, '进度靠嘴问 · 发版全盲盒', 310, 148, '#fbbf24', 12);
+      return;
+    }
+
+    // Top Milestone Progress Bar
+    rr(c, 22, 14, 576, 24, 12); c.fillStyle = '#15223e'; c.fill();
+    rr(c, 22, 14, 576 * (st.doneCount / 3), 24, 12); c.fillStyle = '#34d399'; c.fill();
+    txt(c, `🎯 Milestone v1.0 自动进度：${Math.round((st.doneCount / 3) * 100)}% (${st.doneCount}/3)`, 310, 30, '#f8fafc', 10.5);
+
+    // 3 Kanban Columns: Todo / Doing / Done
+    const cols = [
+      { title: '待办 Todo', x: 22, col: '#94a3b8' },
+      { title: '进行中 Doing', x: 220, col: '#38bdf8' },
+      { title: '已完成 Done ✓', x: 418, col: '#34d399' },
+    ];
+    cols.forEach((col) => {
+      rr(c, col.x, 48, 180, 142, 10); c.fillStyle = '#101d38'; c.fill();
+      c.strokeStyle = 'rgba(148,163,184,0.28)'; c.lineWidth = 1.4; c.stroke();
+      txt(c, col.title, col.x + 90, 68, col.col, 11.5);
+    });
+
+    // 3 Issue cards positioned by doneCount
+    const cards = [
+      { id: '#1 登录', owner: '@AI-A', colIdx: st.doneCount >= 1 ? 2 : 1 },
+      { id: '#2 导出', owner: '@AI-B', colIdx: st.doneCount >= 2 ? 2 : 1 },
+      { id: '#3 校验', owner: '@本人', colIdx: st.doneCount >= 3 ? 2 : 0 },
+    ];
+    const colY = [78, 78, 78];
+    cards.forEach((cd) => {
+      const cx = cols[cd.colIdx].x + 12, cy = colY[cd.colIdx];
+      colY[cd.colIdx] += 36;
+      rr(c, cx, cy, 156, 30, 7);
+      c.fillStyle = cd.colIdx === 2 ? 'rgba(52,211,153,0.2)' : 'rgba(56,189,248,0.16)'; c.fill();
+      c.strokeStyle = cd.colIdx === 2 ? '#34d399' : '#38bdf8'; c.lineWidth = 1.5; c.stroke();
+      txt(c, `${cd.id} · ${cd.owner}`, cx + 78, cy + 19, '#f8fafc', 10.5);
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (st.mode === 'board') st.doneCount = st.doneCount >= 3 ? 1 : st.doneCount + 1;
+      else st.mode = 'board';
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

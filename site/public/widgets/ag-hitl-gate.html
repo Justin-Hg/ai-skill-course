@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长流程低危直通与高危人工审批闸口沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="人工审批闸控制">
+<button class="w-btn is-warn" type="button" data-mode="blind" aria-pressed="false">全自动盲跑</button>
+<button class="w-btn" type="button" data-mode="hitl" aria-pressed="true">高危落杆审批</button>
+<button class="w-btn" type="button" id="approveBtn" aria-pressed="false">✅ 确认放行</button>
+<span class="w-stat is-ok" id="stat">红线前已落杆</span>
+</header>
+<section class="w-stage" aria-label="长流程高危审批闸口画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>HITL 审批闸口</strong>：低危读取/草稿静默直通，碰删库/发信/花钱强制落杆等你拍板。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'hitl', approved: false, t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const approveBtn = document.getElementById('approveBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.approved = false; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const hitl = st.mode === 'hitl';
+  approveBtn.setAttribute('aria-pressed', st.approved ? 'true' : 'false');
+  statEl.className = 'w-stat ' + (hitl ? 'is-ok' : 'is-warn');
+  statEl.textContent = hitl ? (st.approved ? '人已核准放行' : '红线暂停等审批') : '擅自群发翻车!';
+  footEl.innerHTML = hitl
+    ? (st.approved ? '<strong>人核准放行</strong>：已查清影响与回滚方案，按确认后安全执行最后一步！' : '<strong>高危闸口落杆</strong>：前 2 步低危自动跑完，触及群发/删库强制停住等你确认！')
+    : '<strong>全自动盲跑</strong>：没有任何审批闸口，草稿还没核对就被直接群发给全部客户！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+approveBtn.addEventListener('click', () => { st.mode = 'hitl'; st.approved = !st.approved; if (!st.approved) st.t = 0.62; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const hitl = st.mode === 'hitl';
+    if (st.running) {
+      st.t += dt * 0.55;
+      if (hitl && !st.approved && st.t >= 0.62) st.t = 0.62;
+      if (st.t >= 1.15) { st.t = 1.15; st.running = false; }
+    } else if (hitl && st.approved && st.t < 1.15) {
+      st.t = Math.min(1.15, st.t + dt * 0.75);
+    }
+
+    const p = Math.min(1, st.t);
+    const steps = [
+      { x: 26, lbl: '① 读资料', tag: '绿灯直通', col: '#34d399' },
+      { x: 174, lbl: '② 写草稿', tag: '绿灯直通', col: '#34d399' },
+      { x: 446, lbl: '③ 群发/删库', tag: '不可逆红线', col: '#fb7185' },
+    ];
+
+    // Main track line
+    c.strokeStyle = 'rgba(148,163,184,0.3)'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(86, 102); c.lineTo(516, 102); c.stroke();
+
+    steps.forEach((s) => {
+      rr(c, s.x, 56, 128, 92, 12);
+      c.fillStyle = '#12203c'; c.fill();
+      c.strokeStyle = s.col; c.lineWidth = 2; c.stroke();
+      txt(c, s.lbl, s.x + 64, 92, '#f8fafc', 12.5);
+      txt(c, s.tag, s.x + 64, 122, s.col, 10.5);
+    });
+
+    // Approval Gate Barrier at x=368
+    const gx = 374;
+    if (hitl) {
+      const open = st.approved;
+      rr(c, gx - 42, 34, 84, 136, 10);
+      c.fillStyle = open ? 'rgba(52,211,153,0.16)' : 'rgba(251,191,36,0.18)'; c.fill();
+      c.strokeStyle = open ? '#34d399' : '#fbbf24'; c.lineWidth = 2.4; c.stroke();
+      txt(c, open ? '✅' : '✋', gx, 86, '#fff', 26);
+      txt(c, open ? '已放行' : '人工审批', gx, 122, open ? '#34d399' : '#fde68a', 12);
+      txt(c, open ? '安全执行' : '点确认放行', gx, 146, '#cbd5e1', 10);
+    } else {
+      txt(c, '无闸口 →', gx, 94, '#fb7185', 11.5);
+    }
+
+    // Moving agent orb
+    const ox = 86 + p * 410;
+    c.fillStyle = !hitl && p > 0.7 ? '#fb7185' : '#38bdf8';
+    c.beginPath(); c.arc(ox, 102, 9, 0, Math.PI * 2); c.fill();
+
+    if (!hitl && p > 0.85) {
+      const j = Math.sin(time * 28) * 3;
+      txt(c, '🚨 草稿未经核对已擅自群发！', 310 + j, 184, '#fda4af', 12);
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 330 && pt.x <= 420 && st.mode === 'hitl') { st.approved = !st.approved; sync(); }
+      else { st.mode = st.mode === 'hitl' ? 'blind' : 'hitl'; go(); }
+    }
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+---
+title: 放心放权双保险：主分支保护锁与 CODEOWNERS 自动签字
+summary: 开放团队或多 AI 协作时，用 Branch Protection 锁死 main 禁直推、再写 3 行 CODEOWNERS 强制核心目录须你签字批准，放权绝不改崩正式版。
+sidebar:
+  order: 11
+widgets: ['gh-branch-codeowners']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/36_放心放权双保险_主分支保护锁与CODEOWNERS自动签字.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+把仓库放权给同事或多个 AI 协作时，最怕有人没测完就顺手 `git push main` 把线上正式版改崩；但事事靠嘴拦又累死自己。给仓库挂上两把硬件级保护锁即可彻底放心：**`Branch Protection`（锁死 `main` 禁直推、必走 PR）** + **`CODEOWNERS`（触及核心目录自动 `@你` 签字，没批准合并键灰色点不动）**！
+
+<WidgetEmbed id="gh-branch-codeowners" title="主分支保护锁与 CODEOWNERS 自动签字沙盘" />
+
+## 只记 2 个词
+
+- **`Branch Protection`（主分支保护锁）**：把 `main` 彻底锁死，禁止任何人或 AI 直接推送，所有改动必须经 PR 且 CI 检查全绿才能合并。
+- **`CODEOWNERS`（模块负责人自动签字）**：在 `.github/CODEOWNERS` 指定核心目录负责人；PR 只要动到敏感目录就自动要求你 Approve，未签字绝不放行。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+这个仓库准备开放给团队成员或多个 AI 协作，请帮我配好「放心放权双保险」：① 生成一份极简的 .github/CODEOWNERS 文件，指定【核心目录/设计目录】改动必须由我（@我的用户名）审核签字；② 给我列出 3 步开启 main 分支 Branch Protection（禁止直推、必须提 PR 且需 Code Owner 批准）的清晰操作指引或 gh 命令，确保同事与 AI 放手干活绝不改崩正式版。
+```

@@ -1,0 +1,28 @@
+---
+title: 蜂巢传呼总机：跨 Agent 主动敲门唤醒与原会话续聊
+summary: 被动等休眠 AI 自查信箱必失联；升级为主动敲门唤醒、按原会话 ID 续接记忆与事务出件箱防丢信，彻底告别失联临时工。
+sidebar:
+  order: 4
+widgets: ['ag-push-wakeup']
+legacy_source: '02_课程讲义_按用途阶段/05_多AI协作与系统架构/02_主动敲门唤醒与原会话续聊.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+多 Agent 协作最容易遇到的尴尬，就是给另一个休眠中的 AI 留了言，它却一动不动彻底失联——因为休眠的 AI 不会自己定时翻信箱！
+
+成熟的多智能体通信必须升级成三件套：**`Push Wakeup`（主动敲门唤醒）** + **`Stateful Session Resume`（按原会话 ID 续聊防失忆）** + **`Transactional Outbox`（事务出件箱，离线也能诚实回执重试绝不丢信）**。
+
+<WidgetEmbed id="ag-push-wakeup" title="主动敲门唤醒与事务出件箱防丢信沙盘" />
+
+## 只记 3 个词
+
+- **`Push Wakeup`（主动敲门唤醒）**：发完消息由通信总线主动敲门唤醒目标 Agent，彻底告别被动等对方看信箱导致的失联。
+- **`Stateful Session Resume`（原会话续接）**：按原会话 ID 叫醒并恢复上下文记忆，避免每次叫醒都变成从零解释的失忆临时工。
+- **`Transactional Outbox`（事务出件箱）**：发消息与待唤醒记录在同一事务里原子落盘，对方离线也能可靠重试，保证 0 丢信。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+跨 Agent 通信请从被动拉取升级为 Push Wakeup（主动敲门唤醒），并满足 3 点：① 采用 Stateful Session Resume 按原会话 ID 续聊，告别临时工失忆；② 用 Transactional Outbox（事务出件箱）保证发帖与唤醒原子落盘不丢信；③ 支持忙时 Auto-Steer 自动直投防积压。
+```

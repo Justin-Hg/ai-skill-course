@@ -1,0 +1,28 @@
+---
+title: 动态成员入驻与墓碑冷库封存：下线不烂尾不丢历史
+summary: 新 AI 靠动态注册表即插即用不改代码；旧成员退场先优雅排空交接并释放全部文件锁，再移入墓碑冷库防误唤醒且历史 100% 可查。
+sidebar:
+  order: 6
+widgets: ['ag-agent-lifecycle']
+legacy_source: '02_课程讲义_按用途阶段/05_多AI协作与系统架构/04_动态成员入驻与墓碑冷库封存.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+多 AI 团队经常要换新模型、退旧成员。如果把成员名单写死在代码里，每换一个就得改代码；更糟的是退场时直接暴力硬删，要么把手头任务摔在半路、留下一堆僵尸目录锁，要么连历史发言和审计证据一起蒸发。
+
+规范的成员生命周期靠三招：**`Dynamic Agent Registry`（动态注册表即插即用）**、**`Graceful Drain`（优雅排空交接 + 释放全锁）**、**`Tombstone Archival`（墓碑冷库封存，防 `@all` 误唤醒且历史 100% 可查）**。
+
+<WidgetEmbed id="ag-agent-lifecycle" title="动态成员入驻与墓碑冷库封存沙盘" />
+
+## 只记 3 个词
+
+- **`Dynamic Agent Registry`（动态注册表）**：新 AI 递交能力描述卡即可热插拔入驻，总线自动发现路由，严禁代码硬编码成员。
+- **`Graceful Drain`（优雅排空退场）**：下线前先交接未完任务、立刻释放所有文件锁与工作区（`Zero-Zombie`），绝不半路烂尾。
+- **`Tombstone Archival`（墓碑冷库封存）**：不硬删记录，仅标为 `archived` 移入冷库——`@all` 绝不误唤醒，历史证据 100% 可追溯。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+准备停用【旧 AI 成员/旧模块】，严禁暴力硬删！请按生命周期标准执行 3 步：① Graceful Drain（优雅排空）安全交接在手未完任务；② 立刻释放全部文件锁与 worktree 杜绝僵尸锁；③ Tombstone Archival（墓碑冷库封存）标为 archived，以后 @all 绝不误唤醒且历史发言与证据 100% 可查。
+```

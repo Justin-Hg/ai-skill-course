@@ -2062,6 +2062,270 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "02m0chu",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/microkernel-hotplug-strip-test/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "主板热插拔微内核：真解耦 vs 改名换壳假解耦"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0fzwppb",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "真解耦绝不是改字段名换壳，而是把上层插件物理拔光后裸主板仍能 0 报错通电运行；靠标准插槽依赖倒置与物理剥离冷测验真身。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1vc0phu",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/push-wakeup-session-resume/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "蜂巢传呼总机：跨 Agent 主动敲门唤醒与原会话续聊"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "058l8oq",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "被动等休眠 AI 自查信箱必失联；升级为主动敲门唤醒、按原会话 ID 续接记忆与事务出件箱防丢信，彻底告别失联临时工。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1g5jfdi",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/anti-backlog-fast-lane/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "防积压调度高速：合并防洪、急件快车道与外置状态分流"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "03d3cxa",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "所有消息挤进单个忙碌聊天框必造成队头堵死；用零碎消息合并防洪、急件优先超车快车道与外置状态派空闲分身，彻底告别手动点插队。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0xqgavy",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/dynamic-registry-tombstone-archive/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "动态成员入驻与墓碑冷库封存：下线不烂尾不丢历史"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0if4w84",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "新 AI 靠动态注册表即插即用不改代码；旧成员退场先优雅排空交接并释放全部文件锁，再移入墓碑冷库防误唤醒且历史 100% 可查。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "00w6155",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/timeout-guard-budget-cap/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "分身与后台任务防跑飞：超时闸门与额度封顶"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1a34g99",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "派子智能体或无人值守脚本出发前必装时间倒计时与最大轮数/额度双红线，任意触线立刻拉闸停机并交回 5 行已有进度，保住钱包不跑飞。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1kbai77",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/fanout-fanin-arbitration/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "多分身意见打架怎么收口：扇出分治与主控裁决"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0rf9e1v",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "派 3 个分身并行调研或审方案时，先隔离视角独立查证防串话，再由主控按一手证据裁决收口成 1 份唯一推荐，绝不原样甩三份长报告。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0w6vp0l",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/hitl-approval-gate/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "长流程怕 AI 擅自乱动怎么办：关键闸口与人工审批"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0oydbd4",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "长流程自动化别走两个极端：低危可逆步骤静默自动跑完不打断，触及删数据、对外发信、推主干或花钱时强制停在审批闸口等你拍板。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "061ccbn",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/cold-spec-review-freeze/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1ugofr3",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "多 AI 并行开工前，把带不做清单的 SPEC.md 交给 0 记忆空房间分身冷审 1 轮（只拦 P0 不拦 P2），补完即冻结 spec-v1 放行开工。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         }
@@ -2414,6 +2678,336 @@
                     {
                       "type": "text",
                       "value": "避免把本地密钥或大视频直接推上公开主线，先靠 .gitignore 自动拦下违禁文件，再经 Push 与 Pull Request 安检绿灯合并。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "03uwgp6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/github-pages-free-hosting/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "GitHub Pages 免费建站：0 成本永久网址与防缓存"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "10jfchy",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "把带 index.html 的网页仓库推上 GitHub Pages，0 成本自动生成手机电脑直开的永久 HTTPS 网址，更新后加 ?v= 参数防缓存秒看新版。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1tmvkun",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/github-actions-when-to-use/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "GitHub Actions 云端自动流水线：何时用、何时别硬上"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1r1zz44",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "多人 PR 自动验错或跨平台打三端安装包才真需要 GitHub Actions；纯静态小网页切忌杀鸡用牛刀，本机推前安检加原生 Pages 更稳更快。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "145opm7",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/public-vs-private-repos/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "公开库 vs 私有库：隐私边界与免费额度账"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1vgjzo6",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "公开库免费送 GitHub Pages 与无限云端额度但严禁放隐私密码；私有库无限免费建库锁牢私人资料，但免费版不开 Pages 且云端限 2000 分钟。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "19vd8ed",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/normative-issue-bug-report/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "给开源作者提秒回的规范 Issue 反馈：3 步复现与脱敏模板"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "06pu4io",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "提 Bug 别只喊“点不开快修”导致被秒关；配齐环境版本、3 步最小复现与抹掉路径密钥的脱敏日志，作者 10 秒必现优先修复。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1neaq67",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/semver-release-tag-publish/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "用 Release Tag 给作品打正式版本号：SemVer 与一键上架安装包"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0y2gbaw",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "告别微信群发“最终版2.zip”；按 SemVer 三段号打 Git Tag 并一键发布 GitHub Release 柜台，自带更新日志与 /releases/latest 永久直达链接。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0lowh3g",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/precommit-hook-refonly-handoff/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "本地多 AI 防误传铁闸：Pre-Commit 钩子与只传变量名交接"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1yrwvfr",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "本地多 AI 协作光靠嘴嘱咐挡不住走神把密钥写进正文；装一道 0.1 秒扫描的 Pre-Commit 本地铁闸并坚持只传变量名交接，脏提交进不了历史。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1akkvmo",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/solo-multi-ai-e2e-5steps/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "单人与本地多 AI 端到端 5 步总路线：从磨需求到冻结发版"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "03i651t",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "把磨需求、冷审冻规格、工单加 Worktree 并行、冒烟回归验收与单维打磨发版串成 1 条标准闭环，开局 2 行公式直接驱动全链路。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1g92793",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/assignees-projects-auto-board/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "方案定稿后怎么派人盯进度：Assignees 与 Projects 自动看板"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0xrq0pu",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "告别群聊口头 @ 人被刷没的盲盒进度；每张工单锁死 1 个唯一 Assignee 责任人并挂入 GitHub Projects 自动看板，合并 PR 自动推卡刷新。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1pvplgz",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/branch-protection-codeowners/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "放心放权双保险：主分支保护锁与 CODEOWNERS 自动签字"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1tjjvuj",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "开放团队或多 AI 协作时，用 Branch Protection 锁死 main 禁直推、再写 3 行 CODEOWNERS 强制核心目录须你签字批准，放权绝不改崩正式版。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "00xrvzy",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/issue-pr-templates-standard-review/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Git 工程化标准模板：需求单模具与 PR 规范审批批复"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1q8cnod",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "用极简 ISSUE_TEMPLATE 与 PULL_REQUEST_TEMPLATE 统一需求单和交卷表，审批固定按 Approve / 仅 P0 打回 / Comment 三档签批，告别糊涂账。"
                     }
                   ],
                   "notes": [],

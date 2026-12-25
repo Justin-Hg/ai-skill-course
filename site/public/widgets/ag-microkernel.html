@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主板热插拔微内核与物理剥离冷测沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="微内核剥离控制">
+<button class="w-btn is-warn" type="button" data-mode="fake" aria-pressed="false">改名假解耦</button>
+<button class="w-btn" type="button" data-mode="micro" aria-pressed="true">真微内核</button>
+<button class="w-btn" type="button" id="stripBtn" aria-pressed="true">🔌 拔光插件</button>
+<span class="w-stat is-ok" id="stat">裸主板 0 报错</span>
+</header>
+<section class="w-stage" aria-label="主板热插拔物理剥离画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>物理剥离冷测</strong>：拔光所有上层插件后通电，裸主板 0 报错才算真微内核。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'micro', stripped: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const stripBtn = document.getElementById('stripBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  stripBtn.textContent = st.stripped ? '🔌 插回插件' : '🔌 拔光插件';
+  stripBtn.setAttribute('aria-pressed', st.stripped ? 'true' : 'false');
+  const ok = st.mode === 'micro';
+  statEl.className = 'w-stat ' + (ok || !st.stripped ? 'is-ok' : 'is-warn');
+  statEl.textContent = !st.stripped ? '插件在位 · 难辨真假' : ok ? '裸主板 0 报错!' : '一拔即冒烟!';
+  footEl.innerHTML = !st.stripped
+    ? '<strong>插件插着看不出真假</strong>：点“拔光插件”做物理剥离冷测，立刻验出真假解耦！'
+    : ok
+      ? '<strong>真微内核</strong>：上层插件全拔空，裸主板依然亮绿通电、0 业务词泄露！'
+      : '<strong>改名换壳假解耦</strong>：底座里暗焊着业务代码，一拔插件当场报错冒烟！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.stripped = true; sync(); });
+stripBtn.addEventListener('click', () => { st.stripped = !st.stripped; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const ok = st.mode === 'micro', boom = st.stripped && !ok;
+
+    // Top: 3 Plugin Cards (lifted/removed when stripped)
+    const plugs = ['蜂群插件', '圆桌插件', '工单插件'];
+    plugs.forEach((p, i) => {
+      const px = 38 + i * 124, py = st.stripped ? 14 : 52;
+      c.save(); c.globalAlpha = st.stripped ? 0.25 : 1;
+      rr(c, px, py, 108, 46, 8);
+      c.fillStyle = '#182b4d'; c.fill();
+      c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8;
+      if (st.stripped) c.setLineDash([4, 4]); c.stroke(); c.setLineDash([]);
+      txt(c, st.stripped ? '已拔出' : p, px + 54, py + 27, '#7dd3fc', 11);
+      c.restore();
+    });
+
+    // Bottom: Motherboard (Kernel)
+    const j = boom ? Math.sin(time * 32) * 3 : 0;
+    rr(c, 26 + j, 104, 376, 84, 12);
+    c.fillStyle = boom ? 'rgba(72,16,32,0.92)' : 'rgba(14,44,44,0.92)'; c.fill();
+    c.strokeStyle = boom ? '#fb7185' : '#34d399'; c.lineWidth = 2.4; c.stroke();
+    // 3 standard slots on top edge
+    for (let i = 0; i < 3; i++) {
+      rr(c, 62 + i * 124 + j, 98, 60, 12, 4);
+      c.fillStyle = ok ? '#34d399' : '#fb7185'; c.fill();
+    }
+    txt(c, ok ? '🟩 真微内核主板（数据 / 日志 / 锁）' : '🟥 假解耦主板（底层暗焊业务依赖！）', 214 + j, 140, ok ? '#34d399' : '#fda4af', 12.5);
+    txt(c, boom ? '💥 ImportError: 找不到被拔插件!' : st.stripped ? '⚡ 裸板通电 0 报错 · 0 业务词' : '点击“拔光插件”验真身', 214 + j, 168, boom ? '#fecdd3' : '#a7f3d0', 11);
+
+    // Right status monitor
+    rr(c, 422, 22, 180, 166, 12);
+    c.fillStyle = boom ? 'rgba(68,16,32,0.92)' : 'rgba(14,48,40,0.9)'; c.fill();
+    c.strokeStyle = boom ? '#fb7185' : '#34d399'; c.lineWidth = 2.2; c.stroke();
+    txt(c, '物理剥离测试', 512, 48, '#cbd5e1', 11.5);
+    txt(c, boom ? '💥' : st.stripped ? '✅' : '🔌', 512, 94, '#fff', 30);
+    txt(c, boom ? '假解耦露馅!' : st.stripped ? '真解耦过关' : '待拔插件测', 512, 134, boom ? '#fda4af' : '#34d399', 13);
+    txt(c, '点画布插拔插件', 512, 164, '#64748b', 10);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 422) st.mode = st.mode === 'micro' ? 'fake' : 'micro';
+      else st.stripped = !st.stripped;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

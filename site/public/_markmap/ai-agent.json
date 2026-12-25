@@ -1991,6 +1991,270 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "1jf4t6a",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/microkernel-hotplug-strip-test/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "主板热插拔微内核：真解耦 vs 改名换壳假解耦"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "02h78lg",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "真解耦绝不是改字段名换壳，而是把上层插件物理拔光后裸主板仍能 0 报错通电运行；靠标准插槽依赖倒置与物理剥离冷测验真身。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0j7mfgi",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/push-wakeup-session-resume/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "蜂巢传呼总机：跨 Agent 主动敲门唤醒与原会话续聊"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1wnna89",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "被动等休眠 AI 自查信箱必失联；升级为主动敲门唤醒、按原会话 ID 续接记忆与事务出件箱防丢信，彻底告别失联临时工。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0ni20km",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/anti-backlog-fast-lane/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "防积压调度高速：合并防洪、急件快车道与外置状态分流"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0xm28vh",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "所有消息挤进单个忙碌聊天框必造成队头堵死；用零碎消息合并防洪、急件优先超车快车道与外置状态派空闲分身，彻底告别手动点插队。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1use6pa",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/dynamic-registry-tombstone-archive/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "动态成员入驻与墓碑冷库封存：下线不烂尾不丢历史"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1sramqb",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "新 AI 靠动态注册表即插即用不改代码；旧成员退场先优雅排空交接并释放全部文件锁，再移入墓碑冷库防误唤醒且历史 100% 可查。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0wpyb95",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/timeout-guard-budget-cap/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "分身与后台任务防跑飞：超时闸门与额度封顶"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1nlauop",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "派子智能体或无人值守脚本出发前必装时间倒计时与最大轮数/额度双红线，任意触线立刻拉闸停机并交回 5 行已有进度，保住钱包不跑飞。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0s7doer",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/fanout-fanin-arbitration/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "多分身意见打架怎么收口：扇出分治与主控裁决"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1is0rz5",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "派 3 个分身并行调研或审方案时，先隔离视角独立查证防串话，再由主控按一手证据裁决收口成 1 份唯一推荐，绝不原样甩三份长报告。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1k273kl",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/hitl-approval-gate/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "长流程怕 AI 擅自乱动怎么办：关键闸口与人工审批"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1d8su68",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "长流程自动化别走两个极端：低危可逆步骤静默自动跑完不打断，触及删数据、对外发信、推主干或花钱时强制停在审批闸口等你拍板。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "17v83g3",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/cold-spec-review-freeze/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1n29aup",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "多 AI 并行开工前，把带不做清单的 SPEC.md 交给 0 记忆空房间分身冷审 1 轮（只拦 P0 不拦 P2），补完即冻结 spec-v1 放行开工。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     }

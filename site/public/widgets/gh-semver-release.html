@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SemVer 三段版本号与 GitHub Release 上架沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="版本号升级模拟">
+<button class="w-btn" type="button" id="patchBtn" aria-pressed="false">修Bug (+0.0.1)</button>
+<button class="w-btn" type="button" id="minorBtn" aria-pressed="false">新功能 (+0.1.0)</button>
+<button class="w-btn is-warn" type="button" id="majorBtn" aria-pressed="false">大改 (+1.0.0)</button>
+<span class="w-stat is-ok" id="stat">v1.2.0 · latest</span>
+</header>
+<section class="w-stage" aria-label="SemVer版本号与Release柜台画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>SemVer + Release</strong>：点按钮体验三段版本号跳变，/releases/latest 永远直达最新安装包。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { maj: 1, min: 2, pat: 0, last: 'minor' };
+const cv = document.getElementById('cv');
+const patchBtn = document.getElementById('patchBtn');
+const minorBtn = document.getElementById('minorBtn');
+const majorBtn = document.getElementById('majorBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  const v = `v${st.maj}.${st.min}.${st.pat}`;
+  statEl.textContent = `${v} · latest`;
+  footEl.innerHTML = st.last === 'major'
+    ? `<strong>${v}（主版本大改）</strong>：破坏性升级，提醒老用户注意兼容变更，后两位自动归零！`
+    : st.last === 'minor'
+      ? `<strong>${v}（新增功能）</strong>：向下兼容的新特性，修 Bug 位自动归零，/releases/latest 已同步！`
+      : `<strong>${v}（修小 Bug）</strong>：安全稳妥的补丁更新，老用户可无脑升级！`;
+}
+
+patchBtn.addEventListener('click', () => { st.pat += 1; st.last = 'patch'; sync(); });
+minorBtn.addEventListener('click', () => { st.min += 1; st.pat = 0; st.last = 'minor'; sync(); });
+majorBtn.addEventListener('click', () => { st.maj += 1; st.min = 0; st.pat = 0; st.last = 'major'; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+
+    // Left: SemVer 3-digit counter
+    const parts = [
+      { n: st.maj, lbl: '大改不兼容', k: 'major', col: '#fb7185', x: 32 },
+      { n: st.min, lbl: '加新功能', k: 'minor', col: '#38bdf8', x: 156 },
+      { n: st.pat, lbl: '修小 Bug', k: 'patch', col: '#34d399', x: 280 },
+    ];
+    txt(c, 'SemVer 三段语义化版本号（点击方格升级）', 202, 28, '#cbd5e1', 11.5);
+    parts.forEach((p, i) => {
+      const hi = st.last === p.k;
+      rr(c, p.x, 42, 102, 134, 12);
+      c.fillStyle = hi ? 'rgba(56,189,248,0.18)' : '#12203c'; c.fill();
+      c.strokeStyle = p.col; c.lineWidth = hi ? 2.8 : 1.5; c.stroke();
+      txt(c, String(p.n), p.x + 51, 108, p.col, 38);
+      txt(c, p.lbl, p.x + 51, 152, '#e2e8f0', 11);
+      if (i < 2) txt(c, '.', p.x + 113, 114, '#94a3b8', 32);
+    });
+
+    // Right: GitHub Release Shelf
+    rr(c, 404, 24, 198, 156, 12);
+    c.fillStyle = 'rgba(14,48,40,0.92)'; c.fill();
+    c.strokeStyle = '#34d399'; c.lineWidth = 2.2; c.stroke();
+    txt(c, '🏷️ Release 正式柜台', 503, 50, '#34d399', 12);
+    txt(c, `v${st.maj}.${st.min}.${st.pat}`, 503, 92, '#f8fafc', 22);
+    rr(c, 424, 110, 158, 28, 7); c.fillStyle = 'rgba(52,211,153,0.22)'; c.fill();
+    txt(c, '📦 安装包 + 更新日志', 503, 128, '#a7f3d0', 10.5);
+    txt(c, '/releases/latest 永久直达', 503, 162, '#7dd3fc', 10);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x < 145) { st.maj += 1; st.min = 0; st.pat = 0; st.last = 'major'; }
+      else if (pt.x < 270) { st.min += 1; st.pat = 0; st.last = 'minor'; }
+      else { st.pat += 1; st.last = 'patch'; }
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

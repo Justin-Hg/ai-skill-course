@@ -1,0 +1,25 @@
+---
+title: Git 工程化标准模板：需求单模具与 PR 规范审批批复
+summary: 用极简 ISSUE_TEMPLATE 与 PULL_REQUEST_TEMPLATE 统一需求单和交卷表，审批固定按 Approve / 仅 P0 打回 / Comment 三档签批，告别糊涂账。
+sidebar:
+  order: 12
+widgets: ['gh-standard-templates']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/37_Git工程化标准模板_需求单模具与PR规范审批批复.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+没有统一模具的协作很快就会烂成一笔糊涂账：需求单只写“改一下页面”、PR 只写“改好了合并吧”、批复只写“看着还行”。把 8 行极简 **`Issue / PR Template`（需求单与交卷表模具）** 放进 `.github/`，再按 **`Standardized Review`（批准 / 仅 P0 打回 / 建议不拦合并）** 三档签批，换人换 AI 都能稳走同一条工业流水线！
+
+<WidgetEmbed id="gh-standard-templates" title="需求单交卷表模具与 PR 三档标准签批沙盘" />
+
+## 只记 2 个词
+
+- **`Issue / PR Template`（仓库标准填空模具）**：放在 `.github/` 下的极简模板，提单自动带目标与不做项，交 PR 自动带 `Closes #N`、改动范围与实测证据。
+- **`Standardized Review`（三档标准审批批复）**：拒绝模糊“看着还行”，固定按 `Approve`（放行）、`Request Changes`（仅因 P0 打回）、`Comment`（非阻断建议不拦合并）三档签批。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+我想让这个仓库不管是我单人做还是多 AI 协同，都按统一工程化标准稳定运转。请帮我在 .github/ 目录下生成两份极简（每份不超过 8 行，拒绝官僚长表）的填空模具：① ISSUE_TEMPLATE（强制带：1 句目标、本期不做项、3 条可验标准、责任人）；② PULL_REQUEST_TEMPLATE.md（强制带：Closes #单号、最小改动范围、实测验证证据与退出码）；并附 3 行 Standardized Review 审批批复规矩（Approve / 仅 P0 Request Changes / Comment 不拦合并），以后所有需求单、PR 和批复都严格照模具执行。
+```

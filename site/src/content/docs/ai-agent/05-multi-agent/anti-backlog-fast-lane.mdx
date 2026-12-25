@@ -1,0 +1,28 @@
+---
+title: 防积压调度高速：合并防洪、急件快车道与外置状态分流
+summary: 所有消息挤进单个忙碌聊天框必造成队头堵死；用零碎消息合并防洪、急件优先超车快车道与外置状态派空闲分身，彻底告别手动点插队。
+sidebar:
+  order: 5
+widgets: ['ag-anti-backlog']
+legacy_source: '02_课程讲义_按用途阶段/05_多AI协作与系统架构/03_防积压调度高速_告别手动点插队.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+所有提醒、进度汇报和紧急叫停全塞进同一个正在跑重任务的单车道聊天框里，结果一定是 **`Head-of-Line Blocking`（队头阻塞）**——前面大货车卡住半小时，后面十万火急的叫停指令动弹不得，逼得人疯狂手动点插队。
+
+治理高速大堵车靠三板斧：**`Message Coalescing`（零碎通知合并防洪）** + **`Priority Preemption Lane`（急件独立快车道自动超车）** + **`Externalized State Dispatch`（外置状态派空闲分身并行）**。
+
+<WidgetEmbed id="ag-anti-backlog" title="防积压调度高速与急件快车道沙盘" />
+
+## 只记 3 个词
+
+- **`Head-of-Line Blocking`（队头阻塞）**：单车道里前面 1 个重活没跑完，后面所有急件被迫死等排长队。
+- **`Message Coalescing`（消息合并防洪）**：短时间内连续冒出的零碎状态通知自动折叠成 1 条最新汇总，队列瞬间瘦身。
+- **`Priority Preemption Lane`（急件快车道）**：紧急叫停与纠偏走高优独立快车道自动超车，配合 **`Externalized State Dispatch`** 派空闲分身并行处理。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+这个多任务队列出现 Head-of-Line Blocking（队头阻塞）导致急件卡死！请加上三层治理：① 对短时间重复零碎通知做 Message Coalescing（消息合并防洪）；② 为紧急叫停/纠偏开辟独立的 Priority Preemption Lane（急件快车道）自动超车；③ 配合 Externalized State Dispatch 把状态真源落盘，主会话忙时直接带指针唤醒空闲分身并行处理。
+```

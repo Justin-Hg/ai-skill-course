@@ -9,8 +9,9 @@
     "migrated_batch4_count": 12,
     "migrated_batch5_count": 15,
     "migrated_batch6_count": 16,
-    "migrated_total_count": 81,
-    "pending_count": 36
+    "migrated_batch7_count": 18,
+    "migrated_total_count": 99,
+    "pending_count": 18
   },
   "items": [
     {
@@ -905,92 +906,202 @@
       "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 7,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/01_主板热插拔微内核_真解耦vs改名换壳.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "05-multi-agent",
-      "title": "主板热插拔拆装台：真微内核解耦实战"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/02_主动敲门唤醒与原会话续聊.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "05-multi-agent",
-      "title": "蜂巢传呼总机：跨 Agent 主动唤醒与防积压"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/05-multi-agent/anti-backlog-fast-lane.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/03_防积压调度高速_告别手动点插队.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "05-multi-agent",
-      "title": "防积压调度高速：告别手动点“插队”"
+      "widgets": [
+        "ag-anti-backlog"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 7,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/04_动态成员入驻与墓碑冷库封存.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "05-multi-agent",
-      "title": "动态成员入驻与优雅封存：冷库不丢历史"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/05_分身与后台任务防跑飞_超时闸门与额度封顶.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "05-multi-agent",
-      "title": "分身或后台脚本跑飞停不下来？超时闸门与额度封顶"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/07_多分身意见打架怎么收口_扇出分治与主控裁决.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "05-multi-agent",
-      "title": "派 3 个分身调研或审方案，意见打架怎么收口？扇出分治与主控裁决"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/08_长流程怕AI擅自乱动怎么办_关键闸口与人工审批.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "05-multi-agent",
-      "title": "长流程怕 AI 擅自删库、发邮件或花钱怎么办？关键闸口与人工审批"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/05-multi-agent/cold-spec-review-freeze.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/10_多AI开工前防跑偏_空房间冷审与规格冻结.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "05-multi-agent",
-      "title": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁"
+      "widgets": [
+        "ag-cold-spec-freeze"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/dynamic-registry-tombstone-archive.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/04_动态成员入驻与墓碑冷库封存.md",
+      "widgets": [
+        "ag-agent-lifecycle"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/fanout-fanin-arbitration.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/07_多分身意见打架怎么收口_扇出分治与主控裁决.md",
+      "widgets": [
+        "ag-fanout-arbitration"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/hitl-approval-gate.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/08_长流程怕AI擅自乱动怎么办_关键闸口与人工审批.md",
+      "widgets": [
+        "ag-hitl-gate"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/microkernel-hotplug-strip-test.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/01_主板热插拔微内核_真解耦vs改名换壳.md",
+      "widgets": [
+        "ag-microkernel"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/push-wakeup-session-resume.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/02_主动敲门唤醒与原会话续聊.md",
+      "widgets": [
+        "ag-push-wakeup"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/timeout-guard-budget-cap.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/05_分身与后台任务防跑飞_超时闸门与额度封顶.md",
+      "widgets": [
+        "ag-timeout-budget"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/assignees-projects-auto-board.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/34_方案定稿后怎么派人盯进度_Assignees与Projects自动看板.md",
+      "widgets": [
+        "gh-projects-board"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/branch-protection-codeowners.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/36_放心放权双保险_主分支保护锁与CODEOWNERS自动签字.md",
+      "widgets": [
+        "gh-branch-codeowners"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/github-actions-when-to-use.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/18_GitHub_Actions云端流水线_何时用与何时别硬上.md",
+      "widgets": [
+        "gh-actions-fit"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/github-pages-free-hosting.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/17_GitHub_Pages免费建站_0成本永久网址与防缓存.md",
+      "widgets": [
+        "gh-pages-hosting"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/issue-pr-templates-standard-review.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/37_Git工程化标准模板_需求单模具与PR规范审批批复.md",
+      "widgets": [
+        "gh-standard-templates"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/normative-issue-bug-report.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/27_给开源作者提规范Issue反馈_3步复现与脱敏模板.md",
+      "widgets": [
+        "gh-good-issue"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/precommit-hook-refonly-handoff.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/32_本地多AI防误传铁闸_PreCommit钩子与只传变量名交接.md",
+      "widgets": [
+        "gh-precommit-refonly"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/public-vs-private-repos.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/19_公开库vs私有库_隐私边界与免费额度账.md",
+      "widgets": [
+        "gh-public-private"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/semver-release-tag-publish.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/29_用ReleaseTag给作品打正式版本号_SemVer与一键上架安装包.md",
+      "widgets": [
+        "gh-semver-release"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 7,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/03-pr-and-issues/solo-multi-ai-e2e-5steps.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/33_单人与本地多AI端到端5步总路线_从磨需求到冻结发版.md",
+      "widgets": [
+        "gh-e2e-5steps"
+      ],
+      "verified": true
     },
     {
       "batch": null,
@@ -1107,39 +1218,6 @@
       "status": "pending",
       "subject": "github-guide",
       "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/17_GitHub_Pages免费建站_0成本永久网址与防缓存.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "GitHub Pages 免费建站：0 成本把仓库变成永久网站"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/18_GitHub_Actions云端流水线_何时用与何时别硬上.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "GitHub Actions 云端自动流水线：何时用、何时别硬上"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/19_公开库vs私有库_隐私边界与免费额度账.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "公开库 vs 私有库：隐私边界与免费额度账"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/20_GitHub_CLI与安全门禁卡_一次授权让AI秒管仓库.md",
       "widgets": [],
       "verified": false,
@@ -1195,28 +1273,6 @@
       "status": "pending",
       "subject": "github-guide",
       "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/27_给开源作者提规范Issue反馈_3步复现与脱敏模板.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "给开源作者提秒回的规范 Issue 反馈：3 步最小复现与报错脱敏模板"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/29_用ReleaseTag给作品打正式版本号_SemVer与一键上架安装包.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "用 Release Tag 给作品打正式版本号：SemVer 与一键上架成品安装包"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/30_大文件防撑爆_GitLFS提货券边界与视频模型外存.md",
       "widgets": [],
       "verified": false,
@@ -1239,66 +1295,11 @@
       "status": "pending",
       "subject": "github-guide",
       "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/32_本地多AI防误传铁闸_PreCommit钩子与只传变量名交接.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "本地多 AI 防误传铁闸：Pre-Commit 自动安检与只传变量名交接"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/33_单人与本地多AI端到端5步总路线_从磨需求到冻结发版.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "单人与本地多 AI 端到端 5 步总路线：从磨需求到冻结发版"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/34_方案定稿后怎么派人盯进度_Assignees与Projects自动看板.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "方案定稿后怎么派人盯进度？Assignees 与 GitHub Projects 自动看板"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/35_折半5步查Bug与单行溯源_gitBisect与Blame破案法.md",
       "widgets": [],
       "verified": false,
       "planned_stage": "01-basics-and-commit",
       "title": "几十次提交里突然报错怎么 5 步抓真凶？git bisect 与 git blame 破案法"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/36_放心放权双保险_主分支保护锁与CODEOWNERS自动签字.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "放心放权双保险：主分支保护锁与 CODEOWNERS 自动签字"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/37_Git工程化标准模板_需求单模具与PR规范审批批复.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-pr-and-issues",
-      "title": "Git 工程化标准模板：需求单模具与 PR 规范审批批复"
     }
   ]
 }

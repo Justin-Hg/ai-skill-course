@@ -346,6 +346,336 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "12fla1o",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/github-pages-free-hosting/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "GitHub Pages 免费建站：0 成本永久网址与防缓存"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1ugk5ru",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "把带 index.html 的网页仓库推上 GitHub Pages，0 成本自动生成手机电脑直开的永久 HTTPS 网址，更新后加 ?v= 参数防缓存秒看新版。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0lngnkl",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/github-actions-when-to-use/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "GitHub Actions 云端自动流水线：何时用、何时别硬上"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1a39ap4",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "多人 PR 自动验错或跨平台打三端安装包才真需要 GitHub Actions；纯静态小网页切忌杀鸡用牛刀，本机推前安检加原生 Pages 更稳更快。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "105qrtl",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/public-vs-private-repos/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "公开库 vs 私有库：隐私边界与免费额度账"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0pz50ei",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "公开库免费送 GitHub Pages 与无限云端额度但严禁放隐私密码；私有库无限免费建库锁牢私人资料，但免费版不开 Pages 且云端限 2000 分钟。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1plyh9b",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/normative-issue-bug-report/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "给开源作者提秒回的规范 Issue 反馈：3 步复现与脱敏模板"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1brhqo0",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "提 Bug 别只喊“点不开快修”导致被秒关；配齐环境版本、3 步最小复现与抹掉路径密钥的脱敏日志，作者 10 秒必现优先修复。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1al8ug5",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/semver-release-tag-publish/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "用 Release Tag 给作品打正式版本号：SemVer 与一键上架安装包"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0i11xu6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "告别微信群发“最终版2.zip”；按 SemVer 三段号打 Git Tag 并一键发布 GitHub Release 柜台，自带更新日志与 /releases/latest 永久直达链接。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "04lbqoq",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/precommit-hook-refonly-handoff/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "本地多 AI 防误传铁闸：Pre-Commit 钩子与只传变量名交接"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0rqe1yq",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "本地多 AI 协作光靠嘴嘱咐挡不住走神把密钥写进正文；装一道 0.1 秒扫描的 Pre-Commit 本地铁闸并坚持只传变量名交接，脏提交进不了历史。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0opic2i",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/solo-multi-ai-e2e-5steps/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "单人与本地多 AI 端到端 5 步总路线：从磨需求到冻结发版"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0pcuzrx",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "把磨需求、冷审冻规格、工单加 Worktree 并行、冒烟回归验收与单维打磨发版串成 1 条标准闭环，开局 2 行公式直接驱动全链路。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1tln0v1",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/assignees-projects-auto-board/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "方案定稿后怎么派人盯进度：Assignees 与 Projects 自动看板"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0k3tkh6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "告别群聊口头 @ 人被刷没的盲盒进度；每张工单锁死 1 个唯一 Assignee 责任人并挂入 GitHub Projects 自动看板，合并 PR 自动推卡刷新。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "13cnold",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/branch-protection-codeowners/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "放心放权双保险：主分支保护锁与 CODEOWNERS 自动签字"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1x85kkp",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "开放团队或多 AI 协作时，用 Branch Protection 锁死 main 禁直推、再写 3 行 CODEOWNERS 强制核心目录须你签字批准，放权绝不改崩正式版。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1hc517o",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/issue-pr-templates-standard-review/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Git 工程化标准模板：需求单模具与 PR 规范审批批复"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "04bzqeg",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用极简 ISSUE_TEMPLATE 与 PULL_REQUEST_TEMPLATE 统一需求单和交卷表，审批固定按 Approve / 仅 P0 打回 / Comment 三档签批，告别糊涂账。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     }

@@ -1,0 +1,25 @@
+---
+title: 给开源作者提秒回的规范 Issue 反馈：3 步复现与脱敏模板
+summary: 提 Bug 别只喊“点不开快修”导致被秒关；配齐环境版本、3 步最小复现与抹掉路径密钥的脱敏日志，作者 10 秒必现优先修复。
+sidebar:
+  order: 6
+widgets: ['gh-good-issue']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/27_给开源作者提规范Issue反馈_3步复现与脱敏模板.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+用开源软件遇到闪退报错时，只留一句“点不开快修”99% 会被作者标上 `invalid / cannot reproduce` 直接关闭沉底。让作者 10 秒必现、最快当天优先修的秘诀就两样：**`Repro Steps`（3 步最小复现步骤）** + **`Redacted Log`（抹掉路径/用户名/密钥的脱敏日志）**。
+
+<WidgetEmbed id="gh-good-issue" title="规范 Issue 3 步复现与报错脱敏提单沙盘" />
+
+## 只记 2 个词
+
+- **`Repro Steps`（3 步最小复现步骤）**：把触发 Bug 的操作精简成“先点啥 → 再点啥 → 出啥错”，附上系统版本号，让作者照做 10 秒必现。
+- **`Redacted Log`（脱敏报错日志）**：提公开 Issue 前把报错文本与截图里的本机用户名、绝对路径、API 密钥和邮箱全部抹掉再粘贴。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+我用这个开源项目遇到了报错（或想提功能建议），请帮我整理成一份礼貌、地道英文的 GitHub Issue 模板：① 先让我核对系统与软件版本号（Environment）；② 把我的描述压缩成 3 步最小复现（Repro Steps）与预期/实际结果对比；③ 自动检查并抹掉报错和截图里的本机路径、用户名、邮箱与 API 密钥（Redacted Log），确认安全后再给我直接复制去提单：【贴你的报错/描述】
+```
