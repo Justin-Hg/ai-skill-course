@@ -912,6 +912,72 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "0nx81l0",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/prompt-injection-isolation/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "网页文档藏毒指令怎么防：提示词注入与内容隔离"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0b6xxfd",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "外部网页、邮件或陌生文档可能暗藏诱骗 AI 越权的恶意指令；用数据与指令隔离把外部文本关进只读玻璃罩，只读资料绝不执行正文命令。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1imkf64",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/privacy-redaction-roundtrip/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "公司表格合同怕泄密怎么用云端 AI：隐私打码与本地还原"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1xui46y",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "先在本机用脚本把姓名、手机号与商业底价换成可逆占位符，对照表绝不出本地，只把脱敏版送上云端处理，拿回成品后一键还原。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },

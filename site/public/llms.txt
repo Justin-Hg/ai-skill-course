@@ -24,8 +24,10 @@
 - [三振熔断与事实锚定](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/): 给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。 [widgets: ag-circuit-breaker]
 - [反向拦截与主流技术雷达](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/pushback-and-radar/): 授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。 [widgets: ag-pushback-radar]
 - [零代码老板治懒法则：不会写代码怎么治服偷懒 AI](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/nocode-boss-script-check/): 不用学写一行代码，零代码老板只要掌握下单要脚本、验收只看脚本路径和机器原始数字这两板斧，就能让 AI 乖乖落盘复用工具。 [widgets: ag-boss-evidence]
+- [网页文档藏毒指令怎么防：提示词注入与内容隔离](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/prompt-injection-isolation/): 外部网页、邮件或陌生文档可能暗藏诱骗 AI 越权的恶意指令；用数据与指令隔离把外部文本关进只读玻璃罩，只读资料绝不执行正文命令。 [widgets: ag-prompt-injection]
 - [新领域零门槛 2 招：AI 出选择题与先打 10% 小样](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/zero-barrier-discovery/): 面对陌生新领域写不出完美提示词时，别硬憋填空题——反客为主让 AI 先出大白话选择题排盲区，再先打 2 个 10% 小样让你一眼挑方向。 [widgets: ag-zero-barrier]
 - [Skill 精准 50 字封面：用反向排除句治好瞎抢答与叫不应](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/skill-frontmatter-trigger/): 80% 的 Skill 翻车是因为顶部 50 字 description 封面写太宽或太黑话；好封面必须写清专干什么、大白话触发词和反向排除句。 [widgets: ag-skill-trigger]
+- [公司表格合同怕泄密怎么用云端 AI：隐私打码与本地还原](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/privacy-redaction-roundtrip/): 先在本机用脚本把姓名、手机号与商业底价换成可逆占位符，对照表绝不出本地，只把脱敏版送上云端处理，拿回成品后一键还原。 [widgets: ag-privacy-redaction]
 - [案板 vs 书架：为什么不能把所有规则全塞聊天框](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/board-vs-shelf/): AI 的上下文案板容量有限，全塞聊天框必导致 96% 爆满变笨；Skill 的本质是把资料放回书架，平时只留 50 字封面，命中才按需翻书。 [widgets: ag-board-shelf]
 - [MCP 万能插头：给 AI 装上手脚，告别当人肉复制粘贴员](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/02-tools/mcp-universal-plug/): MCP 是 AI 界的 Type-C 万能插头，通过自动发现工具让 AI 直连外部软件，并配合最小权限与高危人工硬停守住安全底线。 [widgets: ag-mcp-plug]
 - [4 步接力与固定交接单：大活如何拆步防串台](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/): 复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。 [widgets: ag-four-step-handoff]
@@ -74,7 +76,7 @@
 - 深度沉淀：针对已点亮课程的进阶追问与实战细节，优先原地扩充对应课底 `<details class="deep-dive">` 折叠抽屉，保持上半屏 1 分钟微课轻量易读。
 - 零散新疑问：跨课零散新疑问先记入蓄水池，同一主题反复触发满 3 次再升格为正式新课。
 
-## 待点亮课程路线图 (Pending Roadmap: 67)
+## 待点亮课程路线图 (Pending Roadmap: 65)
 
 ### AI 工程学院 (ai-agent)
 
@@ -98,11 +100,9 @@
 - [待点亮] 密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱
 - [待点亮] 后台脚本悄悄挂了却不知道？治静默失败与清晰状态回执
 - [待点亮] 改完口令或换了模型，怎么证明没把旧能力改坏？黄金考卷与回归评测
-- [待点亮] 网页或文档里藏着恶意指令怎么办？防提示词注入与内容隔离
 - [待点亮] 只让 AI 改 1 段话，它却把整篇好内容重写改坏怎么办？最小补丁与爆炸半径
 - [待点亮] AI 拿不准却总装 100% 笃定怎么办？显式亮假设与置信度校准
 - [待点亮] 大项目动手前怕漏掉致命死角怎么办？事前验尸与红队攻防
-- [待点亮] 公司表格合同想让云端 AI 处理怕泄密怎么办？隐私打码与本地还原
 - [待点亮] 最后 20% 越磨越容易改崩旧功能、永远磨不到上线怎么办？单维打磨与停手发版线
 - [待点亮] 正常测试好好的，一碰上空文件、生僻字或超大表格就崩溃怎么办？边界条件与极端输入测试
 - [待点亮] 测试新工具怕发错真邮件、改坏真文件或烧真钱怎么办？独立沙箱与假桩替身

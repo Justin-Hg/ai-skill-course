@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "total": 117,
-  "lit": 50,
-  "pending": 67,
+  "lit": 52,
+  "pending": 65,
   "deep_dive_lit": 2,
   "academies": [
     {
@@ -40,8 +40,8 @@
       "order": 2,
       "url": "/ai-skill-course/learn/ai-agent/",
       "total": 66,
-      "lit": 27,
-      "pending": 39,
+      "lit": 29,
+      "pending": 37,
       "deep_dive_lit": 1,
       "stages": [
         {
@@ -256,8 +256,8 @@
           "label": "阶段 3 · 验真假与安全安检",
           "order": 3,
           "total": 18,
-          "lit": 3,
-          "pending": 15,
+          "lit": 5,
+          "pending": 13,
           "items": [
             {
               "status": "lit",
@@ -278,6 +278,20 @@
               "title": "三振熔断与事实锚定",
               "summary": "给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。",
               "url": "/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "网页文档藏毒指令怎么防：提示词注入与内容隔离",
+              "summary": "外部网页、邮件或陌生文档可能暗藏诱骗 AI 越权的恶意指令；用数据与指令隔离把外部文本关进只读玻璃罩，只读资料绝不执行正文命令。",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/prompt-injection-isolation/",
+              "hasDeepDive": false
+            },
+            {
+              "status": "lit",
+              "title": "公司表格合同怕泄密怎么用云端 AI：隐私打码与本地还原",
+              "summary": "先在本机用脚本把姓名、手机号与商业底价换成可逆占位符，对照表绝不出本地，只把脱敏版送上云端处理，拿回成品后一键还原。",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/privacy-redaction-roundtrip/",
               "hasDeepDive": false
             },
             {
@@ -317,11 +331,6 @@
             },
             {
               "status": "pending",
-              "title": "网页或文档里藏着恶意指令怎么办？防提示词注入与内容隔离",
-              "plannedStage": "03-verify"
-            },
-            {
-              "status": "pending",
               "title": "只让 AI 改 1 段话，它却把整篇好内容重写改坏怎么办？最小补丁与爆炸半径",
               "plannedStage": "03-verify"
             },
@@ -333,11 +342,6 @@
             {
               "status": "pending",
               "title": "大项目动手前怕漏掉致命死角怎么办？事前验尸与红队攻防",
-              "plannedStage": "03-verify"
-            },
-            {
-              "status": "pending",
-              "title": "公司表格合同想让云端 AI 处理怕泄密怎么办？隐私打码与本地还原",
               "plannedStage": "03-verify"
             },
             {
