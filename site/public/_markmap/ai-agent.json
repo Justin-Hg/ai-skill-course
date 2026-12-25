@@ -153,6 +153,138 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "05qp8ui",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/zero-barrier-discovery/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "新领域零门槛 2 招：AI 出选择题与先打 10% 小样"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "01vdk6c",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "面对陌生新领域写不出完美提示词时，别硬憋填空题——反客为主让 AI 先出大白话选择题排盲区，再先打 2 个 10% 小样让你一眼挑方向。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0f8rogb",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/board-vs-shelf/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "案板 vs 书架：为什么不能把所有规则全塞聊天框"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0efkotg",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "AI 的上下文案板容量有限，全塞聊天框必导致 96% 爆满变笨；Skill 的本质是把资料放回书架，平时只留 50 字封面，命中才按需翻书。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0j9ljyz",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "4 步接力与固定交接单：大活如何拆步防串台"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0iw0koq",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "007dc2c",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/long-doc-chunking-rag/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "超长文档防漏看：治“中间失忆”与切片检索 RAG"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0ds8wgs",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "大模型面对超长文档天生存在“两头记得清、中间看漏眼”的中间失忆缺陷；先切片建目录索引，再用脚本或 RAG 精准捞出命中片段送上案板。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },

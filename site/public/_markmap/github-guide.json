@@ -200,6 +200,72 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "0p3bb0c",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/archive-branch-align-main/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "多条试错路线怎么收口：封存旧路对齐唯一主线"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1o0qd3b",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "电脑里残存旧试错分支、云端已跑出最新稳定版时，先将本机旧改打包进 Archive Branch 冷库留底，再干净对齐唯一主线，杜绝硬合冲突。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0qeil4n",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/cleanup-branch-worktree/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "分支与 Worktree 拆工位收口：告别僵尸分支"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1l3db5z",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "PR 合并后用 git branch -d 安全回收已合并旧分支，用 git worktree remove 与 prune 规范拆工位清幽灵残留，告别僵尸分支堆积。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分支安全回收与 Worktree 拆工位收口演练台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="分支与工位清理控制">
+<button class="w-btn" type="button" id="btnDelD" aria-pressed="false">branch -d</button>
+<button class="w-btn" type="button" id="btnRmWt" aria-pressed="false">worktree remove</button>
+<button class="w-btn" type="button" id="btnPrune" aria-pressed="false">prune</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="btnReset" aria-pressed="false">重置</button>
+<span class="w-stat is-warn" id="stat">待清理 3 项</span>
+</header>
+<section class="w-stage" aria-label="分支回收与工位拆除画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>收口 3 步</strong>：依次点击上方按钮或画布卡片，体验安全删旧分支、拆工位、清幽灵。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mergedDel: false, wtRemoved: false, pruned: false, warnTick: 0 };
+const cv = document.getElementById('cv');
+const btnDelD = document.getElementById('btnDelD');
+const btnRmWt = document.getElementById('btnRmWt');
+const btnPrune = document.getElementById('btnPrune');
+const btnReset = document.getElementById('btnReset');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  btnDelD.setAttribute('aria-pressed', st.mergedDel ? 'true' : 'false');
+  btnRmWt.setAttribute('aria-pressed', st.wtRemoved ? 'true' : 'false');
+  btnPrune.setAttribute('aria-pressed', st.pruned ? 'true' : 'false');
+  const left = (st.mergedDel ? 0 : 1) + (st.wtRemoved ? 0 : 1) + (st.pruned ? 0 : 1);
+  statEl.className = 'w-stat ' + (left === 0 ? 'is-ok' : 'is-warn');
+  statEl.textContent = left === 0 ? '仓库已清空 · 0 僵尸' : `待清理 ${left} 项`;
+  if (left === 0) {
+    footEl.innerHTML = '<strong>收口完成</strong>：已合分支安全回收、临时工位解锁拆除、幽灵记录清零，未合分支受 -d 保护完好。';
+  } else {
+    footEl.innerHTML = '<strong>收口 3 步</strong>：点击 branch -d / worktree remove / prune 逐项清理，看 -d 如何保护未合分支。';
+  }
+}
+
+btnDelD.addEventListener('click', () => { st.mergedDel = true; st.warnTick = 1.2; sync(); });
+btnRmWt.addEventListener('click', () => { st.wtRemoved = true; sync(); });
+btnPrune.addEventListener('click', () => { st.pruned = true; sync(); });
+btnReset.addEventListener('click', () => { st.mergedDel = false; st.wtRemoved = false; st.pruned = false; st.warnTick = 0; sync(); });
+sync();
+
+const CARDS = [
+  { id: 'merged', x: 16, y: 20, w: 140, h: 164 },
+  { id: 'unmerged', x: 166, y: 20, w: 140, h: 164 },
+  { id: 'wt', x: 316, y: 20, w: 140, h: 164 },
+  { id: 'ghost', x: 466, y: 20, w: 140, h: 164 },
+];
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.warnTick > 0) st.warnTick = Math.max(0, st.warnTick - dt);
+
+    const drawCard = (r, title, sub, badge, state, cmd) => {
+      rr(c, r.x, r.y, r.w, r.h, 10);
+      const col = state === 'clean' ? '#34d399' : state === 'guard' ? '#38bdf8' : '#fbbf24';
+      c.fillStyle = state === 'clean' ? 'rgba(52,211,153,0.12)' : state === 'guard' ? 'rgba(56,189,248,0.13)' : 'rgba(15,23,42,0.9)';
+      c.fill();
+      c.lineWidth = state === 'guard' && st.warnTick > 0 ? 2.4 : 1.4;
+      c.strokeStyle = col; c.stroke();
+
+      rr(c, r.x + 10, r.y + 12, r.w - 20, 22, 6);
+      c.fillStyle = 'rgba(30,41,59,0.85)'; c.fill();
+      txt(c, badge, r.x + r.w / 2, r.y + 26.5, col, 9.5, 'center');
+      txt(c, title, r.x + r.w / 2, r.y + 62, '#f8fafc', 11.5, 'center');
+      txt(c, sub, r.x + r.w / 2, r.y + 84, '#94a3b8', 9.5, 'center', 500);
+      rr(c, r.x + 10, r.y + 106, r.w - 20, 44, 7);
+      c.fillStyle = state === 'clean' ? 'rgba(52,211,153,0.18)' : 'rgba(30,41,59,0.75)'; c.fill();
+      txt(c, cmd, r.x + r.w / 2, r.y + 126, state === 'clean' ? '#34d399' : '#e2e8f0', 9.5, 'center');
+      txt(c, state === 'clean' ? '✓ 已收口' : state === 'guard' ? '🛡 -d 防误删' : '点此执行清理', r.x + r.w / 2, r.y + 142, col, 9, 'center');
+    };
+
+    drawCard(CARDS[0], 'feat/done-pr', '已合入 main', st.mergedDel ? '已安全回收' : '已合并僵尸', st.mergedDel ? 'clean' : 'todo', 'git branch -d');
+    drawCard(CARDS[1], 'feat/wip-draft', '尚有未合代码', '未合并保护', 'guard', st.warnTick > 0 ? '已拦截未合分支!' : '小写 -d 拒删');
+    drawCard(CARDS[2], 'wt/iss-21', '独立临时工位', st.wtRemoved ? '工位已拆解锁' : '闲置工位', st.wtRemoved ? 'clean' : 'todo', 'worktree remove');
+    drawCard(CARDS[3], 'wt/hand-del', '手删残留记录', st.pruned ? '幽灵已扫光' : '幽灵锁死分支', st.pruned ? 'clean' : 'todo', 'worktree prune');
+  },
+  onPointer(pt) {
+    let hit = -1;
+    CARDS.forEach((r, i) => {
+      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) hit = i;
+    });
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) {
+      if (hit === 0) { st.mergedDel = !st.mergedDel; sync(); }
+      else if (hit === 1) { st.warnTick = 1.5; }
+      else if (hit === 2) { st.wtRemoved = !st.wtRemoved; sync(); }
+      else if (hit === 3) { st.pruned = !st.pruned; sync(); }
+    }
+  },
+});
+</script>
+</body>
+</html>

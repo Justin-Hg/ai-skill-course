@@ -1,0 +1,27 @@
+---
+title: 分支与 Worktree 拆工位收口：告别僵尸分支
+summary: PR 合并后用 git branch -d 安全回收已合并旧分支，用 git worktree remove 与 prune 规范拆工位清幽灵残留，告别僵尸分支堆积。
+sidebar:
+  order: 4
+widgets: ['gh-cleanup-worktree']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/25_分支与Worktree拆工位收口_告别僵尸分支.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+多 AI 并行开了五六个 `Worktree` 独立工位、任务也顺利合进了主线，如果只开不收，很快就会遇到两大麻烦：一是本地积攒几十条分不清的僵尸分支；二是直接用资源管理器手删工位文件夹，结果 Git 内部留下“幽灵工位记录”，把同名分支死死锁住删不掉。
+
+每次 PR 合并后的标准收口动作就 3 步：**`git branch -d` 安全删旧分支（未合会自动拦）→ `git worktree remove` 拆工位 → `git worktree prune` 一秒扫光幽灵残留**。
+
+<WidgetEmbed id="gh-cleanup-worktree" title="分支安全回收与 Worktree 拆工位收口演练台" />
+
+## 只记 2 个词
+
+- **`git branch -d`（安全删旧分支）**：支线合并进主线后随手清理旧分支；如果分支里还有未合并成果，小写 `-d` 会立刻拦截报警防误删。
+- **`worktree remove / prune`（拆工位清残骸）**：任务结束用 `git worktree remove` 规范拆掉临时工位解锁分支，曾手删目录留下的幽灵记录用 `prune` 一键清光。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+这个阶段任务已经合并进主线了，请帮我做一次彻底收口：① 用 git branch -d 安全清理已合并完毕的旧分支（未合并的先汇报给我确认，别强删）；② 用 git worktree list 检查并 git worktree remove 拆掉不再使用的临时工位；③ 最后跑一遍 git worktree prune 清理所有幽灵残留。
+```

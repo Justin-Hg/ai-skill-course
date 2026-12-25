@@ -21,6 +21,10 @@
 - [复杂大乱麻拆解与总导演编排](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/task-decomposition/): 面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。 [widgets: ag-task-decomposition]
 - [三振熔断与事实锚定](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/): 给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。 [widgets: ag-circuit-breaker]
 - [反向拦截与主流技术雷达](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/pushback-and-radar/): 授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。 [widgets: ag-pushback-radar]
+- [新领域零门槛 2 招：AI 出选择题与先打 10% 小样](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/zero-barrier-discovery/): 面对陌生新领域写不出完美提示词时，别硬憋填空题——反客为主让 AI 先出大白话选择题排盲区，再先打 2 个 10% 小样让你一眼挑方向。 [widgets: ag-zero-barrier]
+- [案板 vs 书架：为什么不能把所有规则全塞聊天框](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/board-vs-shelf/): AI 的上下文案板容量有限，全塞聊天框必导致 96% 爆满变笨；Skill 的本质是把资料放回书架，平时只留 50 字封面，命中才按需翻书。 [widgets: ag-board-shelf]
+- [4 步接力与固定交接单：大活如何拆步防串台](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/): 复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。 [widgets: ag-four-step-handoff]
+- [超长文档防漏看：治“中间失忆”与切片检索 RAG](https://justin-hg.github.io/ai-skill-course/learn/ai-agent/01-communicate/long-doc-chunking-rag/): 大模型面对超长文档天生存在“两头记得清、中间看漏眼”的中间失忆缺陷；先切片建目录索引，再用脚本或 RAG 精准捞出命中片段送上案板。 [widgets: ag-long-doc-rag]
 
 ## Git 与 GitHub 工程 (github-guide)
 
@@ -32,6 +36,8 @@
 - [Worktree 多开工位与多 AI 并行防撞](https://justin-hg.github.io/ai-skill-course/learn/github-guide/02-branch-and-worktree/worktree-parallel-lanes/): 解决多 AI 共用同一文件夹抢切分支导致覆盖撞车的痛点，用 Git Worktree 共享仓库底座拆出独立工位，实现分支隔离与安全合并。 [widgets: gh-worktree-lanes]
 - [.gitignore 门禁与 PR 云端安检口](https://justin-hg.github.io/ai-skill-course/learn/github-guide/03-pr-and-issues/pr-gate-gitignore/): 避免把本地密钥或大视频直接推上公开主线，先靠 .gitignore 自动拦下违禁文件，再经 Push 与 Pull Request 安检绿灯合并。 [widgets: gh-pr-gate]
 - [真后悔药选型：Reset 回退与 Revert 留痕](https://justin-hg.github.io/ai-skill-course/learn/github-guide/01-basics-and-commit/undo-reset-revert/): 按提交是否已推送云端精准选型后悔药：本地草稿用 Reset 无痕回退，已推团队主线用 Revert 留痕撤销，误删还能靠 Reflog 急救。 [widgets: gh-undo-selector]
+- [多条试错路线怎么收口：封存旧路对齐唯一主线](https://justin-hg.github.io/ai-skill-course/learn/github-guide/02-branch-and-worktree/archive-branch-align-main/): 电脑里残存旧试错分支、云端已跑出最新稳定版时，先将本机旧改打包进 Archive Branch 冷库留底，再干净对齐唯一主线，杜绝硬合冲突。 [widgets: gh-archive-align]
+- [分支与 Worktree 拆工位收口：告别僵尸分支](https://justin-hg.github.io/ai-skill-course/learn/github-guide/02-branch-and-worktree/cleanup-branch-worktree/): PR 合并后用 git branch -d 安全回收已合并旧分支，用 git worktree remove 与 prune 规范拆工位清幽灵残留，告别僵尸分支堆积。 [widgets: gh-cleanup-worktree]
 
 ## 动漫视听语言 (anime)
 
@@ -41,8 +47,14 @@
 - [四轨分轨与 1–4kHz 动态侧链让位](https://justin-hg.github.io/ai-skill-course/learn/anime/03-audio-mixing/four-track-sidechain/): 用 Multi-Track Stem 四轨分轨配合 1–4kHz 动态侧链闪避，让配乐自动为人声让位，手机外放也字字清晰。 [widgets: an-sidechain-ducking]
 - [S01→S02 跨镜拼缝连续性与匹配剪辑](https://justin-hg.github.io/ai-skill-course/learn/anime/04-seam-continuity/seam-continuity/): 交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。 [widgets: an-seam-continuity]
 - [镜头运镜语言](https://justin-hg.github.io/ai-skill-course/learn/anime/01-shot-and-light/camera-movement/): 掌握推、拉、跟等基础运镜的视听情绪表达，并用动作与情绪驱动起落幅节奏，告别无目的乱晃镜头与生硬跳戏。 [widgets: an-camera-movement]
+- [非对称自然眨眼：Mepachi 与 0px 零漏色](https://justin-hg.github.io/ai-skill-course/learn/anime/02-character-acting/mepachi-asymmetric-blink/): 用 60ms 极速闭眼加 140ms 柔和缓睁的非对称曲线制作自然眨眼，并确保闭眼帧瞳孔像素残留严格归零（0px Iris Bleed）。 [widgets: an-mepachi-blink]
+- [80Hz 高通去齿音与 EBU R128 防削波](https://justin-hg.github.io/ai-skill-course/learn/anime/03-audio-mixing/highpass-deess-lufs/): 给对白轨加 80Hz 高通切除低频隆隆声并窄带压制 6–8kHz 刺耳齿音，总母带按 EBU R128 稳在 -14 LUFS、真峰值 ≤ -1.5 dBTP 防炸麦。 [widgets: an-hpf-deess-r128]
+- [L0→L3 自底向上逐层爬梯省 99% 算力](https://justin-hg.github.io/ai-skill-course/learn/anime/04-seam-continuity/bottom-up-l0-l3-ladder/): 先验死 L0 单帧母版与 L1 1 秒原子动作，确认零漏色零液化后再放量打磨 L2 单镜与 L3 全片，把试错成本锁死在最底层。 [widgets: an-bottom-up-ladder]
 - [一拍一、一拍二与打击顿帧（Hit-Stop）](https://justin-hg.github.io/ai-skill-course/learn/anime/01-shot-and-light/ones-twos-hitstop/): 拆解日漫顺滑一拍一、高潮局部一拍二与 2–3 帧打击顿帧的节拍控制，让挥击爆发充满力量感。 [widgets: an-ones-twos-hitstop]
+- [二级臂链、防果冻液化与 1 帧冲击帧](https://justin-hg.github.io/ai-skill-course/learn/anime/02-character-acting/secondary-arm-chain-impact/): 用肩到肘再到手的二级骨骼滞后链告别木棍雨刷感，坚持先分层再动杜绝单图液化扯弯背景，高潮插入 1 帧手绘冲击帧拉满张力。 [widgets: an-arm-chain-impact]
 - [日漫摄影透过光与边缘融光（Light Wrap）](https://justin-hg.github.io/ai-skill-course/learn/anime/01-shot-and-light/satsuei-light-wrap/): 用日漫 Satsuei 摄影透过光让强背光自然渗入人物发丝与肩袖轮廓，彻底告别抠像硬边贴纸感。 [widgets: an-light-wrap]
+- [视听 4 阶全景地图：从 L0 单帧到声画卡点](https://justin-hg.github.io/ai-skill-course/learn/anime/01-shot-and-light/audiovisual-4-stage-map/): 拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。 [widgets: an-audiovisual-map]
+- [指尖源点撕裂扩散：Radial Tear 因果转场](https://justin-hg.github.io/ai-skill-course/learn/anime/01-shot-and-light/radial-tear-vfx/): 从响指或爆发指尖坐标出发，用 5–8 帧带发光冲击边缘的锯齿裂口向外炸裂铺满全屏，彻底告别 1 帧硬切 PPT 闪现感。 [widgets: an-radial-tear]
 
 ## 持续学习与渐进深挖协议 (Continuous Learning Protocol)
 
@@ -50,16 +62,12 @@
 - 深度沉淀：针对已点亮课程的进阶追问与实战细节，优先原地扩充对应课底 `<details class="deep-dive">` 折叠抽屉，保持上半屏 1 分钟微课轻量易读。
 - 零散新疑问：跨课零散新疑问先记入蓄水池，同一主题反复触发满 3 次再升格为正式新课。
 
-## 待点亮课程路线图 (Pending Roadmap: 91)
+## 待点亮课程路线图 (Pending Roadmap: 79)
 
 ### AI 工程学院 (ai-agent)
 
 #### 阶段 1 · 上手与高效沟通
 
-- [待点亮] 新领域零门槛 2 招：自己都不懂、说不清需求怎么办？
-- [待点亮] 案板 vs 书架：为什么需要 Skill？
-- [待点亮] 4 步接力与固定交接单：其他资料不用读吗？
-- [待点亮] 超长文档怎么喂给 AI 才不丢细节？（治“中间失忆”与切片检索）
 - [待点亮] 动手前先查雷达选主流：不造过时轮子也不盲追噱头
 - [待点亮] 口令怎么正确搭积木：按阶段组合不打架、不杀鸡用牛刀
 - [待点亮] 2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀
@@ -147,11 +155,6 @@
 - [待点亮] 误传密钥与大文件紧急洗史：先吊销换新，再彻底抹净历史
 - [待点亮] 几十次提交里突然报错怎么 5 步抓真凶？git bisect 与 git blame 破案法
 
-#### 阶段 2 · 分支试错与多工位并行
-
-- [待点亮] 多条试错路线怎么安全收口：旧试错进冷库，双端对齐唯一主线
-- [待点亮] 分支与 Worktree 拆工位收口：合并完随手清旧分支、拆僵尸工位
-
 #### 阶段 3 · 工单派活与 PR 门禁
 
 - [待点亮] GitHub Pages 免费建站：0 成本把仓库变成永久网站
@@ -164,23 +167,3 @@
 - [待点亮] 方案定稿后怎么派人盯进度？Assignees 与 GitHub Projects 自动看板
 - [待点亮] 放心放权双保险：主分支保护锁与 CODEOWNERS 自动签字
 - [待点亮] Git 工程化标准模板：需求单模具与 PR 规范审批批复
-
-### 动漫视听语言 (anime)
-
-#### 阶段 1 · 分镜运镜与摄影光影
-
-- [待点亮] 视听 4 阶全景地图
-- [待点亮] 指尖源点撕裂扩散 Radial Tear
-
-#### 阶段 2 · 角色表演与口型细节
-
-- [待点亮] 非对称自然眨眼 Mepachi（0px 零漏色）
-- [待点亮] 二级臂链 · 防果冻液化 · 1帧冲击帧
-
-#### 阶段 3 · 四轨分轨与人声混音
-
-- [待点亮] 80Hz 高通去齿音与 EBU R128 防削波
-
-#### 阶段 4 · 跨镜拼缝与成片收口
-
-- [待点亮] L0→L3 自底向上逐层爬梯

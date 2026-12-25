@@ -1,0 +1,34 @@
+---
+title: 视听 4 阶全景地图：从 L0 单帧到声画卡点
+summary: 拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。
+sidebar:
+  order: 5
+widgets: ['an-audiovisual-map']
+legacy_source: 'anime/index.html#lesson=a0'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+用 AI 做漫剧或动画短片时，新手最常见的翻车姿势是“一口气生成整条长片”——结果画面飘、嘴型抖、背景音盖过人声、镜头切完像换了部片子，返工十几次全打水漂。专业剧场版管线靠的是 **4 阶分层闭环**：画面、表演、声音、拼缝逐层过关，把返工成本死死按在最底层。
+
+在下方交互地图中切换 `4阶流水线` 与 `一口气盲抽`，点击 4 个阶段节点查看每一阶的核心验收线：
+
+<WidgetEmbed id="an-audiovisual-map" title="剧场版视听 4 阶全景流水线交互地图" />
+
+## 视听 4 阶核心分工
+
+1. **阶段 1 · 镜头与光影**：日常默认 `Animating on Ones` 一拍一顺滑，爆发才开 `Twos` + `Hit-Stop` + `Radial Tear` + `Light Wrap` 融光。
+2. **阶段 2 · 角色表演与骨骼**：原画 3 态对口型 `Kuchipaku`、0 漏色非对称眨眼 `Mepachi`、二级肩肘滞后链与 1 帧冲击帧。
+3. **阶段 3 · 四轨广播音频**：`VO/BGM/SFX/Master` 四轨独立分轨、`1–4kHz` 动态侧链让位、`80Hz` 高通去齿与 `EBU R128` 限幅。
+4. **阶段 4 · 爬梯拼缝与卡点**：`Bottom-Up Ladder`（L0→L3）逐层验证、`Seam Continuity` 跨镜拼缝与 `≤16.7ms` 声画同步。
+
+## 只记 2 个词
+
+- **`Bottom-Up Ladder`（自底向上逐层爬梯）**：先验死 L0 单帧与 L1 1 秒动作，再放量做 L2 单镜与 L3 全片，拒绝一口气盲抽整片。
+- **`Multi-Track Stem`（四轨分轨混音）**：人声、配乐、音效、母带独立分轨处理再合轨，配合 `Seam Continuity` 保证整片听感与观感浑然一体。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+请按剧场版视听 4 阶流水线推进这个镜头，严禁一口气盲抽整片：① 先过 L0 单帧母版与 L1 1秒动作验证；② 画面默认 Animating on Ones，高潮才开 Twos + Hit-Stop + Light Wrap；③ 音频严格做 Multi-Track Stem（VO/BGM/SFX/Master 四轨）保 1–4kHz 清晰度；④ 交付附 Seam Continuity 跨镜拼缝与 ≤16.7ms 声画同步检查。
+```

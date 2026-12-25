@@ -153,6 +153,72 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "0ffijti",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/audiovisual-4-stage-map/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "视听 4 阶全景地图：从 L0 单帧到声画卡点"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0zonivl",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "19wdqd0",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/radial-tear-vfx/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "指尖源点撕裂扩散：Radial Tear 因果转场"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "069epkl",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "从响指或爆发指尖坐标出发，用 5–8 帧带发光冲击边缘的锯齿裂口向外炸裂铺满全屏，彻底告别 1 帧硬切 PPT 闪现感。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -193,6 +259,72 @@
                 {
                   "type": "text",
                   "value": "用同画风闭口、半张、大张 3 态原画线稿跟随语音波形 3–6Hz 呼吸张合，彻底告别鬼畜粉红椭圆假嘴。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1cnphv2",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/02-character-acting/mepachi-asymmetric-blink/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "非对称自然眨眼：Mepachi 与 0px 零漏色"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0o1p1i7",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用 60ms 极速闭眼加 140ms 柔和缓睁的非对称曲线制作自然眨眼，并确保闭眼帧瞳孔像素残留严格归零（0px Iris Bleed）。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0wz40gu",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/02-character-acting/secondary-arm-chain-impact/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "二级臂链、防果冻液化与 1 帧冲击帧"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1aqi6ro",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用肩到肘再到手的二级骨骼滞后链告别木棍雨刷感，坚持先分层再动杜绝单图液化扯弯背景，高潮插入 1 帧手绘冲击帧拉满张力。"
                 }
               ],
               "notes": [],
@@ -247,6 +379,39 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "1qzsl3p",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/03-audio-mixing/highpass-deess-lufs/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "80Hz 高通去齿音与 EBU R128 防削波"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1cr0k5c",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "给对白轨加 80Hz 高通切除低频隆隆声并窄带压制 6–8kHz 刺耳齿音，总母带按 EBU R128 稳在 -14 LUFS、真峰值 ≤ -1.5 dBTP 防炸麦。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -287,6 +452,39 @@
                 {
                   "type": "text",
                   "value": "交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0pv04et",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/04-seam-continuity/bottom-up-l0-l3-ladder/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "L0→L3 自底向上逐层爬梯省 99% 算力"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1yausc1",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "先验死 L0 单帧母版与 L1 1 秒原子动作，确认零漏色零液化后再放量打磨 L2 单镜与 L3 全片，把试错成本锁死在最底层。"
                 }
               ],
               "notes": [],

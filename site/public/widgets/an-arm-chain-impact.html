@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二级肩肘滞后链、防液化与 1 帧冲击帧实验台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="骨骼与冲击帧模式">
+<button class="w-btn is-warn" type="button" data-mode="liquify" aria-pressed="false">果冻液化</button>
+<button class="w-btn" type="button" data-mode="rig" aria-pressed="true">二级臂链</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="impBtn" aria-pressed="false">⚡ 冲击帧</button>
+<span class="w-stat is-ok" id="stat">分层零变形 · 滞后链</span>
+</header>
+<section class="w-stage" aria-label="二级臂链与防液化画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Hierarchical Rig</strong>：先分层抠像保住笔直背景，再以肩带肘滞后挥臂，爆发点插 1 帧冲击帧。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'rig', imp: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const impBtn = document.getElementById('impBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const rig = st.mode === 'rig';
+  statEl.className = 'w-stat ' + (rig ? 'is-ok' : 'is-warn');
+  statEl.textContent = rig ? '分层零变形 · 滞后链' : '背景拉弯 · 木棍液化';
+  footEl.innerHTML = rig
+    ? '<strong>二级臂链</strong>：前景已抠像隔离，背景高楼笔直，肩→肘→手带自然惯性滞后。'
+    : '<strong>单图果冻液化</strong>：未分层强扯整图，背景大楼被拉成波浪果冻且手臂僵硬。';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+impBtn.addEventListener('click', () => { st.imp = 0.16; });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.imp > 0) st.imp = Math.max(0, st.imp - dt);
+    const rig = st.mode === 'rig';
+    const flash = st.imp > 0.08;
+    const vx = 14, vy = 12, vw = 356, vh = 181;
+
+    c.save(); rr(c, vx, vy, vw, vh, 10); c.clip();
+    if (flash) {
+      c.fillStyle = '#05070d'; c.fillRect(vx, vy, vw, vh);
+      c.strokeStyle = '#ffffff'; c.lineWidth = 2.6;
+      for (let i = 0; i < 24; i++) {
+        const a = (i / 24) * Math.PI * 2;
+        c.beginPath(); c.moveTo(vx + 220 + Math.cos(a) * 24, vy + 88 + Math.sin(a) * 24);
+        c.lineTo(vx + 220 + Math.cos(a) * 220, vy + 88 + Math.sin(a) * 220); c.stroke();
+      }
+      txt(c, '⚡ IMPACT FRAME (1帧高反差)', vx + vw / 2, vy + 96, '#fef08a', 15, 'center');
+    } else {
+      c.fillStyle = '#111b33'; c.fillRect(vx, vy, vw, vh);
+      // Background city grid (warps in liquify mode!)
+      const sway = Math.sin(time * 3.2);
+      for (let i = 0; i < 7; i++) {
+        const bx = vx + 26 + i * 50;
+        c.beginPath();
+        for (let y = vy; y <= vy + vh; y += 12) {
+          const warp = rig ? 0 : Math.sin((y - vy) * 0.045 + time * 3.2) * sway * 16;
+          if (y === vy) c.moveTo(bx + warp, y); else c.lineTo(bx + warp, y);
+        }
+        c.strokeStyle = rig ? 'rgba(56,189,248,0.22)' : 'rgba(251,113,133,0.45)';
+        c.lineWidth = rig ? 1.4 : 2.2; c.stroke();
+      }
+
+      // Character torso + head
+      const sx = vx + 132, sy = vy + 102;
+      c.fillStyle = '#334155'; rr(c, sx - 26, sy - 6, 48, 86, 12); c.fill();
+      c.fillStyle = '#fde6d8'; c.beginPath(); c.arc(sx - 2, sy - 30, 22, 0, Math.PI * 2); c.fill();
+
+      // Arm chain: shoulder -> elbow -> hand
+      const a1 = -0.55 + Math.sin(time * 3.2) * 0.58;
+      const a2 = rig ? a1 - 0.35 + Math.sin(time * 3.2 - 0.72) * 0.65 : a1;
+      const ex = sx + Math.cos(a1) * 62, ey = sy + Math.sin(a1) * 62;
+      const hx = ex + Math.cos(a2) * 58, hy = ey + Math.sin(a2) * 58;
+
+      c.lineCap = 'round';
+      c.strokeStyle = rig ? '#38bdf8' : '#fb7185'; c.lineWidth = 11;
+      c.beginPath(); c.moveTo(sx, sy); c.lineTo(ex, ey); c.stroke();
+      c.strokeStyle = rig ? '#34d399' : '#fb7185'; c.lineWidth = 9;
+      c.beginPath(); c.moveTo(ex, ey); c.lineTo(hx, hy); c.stroke();
+
+      // Joints
+      [[sx, sy, '肩'], [ex, ey, '肘'], [hx, hy, '手']].forEach(([jx, jy, lbl]) => {
+        c.fillStyle = '#0f172a'; c.beginPath(); c.arc(jx, jy, 7, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#fef08a'; c.lineWidth = 1.8; c.stroke();
+        txt(c, lbl, jx, jy - 11, '#f8fafc', 9.5, 'center');
+      });
+    }
+    c.restore();
+
+    rr(c, vx, vy, vw, vh, 10); c.strokeStyle = rig ? 'rgba(56,189,248,0.5)' : 'rgba(251,113,133,0.6)'; c.lineWidth = 1.4; c.stroke();
+
+    // Right inspector
+    const rx = 382, ry = 12, rw = 224, rh = 181;
+    rr(c, rx, ry, rw, rh, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.25)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, '3 项作画底线验收', rx + 12, ry + 24, '#e2e8f0', 11);
+
+    const rows = [
+      { k: '① 前后景分层', ok: rig, msg: rig ? '背景高楼 0 扭曲' : '高楼被扯成果冻' },
+      { k: '② 肩→肘滞后链', ok: rig, msg: rig ? '小臂惯性滞后 0.7rad' : '硬木棍雨刷同步甩' },
+      { k: '③ 1帧冲击帧', ok: true, msg: '点击 ⚡ 或画布触发' },
+    ];
+    rows.forEach((row, i) => {
+      const by = ry + 38 + i * 44;
+      rr(c, rx + 10, by, rw - 20, 36, 7);
+      c.fillStyle = row.ok ? 'rgba(52,211,153,0.12)' : 'rgba(244,63,94,0.14)'; c.fill();
+      c.strokeStyle = row.ok ? 'rgba(52,211,153,0.45)' : 'rgba(251,113,133,0.55)'; c.lineWidth = 1.1; c.stroke();
+      txt(c, row.k, rx + 18, by + 15, '#f8fafc', 10);
+      txt(c, row.msg, rx + 18, by + 29, row.ok ? '#34d399' : '#fda4af', 9.5, 'left', 500);
+    });
+  },
+  onPointer(pt) {
+    const inside = pt.x >= 14 && pt.x <= 370 && pt.y >= 12 && pt.y <= 193;
+    cv.style.cursor = inside ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inside) st.imp = 0.16;
+  },
+});
+</script>
+</body>
+</html>

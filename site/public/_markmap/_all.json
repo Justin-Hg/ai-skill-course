@@ -224,6 +224,138 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "1ijx1s1",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/zero-barrier-discovery/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "新领域零门槛 2 招：AI 出选择题与先打 10% 小样"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "14ngsft",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "面对陌生新领域写不出完美提示词时，别硬憋填空题——反客为主让 AI 先出大白话选择题排盲区，再先打 2 个 10% 小样让你一眼挑方向。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0a746bs",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/board-vs-shelf/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "案板 vs 书架：为什么不能把所有规则全塞聊天框"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "11by037",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "AI 的上下文案板容量有限，全塞聊天框必导致 96% 爆满变笨；Skill 的本质是把资料放回书架，平时只留 50 字封面，命中才按需翻书。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "06mspv6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "4 步接力与固定交接单：大活如何拆步防串台"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "07xdkv4",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1fcmg6v",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/long-doc-chunking-rag/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "超长文档防漏看：治“中间失忆”与切片检索 RAG"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0f1fxjh",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "大模型面对超长文档天生存在“两头记得清、中间看漏眼”的中间失忆缺陷；先切片建目录索引，再用脚本或 RAG 精准捞出命中片段送上案板。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },
@@ -724,6 +856,72 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "0hmiqg8",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/archive-branch-align-main/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "多条试错路线怎么收口：封存旧路对齐唯一主线"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "00rk9nd",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "电脑里残存旧试错分支、云端已跑出最新稳定版时，先将本机旧改打包进 Archive Branch 冷库留底，再干净对齐唯一主线，杜绝硬合冲突。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1bzhcmr",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/cleanup-branch-worktree/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "分支与 Worktree 拆工位收口：告别僵尸分支"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1bry2vv",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "PR 合并后用 git branch -d 安全回收已合并旧分支，用 git worktree remove 与 prune 规范拆工位清幽灵残留，告别僵尸分支堆积。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },
@@ -970,6 +1168,72 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "0s9rn6p",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/01-shot-and-light/audiovisual-4-stage-map/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "视听 4 阶全景地图：从 L0 单帧到声画卡点"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1kczwi7",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1xxlti3",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/01-shot-and-light/radial-tear-vfx/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "指尖源点撕裂扩散：Radial Tear 因果转场"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "07j3ico",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "从响指或爆发指尖坐标出发，用 5–8 帧带发光冲击边缘的锯齿裂口向外炸裂铺满全屏，彻底告别 1 帧硬切 PPT 闪现感。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },
@@ -1010,6 +1274,72 @@
                     {
                       "type": "text",
                       "value": "用同画风闭口、半张、大张 3 态原画线稿跟随语音波形 3–6Hz 呼吸张合，彻底告别鬼畜粉红椭圆假嘴。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1q1fw9o",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/02-character-acting/mepachi-asymmetric-blink/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "非对称自然眨眼：Mepachi 与 0px 零漏色"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "15hdhbb",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "用 60ms 极速闭眼加 140ms 柔和缓睁的非对称曲线制作自然眨眼，并确保闭眼帧瞳孔像素残留严格归零（0px Iris Bleed）。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0ffymtg",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/02-character-acting/secondary-arm-chain-impact/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "二级臂链、防果冻液化与 1 帧冲击帧"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0crvw46",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "用肩到肘再到手的二级骨骼滞后链告别木棍雨刷感，坚持先分层再动杜绝单图液化扯弯背景，高潮插入 1 帧手绘冲击帧拉满张力。"
                     }
                   ],
                   "notes": [],
@@ -1064,6 +1394,39 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "07qpzci",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/03-audio-mixing/highpass-deess-lufs/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "80Hz 高通去齿音与 EBU R128 防削波"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1f4uvb2",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "给对白轨加 80Hz 高通切除低频隆隆声并窄带压制 6–8kHz 刺耳齿音，总母带按 EBU R128 稳在 -14 LUFS、真峰值 ≤ -1.5 dBTP 防炸麦。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },
@@ -1104,6 +1467,39 @@
                     {
                       "type": "text",
                       "value": "交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1ek2n6n",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/04-seam-continuity/bottom-up-l0-l3-ladder/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "L0→L3 自底向上逐层爬梯省 99% 算力"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1uho5n5",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "先验死 L0 单帧母版与 L1 1 秒原子动作，确认零漏色零液化后再放量打磨 L2 单镜与 L3 全片，把试错成本锁死在最底层。"
                     }
                   ],
                   "notes": [],

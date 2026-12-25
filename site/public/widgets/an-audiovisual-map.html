@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剧场版视听 4 阶全景流水线交互地图</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="视听流水线模式">
+<button class="w-btn is-warn" type="button" data-mode="blind" aria-pressed="false">盲抽整片</button>
+<button class="w-btn" type="button" data-mode="pipe" aria-pressed="true">4阶闭环</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="nextBtn" aria-pressed="false">下一阶</button>
+<span class="w-stat is-ok" id="stat">阶1/4 · 镜头光影</span>
+</header>
+<section class="w-stage" aria-label="4阶视听流水线画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>4 阶闭环</strong>：点击画布卡片切阶，画面→表演→四轨音→爬梯拼缝逐阶验收。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const STAGES = [
+  { id: 'S1', name: '镜头光影', sub: 'Ones/Twos · Hit-Stop', gate: 'Light Wrap 8–16px', col: '#38bdf8', rgb: '56,189,248', cost: 'L0 先定帧' },
+  { id: 'S2', name: '角色表演', sub: 'Kuchipaku · Mepachi', gate: '0px 漏色 · 零液化', col: '#a78bfa', rgb: '167,139,250', cost: 'L1 验1秒' },
+  { id: 'S3', name: '四轨混音', sub: 'VO/BGM/SFX/Master', gate: 'SNR≥+6dB · -14LUFS', col: '#fbbf24', rgb: '251,191,36', cost: 'L2 清底噪' },
+  { id: 'S4', name: '爬梯拼缝', sub: 'L0→L3 · Seam Sync', gate: '误差 ≤ 16.7ms', col: '#34d399', rgb: '52,211,153', cost: 'L3 稳交付' },
+];
+const st = { mode: 'pipe', sel: 0, hov: -1 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const nextBtn = document.getElementById('nextBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const cur = STAGES[st.sel];
+  if (st.mode === 'pipe') {
+    statEl.className = 'w-stat is-ok';
+    statEl.textContent = `阶${st.sel + 1}/4 · ${cur.name}`;
+    footEl.innerHTML = `<strong>${cur.id} ${cur.name}</strong>：${cur.sub} ｜ 硬门禁：${cur.gate}`;
+  } else {
+    statEl.className = 'w-stat is-warn';
+    statEl.textContent = '盲抽整片 · 返工×10';
+    footEl.innerHTML = '<strong>一口气盲抽</strong>：画面飘、嘴型抖、音轨糊、拼缝断层全混一起，返工血本无归。';
+  }
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+nextBtn.addEventListener('click', () => { st.mode = 'pipe'; st.sel = (st.sel + 1) % 4; sync(); });
+sync();
+
+function cardRect(i) { return { x: 16 + i * 150, y: 24, w: 138, h: 108 }; }
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    const bg = c.createLinearGradient(0, 0, width, height);
+    bg.addColorStop(0, '#0a1022'); bg.addColorStop(1, '#121b34');
+    c.fillStyle = bg; c.fillRect(0, 0, width, height);
+    const pipe = st.mode === 'pipe';
+
+    for (let i = 0; i < 3; i++) {
+      const a = cardRect(i), b = cardRect(i + 1), y = a.y + a.h * 0.5;
+      c.strokeStyle = pipe ? (i < st.sel ? '#34d399' : 'rgba(148,163,184,0.35)') : 'rgba(251,113,133,0.45)';
+      c.lineWidth = pipe && i < st.sel ? 2.4 : 1.5;
+      if (!pipe) c.setLineDash([4, 4]);
+      c.beginPath(); c.moveTo(a.x + a.w, y); c.lineTo(b.x, y); c.stroke();
+      c.setLineDash([]);
+      if (pipe) {
+        const px = a.x + a.w + ((time * 1.1 + i * 0.3) % 1) * (b.x - a.x - a.w);
+        c.fillStyle = STAGES[i].col; c.beginPath(); c.arc(px, y, 2.6, 0, Math.PI * 2); c.fill();
+      }
+    }
+
+    STAGES.forEach((s, i) => {
+      const r = cardRect(i), active = pipe && st.sel === i, done = pipe && i < st.sel;
+      const jitter = pipe ? 0 : Math.sin(time * 14 + i * 2) * 2.5;
+      c.save(); c.translate(jitter, pipe ? 0 : Math.cos(time * 11 + i) * 1.8);
+      rr(c, r.x, r.y, r.w, r.h, 10);
+      c.fillStyle = pipe ? (active ? `rgba(${s.rgb},0.20)` : 'rgba(15,23,42,0.88)') : 'rgba(42,16,28,0.88)';
+      c.fill();
+      c.lineWidth = active || st.hov === i ? 2.2 : 1.2;
+      c.strokeStyle = pipe ? (active ? s.col : done ? '#34d399' : 'rgba(148,163,184,0.28)') : 'rgba(251,113,133,0.7)';
+      c.stroke();
+      rr(c, r.x + 8, r.y + 8, 34, 18, 5);
+      c.fillStyle = pipe ? `rgba(${s.rgb},0.25)` : 'rgba(244,63,94,0.28)'; c.fill();
+      txt(c, s.id, r.x + 25, r.y + 21, pipe ? s.col : '#fda4af', 10);
+      txt(c, pipe ? (done ? '✓ 已过' : active ? '验收中' : s.cost) : '✗ 混杂', r.x + r.w - 8, r.y + 21, pipe ? (done ? '#34d399' : '#94a3b8') : '#fb7185', 9.5, 'right', 600);
+      txt(c, s.name, r.x + r.w / 2, r.y + 49, '#f8fafc', 13);
+      txt(c, s.sub, r.x + r.w / 2, r.y + 69, '#cbd5e1', 9.5, 'center', 500);
+      rr(c, r.x + 8, r.y + 80, r.w - 16, 20, 5);
+      c.fillStyle = pipe ? 'rgba(15,23,42,0.72)' : 'rgba(127,29,29,0.45)'; c.fill();
+      txt(c, pipe ? s.gate : '返工风险极高', r.x + r.w / 2, r.y + 93.5, pipe ? s.col : '#fecdd3', 9.5, 'center', 600);
+      c.restore();
+    });
+
+    rr(c, 16, 146, 588, 44, 9);
+    c.fillStyle = 'rgba(15,23,42,0.92)'; c.fill();
+    c.strokeStyle = pipe ? 'rgba(52,211,153,0.45)' : 'rgba(251,113,133,0.55)'; c.lineWidth = 1.3; c.stroke();
+    const cur = STAGES[st.sel];
+    txt(c, pipe ? `当前聚焦 ${cur.id} · ${cur.name}` : '盲抽整片警报', 30, 165, pipe ? cur.col : '#fb7185', 11, 'left');
+    txt(c, pipe ? `逐层锁定：${cur.gate}，通过后才放量进下一阶` : '单帧/口型/音轨/拼缝一次全赌，任一处穿帮整片重来', 30, 182, '#cbd5e1', 10, 'left', 500);
+    const ratio = pipe ? (st.sel + 1) / 4 : 0.14 + 0.08 * Math.sin(time * 5);
+    rr(c, 456, 160, 134, 14, 7); c.fillStyle = 'rgba(30,41,59,0.9)'; c.fill();
+    rr(c, 456, 160, 134 * ratio, 14, 7); c.fillStyle = pipe ? '#34d399' : '#fb7185'; c.fill();
+    txt(c, pipe ? `稳交付 ${Math.round(ratio * 100)}%` : '成功率 <15%', 523, 184, pipe ? '#34d399' : '#fda4af', 9.5);
+  },
+  onPointer(pt) {
+    let hit = -1;
+    for (let i = 0; i < 4; i++) {
+      const r = cardRect(i);
+      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) { hit = i; break; }
+    }
+    st.hov = pt.type === 'pointerleave' ? -1 : hit;
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) { st.mode = 'pipe'; st.sel = hit; sync(); }
+  },
+});
+</script>
+</body>
+</html>

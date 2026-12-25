@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "total": 117,
-  "lit": 26,
-  "pending": 91,
+  "lit": 38,
+  "pending": 79,
   "deep_dive_lit": 2,
   "academies": [
     {
@@ -40,8 +40,8 @@
       "order": 2,
       "url": "/ai-skill-course/learn/ai-agent/",
       "total": 66,
-      "lit": 11,
-      "pending": 55,
+      "lit": 15,
+      "pending": 51,
       "deep_dive_lit": 1,
       "stages": [
         {
@@ -49,8 +49,8 @@
           "label": "阶段 1 · 上手与高效沟通",
           "order": 1,
           "total": 15,
-          "lit": 4,
-          "pending": 11,
+          "lit": 8,
+          "pending": 7,
           "items": [
             {
               "status": "lit",
@@ -81,24 +81,32 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "新领域零门槛 2 招：自己都不懂、说不清需求怎么办？",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "新领域零门槛 2 招：AI 出选择题与先打 10% 小样",
+              "summary": "面对陌生新领域写不出完美提示词时，别硬憋填空题——反客为主让 AI 先出大白话选择题排盲区，再先打 2 个 10% 小样让你一眼挑方向。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/zero-barrier-discovery/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "案板 vs 书架：为什么需要 Skill？",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "案板 vs 书架：为什么不能把所有规则全塞聊天框",
+              "summary": "AI 的上下文案板容量有限，全塞聊天框必导致 96% 爆满变笨；Skill 的本质是把资料放回书架，平时只留 50 字封面，命中才按需翻书。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/board-vs-shelf/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "4 步接力与固定交接单：其他资料不用读吗？",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "4 步接力与固定交接单：大活如何拆步防串台",
+              "summary": "复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "超长文档怎么喂给 AI 才不丢细节？（治“中间失忆”与切片检索）",
-              "plannedStage": "01-communicate"
+              "status": "lit",
+              "title": "超长文档防漏看：治“中间失忆”与切片检索 RAG",
+              "summary": "大模型面对超长文档天生存在“两头记得清、中间看漏眼”的中间失忆缺陷；先切片建目录索引，再用脚本或 RAG 精准捞出命中片段送上案板。",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/long-doc-chunking-rag/",
+              "hasDeepDive": false
             },
             {
               "status": "pending",
@@ -454,8 +462,8 @@
       "order": 3,
       "url": "/ai-skill-course/learn/github-guide/",
       "total": 37,
-      "lit": 7,
-      "pending": 30,
+      "lit": 9,
+      "pending": 28,
       "deep_dive_lit": 0,
       "stages": [
         {
@@ -584,8 +592,8 @@
           "label": "阶段 2 · 分支试错与多工位并行",
           "order": 2,
           "total": 4,
-          "lit": 2,
-          "pending": 2,
+          "lit": 4,
+          "pending": 0,
           "items": [
             {
               "status": "lit",
@@ -602,14 +610,18 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "多条试错路线怎么安全收口：旧试错进冷库，双端对齐唯一主线",
-              "plannedStage": "02-branch-and-worktree"
+              "status": "lit",
+              "title": "多条试错路线怎么收口：封存旧路对齐唯一主线",
+              "summary": "电脑里残存旧试错分支、云端已跑出最新稳定版时，先将本机旧改打包进 Archive Branch 冷库留底，再干净对齐唯一主线，杜绝硬合冲突。",
+              "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/archive-branch-align-main/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "分支与 Worktree 拆工位收口：合并完随手清旧分支、拆僵尸工位",
-              "plannedStage": "02-branch-and-worktree"
+              "status": "lit",
+              "title": "分支与 Worktree 拆工位收口：告别僵尸分支",
+              "summary": "PR 合并后用 git branch -d 安全回收已合并旧分支，用 git worktree remove 与 prune 规范拆工位清幽灵残留，告别僵尸分支堆积。",
+              "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/cleanup-branch-worktree/",
+              "hasDeepDive": false
             }
           ]
         },
@@ -695,8 +707,8 @@
       "order": 4,
       "url": "/ai-skill-course/learn/anime/",
       "total": 13,
-      "lit": 7,
-      "pending": 6,
+      "lit": 13,
+      "pending": 0,
       "deep_dive_lit": 0,
       "stages": [
         {
@@ -704,8 +716,8 @@
           "label": "阶段 1 · 分镜运镜与摄影光影",
           "order": 1,
           "total": 6,
-          "lit": 4,
-          "pending": 2,
+          "lit": 6,
+          "pending": 0,
           "items": [
             {
               "status": "lit",
@@ -736,14 +748,18 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "视听 4 阶全景地图",
-              "plannedStage": "01-shot-and-light"
+              "status": "lit",
+              "title": "视听 4 阶全景地图：从 L0 单帧到声画卡点",
+              "summary": "拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/audiovisual-4-stage-map/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "指尖源点撕裂扩散 Radial Tear",
-              "plannedStage": "01-shot-and-light"
+              "status": "lit",
+              "title": "指尖源点撕裂扩散：Radial Tear 因果转场",
+              "summary": "从响指或爆发指尖坐标出发，用 5–8 帧带发光冲击边缘的锯齿裂口向外炸裂铺满全屏，彻底告别 1 帧硬切 PPT 闪现感。",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/radial-tear-vfx/",
+              "hasDeepDive": false
             }
           ]
         },
@@ -752,8 +768,8 @@
           "label": "阶段 2 · 角色表演与口型细节",
           "order": 2,
           "total": 3,
-          "lit": 1,
-          "pending": 2,
+          "lit": 3,
+          "pending": 0,
           "items": [
             {
               "status": "lit",
@@ -763,14 +779,18 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "非对称自然眨眼 Mepachi（0px 零漏色）",
-              "plannedStage": "02-character-acting"
+              "status": "lit",
+              "title": "非对称自然眨眼：Mepachi 与 0px 零漏色",
+              "summary": "用 60ms 极速闭眼加 140ms 柔和缓睁的非对称曲线制作自然眨眼，并确保闭眼帧瞳孔像素残留严格归零（0px Iris Bleed）。",
+              "url": "/ai-skill-course/learn/anime/02-character-acting/mepachi-asymmetric-blink/",
+              "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "二级臂链 · 防果冻液化 · 1帧冲击帧",
-              "plannedStage": "02-character-acting"
+              "status": "lit",
+              "title": "二级臂链、防果冻液化与 1 帧冲击帧",
+              "summary": "用肩到肘再到手的二级骨骼滞后链告别木棍雨刷感，坚持先分层再动杜绝单图液化扯弯背景，高潮插入 1 帧手绘冲击帧拉满张力。",
+              "url": "/ai-skill-course/learn/anime/02-character-acting/secondary-arm-chain-impact/",
+              "hasDeepDive": false
             }
           ]
         },
@@ -779,8 +799,8 @@
           "label": "阶段 3 · 四轨分轨与人声混音",
           "order": 3,
           "total": 2,
-          "lit": 1,
-          "pending": 1,
+          "lit": 2,
+          "pending": 0,
           "items": [
             {
               "status": "lit",
@@ -790,9 +810,11 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
+              "status": "lit",
               "title": "80Hz 高通去齿音与 EBU R128 防削波",
-              "plannedStage": "03-audio-mixing"
+              "summary": "给对白轨加 80Hz 高通切除低频隆隆声并窄带压制 6–8kHz 刺耳齿音，总母带按 EBU R128 稳在 -14 LUFS、真峰值 ≤ -1.5 dBTP 防炸麦。",
+              "url": "/ai-skill-course/learn/anime/03-audio-mixing/highpass-deess-lufs/",
+              "hasDeepDive": false
             }
           ]
         },
@@ -801,8 +823,8 @@
           "label": "阶段 4 · 跨镜拼缝与成片收口",
           "order": 4,
           "total": 2,
-          "lit": 1,
-          "pending": 1,
+          "lit": 2,
+          "pending": 0,
           "items": [
             {
               "status": "lit",
@@ -812,9 +834,11 @@
               "hasDeepDive": false
             },
             {
-              "status": "pending",
-              "title": "L0→L3 自底向上逐层爬梯",
-              "plannedStage": "04-seam-continuity"
+              "status": "lit",
+              "title": "L0→L3 自底向上逐层爬梯省 99% 算力",
+              "summary": "先验死 L0 单帧母版与 L1 1 秒原子动作，确认零漏色零液化后再放量打磨 L2 单镜与 L3 全片，把试错成本锁死在最底层。",
+              "url": "/ai-skill-course/learn/anime/04-seam-continuity/bottom-up-l0-l3-ladder/",
+              "hasDeepDive": false
             }
           ]
         }

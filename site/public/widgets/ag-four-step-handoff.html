@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 步接力与固定交接单流水线演示台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="接力模式控制">
+<button class="w-btn is-warn" type="button" data-mode="mix" aria-pressed="false">一锅乱炖</button>
+<button class="w-btn" type="button" data-mode="relay" aria-pressed="true">4步接力</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="nextBtn" aria-pressed="false">下一棒</button>
+<span class="w-stat is-ok" id="stat">第2棒 · 案板 20%</span>
+</header>
+<section class="w-stage" aria-label="4步接力与交接单画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Handoff Artifact</strong>：点击画布切换接力棒，每棒只带当前规范+上一步交接单，断电可续跑。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const STEPS = [
+  { id: '第1棒', role: '素材去重', inDoc: '原始乱图', outDoc: '① 干净素材表', col: '#38bdf8' },
+  { id: '第2棒', role: '剧情剧本', inDoc: '接 ① 素材表', outDoc: '② 剧情分场稿', col: '#a78bfa' },
+  { id: '第3棒', role: '分镜输出', inDoc: '接 ② 分场稿', outDoc: '③ 4卷分镜MD', col: '#fbbf24' },
+  { id: '第4棒', role: '终审校验', inDoc: '接 ③ 4卷MD', outDoc: '✅ 100% 全过', col: '#34d399' },
+];
+const st = { mode: 'relay', cur: 1 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const nextBtn = document.getElementById('nextBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const r = st.mode === 'relay', s = STEPS[st.cur];
+  statEl.className = 'w-stat ' + (r ? 'is-ok' : 'is-warn');
+  statEl.textContent = r ? `${s.id} ${s.role} · 案板 20%` : '单窗硬扛 · 断电全废';
+  footEl.innerHTML = r
+    ? `<strong>${s.id} · ${s.role}</strong>：输入【${s.inDoc}】→ 产出交接单【${s.outDoc}】，做完立刻清案板！`
+    : '<strong>一锅乱炖</strong>：4 套规范塞一个窗口，改第 2 步牵连炸毁第 1 步和第 4 步，中途断线重头再来。';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+nextBtn.addEventListener('click', () => { st.mode = 'relay'; st.cur = (st.cur + 1) % 4; sync(); });
+sync();
+
+const boxOf = (i) => ({ x: 16 + i * 150, y: 20, w: 138, h: 112 });
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const rel = st.mode === 'relay';
+
+    for (let i = 0; i < 3; i++) {
+      const a = boxOf(i), b = boxOf(i + 1), y = a.y + 56;
+      c.strokeStyle = rel ? (i < st.cur ? '#34d399' : 'rgba(148,163,184,0.3)') : '#fb7185';
+      c.lineWidth = rel && i < st.cur ? 2.4 : 1.4;
+      c.beginPath(); c.moveTo(a.x + a.w, y); c.lineTo(b.x, y); c.stroke();
+      if (rel) {
+        const px = a.x + a.w + ((time * 1.1 + i * 0.25) % 1) * (b.x - a.x - a.w);
+        c.fillStyle = STEPS[i].col; c.beginPath(); c.arc(px, y, 2.5, 0, Math.PI * 2); c.fill();
+      }
+    }
+
+    STEPS.forEach((s, i) => {
+      const r = boxOf(i), on = rel && st.cur === i, done = rel && i < st.cur;
+      rr(c, r.x, r.y, r.w, r.h, 10);
+      c.fillStyle = rel ? (on ? 'rgba(56,189,248,0.18)' : 'rgba(15,23,42,0.88)') : 'rgba(42,16,28,0.86)';
+      c.fill();
+      c.lineWidth = on ? 2.2 : 1.2;
+      c.strokeStyle = rel ? (on ? s.col : done ? '#34d399' : 'rgba(148,163,184,0.28)') : 'rgba(251,113,133,0.65)';
+      c.stroke();
+      txt(c, s.id, r.x + 10, r.y + 20, rel ? s.col : '#fda4af', 10);
+      txt(c, rel ? (done ? '已清台✓' : on ? '进行中' : '待接棒') : '串台污染', r.x + r.w - 10, r.y + 20, rel ? (done ? '#34d399' : '#94a3b8') : '#fb7185', 9, 'right');
+      txt(c, s.role, r.x + r.w / 2, r.y + 48, '#f8fafc', 12.5, 'center');
+      txt(c, s.inDoc, r.x + r.w / 2, r.y + 68, '#94a3b8', 9.5, 'center', 500);
+      rr(c, r.x + 8, r.y + 80, r.w - 16, 22, 5);
+      c.fillStyle = rel ? 'rgba(30,41,59,0.9)' : 'rgba(127,29,29,0.5)'; c.fill();
+      txt(c, rel ? s.outDoc : '无落盘交接单', r.x + r.w / 2, r.y + 94.5, rel ? '#e2e8f0' : '#fecdd3', 9.5, 'center');
+    });
+
+    // Bottom benefits bar
+    rr(c, 16, 146, 588, 44, 9);
+    c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = rel ? 'rgba(52,211,153,0.45)' : 'rgba(251,113,133,0.55)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, rel ? '✓ 断电随时拿上一步交接单续跑 · ✓ 改单步绝不牵连别步' : '✗ 聊天太长上下文爆满 · ✗ 返工牵一发动全身', 310, 172, rel ? '#34d399' : '#fda4af', 11, 'center');
+  },
+  onPointer(pt) {
+    let hit = -1;
+    for (let i = 0; i < 4; i++) {
+      const r = boxOf(i);
+      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) { hit = i; break; }
+    }
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) { st.mode = 'relay'; st.cur = hit; sync(); }
+  },
+});
+</script>
+</body>
+</html>

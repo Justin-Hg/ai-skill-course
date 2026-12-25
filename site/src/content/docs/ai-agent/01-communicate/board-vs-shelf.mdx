@@ -1,0 +1,34 @@
+---
+title: 案板 vs 书架：为什么不能把所有规则全塞聊天框
+summary: AI 的上下文案板容量有限，全塞聊天框必导致 96% 爆满变笨；Skill 的本质是把资料放回书架，平时只留 50 字封面，命中才按需翻书。
+sidebar:
+  order: 6
+widgets: ['ag-board-shelf']
+legacy_source: '02_课程讲义_按用途阶段/01_上手与高效沟通/03_案板与书架_为什么不能全塞聊天.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+很多新手以为“喂给 AI 的规矩越多，它干活越懂事”，于是把剧本、排版规范、命名表、校验清单一次性全贴进聊天框。结果 AI 的工作案板（`Context Window`）瞬间挤爆到 `96%`，开始顾头不顾尾、漏改旧名甚至胡编乱造。
+
+**Skill 的本质，是把厚资料全部放回书架，只在案板上留几张 50 字封面标签（`YAML Frontmatter`）——平时几乎不占脑容量，只有命中当前任务时才把那 1 本书拿上案板**。
+
+<WidgetEmbed id="ag-board-shelf" title="案板 vs 书架：渐进式按需翻书对比台" />
+
+## 三层渐进式披露（`Progressive Disclosure`）
+
+1. **平时只看封面**：只加载每个 Skill 最顶部的 `name` 与 `description`（几十个 token），让 AI 知道书架上有什么书。
+2. **命中才翻正文**：只有当前任务真的触发对应 Skill，才把那 1 份详细规程拿上案板阅读。
+3. **干活直调脚本**：能用确定性脚本算的直接执行 `scripts/`，全程案板仅占 `~18%`，省下 80%+ 脑力专注推理。
+
+## 只记 3 个词
+
+- **`Context Window`（上下文窗口 / 案板）**：AI 一次能装下的全部工作台容量，塞得越满越容易顾头不顾尾。
+- **`Progressive Disclosure`（渐进式披露 / 按需翻书）**：平时只看目录封面，用到哪本才拿哪本，绝不一股脑全倒上案板。
+- **`YAML Frontmatter`（前置元数据 / 封面）**：写在 Skill 文件最顶部的极简封面标签，决定 AI 能不能秒准触发对应规范。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+严禁把所有规则和长文档一股脑全塞进上下文案板（Context Window）！请采用 Progressive Disclosure（渐进式披露）：平时只看各资料顶部的 YAML Frontmatter 封面标签，先告诉我当前任务命中了哪 1 份规范，再只读那 1 份正文按需干活。
+```

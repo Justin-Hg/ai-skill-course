@@ -5,8 +5,9 @@
     "migrated_foundation_count": 2,
     "migrated_batch1_count": 14,
     "migrated_batch2_count": 10,
-    "migrated_total_count": 26,
-    "pending_count": 91
+    "migrated_batch3_count": 12,
+    "migrated_total_count": 38,
+    "pending_count": 79
   },
   "items": [
     {
@@ -296,48 +297,136 @@
       "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 3,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/01_新领域零门槛2招_AI出选择题与先打小样.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "新领域零门槛 2 招：自己都不懂、说不清需求怎么办？"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/board-vs-shelf.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/03_案板与书架_为什么不能全塞聊天.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "案板 vs 书架：为什么需要 Skill？"
+      "widgets": [
+        "ag-board-shelf"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 3,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/four-step-handoff.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/04_4步接力与固定交接单_大活怎么拆分.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "4 步接力与固定交接单：其他资料不用读吗？"
+      "widgets": [
+        "ag-four-step-handoff"
+      ],
+      "verified": true
     },
     {
-      "batch": null,
-      "status": "pending",
+      "batch": 3,
+      "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": null,
+      "target_doc": "ai-agent/01-communicate/long-doc-chunking-rag.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/06_超长文档喂法_治中间失忆与切片检索.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-communicate",
-      "title": "超长文档怎么喂给 AI 才不丢细节？（治“中间失忆”与切片检索）"
+      "widgets": [
+        "ag-long-doc-rag"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/01-communicate/zero-barrier-discovery.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/01_新领域零门槛2招_AI出选择题与先打小样.md",
+      "widgets": [
+        "ag-zero-barrier"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/01-shot-and-light/audiovisual-4-stage-map.mdx",
+      "legacy_source": "anime/index.html#lesson=a0",
+      "widgets": [
+        "an-audiovisual-map"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/01-shot-and-light/radial-tear-vfx.mdx",
+      "legacy_source": "anime/index.html#lesson=a2",
+      "widgets": [
+        "an-radial-tear"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/02-character-acting/mepachi-asymmetric-blink.mdx",
+      "legacy_source": "anime/index.html#lesson=a5",
+      "widgets": [
+        "an-mepachi-blink"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/02-character-acting/secondary-arm-chain-impact.mdx",
+      "legacy_source": "anime/index.html#lesson=a6",
+      "widgets": [
+        "an-arm-chain-impact"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/03-audio-mixing/highpass-deess-lufs.mdx",
+      "legacy_source": "anime/index.html#lesson=a8",
+      "widgets": [
+        "an-hpf-deess-r128"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/04-seam-continuity/bottom-up-l0-l3-ladder.mdx",
+      "legacy_source": "anime/index.html#lesson=a9",
+      "widgets": [
+        "an-bottom-up-ladder"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/02-branch-and-worktree/archive-branch-align-main.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/16_多条试错路线怎么收口_封存旧路对齐唯一主线.md",
+      "widgets": [
+        "gh-archive-align"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 3,
+      "status": "migrated",
+      "subject": "github-guide",
+      "target_doc": "github-guide/02-branch-and-worktree/cleanup-branch-worktree.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/25_分支与Worktree拆工位收口_告别僵尸分支.md",
+      "widgets": [
+        "gh-cleanup-worktree"
+      ],
+      "verified": true
     },
     {
       "batch": null,
@@ -903,72 +992,6 @@
     {
       "batch": null,
       "status": "pending",
-      "subject": "anime",
-      "target_doc": null,
-      "legacy_source": "anime/index.html#lesson=a0",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-shot-and-light",
-      "title": "视听 4 阶全景地图"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "anime",
-      "target_doc": null,
-      "legacy_source": "anime/index.html#lesson=a2",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "01-shot-and-light",
-      "title": "指尖源点撕裂扩散 Radial Tear"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "anime",
-      "target_doc": null,
-      "legacy_source": "anime/index.html#lesson=a5",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-character-acting",
-      "title": "非对称自然眨眼 Mepachi（0px 零漏色）"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "anime",
-      "target_doc": null,
-      "legacy_source": "anime/index.html#lesson=a6",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-character-acting",
-      "title": "二级臂链 · 防果冻液化 · 1帧冲击帧"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "anime",
-      "target_doc": null,
-      "legacy_source": "anime/index.html#lesson=a8",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-audio-mixing",
-      "title": "80Hz 高通去齿音与 EBU R128 防削波"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "anime",
-      "target_doc": null,
-      "legacy_source": "anime/index.html#lesson=a9",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "04-seam-continuity",
-      "title": "L0→L3 自底向上逐层爬梯"
-    },
-    {
-      "batch": null,
-      "status": "pending",
       "subject": "github-guide",
       "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/01_3步全景总图_看懂陌生GitHub仓库与秒挑安装包.md",
@@ -1081,17 +1104,6 @@
       "status": "pending",
       "subject": "github-guide",
       "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/16_多条试错路线怎么收口_封存旧路对齐唯一主线.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-branch-and-worktree",
-      "title": "多条试错路线怎么安全收口：旧试错进冷库，双端对齐唯一主线"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/17_GitHub_Pages免费建站_0成本永久网址与防缓存.md",
       "widgets": [],
       "verified": false,
@@ -1163,17 +1175,6 @@
       "verified": false,
       "planned_stage": "01-basics-and-commit",
       "title": "定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 按词秒捞"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "github-guide",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/25_分支与Worktree拆工位收口_告别僵尸分支.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "02-branch-and-worktree",
-      "title": "分支与 Worktree 拆工位收口：合并完随手清旧分支、拆僵尸工位"
     },
     {
       "batch": null,

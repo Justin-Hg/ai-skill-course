@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指尖源点撕裂扩散 Radial Tear 对比实验台</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="爆发转场控制">
+<button class="w-btn is-warn" type="button" data-mode="cut" aria-pressed="false">1帧硬切</button>
+<button class="w-btn" type="button" data-mode="tear" aria-pressed="true">源点撕裂</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="replayBtn" aria-pressed="false">重播爆发</button>
+<span class="w-stat is-ok" id="stat">6帧撕裂 · 指尖因果</span>
+</header>
+<section class="w-stage" aria-label="指尖源点撕裂画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Radial Tear</strong>：点击画布任意处设定指尖爆发坐标，5–8 帧发光锯齿裂口向外炸满全屏。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'tear', ox: 215, oy: 102, phase: 0, auto: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const replayBtn = document.getElementById('replayBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const tear = st.mode === 'tear';
+  statEl.className = 'w-stat ' + (tear ? 'is-ok' : 'is-warn');
+  statEl.textContent = tear ? '6帧撕裂 · 指尖因果' : '1帧硬切 · PPT闪现';
+  footEl.innerHTML = tear
+    ? '<strong>Radial Tear</strong>：从响指指尖坐标生发，5–8 帧带发光锯齿裂口向外吞没全屏。'
+    : '<strong>1 帧硬切</strong>：背景无因果突然整屏替换，动作源点与新场景完全脱节。';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; st.phase = 0; sync(); });
+replayBtn.addEventListener('click', () => { st.phase = 0; });
+sync();
+
+function drawOldScene(c, x, y, w, h) {
+  const g = c.createLinearGradient(x, y, x, y + h);
+  g.addColorStop(0, '#162238'); g.addColorStop(1, '#263654');
+  c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.fillStyle = '#0f172a';
+  [18, 66, 128, 250, 310].forEach((bx, i) => c.fillRect(x + bx, y + 66 + (i % 3) * 18, 38, 120));
+  c.strokeStyle = 'rgba(148,163,184,0.22)'; c.lineWidth = 1;
+  for (let i = 0; i < 16; i++) {
+    c.beginPath(); c.moveTo(x + 20 + i * 24, y + 18); c.lineTo(x + 10 + i * 24, y + 60); c.stroke();
+  }
+}
+
+function drawNewScene(c, x, y, w, h, t) {
+  const g = c.createRadialGradient(st.ox, st.oy, 10, st.ox, st.oy, 260);
+  g.addColorStop(0, '#fef08a'); g.addColorStop(0.28, '#f59e0b'); g.addColorStop(0.62, '#7c2d12'); g.addColorStop(1, '#1e1035');
+  c.fillStyle = g; c.fillRect(x, y, w, h);
+  c.strokeStyle = 'rgba(254,240,138,0.38)'; c.lineWidth = 1.4;
+  for (let i = 0; i < 18; i++) {
+    const ang = (i / 18) * Math.PI * 2 + t * 0.25;
+    c.beginPath(); c.moveTo(st.ox + Math.cos(ang) * 28, st.oy + Math.sin(ang) * 28);
+    c.lineTo(st.ox + Math.cos(ang) * 240, st.oy + Math.sin(ang) * 240); c.stroke();
+  }
+}
+
+function traceJaggedTear(c, cx, cy, rad) {
+  const pts = 28;
+  c.beginPath();
+  for (let i = 0; i < pts; i++) {
+    const a = (i / pts) * Math.PI * 2;
+    const spike = 1 + (i % 2 === 0 ? 0.24 : -0.14) + Math.sin(i * 3.7) * 0.1;
+    const r = rad * spike;
+    const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+    if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+  }
+  c.closePath();
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    st.phase = (st.phase + dt * 0.55) % 1.45;
+    const vx = 14, vy = 12, vw = 376, vh = 181;
+    const tear = st.mode === 'tear';
+    const fIdx = Math.min(7, Math.floor(Math.max(0, st.phase - 0.18) * 11));
+    const prog = Math.max(0, Math.min(1, (st.phase - 0.18) / 0.65));
+
+    c.save(); rr(c, vx, vy, vw, vh, 10); c.clip();
+    drawOldScene(c, vx, vy, vw, vh);
+
+    if (!tear) {
+      if (prog > 0.12) drawNewScene(c, vx, vy, vw, vh, time);
+    } else if (prog > 0) {
+      const rad = Math.pow(prog, 0.78) * 340;
+      c.save(); traceJaggedTear(c, st.ox, st.oy, rad); c.clip();
+      drawNewScene(c, vx, vy, vw, vh, time);
+      c.restore();
+      c.save(); traceJaggedTear(c, st.ox, st.oy, rad);
+      c.strokeStyle = '#fef08a'; c.lineWidth = 3.2; c.shadowColor = '#f59e0b'; c.shadowBlur = 12; c.stroke();
+      c.restore();
+    }
+
+    // Fingertip crosshair
+    c.strokeStyle = tear ? '#38bdf8' : '#fb7185'; c.lineWidth = 1.6;
+    c.beginPath(); c.arc(st.ox, st.oy, 9 + Math.sin(time * 8) * 1.5, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = '#ffffff'; c.beginPath(); c.arc(st.ox, st.oy, 2.8, 0, Math.PI * 2); c.fill();
+    txt(c, `源点 (${Math.round(st.ox)},${Math.round(st.oy)})`, Math.min(vx + vw - 98, Math.max(vx + 8, st.ox + 12)), Math.max(vy + 22, st.oy - 10), '#e0f2fe', 9.5);
+    c.restore();
+
+    rr(c, vx, vy, vw, vh, 10); c.strokeStyle = tear ? 'rgba(56,189,248,0.5)' : 'rgba(251,113,133,0.6)'; c.lineWidth = 1.4; c.stroke();
+
+    // Right timeline panel
+    const rx = 402, ry = 12, rw = 204, rh = 181;
+    rr(c, rx, ry, rw, rh, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.26)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, '逐帧撕裂时间轴 (F0–F7)', rx + 12, ry + 22, '#e2e8f0', 11);
+
+    for (let i = 0; i < 8; i++) {
+      const fx = rx + 12 + (i % 4) * 46, fy = ry + 36 + Math.floor(i / 4) * 48;
+      const cur = i === fIdx;
+      rr(c, fx, fy, 40, 38, 6);
+      c.fillStyle = cur ? (tear ? 'rgba(56,189,248,0.22)' : 'rgba(251,113,133,0.22)') : 'rgba(30,41,59,0.7)'; c.fill();
+      c.strokeStyle = cur ? (tear ? '#38bdf8' : '#fb7185') : 'rgba(148,163,184,0.22)'; c.lineWidth = cur ? 1.8 : 1; c.stroke();
+      if (tear) {
+        const rr2 = 2 + i * 2.1;
+        c.fillStyle = i === 0 ? '#64748b' : '#f59e0b';
+        c.beginPath(); c.arc(fx + 20, fy + 16, Math.min(13, rr2), 0, Math.PI * 2); c.fill();
+      } else {
+        c.fillStyle = i < 1 ? '#334155' : '#fb7185';
+        c.fillRect(fx + 8, fy + 7, 24, 16);
+      }
+      txt(c, `F${i}`, fx + 20, fy + 33, cur ? '#f8fafc' : '#94a3b8', 9, 'center');
+    }
+
+    rr(c, rx + 12, ry + 136, rw - 24, 34, 7);
+    c.fillStyle = tear ? 'rgba(52,211,153,0.14)' : 'rgba(244,63,94,0.15)'; c.fill();
+    txt(c, tear ? '因果成立：指尖→锯齿扩张' : '因果断裂：第1帧生硬替换', rx + rw / 2, ry + 151, tear ? '#34d399' : '#fda4af', 10, 'center');
+    txt(c, '点击左侧画布可移动指尖源点', rx + rw / 2, ry + 165, '#94a3b8', 9, 'center', 500);
+  },
+  onPointer(pt) {
+    const inside = pt.x >= 26 && pt.x <= 378 && pt.y >= 24 && pt.y <= 181;
+    cv.style.cursor = inside ? 'crosshair' : 'default';
+    if (pt.type === 'pointerdown' && inside) {
+      st.ox = pt.x; st.oy = pt.y; st.phase = 0.16;
+    }
+  },
+});
+</script>
+</body>
+</html>
