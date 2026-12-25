@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>防老好人敷衍与真软件试跑因果沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="验收方式控制">
+<button class="w-btn is-warn" type="button" data-mode="nice" aria-pressed="false">老好人夸</button>
+<button class="w-btn" type="button" data-mode="real" aria-pressed="true">悬赏+真跑</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">▶ 开始验货</button>
+<span class="w-stat is-ok" id="stat">揪出 2 漏洞</span>
+</header>
+<section class="w-stage" aria-label="老好人与真软件试跑画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>悬赏+真跑</strong>：把成品扔进真实软件试跑，隐藏漏洞当场现形。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'real', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 12, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const real = st.mode === 'real';
+  statEl.className = 'w-stat ' + (real ? 'is-ok' : 'is-warn');
+  statEl.textContent = real ? '揪出 2 漏洞' : '0 发现 · 假夸';
+  footEl.innerHTML = real
+    ? '<strong>悬赏找茬 + 真软件试跑</strong>：物理软件绝不圆谎，2 颗隐藏硬伤立刻爆红现形。'
+    : '<strong>老好人敷衍</strong>：客气问“好不好”，AI 顺着夸真棒，2 颗漏洞全漏到线上。';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.65;
+      if (st.t >= 1.3) { st.t = 1.3; st.running = false; }
+    }
+    const p = Math.min(1, st.t), real = st.mode === 'real';
+
+    // Left: Deliverable with 2 hidden bugs
+    rr(c, 22, 34, 128, 136, 12); c.fillStyle = '#12203c'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, '📦 待验成品', 86, 62, '#e0f2fe', 12);
+    [0, 1].forEach((i) => {
+      const by = 80 + i * 38;
+      rr(c, 36, by, 100, 28, 6);
+      c.fillStyle = 'rgba(244,63,94,0.22)'; c.fill(); c.strokeStyle = '#fb7185'; c.lineWidth = 1.4; c.stroke();
+      txt(c, i === 0 ? '🐛 暗坑1' : '🐛 暗坑2', 86, by + 18, '#fecdd3', 11);
+    });
+
+    // Flow arrow
+    c.strokeStyle = real ? '#38bdf8' : '#fbbf24'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(150, 102); c.lineTo(222, 102); c.stroke();
+    const px = 154 + Math.min(1, p * 1.4) * 64;
+    c.fillStyle = '#fef08a'; c.beginPath(); c.arc(px, 102, 5, 0, Math.PI * 2); c.fill();
+
+    // Middle: Reviewer / Real Runtime Station
+    rr(c, 224, 24, 174, 156, 12);
+    c.fillStyle = real ? 'rgba(16,40,62,0.92)' : 'rgba(52,32,16,0.9)'; c.fill();
+    c.strokeStyle = real ? '#38bdf8' : '#fbbf24'; c.lineWidth = 2.2; c.stroke();
+    txt(c, real ? '🖥️ 真软件试跑' : '😊 客气老好人', 311, 52, real ? '#7dd3fc' : '#fde68a', 12.5);
+
+    if (real) {
+      // Sweeping radar bar
+      const ry = 68 + ((time * 90) % 92);
+      c.strokeStyle = 'rgba(56,189,248,0.65)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(240, ry); c.lineTo(382, ry); c.stroke();
+      txt(c, '悬赏找茬', 311, 96, '#e2e8f0', 11.5);
+      txt(c, '+ 真环境实测', 311, 118, '#34d399', 11.5);
+      if (p > 0.6) {
+        rr(c, 244, 134, 134, 30, 7); c.fillStyle = 'rgba(244,63,94,0.28)'; c.fill();
+        txt(c, '🚨 抓获 2 暗坑', 311, 153, '#fecdd3', 11.5);
+      }
+    } else {
+      const bob = Math.sin(time * 5) * 4;
+      txt(c, '👍 ❤️ 👏', 311, 102 + bob, '#fde68a', 20);
+      txt(c, '“写得真棒!”', 311, 142, '#fbbf24', 12.5);
+    }
+
+    // Arrow to outcome
+    c.strokeStyle = real ? '#34d399' : '#fb7185'; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(398, 102); c.lineTo(446, 102); c.stroke();
+
+    // Right: Outcome
+    const done = p > 0.72;
+    rr(c, 448, 34, 150, 136, 12);
+    c.fillStyle = real ? (done ? 'rgba(14,48,40,0.92)' : '#12203c') : (done ? 'rgba(68,16,32,0.92)' : '#12203c');
+    c.fill();
+    c.strokeStyle = real ? '#34d399' : '#fb7185'; c.lineWidth = 2.2; c.stroke();
+    txt(c, real ? (done ? '🛡️' : '⏳') : (done ? '💥' : '⏳'), 523, 82, '#fff', 26);
+    txt(c, real ? '漏洞当场清' : '带坑上线崩', 523, 120, real ? '#34d399' : '#fda4af', 13);
+    txt(c, real ? '真测不圆谎' : '夸完照样炸', 523, 144, '#94a3b8', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 224 && pt.x <= 398) st.mode = st.mode === 'real' ? 'nice' : 'real';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>显式亮假设冰山与置信度校准沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="假设透明化控制">
+<button class="w-btn is-warn" type="button" data-mode="bluff" aria-pressed="false">装100%笃定</button>
+<button class="w-btn" type="button" data-mode="cal" aria-pressed="true">亮假设校准</button>
+<button class="w-btn" type="button" id="flipBtn" aria-pressed="false">⚠️ 推翻假设2</button>
+<span class="w-stat is-ok" id="stat">把握 60% · 透明</span>
+</header>
+<section class="w-stage" aria-label="冰山假设与置信度仪表画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>亮假设校准</strong>：点“推翻假设2”或水下暗礁，看结论如何随前提变化而翻转。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'cal', broken: false };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const flipBtn = document.getElementById('flipBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  flipBtn.textContent = st.broken ? '✓ 恢复假设2' : '⚠️ 推翻假设2';
+  flipBtn.setAttribute('aria-pressed', st.broken ? 'true' : 'false');
+  const cal = st.mode === 'cal';
+  statEl.className = 'w-stat ' + (cal ? 'is-ok' : 'is-warn');
+  statEl.textContent = cal ? (st.broken ? '结论已翻转 · 避坑' : '中把握 60%') : (st.broken ? '撞暗礁翻船!' : '虚报 100%!');
+  footEl.innerHTML = cal
+    ? (st.broken ? '<strong>成功避礁</strong>：提前亮明了假设2，一旦不成立立刻修正结论不踩坑！' : '<strong>亮假设校准</strong>：水下 3 块前提全透视，诚实标注 60% 中把握。')
+    : '<strong>装 100% 笃定</strong>：隐藏水下 3 块猜测，表面拍胸脯保证，假设一塌直接翻船！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+flipBtn.addEventListener('click', () => { st.broken = !st.broken; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const cal = st.mode === 'cal';
+
+    // Left: Iceberg Scene (Surface y=86)
+    const lx = 18, lw = 382;
+    rr(c, lx, 14, lw, 177, 12); c.fillStyle = '#0d1930'; c.fill();
+    c.save(); rr(c, lx, 14, lw, 177, 12); c.clip();
+
+    // Water region below y=86
+    c.fillStyle = cal ? 'rgba(14,116,144,0.22)' : 'rgba(2,6,23,0.92)';
+    c.fillRect(lx, 86, lw, 105);
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(lx, 86); c.lineTo(lx + lw, 86); c.stroke();
+    txt(c, '水面', lx + 26, 80, '#7dd3fc', 9.5);
+
+    // Above-water conclusion ship/tip
+    const tilt = st.broken && !cal ? Math.sin(time * 24) * 5 : 0;
+    c.save(); c.translate(209 + tilt, 50);
+    rr(c, -86, -24, 172, 48, 10);
+    c.fillStyle = st.broken ? (cal ? 'rgba(251,191,36,0.22)' : 'rgba(244,63,94,0.32)') : 'rgba(56,189,248,0.22)';
+    c.fill();
+    c.strokeStyle = st.broken ? (cal ? '#fbbf24' : '#fb7185') : '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, st.broken ? (cal ? '🔄 结论重评' : '💥 撞礁翻船!') : '⛵ 表面结论', 0, 5, '#f8fafc', 12.5);
+    c.restore();
+
+    // Underwater 3 hidden assumptions
+    const reefs = ['假设1', '假设2', '假设3'];
+    reefs.forEach((lbl, i) => {
+      const rx = 56 + i * 112, isB = i === 1 && st.broken;
+      rr(c, rx, 104, 86, 62, 10);
+      if (cal) {
+        c.fillStyle = isB ? 'rgba(244,63,94,0.28)' : 'rgba(56,189,248,0.16)'; c.fill();
+        c.strokeStyle = isB ? '#fb7185' : '#38bdf8'; c.lineWidth = isB ? 2.4 : 1.5; c.stroke();
+        txt(c, isB ? '❌' : '🧊', rx + 43, 128, '#fff', 16);
+        txt(c, isB ? '已推翻' : lbl, rx + 43, 152, isB ? '#fecdd3' : '#7dd3fc', 11);
+      } else {
+        c.fillStyle = isB ? 'rgba(244,63,94,0.2)' : 'rgba(30,41,59,0.35)'; c.fill();
+        c.strokeStyle = isB ? '#fb7185' : 'rgba(71,85,105,0.4)'; c.setLineDash([4, 4]); c.stroke(); c.setLineDash([]);
+        txt(c, isB ? '💥 暗礁!' : '？？？', rx + 43, 140, isB ? '#fda4af' : '#475569', 11.5);
+      }
+    });
+    c.restore();
+    rr(c, lx, 14, lw, 177, 12); c.strokeStyle = 'rgba(148,163,184,0.28)'; c.lineWidth = 1.4; c.stroke();
+
+    // Right: Confidence Thermometer Gauge
+    const gx = 414, gw = 190;
+    rr(c, gx, 14, gw, 177, 12); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = cal ? '#34d399' : '#fb7185'; c.lineWidth = 2; c.stroke();
+    txt(c, '把握度仪表', gx + gw / 2, 38, '#e2e8f0', 12);
+
+    const pct = cal ? (st.broken ? 0.25 : 0.6) : 1.0;
+    const col = cal ? (st.broken ? '#fbbf24' : '#38bdf8') : '#fb7185';
+    rr(c, gx + 24, 58, gw - 48, 26, 13); c.fillStyle = 'rgba(30,41,59,0.9)'; c.fill();
+    rr(c, gx + 24, 58, (gw - 48) * pct, 26, 13); c.fillStyle = col; c.fill();
+    txt(c, cal ? (st.broken ? '低把握 25%' : '中把握 60%') : '虚报 100%!', gx + gw / 2, 114, col, 14);
+    txt(c, cal ? '按证据诚实标' : '拿不准硬装稳', gx + gw / 2, 142, '#cbd5e1', 11);
+    txt(c, '点假设2试翻转', gx + gw / 2, 172, '#64748b', 10);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 414) st.mode = st.mode === 'cal' ? 'bluff' : 'cal';
+      else st.broken = !st.broken;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

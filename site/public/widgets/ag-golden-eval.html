@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5 题黄金考卷与回归防退化评测沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="回归评测控制">
+<button class="w-btn is-warn" type="button" data-mode="one" aria-pressed="false">随手试1句</button>
+<button class="w-btn" type="button" data-mode="five" aria-pressed="true">5题黄金卷</button>
+<button class="w-btn" type="button" id="evalBtn" aria-pressed="false">📝 改后重考</button>
+<span class="w-stat is-ok" id="stat">拦住退化</span>
+</header>
+<section class="w-stage" aria-label="5题黄金考卷回归沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>5 题黄金卷</strong>：改完口令或换模型立刻重跑 5 题，一眼揪出偷偷退化的第 4 题。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const Q = ['日常1', '日常2', '日常3', '边界4', '边界5'];
+const st = { mode: 'five', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const evalBtn = document.getElementById('evalBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function run() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const five = st.mode === 'five';
+  statEl.className = 'w-stat ' + (five ? 'is-ok' : 'is-warn');
+  statEl.textContent = five ? '4/5 · 拦退化' : '1/1 放行翻车!';
+  footEl.innerHTML = five
+    ? '<strong>5 题黄金卷</strong>：3 道日常 + 2 道边界全跑，当场抓出第 4 题被改坏，拦截上线！'
+    : '<strong>随手试 1 句</strong>：只测第 1 题绿灯就盲目上线，第 4 题旧能力已退化却浑然不知！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; run(); });
+evalBtn.addEventListener('click', run);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.85;
+      if (st.t >= 1.3) { st.t = 1.3; st.running = false; }
+    }
+    const five = st.mode === 'five';
+    const step = Math.floor(st.t * 5);
+
+    // 5 Exam cards
+    Q.forEach((lbl, i) => {
+      const qx = 20 + i * 84, qy = 42;
+      const tested = five ? i <= step : i === 0 && st.t > 0.15;
+      const isReg = i === 3;
+      const caught = tested && isReg;
+      const skippedBad = !five && isReg && st.t > 0.65;
+      rr(c, qx, qy, 74, 118, 10);
+      c.fillStyle = caught ? 'rgba(244,63,94,0.28)' : tested ? 'rgba(52,211,153,0.16)' : '#12203c';
+      c.fill();
+      c.strokeStyle = caught ? '#fb7185' : skippedBad ? '#fbbf24' : tested ? '#34d399' : 'rgba(148,163,184,0.3)';
+      c.lineWidth = caught || skippedBad ? 2.4 : 1.5; c.stroke();
+      txt(c, lbl, qx + 37, qy + 24, '#e2e8f0', 11);
+      txt(c, caught ? '❌' : skippedBad ? '💣' : tested ? '✅' : '⬜', qx + 37, qy + 68, '#fff', 24);
+      txt(c, caught ? '改坏了!' : skippedBad ? '未测暗雷' : tested ? '通过' : '跳过', qx + 37, qy + 102, caught ? '#fda4af' : skippedBad ? '#fde68a' : tested ? '#34d399' : '#64748b', 10.5);
+    });
+
+    // Right Gate Verdict
+    const done = st.t > 0.85;
+    const j = !five && done ? Math.sin(time * 28) * 2.5 : 0;
+    rr(c, 452 + j, 30, 150, 144, 12);
+    c.fillStyle = five && done ? 'rgba(16,44,64,0.92)' : !five && done ? 'rgba(68,16,32,0.92)' : '#12203c';
+    c.fill();
+    c.strokeStyle = five ? '#38bdf8' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, five ? '🛡️' : (done ? '💥' : '⏳'), 527 + j, 78, '#fff', 26);
+    txt(c, five ? (done ? '拦截退化!' : '评测中…') : (done ? '上线翻车!' : '仅测1题'), 527 + j, 118, five ? '#7dd3fc' : '#fda4af', 13);
+    txt(c, five ? '保住旧能力' : '漏测4题', 527 + j, 144, '#94a3b8', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 452) st.mode = st.mode === 'five' ? 'one' : 'five';
+      run();
+    }
+  },
+});
+</script>
+</body>
+</html>

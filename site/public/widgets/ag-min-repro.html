@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最小复现过滤噪音与精准抓根因沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="排错方式控制">
+<button class="w-btn is-warn" type="button" data-mode="dump" aria-pressed="false">甩满屏日志</button>
+<button class="w-btn" type="button" data-mode="repro" aria-pressed="true">最小复现</button>
+<button class="w-btn" type="button" id="fixBtn" aria-pressed="false">🔬 查病根</button>
+<span class="w-stat is-ok" id="stat">1 针根治</span>
+</header>
+<section class="w-stage" aria-label="最小复现与根因排错画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>最小复现</strong>：先剥离 90% 杂音直指唯一病根，1 针修复不乱打补丁。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'repro', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const fixBtn = document.getElementById('fixBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 12, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const rep = st.mode === 'repro';
+  statEl.className = 'w-stat ' + (rep ? 'is-ok' : 'is-warn');
+  statEl.textContent = rep ? '1 针根治' : '乱贴4补丁!';
+  footEl.innerHTML = rep
+    ? '<strong>最小复现</strong>：滤网瞬间剥离杂音，锁定唯一红病根，1 步最小修复直接变绿。'
+    : '<strong>甩满屏日志</strong>：AI 在杂乱噪音里瞎蒙乱贴创可贴，真病根纹丝不动、越修越崩。';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+fixBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.65;
+      if (st.t >= 1.35) { st.t = 1.35; st.running = false; }
+    }
+    const p = Math.min(1, st.t), rep = st.mode === 'repro';
+    const cured = rep && p > 0.72;
+
+    // Left: Noisy log pile (7 bars, index 4 is root cause)
+    rr(c, 18, 18, 170, 168, 12); c.fillStyle = '#111c36'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.3)'; c.lineWidth = 1.5; c.stroke();
+    txt(c, '杂乱日志堆', 103, 38, '#cbd5e1', 11.5);
+
+    for (let i = 0; i < 6; i++) {
+      const ly = 50 + i * 21, isRoot = i === 3;
+      const fade = rep ? Math.max(0.15, 1 - p * 1.4) : 1;
+      c.save(); c.globalAlpha = isRoot ? 1 : fade;
+      rr(c, 32, ly, isRoot ? 142 : 96 + (i % 3) * 18, 14, 4);
+      c.fillStyle = isRoot ? (cured ? '#34d399' : '#fb7185') : '#334155'; c.fill();
+      if (isRoot) txt(c, cured ? '已治愈' : '真病根', 103, ly + 11, '#fff', 9.5);
+      c.restore();
+    }
+
+    // Center: Funnel filter vs Chaos plaster
+    if (rep) {
+      c.fillStyle = 'rgba(56,189,248,0.16)'; c.strokeStyle = '#38bdf8'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(222, 42); c.lineTo(318, 86); c.lineTo(318, 118); c.lineTo(222, 162); c.closePath();
+      c.fill(); c.stroke();
+      txt(c, '去噪', 260, 99, '#7dd3fc', 12);
+      txt(c, '漏斗', 260, 116, '#7dd3fc', 12);
+      // Focused laser dot
+      const ox = 318 + Math.min(1, p * 1.2) * 124;
+      c.fillStyle = cured ? '#34d399' : '#fb7185';
+      c.beginPath(); c.arc(ox, 102, 8, 0, Math.PI * 2); c.fill();
+    } else {
+      for (let k = 0; k < 4; k++) {
+        const py = 46 + k * 34 + Math.sin(time * 9 + k) * 3;
+        rr(c, 224 + (k % 2) * 30, py, 94, 24, 6);
+        c.fillStyle = 'rgba(251,191,36,0.22)'; c.fill(); c.strokeStyle = '#fbbf24'; c.lineWidth = 1.5; c.stroke();
+        txt(c, `🩹 瞎补丁${k + 1}`, 271 + (k % 2) * 30, py + 16, '#fde68a', 10.5);
+      }
+    }
+
+    // Right: Result box
+    const j = !rep && p > 0.5 ? Math.sin(time * 28) * 2.5 : 0;
+    rr(c, 446 + j, 30, 156, 144, 12);
+    c.fillStyle = cured ? 'rgba(14,48,40,0.92)' : !rep ? 'rgba(68,16,32,0.92)' : '#12203c'; c.fill();
+    c.strokeStyle = cured ? '#34d399' : !rep ? '#fb7185' : '#38bdf8'; c.lineWidth = 2.4; c.stroke();
+    txt(c, cured ? '🎯' : !rep ? '🌀' : '🔬', 524 + j, 78, '#fff', 26);
+    txt(c, cured ? '精准根治 ✓' : !rep ? '越修越乱!' : '锁定病根', 524 + j, 118, cured ? '#34d399' : !rep ? '#fda4af' : '#7dd3fc', 13);
+    txt(c, cured ? '最小补丁' : !rep ? '病根还在' : '剥离干扰', 524 + j, 144, '#94a3b8', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 210 && pt.x <= 360) st.mode = st.mode === 'repro' ? 'dump' : 'repro';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>

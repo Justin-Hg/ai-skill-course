@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>事前验尸与红队攻防蓝图加固沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="红队攻防控制">
+<button class="w-btn is-warn" type="button" data-mode="praise" aria-pressed="false">顺着夸方案</button>
+<button class="w-btn" type="button" data-mode="red" aria-pressed="true">红队事前验</button>
+<button class="w-btn" type="button" id="atkBtn" aria-pressed="false">🎯 红队猛攻</button>
+<span class="w-stat is-ok" id="stat">3 死角已焊牢</span>
+</header>
+<section class="w-stage" aria-label="蓝图大桥事前验尸沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>事前验尸</strong>：动工前让红队炸出 3 处致命裂纹并焊牢钢柱，上线稳通车（限 1–2 轮防瘫痪）。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const PILLARS = [148, 286, 424];
+const st = { mode: 'red', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const atkBtn = document.getElementById('atkBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const red = st.mode === 'red';
+  statEl.className = 'w-stat ' + (red ? 'is-ok' : 'is-warn');
+  statEl.textContent = red ? '3 死角已加固' : '上线塌桥!';
+  footEl.innerHTML = red
+    ? '<strong>红队事前验尸</strong>：在蓝图阶段提前炸出 3 个暗裂柱并焊钢加固，上线稳通车！'
+    : '<strong>顺着夸方案</strong>：没人挑刺直接开工上线，第一辆车开上去 3 根暗裂柱当场塌桥！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+atkBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.58;
+      if (st.t >= 1.45) { st.t = 1.45; st.running = false; }
+    }
+    const p = st.t, red = st.mode === 'red';
+    const collapsed = !red && p > 0.72;
+    const reinforced = red && p > 0.72;
+
+    // Ground
+    c.fillStyle = '#15223e'; c.fillRect(0, 168, width, 37);
+    txt(c, red ? '蓝图加固期（0 返工成本）' : '正式上线通车期', 310, 190, red ? '#7dd3fc' : '#fda4af', 11);
+
+    // Bridge deck
+    const drop = collapsed ? Math.min(26, (p - 0.72) * 80) : 0;
+    c.save();
+    if (collapsed) c.translate(0, drop);
+    rr(c, 58, 92, 476, 16, 6);
+    c.fillStyle = reinforced ? '#34d399' : collapsed ? '#fb7185' : '#38bdf8'; c.fill();
+    c.restore();
+
+    // 3 Pillars
+    PILLARS.forEach((px, i) => {
+      const hit = red && p > 0.25 + i * 0.14;
+      const welded = reinforced;
+      rr(c, px - 14, 108 + (collapsed ? drop : 0), 28, 60 - (collapsed ? drop * 0.5 : 0), 5);
+      c.fillStyle = welded ? 'rgba(52,211,153,0.34)' : collapsed ? 'rgba(244,63,94,0.38)' : hit ? 'rgba(251,191,36,0.3)' : '#1e293b';
+      c.fill();
+      c.strokeStyle = welded ? '#34d399' : collapsed ? '#fb7185' : hit ? '#fbbf24' : '#475569';
+      c.lineWidth = 2; c.stroke();
+      txt(c, welded ? '🔩' : collapsed ? '💥' : hit ? '⚡' : '裂', px, 142 + (collapsed ? drop * 0.5 : 0), welded ? '#34d399' : '#fecdd3', 14);
+    });
+
+    if (red) {
+      // Red team targeting reticle sweeping across pillars
+      if (p < 0.72) {
+        const tx = 148 + Math.min(1, p / 0.65) * 276;
+        c.strokeStyle = '#fb7185'; c.lineWidth = 2;
+        c.beginPath(); c.arc(tx, 134, 18, 0, Math.PI * 2); c.stroke();
+        txt(c, '🎯 红队排雷', tx, 54, '#fda4af', 11.5);
+      } else {
+        const cx = 80 + Math.min(1, (p - 0.72) / 0.6) * 420;
+        txt(c, '🚄 稳通车', cx, 82, '#34d399', 14);
+      }
+    } else {
+      if (p < 0.72) {
+        txt(c, '🎈“方案完美！”', 286, 48 + Math.sin(time * 5) * 3, '#fde68a', 12.5);
+      }
+      const cx = 80 + Math.min(0.45, p * 0.62) * 440;
+      txt(c, collapsed ? '💥 塌桥!' : '🚚 上线', cx, 82 + drop, collapsed ? '#fda4af' : '#e2e8f0', 14);
+    }
+
+    // Top-right rule badge
+    rr(c, 476, 14, 130, 34, 8); c.fillStyle = '#101d38'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.3)'; c.stroke();
+    txt(c, '限 1–2 轮停手', 541, 35, '#cbd5e1', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.y < 60) st.mode = st.mode === 'red' ? 'praise' : 'red';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>

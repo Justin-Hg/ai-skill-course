@@ -7,9 +7,9 @@
     "migrated_batch2_count": 10,
     "migrated_batch3_count": 12,
     "migrated_batch4_count": 12,
-    "migrated_batch5_count": 2,
-    "migrated_total_count": 52,
-    "pending_count": 65
+    "migrated_batch5_count": 15,
+    "migrated_total_count": 65,
+    "pending_count": 52
   },
   "items": [
     {
@@ -566,10 +566,87 @@
       "batch": 5,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/03-verify/prompt-injection-isolation.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/11_网页文档藏毒指令怎么防_提示词注入与内容隔离.md",
+      "target_doc": "ai-agent/03-verify/assumptions-confidence-calibration.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/13_AI拿不准却装笃定怎么办_显式亮假设与置信度校准.md",
       "widgets": [
-        "ag-prompt-injection"
+        "ag-confidence-cal"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/edge-cases-extreme-inputs.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/17_正常跑得好一碰空文件超大表就崩怎么办_边界条件与极端输入测试.md",
+      "widgets": [
+        "ag-edge-cases"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/env-secrets-gitignore.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/08_密码与密钥绝不写进代码_环境变量与gitignore保险箱.md",
+      "widgets": [
+        "ag-env-vault"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/golden-eval-regression.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/10_改口令换模型不翻车_5题黄金考卷与回归评测.md",
+      "widgets": [
+        "ag-golden-eval"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/minefield-fake-script-test.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/01_埋雷测试验真假_3秒识破假脚本.md",
+      "widgets": [
+        "ag-minefield-test"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/minimal-patch-blast-radius.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/12_改1段话别把整篇改坏_最小补丁与爆炸半径.md",
+      "widgets": [
+        "ag-blast-radius"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/no-silent-failure-observability.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/09_后台脚本悄悄挂了却不知道_治静默失败与透明可观测.md",
+      "widgets": [
+        "ag-silent-fail"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/premortem-red-team.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/14_大项目动工前怎么炸出致命死角_事前验尸与红队攻防.md",
+      "widgets": [
+        "ag-premortem-redteam"
       ],
       "verified": true
     },
@@ -581,6 +658,72 @@
       "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/15_公司表格合同想让云端AI处理怕泄密怎么办_隐私打码与本地还原.md",
       "widgets": [
         "ag-privacy-redaction"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/prompt-injection-isolation.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/11_网页文档藏毒指令怎么防_提示词注入与内容隔离.md",
+      "widgets": [
+        "ag-prompt-injection"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/real-runtime-verification.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/02_防老好人敷衍与真软件试跑.md",
+      "widgets": [
+        "ag-real-runtime"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/root-cause-min-repro.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/07_出错别让AI瞎蒙_抓根因与最小复现.md",
+      "widgets": [
+        "ag-min-repro"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/sandbox-and-mock-stubs.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/18_测试新工具怕伤真数据或烧真钱怎么办_独立沙箱与假桩替身.md",
+      "widgets": [
+        "ag-sandbox-mock"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/security-xray-whitelist.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/03_安全X光安检_防越权与路径白名单.md",
+      "widgets": [
+        "ag-security-xray"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 5,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/03-verify/single-axis-polish-ship-line.mdx",
+      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/16_最后20%打磨防改崩与停手线_单维打磨与发版红线.md",
+      "widgets": [
+        "ag-ship-line"
       ],
       "verified": true
     },
@@ -671,149 +814,6 @@
       "verified": false,
       "planned_stage": "02-tools",
       "title": "为什么同样喂一大堆背景资料，高手问 10 轮又快又省一半额度？提示词缓存与前缀稳定"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/01_埋雷测试验真假_3秒识破假脚本.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假？"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/02_防老好人敷衍与真软件试跑.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "防老好人敷衍与真软件试跑：怕新 AI 敷衍、想不出测试题怎么办？"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/03_安全X光安检_防越权与路径白名单.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "X 光安检大作战：安全质检与防越权"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/07_出错别让AI瞎蒙_抓根因与最小复现.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "出错别让 AI 瞎蒙：抓根因与最小复现"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/08_密码与密钥绝不写进代码_环境变量与gitignore保险箱.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/09_后台脚本悄悄挂了却不知道_治静默失败与透明可观测.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "后台脚本悄悄挂了却不知道？治静默失败与清晰状态回执"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/10_改口令换模型不翻车_5题黄金考卷与回归评测.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "改完口令或换了模型，怎么证明没把旧能力改坏？黄金考卷与回归评测"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/12_改1段话别把整篇改坏_最小补丁与爆炸半径.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "只让 AI 改 1 段话，它却把整篇好内容重写改坏怎么办？最小补丁与爆炸半径"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/13_AI拿不准却装笃定怎么办_显式亮假设与置信度校准.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "AI 拿不准却总装 100% 笃定怎么办？显式亮假设与置信度校准"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/14_大项目动工前怎么炸出致命死角_事前验尸与红队攻防.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "大项目动手前怕漏掉致命死角怎么办？事前验尸与红队攻防"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/16_最后20%打磨防改崩与停手线_单维打磨与发版红线.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "最后 20% 越磨越容易改崩旧功能、永远磨不到上线怎么办？单维打磨与停手发版线"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/17_正常跑得好一碰空文件超大表就崩怎么办_边界条件与极端输入测试.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "正常测试好好的，一碰上空文件、生僻字或超大表格就崩溃怎么办？边界条件与极端输入测试"
-    },
-    {
-      "batch": null,
-      "status": "pending",
-      "subject": "ai-agent",
-      "target_doc": null,
-      "legacy_source": "02_课程讲义_按用途阶段/03_验真假与安全安检/18_测试新工具怕伤真数据或烧真钱怎么办_独立沙箱与假桩替身.md",
-      "widgets": [],
-      "verified": false,
-      "planned_stage": "03-verify",
-      "title": "测试新工具怕发错真邮件、改坏真文件或烧真钱怎么办？独立沙箱与假桩替身"
     },
     {
       "batch": null,

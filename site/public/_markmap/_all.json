@@ -978,6 +978,435 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "0799bgf",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/minefield-fake-script-test/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1w312ii",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "看不懂代码也不怕 AI 写死 PASS 糊弄过关；偷偷故意改错 1 处埋颗雷再跑脚本，抓不出来就是假脚本，抓红且撤雷变绿才是真铁证。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0pglcyt",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/real-runtime-verification/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "防老好人敷衍与真软件试跑：不让 AI 顺着夸"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1ulr6fo",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "新会话 AI 天生爱当老好人顺着夸；把客气问法改成悬赏找茬，再把成果扔进真实软件或浏览器实跑一遍，硬伤当场露馅。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1dizc1e",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/security-xray-whitelist/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "安全 X 光安检：防越权、防降级与路径白名单"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0fq2hwk",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "安全边界绝不能靠口头自称老板或文件名长得像；必须核验真凭证、锁死评审规则防策略降级，并用完整绝对路径白名单识破伪装程序。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "16mxle3",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/root-cause-min-repro/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "出错别让 AI 瞎蒙：抓根因与最小复现"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "17730ym",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "报错时别甩整屏杂乱日志让 AI 东贴西补；先剥离干扰提炼出最短稳定复现路径，用大白话锁定第 1 处真病根再做最小修复。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "18tr7af",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/env-secrets-gitignore/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1mrl1ju",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "代码里只留环境变量空槽绝不写明文密码，把存真密钥的 .env 锁进 .gitignore 上云黑名单，推送前全仓扫描确保零密钥泄露。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1cvnjqz",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/no-silent-failure-observability/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "后台脚本悄悄挂了却不知道：治静默失败与透明可观测"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "10eh8v6",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "后台定时任务最怕吞掉报错假装绿灯正常；强制失败立刻返回非 0 退出码并告警，每次跑完输出清晰「成功/跳过/失败」计数回执。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1f5k63s",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/golden-eval-regression/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "改口令换模型不翻车：5 题黄金考卷与回归评测"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0ud1jic",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "调完提示词或切换轻量模型时，别只随手试 1 句就放行；用固定 5 题黄金考卷跑一遍新旧回归对比，确认旧能力零退化再上线。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0w5d0qk",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/minimal-patch-blast-radius/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "改 1 段话别把整篇改坏：最小补丁与爆炸半径"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1pedmpq",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "修改正常运行的代码或定稿文档时，严禁让 AI 整篇重写顺带美化；锁死改动边界只动坏掉的那几行，把爆炸半径压到最小。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0sbxjtl",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/assumptions-confidence-calibration/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "AI 拿不准却装 100% 笃定怎么办：显式亮假设与置信度校准"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "17ok9x0",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "面对信息不全的模糊问题，AI 常暗自默认 2–3 个假设却装作十成笃定；逼它先摊开隐含前提并按证据标出高/中/低把握度再拍板。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1nkbghr",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/premortem-red-team/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "大项目动工前怎么炸出致命死角：事前验尸与红队攻防"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1lyqqk3",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "动工前先假定 3 个月后项目已惨败，让 AI 切换成红队对手猛攻方案炸出最致命的 3 个死角并提前加固，但限 1–2 轮防分析瘫痪。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0c2nco1",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/single-axis-polish-ship-line/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "最后 20% 打磨防改崩与停手线：单维打磨与发版红线"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "12h7x5i",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "主体跑通 80% 后，每轮只锁死 1 个维度微调并跑回归拍档，严禁顺手改核心逻辑；踩到 0 个致命 P0 缺陷线立刻冻结发版。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0q24s0i",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/edge-cases-extreme-inputs/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "一碰空文件、生僻字或超大表就崩怎么办：边界条件与极端输入测试"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "16v62l5",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "交付前别只测干干净净的正常样例；主动拿 0 字节空文件、生僻字特殊符号与超大批量 3 类极端样本撞一遍上下限，确保优雅提示不崩溃。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "18i5573",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/sandbox-and-mock-stubs/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "测试新工具怕伤真数据或烧真钱怎么办：独立沙箱与假桩替身"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1d6imr9",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "测试新脚本严禁直接碰真目录、真邮箱或收费接口；先在独立沙箱放脱敏假样本，再把外部真服务换成假桩替身，测爆十次也是 0 损失。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },

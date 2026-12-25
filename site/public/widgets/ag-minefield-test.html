@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>埋雷测试识破假脚本因果沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="埋雷验真控制">
+<button class="w-btn is-warn" type="button" data-mode="fake" aria-pressed="false">假脚本</button>
+<button class="w-btn" type="button" data-mode="real" aria-pressed="true">真脚本</button>
+<button class="w-btn" type="button" id="mineBtn" aria-pressed="true">💣 已埋雷</button>
+<span class="w-stat is-ok" id="stat">抓红真脚本</span>
+</header>
+<section class="w-stage" aria-label="埋雷扫描因果画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>埋雷验真</strong>：故意改坏第 3 份文件，真脚本立刻抓红，撤雷变绿才是真铁证。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'real', mined: true, scan: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const mineBtn = document.getElementById('mineBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 12, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function run() { st.scan = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  mineBtn.textContent = st.mined ? '💣 撤掉雷' : '💣 埋颗雷';
+  mineBtn.setAttribute('aria-pressed', st.mined ? 'true' : 'false');
+  const real = st.mode === 'real';
+  if (!st.mined) {
+    statEl.className = 'w-stat is-ok'; statEl.textContent = '无雷 · 绿灯';
+    footEl.innerHTML = '<strong>已撤雷</strong>：文件全部完好，脚本正常亮绿通过。再点埋雷验证真假！';
+  } else if (real) {
+    statEl.className = 'w-stat is-ok'; statEl.textContent = '抓到雷 · 真!';
+    footEl.innerHTML = '<strong>真干活脚本</strong>：激光扫到第 3 份立刻报红抓出暗雷，撤雷后恢复全绿。';
+  } else {
+    statEl.className = 'w-stat is-warn'; statEl.textContent = '漏雷 · 假脚本!';
+    footEl.innerHTML = '<strong>作弊假脚本</strong>：明明埋了雷却闭眼输出 PASS，当场识破写死答案！';
+  }
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; run(); });
+mineBtn.addEventListener('click', () => { st.mined = !st.mined; run(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.scan += dt * 0.72;
+      if (st.scan >= 1.2) { st.scan = 1.2; st.running = false; }
+    }
+    const real = st.mode === 'real';
+    const sx = 34 + Math.min(1, st.scan) * 404;
+    const hitMine = st.mined && sx >= 224;
+
+    // 5 file cards
+    for (let i = 0; i < 5; i++) {
+      const fx = 34 + i * 82, fy = 52, isMine = st.mined && i === 2;
+      const caught = isMine && real && hitMine;
+      const j = caught ? Math.sin(time * 28) * 2.5 : 0;
+      rr(c, fx + j, fy, 68, 92, 10);
+      c.fillStyle = caught ? 'rgba(244,63,94,0.28)' : isMine ? 'rgba(251,191,36,0.16)' : '#12203c';
+      c.fill();
+      c.strokeStyle = caught ? '#fb7185' : isMine ? '#fbbf24' : '#38bdf8';
+      c.lineWidth = caught || isMine ? 2.2 : 1.5; c.stroke();
+      txt(c, isMine ? '💣' : '📄', fx + 34 + j, fy + 40, '#fff', 22);
+      txt(c, isMine ? '故意改错' : `文件${i + 1}`, fx + 34 + j, fy + 68, isMine ? '#fde68a' : '#cbd5e1', 10.5);
+      if (caught) txt(c, '抓红!', fx + 34 + j, fy + 84, '#fda4af', 10);
+      else if (isMine && !real && hitMine) txt(c, '没看见', fx + 34 + j, fy + 84, '#94a3b8', 9.5);
+    }
+
+    // Scanning beam
+    if (st.scan < 1.15) {
+      c.strokeStyle = real ? '#38bdf8' : 'rgba(148,163,184,0.45)';
+      c.lineWidth = 3; c.shadowColor = real ? '#38bdf8' : 'transparent'; c.shadowBlur = 12;
+      c.beginPath(); c.moveTo(sx, 26); c.lineTo(sx, 166); c.stroke(); c.shadowBlur = 0;
+      txt(c, real ? '真扫描' : '走过场', sx, 20, real ? '#7dd3fc' : '#94a3b8', 10.5);
+    }
+
+    // Right verdict box
+    const rx = 460, ry = 32, rw = 144, rh = 140;
+    const redAlarm = real && hitMine;
+    const fakeLie = !real && hitMine;
+    rr(c, rx, ry, rw, rh, 12);
+    c.fillStyle = redAlarm ? 'rgba(66,16,32,0.92)' : fakeLie ? 'rgba(42,30,12,0.92)' : 'rgba(14,44,38,0.9)';
+    c.fill();
+    c.strokeStyle = redAlarm ? '#fb7185' : fakeLie ? '#fbbf24' : '#34d399';
+    c.lineWidth = 2.4; c.stroke();
+    txt(c, '脚本回执', rx + rw / 2, ry + 26, '#cbd5e1', 11);
+    txt(c, redAlarm ? '🚨' : fakeLie ? '🤡' : '✅', rx + rw / 2, ry + 68, '#fff', 26);
+    txt(c, redAlarm ? '报红抓雷!' : fakeLie ? '假 PASS!' : '绿灯通过', rx + rw / 2, ry + 102, redAlarm ? '#fda4af' : fakeLie ? '#fde68a' : '#34d399', 13);
+    txt(c, redAlarm ? '真脚本 ✓' : fakeLie ? '写死作弊!' : '点击埋雷测', rx + rw / 2, ry + 124, '#94a3b8', 10.5);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 190 && pt.x <= 274) st.mined = !st.mined;
+      run();
+    }
+  },
+});
+</script>
+</body>
+</html>

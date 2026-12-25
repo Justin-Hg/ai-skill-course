@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最小补丁微创与爆炸半径隔离沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="修改范围控制">
+<button class="w-btn is-warn" type="button" data-mode="rewrite" aria-pressed="false">整篇重写</button>
+<button class="w-btn" type="button" data-mode="patch" aria-pressed="true">最小补丁</button>
+<button class="w-btn" type="button" id="editBtn" aria-pressed="false">✏️ 改第3段</button>
+<span class="w-stat is-ok" id="stat">0 误伤</span>
+</header>
+<section class="w-stage" aria-label="最小补丁与爆炸半径画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>最小补丁</strong>：只微创改坏掉的第 3 段，其余 5 段零波及，1 秒可回退。
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'patch', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const editBtn = document.getElementById('editBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const patch = st.mode === 'patch';
+  statEl.className = 'w-stat ' + (patch ? 'is-ok' : 'is-warn');
+  statEl.textContent = patch ? '仅改1段 · 0误伤' : '误伤 5 段!';
+  footEl.innerHTML = patch
+    ? '<strong>最小补丁</strong>：手术蓝框锁死第 3 段精准修复，其余 5 段原封不动零风险。'
+    : '<strong>整篇重写</strong>：冲击波从第 3 段炸遍全篇，原本正常的 5 段被顺手改坏！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+editBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.running) {
+      st.t += dt * 0.78;
+      if (st.t >= 1.3) { st.t = 1.3; st.running = false; }
+    }
+    const p = Math.min(1, st.t), patch = st.mode === 'patch';
+
+    // 6 Document blocks arranged in 2x3 grid
+    const cx = 230, cy = 102;
+    if (!patch && p > 0.15) {
+      const rad = p * 230;
+      c.fillStyle = `rgba(244,63,94,${Math.max(0.06, 0.22 * (1 - p * 0.4))})`;
+      c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = 'rgba(251,113,133,0.65)'; c.lineWidth = 2;
+      c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.stroke();
+    }
+
+    for (let i = 0; i < 6; i++) {
+      const col = i % 3, row = Math.floor(i / 3);
+      const bx = 28 + col * 136, by = 24 + row * 86;
+      const isTarget = i === 2;
+      const damaged = !patch && !isTarget && p > 0.45;
+      const fixed = isTarget && p > 0.55;
+      const j = damaged ? Math.sin(time * 24 + i) * 2.5 : 0;
+
+      rr(c, bx + j, by, 120, 72, 10);
+      c.fillStyle = fixed ? 'rgba(52,211,153,0.22)' : damaged ? 'rgba(244,63,94,0.26)' : isTarget ? 'rgba(251,191,36,0.18)' : '#12203c';
+      c.fill();
+      c.strokeStyle = fixed ? '#34d399' : damaged ? '#fb7185' : isTarget ? '#38bdf8' : 'rgba(56,189,248,0.45)';
+      c.lineWidth = isTarget || damaged ? 2.2 : 1.4; c.stroke();
+
+      txt(c, `第 ${i + 1} 段`, bx + 60 + j, by + 26, '#e2e8f0', 11.5);
+      txt(c, fixed ? '✅ 微创修好' : damaged ? '💥 被误伤!' : isTarget ? '🔧 待修处' : '🔒 未碰完好', bx + 60 + j, by + 52, fixed ? '#34d399' : damaged ? '#fda4af' : isTarget ? '#fde68a' : '#7dd3fc', 11);
+    }
+
+    // Surgical lock ring around target (block 2) in patch mode
+    if (patch) {
+      c.strokeStyle = '#38bdf8'; c.lineWidth = 2.4; c.setLineDash([6, 4]);
+      rr(c, 294, 18, 132, 84, 12); c.stroke(); c.setLineDash([]);
+      txt(c, '微创锁区', 360, 14, '#7dd3fc', 10);
+    }
+
+    // Right Verdict
+    rr(c, 452, 24, 152, 158, 12);
+    c.fillStyle = patch ? 'rgba(14,48,40,0.92)' : 'rgba(68,16,32,0.92)'; c.fill();
+    c.strokeStyle = patch ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, patch ? '🩺' : '💥', 528, 76, '#fff', 28);
+    txt(c, patch ? '半径 = 1 段' : '全篇波及!', 528, 116, patch ? '#34d399' : '#fda4af', 13);
+    txt(c, patch ? '1秒可回退' : '误伤 5 段', 528, 142, '#94a3b8', 11);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 452) st.mode = st.mode === 'patch' ? 'rewrite' : 'patch';
+      go();
+    }
+  },
+});
+</script>
+</body>
+</html>
