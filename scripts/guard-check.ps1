@@ -205,10 +205,11 @@ try {
     }
   }
 
-  # 5. pre-push hook synthetic stdin test (independent of HEAD vs origin/gh-pages)
+  # 5. pre-push hook synthetic stdin test (protected refs, tags, public-repo push-ban, non-GitHub allow)
   $prePushHook = Join-Path $gitCommonDir 'hooks\pre-push'
   $headSha = (git rev-parse HEAD).Trim()
   $remoteUrl = (git remote get-url origin).Trim()
+  $localSmokeUrl = 'file:///tmp/guard-local-smoke.git'
   $zeroSha = '0000000000000000000000000000000000000000'
   $prevAllow = $env:ALLOW_LIVE_PUSH
   $prevEap2 = $ErrorActionPreference
@@ -216,20 +217,39 @@ try {
   $ErrorActionPreference = 'Continue'
   try {
     if (-not (Test-Path $prePushHook)) {
-      Add-Check '5.pre-push拦截直推gh-pages' '失败' '找不到 .git/hooks/pre-push'
+      Add-Check '5.pre-push拦截保护分支与公开仓推送' '失败' '找不到 .git/hooks/pre-push'
+    } elseif (-not (Test-Path $shPath)) {
+      Add-Check '5.pre-push拦截保护分支与公开仓推送' '失败' '找不到 Git 自带 sh.exe'
     } else {
-      $lineBlock = "refs/heads/work-pc/v2 $headSha refs/heads/gh-pages $zeroSha"
-      $outBlock = ($lineBlock | & $shPath $prePushHook origin $remoteUrl 2>&1 | Out-String)
-      $codeBlock = $LASTEXITCODE
+      $lineGhPages = "refs/heads/work-pc/v2 $headSha refs/heads/gh-pages $zeroSha"
+      $outGhPages = ($lineGhPages | & $shPath $prePushHook origin $remoteUrl 2>&1 | Out-String)
+      $codeGhPages = $LASTEXITCODE
+      $okGhPages = ($codeGhPages -ne 0 -and $outGhPages -match 'PRE-PUSH BLOCKED' -and $outGhPages -match 'refs/heads/gh-pages')
 
-      $linePass = "refs/heads/work-pc/v2 $headSha refs/heads/work-pc/v2 $zeroSha"
-      $outPass = ($linePass | & $shPath $prePushHook origin $remoteUrl 2>&1 | Out-String)
-      $codePass = $LASTEXITCODE
+      $lineMain = "refs/heads/work-pc/v2 $headSha refs/heads/main $zeroSha"
+      $outMain = ($lineMain | & $shPath $prePushHook guard-local $localSmokeUrl 2>&1 | Out-String)
+      $codeMain = $LASTEXITCODE
+      $okMain = ($codeMain -ne 0 -and $outMain -match 'PRE-PUSH BLOCKED' -and $outMain -match 'refs/heads/main')
 
-      if ($codeBlock -ne 0 -and $outBlock -match 'PRE-PUSH BLOCKED' -and $codePass -eq 0) {
-        Add-Check '5.pre-push拦截直推gh-pages' '成功' "gh-pages被拦截(exit=$codeBlock), work-pc/v2放行(exit=$codePass)"
+      $lineTag = "refs/tags/v0.0.0-guard-smoke $headSha refs/tags/v0.0.0-guard-smoke $zeroSha"
+      $outTag = ($lineTag | & $shPath $prePushHook guard-local $localSmokeUrl 2>&1 | Out-String)
+      $codeTag = $LASTEXITCODE
+      $okTag = ($codeTag -ne 0 -and $outTag -match 'PRE-PUSH BLOCKED' -and $outTag -match 'refs/tags/')
+
+      $linePublic = "refs/heads/work-pc/v2 $headSha refs/heads/work-pc/v2 $zeroSha"
+      $outPublic = ($linePublic | & $shPath $prePushHook origin $remoteUrl 2>&1 | Out-String)
+      $codePublic = $LASTEXITCODE
+      $okPublic = ($codePublic -ne 0 -and $outPublic -match 'PRE-PUSH BLOCKED' -and $outPublic -match 'public repository|Cannot verify repository visibility')
+
+      $lineLocalPass = "refs/heads/work-pc/v2 $headSha refs/heads/work-pc/v2 $zeroSha"
+      $outLocalPass = ($lineLocalPass | & $shPath $prePushHook guard-local $localSmokeUrl 2>&1 | Out-String)
+      $codeLocalPass = $LASTEXITCODE
+      $okLocalPass = ($codeLocalPass -eq 0)
+
+      if ($okGhPages -and $okMain -and $okTag -and $okPublic -and $okLocalPass) {
+        Add-Check '5.pre-push拦截保护分支与公开仓推送' '成功' "5/5命中(gh-pages拦截:exit=$codeGhPages, main拦截:exit=$codeMain, tag拦截:exit=$codeTag, public origin拦截:exit=$codePublic, 非GitHub非保护分支放行:exit=$codeLocalPass)"
       } else {
-        Add-Check '5.pre-push拦截直推gh-pages' '失败' ("gh-pages exit=$codeBlock out=" + ($outBlock.Trim() -replace '\s+',' ') + "; v2 exit=$codePass")
+        Add-Check '5.pre-push拦截保护分支与公开仓推送' '失败' ("gh-pages=$okGhPages(exit=$codeGhPages); main=$okMain(exit=$codeMain); tag=$okTag(exit=$codeTag); publicOrigin=$okPublic(exit=$codePublic out=" + ($outPublic.Trim() -replace '\s+',' ') + "); localPass=$okLocalPass(exit=$codeLocalPass)")
       }
     }
   } finally {
