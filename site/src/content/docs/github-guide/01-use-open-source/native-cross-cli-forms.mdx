@@ -1,0 +1,26 @@
+---
+title: 单平台 vs 跨平台 vs 命令行：为什么有的软件连 .exe 都没有
+summary: GitHub 软件分单系统原生、跨平台一芯三壳与网页/CLI/Docker 全通吃三种形态；遇 0 个 .exe 别以为坏了，直接交给 AI 一键配环境跑起来。
+sidebar:
+  order: 4
+widgets: ['gh-app-forms']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/05_单平台vs跨平台vs命令行_为啥有的库连exe都没有.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+点进一个高星宝藏库的 `Releases`，结果发现 **0 个 `.exe`**——千万别以为项目坏了！GitHub 上的软件按形态分成 3 类：**`Native`（单系统原生只认一家）**、**`Cross-Platform`（一芯三壳，各下 `.exe/.dmg/.AppImage`）** 和 **`Web / CLI / Docker`（没双击安装包，靠统一环境全平台通吃，交给 AI 一键配好就能跑）**！
+
+<WidgetEmbed id="gh-app-forms" title="单平台 vs 跨平台 vs 命令行 3 种软件形态沙盘" />
+
+## 只记 3 个词
+
+- **`Native`（单系统原生应用）**：只针对单一操作系统开发（如纯 macOS `.dmg`），轻快但换系统打不开。
+- **`Cross-Platform`（跨平台套壳）**：一套核心代码分别打包成 `.exe` / `.dmg` / `.AppImage` 三端安装包（如 VS Code、Obsidian）。
+- **`CLI / Docker`（命令行与容器形态）**：没有传统双击安装包，靠统一运行环境全平台通吃，直接发链接让 AI 自动配环境启动最省心。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+我看中了这个 GitHub Repository：[贴网址]，但它在 Releases 里没有现成的 Windows .exe 安装包。请先判断它是 Native 单平台（不支持 Windows 就帮我找平替）还是 CLI / Python / Node / Docker 跨平台项目；如果 Windows 能跑，请直接帮我把运行环境和启动入口一键配好。
+```

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harness 消融与定期瘦身沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="消融瘦身模式">
+<button class="w-btn is-warn" type="button" data-mode="bloat" aria-pressed="false">只增不减</button>
+<button class="w-btn" type="button" data-mode="cut" aria-pressed="true">✂️ 消融删废</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">📊 跑对比考卷</button>
+<span class="w-stat is-ok" id="stat">准确率 96%</span>
+</header>
+<section class="w-stage" aria-label="Harness消融瘦身画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>Harness 消融瘦身（Keep-or-Cut）</strong>：砍掉 3 个零收益的旧规则和闲置 MCP，案板腾空、准确率反升到 96%！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const LAYERS = [
+  { lbl: '📜 1页宪法', keep: true },
+  { lbl: '🛡️ 0档门禁', keep: true },
+  { lbl: '🎯 活跃Skill', keep: true },
+  { lbl: '💤 半年闲置MCP', keep: false },
+  { lbl: '🩹 过期旧补丁', keep: false },
+  { lbl: '📢 重复废话规则', keep: false },
+];
+const st = { mode: 'cut', t: 0, run: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.run = true; sync(); }
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'cut';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '准确率 96%' : '过载跌至 68%';
+  footEl.innerHTML = ok
+    ? '<strong>Keep-or-Cut 消融瘦身</strong>：拿固定考卷关掉可疑层测一次，不掉分就果断删！减负反而更准更快！'
+    : '<strong>只增不减堆叠</strong>：半年攒满过期规则与闲置 MCP，案板开局占满 84%，AI 越配越糊涂！';
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.run) { st.t += dt * 1.1; if (st.t >= 1) { st.t = 1; st.run = false; } }
+    const ok = st.mode === 'cut', p = st.t;
+
+    // Left 6 mounted layers (2x3 grid)
+    LAYERS.forEach((l, i) => {
+      const col = i % 2, row = Math.floor(i / 2);
+      const x = 20 + col * 168, y = 22 + row * 58;
+      const cut = ok && !l.keep;
+      c.globalAlpha = cut ? Math.max(0.22, 1 - p * 0.78) : 1;
+      rr(c, x, y, 156, 44, 9);
+      c.fillStyle = l.keep ? 'rgba(14,48,40,0.9)' : 'rgba(72,16,32,0.85)'; c.fill();
+      c.strokeStyle = l.keep ? '#34d399' : '#fb7185'; c.lineWidth = 1.8; c.stroke();
+      txt(c, cut && p > 0.4 ? '✂️ 已删废层' : l.lbl, x + 78, y + 26, '#f8fafc', 11);
+      c.globalAlpha = 1;
+    });
+
+    // Right Eval Dashboard
+    rr(c, 378, 22, 224, 160, 12);
+    c.fillStyle = ok ? 'rgba(14,48,40,0.92)' : 'rgba(72,16,32,0.92)'; c.fill();
+    c.strokeStyle = ok ? '#34d399' : '#fb7185'; c.lineWidth = 2.4; c.stroke();
+    txt(c, '📊 消融对比考卷', 490, 50, '#f8fafc', 12.5);
+
+    const ctxPct = ok ? Math.round(84 - p * 56) : 84;
+    const accPct = ok ? Math.round(68 + p * 28) : 68;
+    // Bar 1: Context load
+    txt(c, `案板占用 ${ctxPct}%`, 490, 80, '#cbd5e1', 10.5);
+    rr(c, 404, 88, 172, 14, 7); c.fillStyle = '#1e293b'; c.fill();
+    rr(c, 404, 88, 172 * (ctxPct / 100), 14, 7); c.fillStyle = ok ? '#38bdf8' : '#fb7185'; c.fill();
+    // Bar 2: Eval accuracy
+    txt(c, `任务准确率 ${accPct}%`, 490, 126, ok ? '#6ee7b7' : '#fda4af', 11);
+    rr(c, 404, 134, 172, 16, 8); c.fillStyle = '#1e293b'; c.fill();
+    rr(c, 404, 134, 172 * (accPct / 100), 16, 8); c.fillStyle = ok ? '#10b981' : '#f43f5e'; c.fill();
+    txt(c, ok ? '删一半反更强!' : '塞太满注意力涣散', 490, 170, '#cbd5e1', 10);
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'cut' ? 'bloat' : 'cut'; go(); }
+  },
+});
+</script>
+</body>
+</html>

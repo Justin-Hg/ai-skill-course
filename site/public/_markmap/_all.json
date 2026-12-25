@@ -60,6 +60,39 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "0jhvh16",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/playbook/learning-paths-by-role/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "全站按身份 3 条学习路线：零基础提效、个人开发与动漫视听"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0zki38z",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "面对全站 116 节实战课不知道从哪开看？按零基础提效、个人+多AI开发与动漫视听 3 条身份路线直达，按步打卡不迷路。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -127,16 +160,16 @@
               ]
             },
             {
-              "id": "0x147pc",
+              "id": "1cjmrv4",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/context-engineering/",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/ai-tool-surfaces-matrix/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "上下文工程入门"
+                      "value": "2026 AI 工具 4 形态选型矩阵：Chat、IDE、CLI 与后台 Agent 怎么分工"
                     }
                   ]
                 }
@@ -145,78 +178,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "19b4oi6",
+                  "id": "11bmkou",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "理解单对话窗口只进不出的堆积真相，学会用物理分身进空房间干脏活、交 5 行纸条即销毁，让主脑始终保持清醒。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1gtcryx",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/task-decomposition/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "复杂大乱麻拆解与总导演编排"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1t3c8b1",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "0qko8f1",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/pushback-and-radar/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "反向拦截与主流技术雷达"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1whze4b",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。"
+                      "value": "别把写代码、跑测试、查资料全塞进网页聊天框人肉复制粘贴；按 Chat、IDE 内联、CLI 终端与后台异步 Agent 四种形态精准分工，效率立翻 5 倍。"
                     }
                   ],
                   "notes": [],
@@ -292,16 +259,16 @@
               ]
             },
             {
-              "id": "06mspv6",
+              "id": "0x147pc",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/context-engineering/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "4 步接力与固定交接单：大活如何拆步防串台"
+                      "value": "上下文工程入门"
                     }
                   ]
                 }
@@ -310,12 +277,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "07xdkv4",
+                  "id": "19b4oi6",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。"
+                      "value": "理解单对话窗口只进不出的堆积真相，学会用物理分身进空房间干脏活、交 5 行纸条即销毁，让主脑始终保持清醒。"
                     }
                   ],
                   "notes": [],
@@ -358,16 +325,16 @@
               ]
             },
             {
-              "id": "16hmgee",
+              "id": "1gtcryx",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/tech-radar-selection/",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/task-decomposition/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "动手前先查雷达选主流：不造过时轮子也不盲追噱头"
+                      "value": "复杂大乱麻拆解与总导演编排"
                     }
                   ]
                 }
@@ -376,12 +343,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "0hm7avu",
+                  "id": "1t3c8b1",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "无论自提方案还是社交爆款工具，动手前先过技术雷达查一手主流生态，再按当下真实规模贴合场景选型，省去半路返工。"
+                      "value": "面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。"
                     }
                   ],
                   "notes": [],
@@ -391,16 +358,16 @@
               ]
             },
             {
-              "id": "1wciu3x",
+              "id": "06mspv6",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/prompt-composition-stages/",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "口令怎么正确搭积木：按阶段组合不打架、不空转"
+                      "value": "4 步接力与固定交接单：大活如何拆步防串台"
                     }
                   ]
                 }
@@ -409,12 +376,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "1u8abp9",
+                  "id": "07xdkv4",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "把常用口令按定方向、动工、验收、沉淀四个阶段拆分，每步只扣 1 块且严禁双写冲突，彻底告别口令打架与过度测试空转。"
+                      "value": "复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。"
                     }
                   ],
                   "notes": [],
@@ -424,16 +391,16 @@
               ]
             },
             {
-              "id": "0li6wwk",
+              "id": "0qko8f1",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/compact-invariant-dsl/",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/pushback-and-radar/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀"
+                      "value": "反向拦截与主流技术雷达"
                     }
                   ]
                 }
@@ -442,12 +409,78 @@
               "data": {},
               "children": [
                 {
-                  "id": "0qh5xlg",
+                  "id": "1whze4b",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "用箭头、小于等于、逻辑与和三目条件把 500 字口语要求压成 2 行零歧义工程伪公式，体积直降 80%，源头刹住过度工程与补丁膨胀。"
+                      "value": "授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1la6lpo",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/one-two-way-door-tradeoff/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "单双向门与代价权衡：小事 10 秒快试，大坑慢下验算"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0rm8fxg",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "决策前先判定可退回的双向门还是难回头的单向门，并逼 AI 摊开每个选项永久牺牲的真实代价，彻底告别“各有优缺点”废话。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "11d9oq2",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/first-principles-steelman/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "第一性原理与最强反方辩护：跳出信息茧房的借脑法"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "19snj5g",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "面对网上吵翻天的观点别顺着倾向让 AI 夸你，先用第一性原理剥出底层硬事实，再逼 AI 替对手打出最强反方牌，扛住才拍板。"
                     }
                   ],
                   "notes": [],
@@ -523,16 +556,16 @@
               ]
             },
             {
-              "id": "1la6lpo",
+              "id": "1wciu3x",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/one-two-way-door-tradeoff/",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/prompt-composition-stages/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "单双向门与代价权衡：小事 10 秒快试，大坑慢下验算"
+                      "value": "口令怎么正确搭积木：按阶段组合不打架、不空转"
                     }
                   ]
                 }
@@ -541,12 +574,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "0rm8fxg",
+                  "id": "1u8abp9",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "决策前先判定可退回的双向门还是难回头的单向门，并逼 AI 摊开每个选项永久牺牲的真实代价，彻底告别“各有优缺点”废话。"
+                      "value": "把常用口令按定方向、动工、验收、沉淀四个阶段拆分，每步只扣 1 块且严禁双写冲突，彻底告别口令打架与过度测试空转。"
                     }
                   ],
                   "notes": [],
@@ -556,16 +589,16 @@
               ]
             },
             {
-              "id": "11d9oq2",
+              "id": "0li6wwk",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/first-principles-steelman/",
+                  "url": "/ai-skill-course/learn/ai-agent/01-communicate/compact-invariant-dsl/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "第一性原理与最强反方辩护：跳出信息茧房的借脑法"
+                      "value": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀"
                     }
                   ]
                 }
@@ -574,12 +607,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "19snj5g",
+                  "id": "0qh5xlg",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "面对网上吵翻天的观点别顺着倾向让 AI 夸你，先用第一性原理剥出底层硬事实，再逼 AI 替对手打出最强反方牌，扛住才拍板。"
+                      "value": "用箭头、小于等于、逻辑与和三目条件把 500 字口语要求压成 2 行零歧义工程伪公式，体积直降 80%，源头刹住过度工程与补丁膨胀。"
                     }
                   ],
                   "notes": [],
@@ -693,39 +726,6 @@
                     {
                       "type": "text",
                       "value": "只靠嘴叮嘱用脚本，AI 手里没现成工具时天生偷懒切回肉眼硬读；必须把现成脚本塞进 Skill，验收只认机器吐出的数字考卷。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "0xv4x8g",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/02-tools/nocode-boss-script-check/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "零代码老板治懒法则：不会写代码怎么治服偷懒 AI"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1fa5ezt",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "不用学写一行代码，零代码老板只要掌握下单要脚本、验收只看脚本路径和机器原始数字这两板斧，就能让 AI 乖乖落盘复用工具。"
                     }
                   ],
                   "notes": [],
@@ -900,6 +900,39 @@
               ]
             },
             {
+              "id": "112pxue",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/02-tools/prompt-caching-prefix-stability/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "喂长资料问 10 轮怎么又快又省一半额度：提示词缓存与前缀稳定"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "10rm7y5",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "把不变的系统规矩和长参考资料原封不动稳放开头，把每次变动的时间、编号和问题统一放末尾，自动命中提示词缓存又快又省一半费用。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
               "id": "0fztmgb",
               "type": "listItem",
               "content": [
@@ -1030,39 +1063,6 @@
                   "children": []
                 }
               ]
-            },
-            {
-              "id": "112pxue",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/02-tools/prompt-caching-prefix-stability/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "喂长资料问 10 轮怎么又快又省一半额度：提示词缓存与前缀稳定"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "10rm7y5",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "把不变的系统规矩和长参考资料原封不动稳放开头，把每次变动的时间、编号和问题统一放末尾，自动命中提示词缓存又快又省一半费用。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
             }
           ]
         },
@@ -1145,16 +1145,16 @@
               ]
             },
             {
-              "id": "158dmrb",
+              "id": "0sbxjtl",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/assumptions-confidence-calibration/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "三振熔断与事实锚定"
+                      "value": "AI 拿不准却装 100% 笃定怎么办：显式亮假设与置信度校准"
                     }
                   ]
                 }
@@ -1163,111 +1163,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "1lilksp",
+                  "id": "17ok9x0",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "0nx81l0",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/prompt-injection-isolation/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "网页文档藏毒指令怎么防：提示词注入与内容隔离"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "0b6xxfd",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "外部网页、邮件或陌生文档可能暗藏诱骗 AI 越权的恶意指令；用数据与指令隔离把外部文本关进只读玻璃罩，只读资料绝不执行正文命令。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1imkf64",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/privacy-redaction-roundtrip/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "公司表格合同怕泄密怎么用云端 AI：隐私打码与本地还原"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1xui46y",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "先在本机用脚本把姓名、手机号与商业底价换成可逆占位符，对照表绝不出本地，只把脱敏版送上云端处理，拿回成品后一键还原。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "0799bgf",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/minefield-fake-script-test/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1w312ii",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "看不懂代码也不怕 AI 写死 PASS 糊弄过关；偷偷故意改错 1 处埋颗雷再跑脚本，抓不出来就是假脚本，抓红且撤雷变绿才是真铁证。"
+                      "value": "面对信息不全的模糊问题，AI 常暗自默认 2–3 个假设却装作十成笃定；逼它先摊开隐含前提并按证据标出高/中/低把握度再拍板。"
                     }
                   ],
                   "notes": [],
@@ -1310,16 +1211,16 @@
               ]
             },
             {
-              "id": "1dizc1e",
+              "id": "0799bgf",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/security-xray-whitelist/",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/minefield-fake-script-test/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "安全 X 光安检：防越权、防降级与路径白名单"
+                      "value": "埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假"
                     }
                   ]
                 }
@@ -1328,12 +1229,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "0fq2hwk",
+                  "id": "1w312ii",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "安全边界绝不能靠口头自称老板或文件名长得像；必须核验真凭证、锁死评审规则防策略降级，并用完整绝对路径白名单识破伪装程序。"
+                      "value": "看不懂代码也不怕 AI 写死 PASS 糊弄过关；偷偷故意改错 1 处埋颗雷再跑脚本，抓不出来就是假脚本，抓红且撤雷变绿才是真铁证。"
                     }
                   ],
                   "notes": [],
@@ -1376,16 +1277,16 @@
               ]
             },
             {
-              "id": "18tr7af",
+              "id": "158dmrb",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/env-secrets-gitignore/",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱"
+                      "value": "三振熔断与事实锚定"
                     }
                   ]
                 }
@@ -1394,78 +1295,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "1mrl1ju",
+                  "id": "1lilksp",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "代码里只留环境变量空槽绝不写明文密码，把存真密钥的 .env 锁进 .gitignore 上云黑名单，推送前全仓扫描确保零密钥泄露。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1cvnjqz",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/no-silent-failure-observability/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "后台脚本悄悄挂了却不知道：治静默失败与透明可观测"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "10eh8v6",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "后台定时任务最怕吞掉报错假装绿灯正常；强制失败立刻返回非 0 退出码并告警，每次跑完输出清晰「成功/跳过/失败」计数回执。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1f5k63s",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/golden-eval-regression/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "改口令换模型不翻车：5 题黄金考卷与回归评测"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "0ud1jic",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "调完提示词或切换轻量模型时，别只随手试 1 句就放行；用固定 5 题黄金考卷跑一遍新旧回归对比，确认旧能力零退化再上线。"
+                      "value": "给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。"
                     }
                   ],
                   "notes": [],
@@ -1508,16 +1343,16 @@
               ]
             },
             {
-              "id": "0sbxjtl",
+              "id": "18i5573",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/assumptions-confidence-calibration/",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/sandbox-and-mock-stubs/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "AI 拿不准却装 100% 笃定怎么办：显式亮假设与置信度校准"
+                      "value": "测试新工具怕伤真数据或烧真钱怎么办：独立沙箱与假桩替身"
                     }
                   ]
                 }
@@ -1526,12 +1361,243 @@
               "data": {},
               "children": [
                 {
-                  "id": "17ok9x0",
+                  "id": "1d6imr9",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "面对信息不全的模糊问题，AI 常暗自默认 2–3 个假设却装作十成笃定；逼它先摊开隐含前提并按证据标出高/中/低把握度再拍板。"
+                      "value": "测试新脚本严禁直接碰真目录、真邮箱或收费接口；先在独立沙箱放脱敏假样本，再把外部真服务换成假桩替身，测爆十次也是 0 损失。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0q24s0i",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/edge-cases-extreme-inputs/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "一碰空文件、生僻字或超大表就崩怎么办：边界条件与极端输入测试"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "16v62l5",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "交付前别只测干干净净的正常样例；主动拿 0 字节空文件、生僻字特殊符号与超大批量 3 类极端样本撞一遍上下限，确保优雅提示不崩溃。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1f5k63s",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/golden-eval-regression/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "改口令换模型不翻车：5 题黄金考卷与回归评测"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0ud1jic",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "调完提示词或切换轻量模型时，别只随手试 1 句就放行；用固定 5 题黄金考卷跑一遍新旧回归对比，确认旧能力零退化再上线。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1cvnjqz",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/no-silent-failure-observability/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "后台脚本悄悄挂了却不知道：治静默失败与透明可观测"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "10eh8v6",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "后台定时任务最怕吞掉报错假装绿灯正常；强制失败立刻返回非 0 退出码并告警，每次跑完输出清晰「成功/跳过/失败」计数回执。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "18tr7af",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/env-secrets-gitignore/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1mrl1ju",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "代码里只留环境变量空槽绝不写明文密码，把存真密钥的 .env 锁进 .gitignore 上云黑名单，推送前全仓扫描确保零密钥泄露。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1imkf64",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/privacy-redaction-roundtrip/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "公司表格合同怕泄密怎么用云端 AI：隐私打码与本地还原"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1xui46y",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "先在本机用脚本把姓名、手机号与商业底价换成可逆占位符，对照表绝不出本地，只把脱敏版送上云端处理，拿回成品后一键还原。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0nx81l0",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/prompt-injection-isolation/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "网页文档藏毒指令怎么防：提示词注入与内容隔离"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0b6xxfd",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "外部网页、邮件或陌生文档可能暗藏诱骗 AI 越权的恶意指令；用数据与指令隔离把外部文本关进只读玻璃罩，只读资料绝不执行正文命令。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1dizc1e",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/03-verify/security-xray-whitelist/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "安全 X 光安检：防越权、防降级与路径白名单"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0fq2hwk",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "安全边界绝不能靠口头自称老板或文件名长得像；必须核验真凭证、锁死评审规则防策略降级，并用完整绝对路径白名单识破伪装程序。"
                     }
                   ],
                   "notes": [],
@@ -1605,72 +1671,6 @@
                   "children": []
                 }
               ]
-            },
-            {
-              "id": "0q24s0i",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/edge-cases-extreme-inputs/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "一碰空文件、生僻字或超大表就崩怎么办：边界条件与极端输入测试"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "16v62l5",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "交付前别只测干干净净的正常样例；主动拿 0 字节空文件、生僻字特殊符号与超大批量 3 类极端样本撞一遍上下限，确保优雅提示不崩溃。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "18i5573",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/03-verify/sandbox-and-mock-stubs/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "测试新工具怕伤真数据或烧真钱怎么办：独立沙箱与假桩替身"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1d6imr9",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "测试新脚本严禁直接碰真目录、真邮箱或收费接口；先在独立沙箱放脱敏假样本，再把外部真服务换成假桩替身，测爆十次也是 0 损失。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
             }
           ]
         },
@@ -1686,39 +1686,6 @@
           "notes": [],
           "data": {},
           "children": [
-            {
-              "id": "0bp4jjg",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/04-memory/rule-compaction-drawer/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "原地合并压缩与规则抽屉"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1jtd210",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "禁止 AI 在长期文档末尾不断贴便签补丁，强制原地删旧并新并归类进场景抽屉，保清爽零冲突。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
             {
               "id": "1nksmee",
               "type": "listItem",
@@ -1744,6 +1711,39 @@
                     {
                       "type": "text",
                       "value": "开新窗口只清掉聊天临时细节，不丢好习惯与死红线；把 20 行高频偏好存进长期错题本，把高危红线锁进底层自动铁闸机。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "06afms8",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/04-memory/constitution-and-drawers/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "规矩分抽屉：极简宪法 + 按需场景抽屉防撑爆案板"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0i5wz4d",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "学课、写代码、做动漫的规矩全摊一张纸必撑爆案板；顶层只留 1 页通用宪法，专属细则分进平时 0 占用的场景抽屉，干啥活拉哪格。"
                     }
                   ],
                   "notes": [],
@@ -1810,72 +1810,6 @@
                     {
                       "type": "text",
                       "value": "告别在每个 AI 软件设置框里重复自我介绍；用唯一纯文本 .md 底座实现全设备全模型秒同步，并严守密钥卫生绝不让密码上云。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "06afms8",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/04-memory/constitution-and-drawers/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "规矩分抽屉：极简宪法 + 按需场景抽屉防撑爆案板"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "0i5wz4d",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "学课、写代码、做动漫的规矩全摊一张纸必撑爆案板；顶层只留 1 页通用宪法，专属细则分进平时 0 占用的场景抽屉，干啥活拉哪格。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1i7j1ol",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/04-memory/bootstrap-load-split-brain/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "自动读入与免 U 盘多端同步：防隐形失忆与多端脑裂"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1qr64sw",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "建了长期记忆却换窗失忆、换电脑笔记不同步？打通开窗自动读入 Bootstrap Load 与私有云仓统一同步，彻底消除多端脑裂。"
                     }
                   ],
                   "notes": [],
@@ -1982,6 +1916,39 @@
                   "children": []
                 }
               ]
+            },
+            {
+              "id": "04qj6t6",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/04-memory/harness-ablation-pruning/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "Harness 消融与定期瘦身：怎么定期删掉拖慢 AI 的废规则与废 MCP"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0so3ld7",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "规则、Skill 和 MCP 不是越装越强——过时冗余层会悄悄稀释 AI 注意力；用固定考卷做 Ablation 消融验证，按 Keep-or-Cut 定期删废减负。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
             }
           ]
         },
@@ -2031,6 +1998,39 @@
               ]
             },
             {
+              "id": "061ccbn",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/cold-spec-review-freeze/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1ugofr3",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "多 AI 并行开工前，把带不做清单的 SPEC.md 交给 0 记忆空房间分身冷审 1 轮（只拦 P0 不拦 P2），补完即冻结 spec-v1 放行开工。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
               "id": "1f6eia5",
               "type": "listItem",
               "content": [
@@ -2064,16 +2064,16 @@
               ]
             },
             {
-              "id": "02m0chu",
+              "id": "00w6155",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/microkernel-hotplug-strip-test/",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/timeout-guard-budget-cap/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "主板热插拔微内核：真解耦 vs 改名换壳假解耦"
+                      "value": "分身与后台任务防跑飞：超时闸门与额度封顶"
                     }
                   ]
                 }
@@ -2082,12 +2082,45 @@
               "data": {},
               "children": [
                 {
-                  "id": "0fzwppb",
+                  "id": "1a34g99",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "真解耦绝不是改字段名换壳，而是把上层插件物理拔光后裸主板仍能 0 报错通电运行；靠标准插槽依赖倒置与物理剥离冷测验真身。"
+                      "value": "派子智能体或无人值守脚本出发前必装时间倒计时与最大轮数/额度双红线，任意触线立刻拉闸停机并交回 5 行已有进度，保住钱包不跑飞。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1kbai77",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/fanout-fanin-arbitration/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "多分身意见打架怎么收口：扇出分治与主控裁决"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0rf9e1v",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "派 3 个分身并行调研或审方案时，先隔离视角独立查证防串话，再由主控按一手证据裁决收口成 1 份唯一推荐，绝不原样甩三份长报告。"
                     }
                   ],
                   "notes": [],
@@ -2196,16 +2229,16 @@
               ]
             },
             {
-              "id": "00w6155",
+              "id": "02m0chu",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/timeout-guard-budget-cap/",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/microkernel-hotplug-strip-test/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "分身与后台任务防跑飞：超时闸门与额度封顶"
+                      "value": "主板热插拔微内核：真解耦 vs 改名换壳假解耦"
                     }
                   ]
                 }
@@ -2214,12 +2247,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "1a34g99",
+                  "id": "0fzwppb",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "派子智能体或无人值守脚本出发前必装时间倒计时与最大轮数/额度双红线，任意触线立刻拉闸停机并交回 5 行已有进度，保住钱包不跑飞。"
+                      "value": "真解耦绝不是改字段名换壳，而是把上层插件物理拔光后裸主板仍能 0 报错通电运行；靠标准插槽依赖倒置与物理剥离冷测验真身。"
                     }
                   ],
                   "notes": [],
@@ -2229,16 +2262,16 @@
               ]
             },
             {
-              "id": "1kbai77",
+              "id": "1ficz2r",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/fanout-fanin-arbitration/",
+                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/capstone-e2e-delivery/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "多分身意见打架怎么收口：扇出分治与主控裁决"
+                      "value": "AI 工程端到端交付串烧总课：把 5 阶段技巧连成 1 次从 0 到 1 稳交付"
                     }
                   ]
                 }
@@ -2247,78 +2280,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "0rf9e1v",
+                  "id": "1nan0ex",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "派 3 个分身并行调研或审方案时，先隔离视角独立查证防串话，再由主控按一手证据裁决收口成 1 份唯一推荐，绝不原样甩三份长报告。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "0w6vp0l",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/hitl-approval-gate/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "长流程怕 AI 擅自乱动怎么办：关键闸口与人工审批"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "0oydbd4",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "长流程自动化别走两个极端：低危可逆步骤静默自动跑完不打断，触及删数据、对外发信、推主干或花钱时强制停在审批闸口等你拍板。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "061ccbn",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/cold-spec-review-freeze/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1ugofr3",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "多 AI 并行开工前，把带不做清单的 SPEC.md 交给 0 记忆空房间分身冷审 1 轮（只拦 P0 不拦 P2），补完即冻结 spec-v1 放行开工。"
+                      "value": "告别只会单点背技巧却拼不成完整项目；用 3 行合同、算力路由、冷审冻结、隔离工位、冒烟验真与复盘入抽屉 6 步闭环，亲手走通一次从 0 到 1 交付。"
                     }
                   ],
                   "notes": [],
@@ -2350,123 +2317,24 @@
       "data": {},
       "children": [
         {
-          "id": "0xnfvhs",
+          "id": "0fb4b4o",
           "type": "heading",
           "content": [
             {
               "type": "text",
-              "value": "阶段 1 · 看懂仓库与本地时光机"
+              "value": "阶段 1 · 零命令行逛开源与秒挑包"
             }
           ],
           "notes": [],
           "data": {},
           "children": [
             {
-              "id": "16mo55l",
+              "id": "1q6rhlz",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/repo-releases-anatomy/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "陌生仓库看门道与 Releases 精准挑包"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "19r6p7y",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "告别误点绿色 Code 按钮下错源码包，学会网址加 /releases 直达发行柜台，并展开折叠 Assets 精准挑出对应系统安装包。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1dx7s0s",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/git-time-machine/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "本地 Git 时光机：告别最终版_v2，随时一键读档"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1v36qu3",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "告别桌面堆满“最终版_v2_真最终版”的文件噩梦，用本地 Git 时光机只管维护 1 个主文件，每次改好拍下 Commit 存档，改崩随时 1 秒无损读档。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "02d4nv9",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/undo-reset-revert/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "真后悔药选型：Reset 回退与 Revert 留痕"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "0swzrrw",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "按提交是否已推送云端精准选型后悔药：本地草稿用 Reset 无痕回退，已推团队主线用 Revert 留痕撤销，误删还能靠 Reflog 急救。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1alnsij",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/repo-3-step-overview/",
+                  "url": "/ai-skill-course/learn/github-guide/01-use-open-source/repo-3-step-overview/",
                   "children": [
                     {
                       "type": "text",
@@ -2479,7 +2347,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1q9pswv",
+                  "id": "155ysg5",
                   "type": "listItem",
                   "content": [
                     {
@@ -2494,12 +2362,12 @@
               ]
             },
             {
-              "id": "02omru6",
+              "id": "1s8tlui",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/readme-free-vs-pro-license/",
+                  "url": "/ai-skill-course/learn/github-guide/01-use-open-source/readme-free-vs-pro-license/",
                   "children": [
                     {
                       "type": "text",
@@ -2512,7 +2380,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1ywqt6j",
+                  "id": "0ly67l0",
                   "type": "listItem",
                   "content": [
                     {
@@ -2527,12 +2395,12 @@
               ]
             },
             {
-              "id": "1x2b3jf",
+              "id": "0hedss7",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/filename-suffix-chip-picker/",
+                  "url": "/ai-skill-course/learn/github-guide/01-use-open-source/filename-suffix-chip-picker/",
                   "children": [
                     {
                       "type": "text",
@@ -2545,7 +2413,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1go3m2h",
+                  "id": "15x0zx3",
                   "type": "listItem",
                   "content": [
                     {
@@ -2560,12 +2428,12 @@
               ]
             },
             {
-              "id": "0c4tj1h",
+              "id": "0eyg4zl",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/native-cross-cli-forms/",
+                  "url": "/ai-skill-course/learn/github-guide/01-use-open-source/native-cross-cli-forms/",
                   "children": [
                     {
                       "type": "text",
@@ -2578,7 +2446,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1wmpvdu",
+                  "id": "0iupkb3",
                   "type": "listItem",
                   "content": [
                     {
@@ -2593,12 +2461,12 @@
               ]
             },
             {
-              "id": "04frglg",
+              "id": "1q2xlko",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/issues-health-mcp-egg/",
+                  "url": "/ai-skill-course/learn/github-guide/01-use-open-source/issues-health-mcp-egg/",
                   "children": [
                     {
                       "type": "text",
@@ -2611,7 +2479,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "0kcelrd",
+                  "id": "0x8irc7",
                   "type": "listItem",
                   "content": [
                     {
@@ -2626,12 +2494,12 @@
               ]
             },
             {
-              "id": "1wksjfm",
+              "id": "0qwle2m",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/trending-radar-alternatives/",
+                  "url": "/ai-skill-course/learn/github-guide/01-use-open-source/trending-radar-alternatives/",
                   "children": [
                     {
                       "type": "text",
@@ -2644,7 +2512,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "0ycoyh2",
+                  "id": "1apbyrt",
                   "type": "listItem",
                   "content": [
                     {
@@ -2659,12 +2527,12 @@
               ]
             },
             {
-              "id": "1qtbrha",
+              "id": "123z45e",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/fuzzy-landscape-topics/",
+                  "url": "/ai-skill-course/learn/github-guide/01-use-open-source/fuzzy-landscape-topics/",
                   "children": [
                     {
                       "type": "text",
@@ -2677,7 +2545,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "161k7tp",
+                  "id": "1xqq7o0",
                   "type": "listItem",
                   "content": [
                     {
@@ -2692,12 +2560,12 @@
               ]
             },
             {
-              "id": "19jm4uz",
+              "id": "15gomcn",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/fork-backup-sync-upstream/",
+                  "url": "/ai-skill-course/learn/github-guide/01-use-open-source/fork-backup-sync-upstream/",
                   "children": [
                     {
                       "type": "text",
@@ -2710,7 +2578,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1tg1mo6",
+                  "id": "1266pse",
                   "type": "listItem",
                   "content": [
                     {
@@ -2723,212 +2591,28 @@
                   "children": []
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "1t9gb1u",
+          "type": "heading",
+          "content": [
             {
-              "id": "0ixkoah",
+              "type": "text",
+              "value": "阶段 2 · 新机防呆与本地时光机"
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0i46fpx",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/gitignore-env-gate/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": ".gitignore 自动门禁：拦住隐私密码与超大缓存不上云"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1iglkd7",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "把存放真实密钥的 .env 和几百 MB 临时缓存写进根目录 .gitignore 黑名单，存档和推送时自动安全留在本机，绝不误传上公网。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "0aajalr",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/ignored-files-machine-move/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "被拦截文件怎么搬家：换电脑删垃圾、带钥匙、新机秒复活"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "0zofqfx",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "换电脑时别把被 .gitignore 拦下的缓存拷爆 U 盘也别误删真密码；再生缓存直接删、真密钥走保险箱、仓库留 .env.example 空模板，30 秒无缝复活。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "0dp2in6",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/github-cli-token-auth/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "0j85wui",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "GitHub 已禁用命令行直输密码推送；配好锁进系统凭证库的 Token/SSH 门禁卡与官方 gh 遥控器，点一次网页授权，以后 AI 建库查 PR 秒通行。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "11beqds",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/stage-and-stash-drafts/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1croifz",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "改了一堆文件时用 Stage 购物车只挑成品单独拍干净 Commit；临时要切分支改急件时用 Stash 把半成品藏进草稿抽屉，回来一秒原样掏出。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "012g4nf",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/partial-restore-cherry-pick/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1g8qn35",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "想拿回 v1 的配色、v4 的版式和 v9 的最新文案，别整盘回退抹掉心血；用 git restore --source 单文件穿越与 Cherry-Pick 单摘提交拼终稿。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "15ckara",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/git-tag-log-search/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 秒捞"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "09vspso",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "改了十几稿翻哈希乱码像大海捞针？拍板节点立刻贴 Git Tag 永久书签按名直达，忘了版本号用 git log -S 按词 3 秒筛出历史提交。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1eer3q9",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/new-pc-git-foolproof-config/",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/new-pc-git-foolproof-config/",
                   "children": [
                     {
                       "type": "text",
@@ -2941,7 +2625,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "0dw3sfw",
+                  "id": "0fa7obp",
                   "type": "listItem",
                   "content": [
                     {
@@ -2956,12 +2640,276 @@
               ]
             },
             {
-              "id": "0n5v0qw",
+              "id": "008kyyo",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/large-files-lfs-external/",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/git-time-machine/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "本地 Git 时光机：告别最终版_v2，随时一键读档"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1lxalyr",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "告别桌面堆满“最终版_v2_真最终版”的文件噩梦，用本地 Git 时光机只管维护 1 个主文件，每次改好拍下 Commit 存档，改崩随时 1 秒无损读档。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "0jh96ws",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/stage-and-stash-drafts/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0fl3imv",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "改了一堆文件时用 Stage 购物车只挑成品单独拍干净 Commit；临时要切分支改急件时用 Stash 把半成品藏进草稿抽屉，回来一秒原样掏出。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "08dt9r1",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/gitignore-env-gate/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": ".gitignore 自动门禁：拦住隐私密码与超大缓存不上云"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1wogrrn",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "把存放真实密钥的 .env 和几百 MB 临时缓存写进根目录 .gitignore 黑名单，存档和推送时自动安全留在本机，绝不误传上公网。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "10e1nl7",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/ignored-files-machine-move/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "被拦截文件怎么搬家：换电脑删垃圾、带钥匙、新机秒复活"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1190tv0",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "换电脑时别把被 .gitignore 拦下的缓存拷爆 U 盘也别误删真密码；再生缓存直接删、真密钥走保险箱、仓库留 .env.example 空模板，30 秒无缝复活。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "167k246",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/github-cli-token-auth/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "GitHub CLI (gh) 与安全门禁卡：一次授权让 AI 秒管仓库"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0bfjvrk",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "GitHub 已禁用命令行直输密码推送；配好锁进系统凭证库的 Token/SSH 门禁卡与官方 gh 遥控器，点一次网页授权，以后 AI 建库查 PR 秒通行。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "068z4nd",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/undo-reset-revert/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "真后悔药选型：Reset 回退与 Revert 留痕"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1goljxz",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "按提交是否已推送云端精准选型后悔药：本地草稿用 Reset 无痕回退，已推团队主线用 Revert 留痕撤销，误删还能靠 Reflog 急救。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1nrykvr",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/partial-restore-cherry-pick/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "局部穿越与摘樱桃：多稿拼终稿，绝不整盘回退"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1bmwtkc",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "想拿回 v1 的配色、v4 的版式和 v9 的最新文案，别整盘回退抹掉心血；用 git restore --source 单文件穿越与 Cherry-Pick 单摘提交拼终稿。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "13csklm",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/git-tag-log-search/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "定稿书签与按词翻旧稿：Git Tag 永久书签 + git log -S 秒捞"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0k73eoq",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "改了十几稿翻哈希乱码像大海捞针？拍板节点立刻贴 Git Tag 永久书签按名直达，忘了版本号用 git log -S 按词 3 秒筛出历史提交。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "07bcun0",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/large-files-lfs-external/",
                   "children": [
                     {
                       "type": "text",
@@ -2974,7 +2922,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1acz6ih",
+                  "id": "0jvr6rt",
                   "type": "listItem",
                   "content": [
                     {
@@ -2989,12 +2937,12 @@
               ]
             },
             {
-              "id": "0npv8kp",
+              "id": "0vx1wvh",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/emergency-secret-scrub-history/",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/emergency-secret-scrub-history/",
                   "children": [
                     {
                       "type": "text",
@@ -3007,7 +2955,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "0pv2ewy",
+                  "id": "02ucihx",
                   "type": "listItem",
                   "content": [
                     {
@@ -3022,12 +2970,12 @@
               ]
             },
             {
-              "id": "1s7gqps",
+              "id": "1hbg2gs",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/01-basics-and-commit/git-bisect-and-blame/",
+                  "url": "/ai-skill-course/learn/github-guide/02-local-git/git-bisect-and-blame/",
                   "children": [
                     {
                       "type": "text",
@@ -3040,7 +2988,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1blobyz",
+                  "id": "0r3dvet",
                   "type": "listItem",
                   "content": [
                     {
@@ -3057,24 +3005,24 @@
           ]
         },
         {
-          "id": "0lv6a2m",
+          "id": "023sbej",
           "type": "heading",
           "content": [
             {
               "type": "text",
-              "value": "阶段 2 · 分支试错与多工位并行"
+              "value": "阶段 3 · 分支试错与多工位并行"
             }
           ],
           "notes": [],
           "data": {},
           "children": [
             {
-              "id": "0ehle3c",
+              "id": "11tg1wj",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/branch-parallel-universe/",
+                  "url": "/ai-skill-course/learn/github-guide/03-branch-and-worktree/branch-parallel-universe/",
                   "children": [
                     {
                       "type": "text",
@@ -3087,7 +3035,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1dycbm6",
+                  "id": "09alhxd",
                   "type": "listItem",
                   "content": [
                     {
@@ -3102,12 +3050,12 @@
               ]
             },
             {
-              "id": "0bv355a",
+              "id": "0th89zl",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/worktree-parallel-lanes/",
+                  "url": "/ai-skill-course/learn/github-guide/03-branch-and-worktree/worktree-parallel-lanes/",
                   "children": [
                     {
                       "type": "text",
@@ -3120,7 +3068,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1fs98bx",
+                  "id": "0btiawg",
                   "type": "listItem",
                   "content": [
                     {
@@ -3135,12 +3083,12 @@
               ]
             },
             {
-              "id": "0hmiqg8",
+              "id": "0rivlfv",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/archive-branch-align-main/",
+                  "url": "/ai-skill-course/learn/github-guide/03-branch-and-worktree/archive-branch-align-main/",
                   "children": [
                     {
                       "type": "text",
@@ -3153,7 +3101,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "00rk9nd",
+                  "id": "0u96ltm",
                   "type": "listItem",
                   "content": [
                     {
@@ -3168,12 +3116,12 @@
               ]
             },
             {
-              "id": "1bzhcmr",
+              "id": "12sa4ys",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/02-branch-and-worktree/cleanup-branch-worktree/",
+                  "url": "/ai-skill-course/learn/github-guide/03-branch-and-worktree/cleanup-branch-worktree/",
                   "children": [
                     {
                       "type": "text",
@@ -3186,7 +3134,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1bry2vv",
+                  "id": "0xro7gr",
                   "type": "listItem",
                   "content": [
                     {
@@ -3203,156 +3151,24 @@
           ]
         },
         {
-          "id": "13t7aam",
+          "id": "1vlt92z",
           "type": "heading",
           "content": [
             {
               "type": "text",
-              "value": "阶段 3 · 工单派活与 PR 门禁"
+              "value": "阶段 4 · 协作工单、PR 门禁与发版"
             }
           ],
           "notes": [],
           "data": {},
           "children": [
             {
-              "id": "01dq74j",
+              "id": "048wtjz",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/issue-driven-closes/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "工单驱动与 Closes"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1qsf8jf",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "告别把待办与 Bug 散落在聊天框里重复改崩，用 3 行最小工单拆单挂牌、每 AI 各领 1 单隔离开发，并在 PR 附上 Closes"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1n2vpws",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/pr-gate-gitignore/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": ".gitignore 门禁与 PR 云端安检口"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1mrdgsx",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "避免把本地密钥或大视频直接推上公开主线，先靠 .gitignore 自动拦下违禁文件，再经 Push 与 Pull Request 安检绿灯合并。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "03uwgp6",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/github-pages-free-hosting/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "GitHub Pages 免费建站：0 成本永久网址与防缓存"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "10jfchy",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "把带 index.html 的网页仓库推上 GitHub Pages，0 成本自动生成手机电脑直开的永久 HTTPS 网址，更新后加 ?v= 参数防缓存秒看新版。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1tmvkun",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/github-actions-when-to-use/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "GitHub Actions 云端自动流水线：何时用、何时别硬上"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1r1zz44",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "多人 PR 自动验错或跨平台打三端安装包才真需要 GitHub Actions；纯静态小网页切忌杀鸡用牛刀，本机推前安检加原生 Pages 更稳更快。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "145opm7",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/public-vs-private-repos/",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/public-vs-private-repos/",
                   "children": [
                     {
                       "type": "text",
@@ -3365,7 +3181,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1vgjzo6",
+                  "id": "1tm0vzu",
                   "type": "listItem",
                   "content": [
                     {
@@ -3380,12 +3196,12 @@
               ]
             },
             {
-              "id": "19vd8ed",
+              "id": "0w8pm51",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/normative-issue-bug-report/",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/normative-issue-bug-report/",
                   "children": [
                     {
                       "type": "text",
@@ -3398,7 +3214,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "06pu4io",
+                  "id": "0n0ksu7",
                   "type": "listItem",
                   "content": [
                     {
@@ -3413,16 +3229,16 @@
               ]
             },
             {
-              "id": "1neaq67",
+              "id": "1ysr1rb",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/semver-release-tag-publish/",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/issue-driven-closes/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "用 Release Tag 给作品打正式版本号：SemVer 与一键上架安装包"
+                      "value": "工单驱动与 Closes #N 合并自动销单"
                     }
                   ]
                 }
@@ -3431,12 +3247,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "0y2gbaw",
+                  "id": "1q9w29w",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "告别微信群发“最终版2.zip”；按 SemVer 三段号打 Git Tag 并一键发布 GitHub Release 柜台，自带更新日志与 /releases/latest 永久直达链接。"
+                      "value": "告别把待办与 Bug 散落在聊天框里重复改崩，用 3 行最小工单拆单挂牌、每 AI 各领 1 单隔离开发，并在 PR 附上 Closes #N 实现合并自动销单。"
                     }
                   ],
                   "notes": [],
@@ -3446,16 +3262,16 @@
               ]
             },
             {
-              "id": "0lowh3g",
+              "id": "1ritvmh",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/precommit-hook-refonly-handoff/",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/pr-gate-gitignore/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "本地多 AI 防误传铁闸：Pre-Commit 钩子与只传变量名交接"
+                      "value": "云端同步与 PR 安检口：Push、差异核查与安全合并"
                     }
                   ]
                 }
@@ -3464,12 +3280,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "1yrwvfr",
+                  "id": "1ju8wmm",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "本地多 AI 协作光靠嘴嘱咐挡不住走神把密钥写进正文；装一道 0.1 秒扫描的 Pre-Commit 本地铁闸并坚持只传变量名交接，脏提交进不了历史。"
+                      "value": "改完支线绝不直接硬推正式 main 主线；先把干净分支 Push 上云，通过 Pull Request 云端安检口核查差异与自动测试，全绿再安全合入主线。"
                     }
                   ],
                   "notes": [],
@@ -3479,16 +3295,16 @@
               ]
             },
             {
-              "id": "1akkvmo",
+              "id": "0er5gtq",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/solo-multi-ai-e2e-5steps/",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/issue-pr-templates-standard-review/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "单人与本地多 AI 端到端 5 步总路线：从磨需求到冻结发版"
+                      "value": "Git 工程化标准模板：需求单模具与 PR 规范审批批复"
                     }
                   ]
                 }
@@ -3497,12 +3313,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "03i651t",
+                  "id": "0akojre",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "把磨需求、冷审冻规格、工单加 Worktree 并行、冒烟回归验收与单维打磨发版串成 1 条标准闭环，开局 2 行公式直接驱动全链路。"
+                      "value": "用极简 ISSUE_TEMPLATE 与 PULL_REQUEST_TEMPLATE 统一需求单和交卷表，审批固定按 Approve / 仅 P0 打回 / Comment 三档签批，告别糊涂账。"
                     }
                   ],
                   "notes": [],
@@ -3512,45 +3328,12 @@
               ]
             },
             {
-              "id": "1g92793",
+              "id": "1rxnher",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/assignees-projects-auto-board/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "方案定稿后怎么派人盯进度：Assignees 与 Projects 自动看板"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "0xrq0pu",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "告别群聊口头 @ 人被刷没的盲盒进度；每张工单锁死 1 个唯一 Assignee 责任人并挂入 GitHub Projects 自动看板，合并 PR 自动推卡刷新。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
-              "id": "1pvplgz",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/branch-protection-codeowners/",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/branch-protection-codeowners/",
                   "children": [
                     {
                       "type": "text",
@@ -3563,7 +3346,7 @@
               "data": {},
               "children": [
                 {
-                  "id": "1tjjvuj",
+                  "id": "185ra7f",
                   "type": "listItem",
                   "content": [
                     {
@@ -3578,16 +3361,16 @@
               ]
             },
             {
-              "id": "00xrvzy",
+              "id": "0um8lks",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/github-guide/03-pr-and-issues/issue-pr-templates-standard-review/",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/precommit-hook-refonly-handoff/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "Git 工程化标准模板：需求单模具与 PR 规范审批批复"
+                      "value": "本地多 AI 防误传铁闸：Pre-Commit 钩子与只传变量名交接"
                     }
                   ]
                 }
@@ -3596,12 +3379,177 @@
               "data": {},
               "children": [
                 {
-                  "id": "1q8cnod",
+                  "id": "0gqex2z",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "用极简 ISSUE_TEMPLATE 与 PULL_REQUEST_TEMPLATE 统一需求单和交卷表，审批固定按 Approve / 仅 P0 打回 / Comment 三档签批，告别糊涂账。"
+                      "value": "本地多 AI 协作光靠嘴嘱咐挡不住走神把密钥写进正文；装一道 0.1 秒扫描的 Pre-Commit 本地铁闸并坚持只传变量名交接，脏提交进不了历史。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "00unnpj",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/assignees-projects-auto-board/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "方案定稿后怎么派人盯进度：Assignees 与 Projects 自动看板"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1m11drl",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "告别群聊口头 @ 人被刷没的盲盒进度；每张工单锁死 1 个唯一 Assignee 责任人并挂入 GitHub Projects 自动看板，合并 PR 自动推卡刷新。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "10q155b",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/semver-release-tag-publish/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "用 Release Tag 给作品打正式版本号：SemVer 与一键上架安装包"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0rmwt9i",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "告别微信群发“最终版2.zip”；按 SemVer 三段号打 Git Tag 并一键发布 GitHub Release 柜台，自带更新日志与 /releases/latest 永久直达链接。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "05ab63e",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/github-pages-free-hosting/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "GitHub Pages 免费建站：0 成本永久网址与防缓存"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1o7iocs",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "把带 index.html 的网页仓库推上 GitHub Pages，0 成本自动生成手机电脑直开的永久 HTTPS 网址，更新后加 ?v= 参数防缓存秒看新版。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1gwnhfj",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/github-actions-when-to-use/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "GitHub Actions 云端自动流水线：何时用、何时别硬上"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1y79y3v",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "多人 PR 自动验错或跨平台打三端安装包才真需要 GitHub Actions；纯静态小网页切忌杀鸡用牛刀，本机推前安检加原生 Pages 更稳更快。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1vx892o",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/github-guide/04-collab-and-release/solo-multi-ai-e2e-5steps/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "单人与本地多 AI 端到端 5 步总路线：从磨需求到冻结发版"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "0cljrs2",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "把磨需求、冷审冻规格、工单加 Worktree 并行、冒烟回归验收与单维打磨发版串成 1 条标准闭环，开局 2 行公式直接驱动全链路。"
                     }
                   ],
                   "notes": [],
@@ -3644,6 +3592,39 @@
           "notes": [],
           "data": {},
           "children": [
+            {
+              "id": "0s9rn6p",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/01-shot-and-light/audiovisual-4-stage-map/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "视听 4 阶全景地图：从 L0 单帧到声画卡点"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1kczwi7",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
             {
               "id": "0c7v4ag",
               "type": "listItem",
@@ -3777,39 +3758,6 @@
               ]
             },
             {
-              "id": "0s9rn6p",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/anime/01-shot-and-light/audiovisual-4-stage-map/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "视听 4 阶全景地图：从 L0 单帧到声画卡点"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1kczwi7",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
               "id": "1xxlti3",
               "type": "listItem",
               "content": [
@@ -3857,16 +3805,16 @@
           "data": {},
           "children": [
             {
-              "id": "1mm0zkr",
+              "id": "1pyth79",
               "type": "listItem",
               "content": [
                 {
                   "type": "link",
-                  "url": "/ai-skill-course/learn/anime/02-character-acting/kuchipaku-lip-sync/",
+                  "url": "/ai-skill-course/learn/anime/02-character-acting/ai-character-consistency-lock/",
                   "children": [
                     {
                       "type": "text",
-                      "value": "动漫原画对口型：Kuchipaku 与 Viseme"
+                      "value": "AI 动漫跨镜锁脸与三视图锚定：切镜头绝不换脸换衣服"
                     }
                   ]
                 }
@@ -3875,12 +3823,12 @@
               "data": {},
               "children": [
                 {
-                  "id": "134dyer",
+                  "id": "1a48xhw",
                   "type": "listItem",
                   "content": [
                     {
                       "type": "text",
-                      "value": "用同画风闭口、半张、大张 3 态原画线稿跟随语音波形 3–6Hz 呼吸张合，彻底告别鬼畜粉红椭圆假嘴。"
+                      "value": "纯靠文字描述连抽多个镜头，AI 每次都会重新捏脸导致跨镜换人；先定死角色三视图母版与不变锚点词并锁参考图，多机位切换颜值衣领 0 漂移。"
                     }
                   ],
                   "notes": [],
@@ -3914,6 +3862,39 @@
                     {
                       "type": "text",
                       "value": "用 60ms 极速闭眼加 140ms 柔和缓睁的非对称曲线制作自然眨眼，并确保闭眼帧瞳孔像素残留严格归零（0px Iris Bleed）。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1mm0zkr",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/02-character-acting/kuchipaku-lip-sync/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "动漫原画对口型：Kuchipaku 与 Viseme"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "134dyer",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "用同画风闭口、半张、大张 3 态原画线稿跟随语音波形 3–6Hz 呼吸张合，彻底告别鬼畜粉红椭圆假嘴。"
                     }
                   ],
                   "notes": [],
@@ -4050,39 +4031,6 @@
           "data": {},
           "children": [
             {
-              "id": "1m1p06i",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "link",
-                  "url": "/ai-skill-course/learn/anime/04-seam-continuity/seam-continuity/",
-                  "children": [
-                    {
-                      "type": "text",
-                      "value": "S01→S02 跨镜拼缝连续性与匹配剪辑"
-                    }
-                  ]
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": [
-                {
-                  "id": "1h5u1pk",
-                  "type": "listItem",
-                  "content": [
-                    {
-                      "type": "text",
-                      "value": "交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。"
-                    }
-                  ],
-                  "notes": [],
-                  "data": {},
-                  "children": []
-                }
-              ]
-            },
-            {
               "id": "1ek2n6n",
               "type": "listItem",
               "content": [
@@ -4107,6 +4055,39 @@
                     {
                       "type": "text",
                       "value": "先验死 L0 单帧母版与 L1 1 秒原子动作，确认零漏色零液化后再放量打磨 L2 单镜与 L3 全片，把试错成本锁死在最底层。"
+                    }
+                  ],
+                  "notes": [],
+                  "data": {},
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "1m1p06i",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "link",
+                  "url": "/ai-skill-course/learn/anime/04-seam-continuity/seam-continuity/",
+                  "children": [
+                    {
+                      "type": "text",
+                      "value": "S01→S02 跨镜拼缝连续性与匹配剪辑"
+                    }
+                  ]
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": [
+                {
+                  "id": "1h5u1pk",
+                  "type": "listItem",
+                  "content": [
+                    {
+                      "type": "text",
+                      "value": "交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。"
                     }
                   ],
                   "notes": [],

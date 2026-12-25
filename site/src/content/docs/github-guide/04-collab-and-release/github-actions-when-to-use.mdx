@@ -1,0 +1,25 @@
+---
+title: GitHub Actions 云端自动流水线：何时用、何时别硬上
+summary: 多人 PR 自动验错或跨平台打三端安装包才真需要 GitHub Actions；纯静态小网页切忌杀鸡用牛刀，本机推前安检加原生 Pages 更稳更快。
+sidebar:
+  order: 11
+widgets: ['gh-actions-fit']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/18_GitHub_Actions云端流水线_何时用与何时别硬上.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+想让软件每次推送代码后自动测报错、还能一次打出 Windows / Mac / Linux 三端安装包，靠的就是 **`GitHub Actions`（云端自动流水线）**；但如果你只是发布纯静态单页，千万别盲目硬上复杂 `CI/CD`——本机推前安检 + 原生 Pages 反而零折腾、更稳更快！
+
+<WidgetEmbed id="gh-actions-fit" title="GitHub Actions 适用场景分流决策沙盘" />
+
+## 只记 2 个词
+
+- **`GitHub Actions`（云端自动流水线工厂）**：GitHub 提供的免费云端机器，每次 Push 或建 PR 自动唤醒，替你跑测试并打包多平台成品。
+- **`CI/CD`（适配边界）**：持续集成与自动发布机制；跨平台打包或多人 PR 强制验错时真香，纯静态小网页切忌过度工程硬上。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+请先帮我评估这个项目到底需不需要配 GitHub Actions（CI/CD）：如果是纯静态网页、无编译步骤，请直接拦停避免过度工程；只有当它确实需要多人 PR 自动验错或跨平台打包 .exe/.dmg 时，再帮我写一份最简可用的流水线。
+```

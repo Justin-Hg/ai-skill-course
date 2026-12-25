@@ -1,0 +1,25 @@
+---
+title: 公开库 vs 私有库：隐私边界与免费额度账
+summary: 公开库免费送 GitHub Pages 与无限云端额度但严禁放隐私密码；私有库无限免费建库锁牢私人资料，但免费版不开 Pages 且云端限 2000 分钟。
+sidebar:
+  order: 1
+widgets: ['gh-public-private']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/19_公开库vs私有库_隐私边界与免费额度账.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+建仓库时最容易踩的两大坑：一是把私人工具或公司笔记误建成了 **`Public Repo`（公开库）** 导致全网可见；二是把想免费建站的静态页放进 **`Private Repo`（私有库）** 撞上 Pages 付费墙，或者狂跑 macOS 机把免费额度烧干。看清公私分工账，白用全套免费福利零踩坑！
+
+<WidgetEmbed id="gh-public-private" title="公开库 vs 私有库隐私边界与额度账沙盘" />
+
+## 只记 2 个词
+
+- **`Public Repo`（公开橱窗仓库）**：全网可见，免费送 `GitHub Pages` 与不限量云端 `Actions`；只放学习学院、作品集、开源工具，严禁放密码和隐私。
+- **`Private Repo`（私人金库仓库）**：无限免费建库仅本人可见，适合个人工具与私密笔记；免费版不开 Pages，云端每月限 `2,000` 分钟（选 Linux 1× 最省）。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+建新仓库或配置云端检查前，请先帮我把关公私边界：① 需要免费开 GitHub Pages 展示且无隐私的内容才放 Public Repo；② 涉及个人工具、笔记或业务代码一律锁进 Private Repo；③ 若私有库确实要配云端检查，只用最省额度的 Linux 1× 机器且仅在 PR 时触发。
+```

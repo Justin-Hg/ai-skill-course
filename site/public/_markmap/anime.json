@@ -23,6 +23,39 @@
       "data": {},
       "children": [
         {
+          "id": "0ffijti",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/01-shot-and-light/audiovisual-4-stage-map/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "视听 4 阶全景地图：从 L0 单帧到声画卡点"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0zonivl",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
           "id": "1fd3351",
           "type": "listItem",
           "content": [
@@ -155,39 +188,6 @@
           ]
         },
         {
-          "id": "0ffijti",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/anime/01-shot-and-light/audiovisual-4-stage-map/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "视听 4 阶全景地图：从 L0 单帧到声画卡点"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "0zonivl",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "拆解剧场版视听 4 阶闭环（画面节拍、角色表演、四轨混音、爬梯拼缝），告别盲抽整片的算力浪费与穿帮。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
           "id": "19wdqd0",
           "type": "listItem",
           "content": [
@@ -235,16 +235,16 @@
       "data": {},
       "children": [
         {
-          "id": "0wqgrm5",
+          "id": "0pn0c6j",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/anime/02-character-acting/kuchipaku-lip-sync/",
+              "url": "/ai-skill-course/learn/anime/02-character-acting/ai-character-consistency-lock/",
               "children": [
                 {
                   "type": "text",
-                  "value": "动漫原画对口型：Kuchipaku 与 Viseme"
+                  "value": "AI 动漫跨镜锁脸与三视图锚定：切镜头绝不换脸换衣服"
                 }
               ]
             }
@@ -253,12 +253,12 @@
           "data": {},
           "children": [
             {
-              "id": "1kq236u",
+              "id": "1noscht",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "用同画风闭口、半张、大张 3 态原画线稿跟随语音波形 3–6Hz 呼吸张合，彻底告别鬼畜粉红椭圆假嘴。"
+                  "value": "纯靠文字描述连抽多个镜头，AI 每次都会重新捏脸导致跨镜换人；先定死角色三视图母版与不变锚点词并锁参考图，多机位切换颜值衣领 0 漂移。"
                 }
               ],
               "notes": [],
@@ -292,6 +292,39 @@
                 {
                   "type": "text",
                   "value": "用 60ms 极速闭眼加 140ms 柔和缓睁的非对称曲线制作自然眨眼，并确保闭眼帧瞳孔像素残留严格归零（0px Iris Bleed）。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0wqgrm5",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/02-character-acting/kuchipaku-lip-sync/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "动漫原画对口型：Kuchipaku 与 Viseme"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1kq236u",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "用同画风闭口、半张、大张 3 态原画线稿跟随语音波形 3–6Hz 呼吸张合，彻底告别鬼畜粉红椭圆假嘴。"
                 }
               ],
               "notes": [],
@@ -428,39 +461,6 @@
       "data": {},
       "children": [
         {
-          "id": "11d21zk",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/anime/04-seam-continuity/seam-continuity/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "S01→S02 跨镜拼缝连续性与匹配剪辑"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "0occ1t8",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
           "id": "0pv04et",
           "type": "listItem",
           "content": [
@@ -485,6 +485,39 @@
                 {
                   "type": "text",
                   "value": "先验死 L0 单帧母版与 L1 1 秒原子动作，确认零漏色零液化后再放量打磨 L2 单镜与 L3 全片，把试错成本锁死在最底层。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "11d21zk",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/anime/04-seam-continuity/seam-continuity/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "S01→S02 跨镜拼缝连续性与匹配剪辑"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0occ1t8",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "交付新镜前用跨镜拼缝对照锁死色温、雨丝方向、音乐调性与 ±0.5 LU 响度差，让相邻镜头切镜不跳戏。"
                 }
               ],
               "notes": [],

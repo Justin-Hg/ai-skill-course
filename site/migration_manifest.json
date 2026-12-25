@@ -1,18 +1,18 @@
 {
   "schema_version": "1.0",
   "summary": {
-    "total_items": 117,
-    "migrated_foundation_count": 2,
-    "migrated_batch1_count": 14,
+    "total_items": 116,
+    "migrated_foundation_count": 7,
+    "migrated_batch1_count": 12,
     "migrated_batch2_count": 10,
     "migrated_batch3_count": 12,
-    "migrated_batch4_count": 12,
+    "migrated_batch4_count": 10,
     "migrated_batch5_count": 15,
-    "migrated_batch6_count": 16,
-    "migrated_batch7_count": 18,
-    "migrated_total_count": 117,
-    "pending_count": 0,
-    "migrated_batch8_count": 18
+    "migrated_batch6_count": 15,
+    "migrated_batch7_count": 17,
+    "migrated_batch8_count": 18,
+    "migrated_total_count": 116,
+    "pending_count": 0
   },
   "items": [
     {
@@ -106,17 +106,6 @@
     {
       "batch": 1,
       "status": "migrated",
-      "subject": "ai-agent",
-      "target_doc": "ai-agent/04-memory/rule-compaction-drawer.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/04_防补丁堆叠杂乱_原地合并重写不贴便签.md",
-      "widgets": [
-        "ag-rule-compaction"
-      ],
-      "verified": true
-    },
-    {
-      "batch": 1,
-      "status": "migrated",
       "subject": "anime",
       "target_doc": "anime/01-shot-and-light/ones-twos-hitstop.mdx",
       "legacy_source": "anime/index.html#lesson=a1",
@@ -151,18 +140,7 @@
       "batch": 1,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/repo-releases-anatomy.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/03_一秒直达Releases与折叠Assets_告别下错SourceCode源码.md",
-      "widgets": [
-        "gh-releases-picker"
-      ],
-      "verified": true
-    },
-    {
-      "batch": 1,
-      "status": "migrated",
-      "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/undo-reset-revert.mdx",
+      "target_doc": "github-guide/02-local-git/undo-reset-revert.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/22_真后悔药选型_Reset与Revert与Reflog急救.md",
       "widgets": [
         "gh-undo-selector"
@@ -173,7 +151,7 @@
       "batch": 1,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/02-branch-and-worktree/worktree-parallel-lanes.mdx",
+      "target_doc": "github-guide/03-branch-and-worktree/worktree-parallel-lanes.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/11_Worktree多开工位_多AI并行绝不打架.md",
       "widgets": [
         "gh-worktree-lanes"
@@ -184,7 +162,7 @@
       "batch": 1,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/pr-gate-gitignore.mdx",
+      "target_doc": "github-guide/04-collab-and-release/pr-gate-gitignore.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/12_云端同步与PR协作_合并前的云端安检口.md",
       "widgets": [
         "gh-pr-gate"
@@ -261,7 +239,7 @@
       "batch": 2,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/git-time-machine.mdx",
+      "target_doc": "github-guide/02-local-git/git-time-machine.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/09_本地Git时光机_告别最终版v2与一键读档.md",
       "widgets": [
         "gh-commit-timemachine"
@@ -272,7 +250,7 @@
       "batch": 2,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/02-branch-and-worktree/branch-parallel-universe.mdx",
+      "target_doc": "github-guide/03-branch-and-worktree/branch-parallel-universe.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/10_Git分支_开平行宇宙大胆试错.md",
       "widgets": [
         "gh-branch-merge"
@@ -283,7 +261,7 @@
       "batch": 2,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/issue-driven-closes.mdx",
+      "target_doc": "github-guide/04-collab-and-release/issue-driven-closes.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/28_自建项目与本地多AI工单驱动_Issue认领与合并自动销单.md",
       "widgets": [
         "gh-issue-closes"
@@ -415,7 +393,7 @@
       "batch": 3,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/02-branch-and-worktree/archive-branch-align-main.mdx",
+      "target_doc": "github-guide/03-branch-and-worktree/archive-branch-align-main.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/16_多条试错路线怎么收口_封存旧路对齐唯一主线.md",
       "widgets": [
         "gh-archive-align"
@@ -426,21 +404,10 @@
       "batch": 3,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/02-branch-and-worktree/cleanup-branch-worktree.mdx",
+      "target_doc": "github-guide/03-branch-and-worktree/cleanup-branch-worktree.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/25_分支与Worktree拆工位收口_告别僵尸分支.md",
       "widgets": [
         "gh-cleanup-worktree"
-      ],
-      "verified": true
-    },
-    {
-      "batch": 4,
-      "status": "migrated",
-      "subject": "ai-agent",
-      "target_doc": "ai-agent/01-communicate/tech-radar-selection.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/01_上手与高效沟通/09_刷到爆款先让AI验货_技术雷达与贴合场景选型.md",
-      "widgets": [
-        "ag-tech-radar"
       ],
       "verified": true
     },
@@ -529,17 +496,6 @@
       "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/02_现成扫码枪与机器考卷_防肉眼硬算.md",
       "widgets": [
         "ag-script-scanner"
-      ],
-      "verified": true
-    },
-    {
-      "batch": 4,
-      "status": "migrated",
-      "subject": "ai-agent",
-      "target_doc": "ai-agent/02-tools/nocode-boss-script-check.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/02_治偷懒与造工具/03_零代码老板治懒法则_要脚本看数字.md",
-      "widgets": [
-        "ag-boss-evidence"
       ],
       "verified": true
     },
@@ -822,17 +778,6 @@
       "batch": 6,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/04-memory/bootstrap-load-split-brain.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/06_自动读入与免U盘多端同步_防隐形失忆与多端脑裂.md",
-      "widgets": [
-        "ag-bootstrap-splitbrain"
-      ],
-      "verified": true
-    },
-    {
-      "batch": 6,
-      "status": "migrated",
-      "subject": "ai-agent",
       "target_doc": "ai-agent/04-memory/constitution-and-drawers.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/04_长期记忆与零囤积/05_规矩分抽屉_宪法与场景抽屉防撑爆.md",
       "widgets": [
@@ -954,17 +899,6 @@
       "batch": 7,
       "status": "migrated",
       "subject": "ai-agent",
-      "target_doc": "ai-agent/05-multi-agent/hitl-approval-gate.mdx",
-      "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/08_长流程怕AI擅自乱动怎么办_关键闸口与人工审批.md",
-      "widgets": [
-        "ag-hitl-gate"
-      ],
-      "verified": true
-    },
-    {
-      "batch": 7,
-      "status": "migrated",
-      "subject": "ai-agent",
       "target_doc": "ai-agent/05-multi-agent/microkernel-hotplug-strip-test.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/05_多AI协作与系统架构/01_主板热插拔微内核_真解耦vs改名换壳.md",
       "widgets": [
@@ -998,7 +932,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/assignees-projects-auto-board.mdx",
+      "target_doc": "github-guide/04-collab-and-release/assignees-projects-auto-board.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/34_方案定稿后怎么派人盯进度_Assignees与Projects自动看板.md",
       "widgets": [
         "gh-projects-board"
@@ -1009,7 +943,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/branch-protection-codeowners.mdx",
+      "target_doc": "github-guide/04-collab-and-release/branch-protection-codeowners.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/36_放心放权双保险_主分支保护锁与CODEOWNERS自动签字.md",
       "widgets": [
         "gh-branch-codeowners"
@@ -1020,7 +954,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/github-actions-when-to-use.mdx",
+      "target_doc": "github-guide/04-collab-and-release/github-actions-when-to-use.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/18_GitHub_Actions云端流水线_何时用与何时别硬上.md",
       "widgets": [
         "gh-actions-fit"
@@ -1031,7 +965,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/github-pages-free-hosting.mdx",
+      "target_doc": "github-guide/04-collab-and-release/github-pages-free-hosting.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/17_GitHub_Pages免费建站_0成本永久网址与防缓存.md",
       "widgets": [
         "gh-pages-hosting"
@@ -1042,7 +976,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/issue-pr-templates-standard-review.mdx",
+      "target_doc": "github-guide/04-collab-and-release/issue-pr-templates-standard-review.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/37_Git工程化标准模板_需求单模具与PR规范审批批复.md",
       "widgets": [
         "gh-standard-templates"
@@ -1053,7 +987,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/normative-issue-bug-report.mdx",
+      "target_doc": "github-guide/04-collab-and-release/normative-issue-bug-report.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/27_给开源作者提规范Issue反馈_3步复现与脱敏模板.md",
       "widgets": [
         "gh-good-issue"
@@ -1064,7 +998,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/precommit-hook-refonly-handoff.mdx",
+      "target_doc": "github-guide/04-collab-and-release/precommit-hook-refonly-handoff.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/32_本地多AI防误传铁闸_PreCommit钩子与只传变量名交接.md",
       "widgets": [
         "gh-precommit-refonly"
@@ -1075,7 +1009,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/public-vs-private-repos.mdx",
+      "target_doc": "github-guide/04-collab-and-release/public-vs-private-repos.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/19_公开库vs私有库_隐私边界与免费额度账.md",
       "widgets": [
         "gh-public-private"
@@ -1086,7 +1020,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/semver-release-tag-publish.mdx",
+      "target_doc": "github-guide/04-collab-and-release/semver-release-tag-publish.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/29_用ReleaseTag给作品打正式版本号_SemVer与一键上架安装包.md",
       "widgets": [
         "gh-semver-release"
@@ -1097,7 +1031,7 @@
       "batch": 7,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/03-pr-and-issues/solo-multi-ai-e2e-5steps.mdx",
+      "target_doc": "github-guide/04-collab-and-release/solo-multi-ai-e2e-5steps.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/33_单人与本地多AI端到端5步总路线_从磨需求到冻结发版.md",
       "widgets": [
         "gh-e2e-5steps"
@@ -1108,7 +1042,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/repo-3-step-overview.mdx",
+      "target_doc": "github-guide/01-use-open-source/repo-3-step-overview.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/01_3步全景总图_看懂陌生GitHub仓库与秒挑安装包.md",
       "widgets": [
         "gh-repo-3step"
@@ -1119,7 +1053,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/readme-free-vs-pro-license.mdx",
+      "target_doc": "github-guide/01-use-open-source/readme-free-vs-pro-license.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/02_门面README与真免费辨别_识破Pro按钮与看懂License.md",
       "widgets": [
         "gh-license-opencore"
@@ -1130,7 +1064,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/filename-suffix-chip-picker.mdx",
+      "target_doc": "github-guide/01-use-open-source/filename-suffix-chip-picker.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/04_后缀钥匙孔与芯片暗号_3刀秒挑exe与x64.md",
       "widgets": [
         "gh-chip-suffix"
@@ -1141,7 +1075,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/native-cross-cli-forms.mdx",
+      "target_doc": "github-guide/01-use-open-source/native-cross-cli-forms.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/05_单平台vs跨平台vs命令行_为啥有的库连exe都没有.md",
       "widgets": [
         "gh-app-forms"
@@ -1152,7 +1086,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/issues-health-mcp-egg.mdx",
+      "target_doc": "github-guide/01-use-open-source/issues-health-mcp-egg.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/06_Issues避坑验货与AI联动彩蛋_识破烂尾坑并认出MCP.md",
       "widgets": [
         "gh-issues-health"
@@ -1163,7 +1097,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/trending-radar-alternatives.mdx",
+      "target_doc": "github-guide/01-use-open-source/trending-radar-alternatives.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/07_信息雷达_被动刷热榜与主动捞平替.md",
       "widgets": [
         "gh-radar-watch"
@@ -1174,7 +1108,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/fuzzy-landscape-topics.mdx",
+      "target_doc": "github-guide/01-use-open-source/fuzzy-landscape-topics.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/08_模糊方向破冰_零词汇摸清整个赛道.md",
       "widgets": [
         "gh-topics-map"
@@ -1185,7 +1119,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/fork-backup-sync-upstream.mdx",
+      "target_doc": "github-guide/01-use-open-source/fork-backup-sync-upstream.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/13_Fork个人备份与同步更新_防删库追新版.md",
       "widgets": [
         "gh-fork-sync"
@@ -1196,7 +1130,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/gitignore-env-gate.mdx",
+      "target_doc": "github-guide/02-local-git/gitignore-env-gate.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/14_gitignore自动门禁_拦住密码与超大缓存不上云.md",
       "widgets": [
         "gh-gitignore-gate"
@@ -1207,7 +1141,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/ignored-files-machine-move.mdx",
+      "target_doc": "github-guide/02-local-git/ignored-files-machine-move.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/15_被拦截文件怎么搬家_换电脑删垃圾带钥匙.md",
       "widgets": [
         "gh-machine-move"
@@ -1218,7 +1152,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/github-cli-token-auth.mdx",
+      "target_doc": "github-guide/02-local-git/github-cli-token-auth.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/20_GitHub_CLI与安全门禁卡_一次授权让AI秒管仓库.md",
       "widgets": [
         "gh-cli-auth"
@@ -1229,7 +1163,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/stage-and-stash-drafts.mdx",
+      "target_doc": "github-guide/02-local-git/stage-and-stash-drafts.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/21_三区挑选与临时草稿箱_Stage与Stash.md",
       "widgets": [
         "gh-stage-stash"
@@ -1240,7 +1174,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/partial-restore-cherry-pick.mdx",
+      "target_doc": "github-guide/02-local-git/partial-restore-cherry-pick.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/23_局部穿越与摘樱桃_多稿拼终稿不整盘回退.md",
       "widgets": [
         "gh-cherry-pick"
@@ -1251,7 +1185,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/git-tag-log-search.mdx",
+      "target_doc": "github-guide/02-local-git/git-tag-log-search.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/24_定稿书签与按词找旧稿_GitTag与Log检索.md",
       "widgets": [
         "gh-tag-logsearch"
@@ -1262,7 +1196,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/new-pc-git-foolproof-config.mdx",
+      "target_doc": "github-guide/02-local-git/new-pc-git-foolproof-config.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/26_新电脑Git防呆配置_中文乱码换行与默认主线.md",
       "widgets": [
         "gh-newpc-config"
@@ -1273,7 +1207,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/large-files-lfs-external.mdx",
+      "target_doc": "github-guide/02-local-git/large-files-lfs-external.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/30_大文件防撑爆_GitLFS提货券边界与视频模型外存.md",
       "widgets": [
         "gh-lfs-boundary"
@@ -1284,7 +1218,7 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/emergency-secret-scrub-history.mdx",
+      "target_doc": "github-guide/02-local-git/emergency-secret-scrub-history.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/31_误传密钥与大文件紧急洗史_先吊销换新再彻底抹净历史.md",
       "widgets": [
         "gh-secret-scrub"
@@ -1295,10 +1229,65 @@
       "batch": 8,
       "status": "migrated",
       "subject": "github-guide",
-      "target_doc": "github-guide/01-basics-and-commit/git-bisect-and-blame.mdx",
+      "target_doc": "github-guide/02-local-git/git-bisect-and-blame.mdx",
       "legacy_source": "02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/35_折半5步查Bug与单行溯源_gitBisect与Blame破案法.md",
       "widgets": [
         "gh-bisect-blame"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 0,
+      "status": "migrated",
+      "subject": "playbook",
+      "target_doc": "playbook/learning-paths-by-role.mdx",
+      "legacy_source": null,
+      "widgets": [
+        "pb-learning-paths"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 0,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/01-communicate/ai-tool-surfaces-matrix.mdx",
+      "legacy_source": null,
+      "widgets": [
+        "ag-tool-surfaces"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 0,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/04-memory/harness-ablation-pruning.mdx",
+      "legacy_source": null,
+      "widgets": [
+        "ag-harness-ablation"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 0,
+      "status": "migrated",
+      "subject": "ai-agent",
+      "target_doc": "ai-agent/05-multi-agent/capstone-e2e-delivery.mdx",
+      "legacy_source": null,
+      "widgets": [
+        "ag-capstone-e2e"
+      ],
+      "verified": true
+    },
+    {
+      "batch": 0,
+      "status": "migrated",
+      "subject": "anime",
+      "target_doc": "anime/02-character-acting/ai-character-consistency-lock.mdx",
+      "legacy_source": null,
+      "widgets": [
+        "an-character-lock"
       ],
       "verified": true
     }

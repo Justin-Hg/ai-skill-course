@@ -1,0 +1,25 @@
+---
+title: 三区挑选与临时草稿箱：Stage 购物车 + Stash 草稿抽屉
+summary: 改了一堆文件时用 Stage 购物车只挑成品单独拍干净 Commit；临时要切分支改急件时用 Stash 把半成品藏进草稿抽屉，回来一秒原样掏出。
+sidebar:
+  order: 3
+widgets: ['gh-stage-stash']
+legacy_source: '02_课程讲义_按用途阶段/07_开源宝库与GitHub实战/21_三区挑选与临时草稿箱_Stage与Stash.md'
+---
+
+import WidgetEmbed from '../../../../components/WidgetEmbed.astro';
+
+工作目录里同时混着“刚写好的成品”和“写了一半的草稿”时，千万别粗暴全选提交把半成品混进历史！用好 Git 自带的两件神器：**`Stage (git add)` 暂存购物车精准挑成品打包**，遇到突发急件要切分支时用 **`Stash (git stash)` 临时草稿抽屉**一秒藏好半成品、处理完再原样掏出！
+
+<WidgetEmbed id="gh-stage-stash" title="Stage 购物车挑成品与 Stash 草稿抽屉沙盘" />
+
+## 只记 2 个词
+
+- **`Stage (git add)`（暂存购物车）**：改了一堆文件时只挑已完成的成品装进购物车拍干净 Commit，半成品安全留在工作区不混存。
+- **`Stash (git stash)`（临时草稿抽屉）**：临时切去别的分支改急件时，把半成品一秒藏进抽屉清零工作台，回来用 `git stash pop` 原样掏出续写。
+
+## 本课 1 句实战口令（直接复制用）
+
+```text
+我现在工作目录里同时有已改好的文件和没写完的半成品。请用 Git Stage（git add）只挑选本次已完成的相关文件单独拍干净 Commit；如果我要临时切去别的分支处理急事，请用 git stash 把半成品安全收进草稿抽屉，不要拍 WIP 临时脏存档。
+```

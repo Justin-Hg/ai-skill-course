@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 AI 工具 4 形态选型矩阵沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="工具形态路由切换">
+<button class="w-btn is-warn" type="button" data-mode="chat" aria-pressed="false">全塞聊天框</button>
+<button class="w-btn" type="button" data-mode="split" aria-pressed="true">4 形态分工</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">⚡ 派发任务</button>
+<span class="w-stat is-ok" id="stat">各司其职</span>
+</header>
+<section class="w-stage" aria-label="AI工具四形态选型画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>4 形态精准分工</strong>：问思路用 Chat、局部改码用 IDE、批量跑检用 CLI、独立大单派后台 Agent！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const LANES = [
+  { y: 34, task: '💡 查方案脑暴', dest: '💬 Chat 聊天框', col: '#38bdf8' },
+  { y: 80, task: '✏️ 改 10 行代码', dest: '🧩 IDE 内联', col: '#a78bfa' },
+  { y: 126, task: '⚙️ 批量改+跑测', dest: '⌨️ CLI Agent', col: '#34d399' },
+  { y: 172, task: '🚀 独立新需求', dest: '🤖 后台 Agent', col: '#f59e0b' },
+];
+const st = { mode: 'split', t: 0, run: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function go() { st.t = 0; st.run = true; sync(); }
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'split';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '各司其职' : '人肉粘贴累爆!';
+  footEl.innerHTML = ok
+    ? '<strong>4 形态各司其职</strong>：轻问答进 Chat，改局部进 IDE，跑脚本构建进 CLI，整单异步交后台 Agent！'
+    : '<strong>全塞网页聊天框</strong>：改代码、跑测试全靠人肉来回复制粘贴，又慢又极易贴错行！';
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.run) { st.t += dt * 0.82; if (st.t >= 1.15) { st.t = 1.15; st.run = false; } }
+    const ok = st.mode === 'split', p = Math.min(1, st.t);
+
+    if (ok) {
+      LANES.forEach((l) => {
+        c.strokeStyle = 'rgba(148,163,184,0.22)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(140, l.y); c.lineTo(448, l.y); c.stroke();
+        rr(c, 450, l.y - 16, 150, 32, 8);
+        c.fillStyle = 'rgba(15,23,42,0.94)'; c.fill();
+        c.strokeStyle = l.col; c.lineWidth = 2; c.stroke();
+        txt(c, l.dest, 525, l.y + 4, l.col, 11);
+
+        const x = 84 + p * 314;
+        rr(c, x - 58, l.y - 14, 116, 28, 7);
+        c.fillStyle = 'rgba(30,41,59,0.96)'; c.fill();
+        c.strokeStyle = l.col; c.lineWidth = 1.6; c.stroke();
+        txt(c, l.task, x, l.y + 4, '#f8fafc', 10.2);
+      });
+    } else {
+      // All 4 tasks cram into single overloaded Chat box
+      rr(c, 444, 24, 156, 156, 12);
+      c.fillStyle = 'rgba(72,16,32,0.92)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 2.4; c.stroke();
+      txt(c, '💬💥', 522, 78, '#fff', 26);
+      txt(c, '网页聊天框堵死', 522, 114, '#fda4af', 12);
+      txt(c, '疯狂复制粘贴中…', 522, 142, '#fecdd3', 10.2);
+
+      LANES.forEach((l) => {
+        const x = 84 + p * 300;
+        const y = l.y + p * (102 - l.y);
+        rr(c, x - 56, y - 13, 112, 26, 7);
+        c.fillStyle = 'rgba(244,63,94,0.25)'; c.fill();
+        c.strokeStyle = '#fb7185'; c.lineWidth = 1.6; c.stroke();
+        txt(c, l.task, x, y + 4, '#f8fafc', 10);
+      });
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'split' ? 'chat' : 'split'; go(); }
+  },
+});
+</script>
+</body>
+</html>

@@ -56,16 +56,16 @@
           ]
         },
         {
-          "id": "0mex09p",
+          "id": "1nrrvw1",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/context-engineering/",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/ai-tool-surfaces-matrix/",
               "children": [
                 {
                   "type": "text",
-                  "value": "上下文工程入门"
+                  "value": "2026 AI 工具 4 形态选型矩阵：Chat、IDE、CLI 与后台 Agent 怎么分工"
                 }
               ]
             }
@@ -74,78 +74,12 @@
           "data": {},
           "children": [
             {
-              "id": "17mnqo2",
+              "id": "1x3rlvu",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "理解单对话窗口只进不出的堆积真相，学会用物理分身进空房间干脏活、交 5 行纸条即销毁，让主脑始终保持清醒。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "1lhf0ag",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/task-decomposition/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "复杂大乱麻拆解与总导演编排"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "042jery",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "03ixl74",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/pushback-and-radar/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "反向拦截与主流技术雷达"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "1sik6sc",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。"
+                  "value": "别把写代码、跑测试、查资料全塞进网页聊天框人肉复制粘贴；按 Chat、IDE 内联、CLI 终端与后台异步 Agent 四种形态精准分工，效率立翻 5 倍。"
                 }
               ],
               "notes": [],
@@ -221,16 +155,16 @@
           ]
         },
         {
-          "id": "0j9ljyz",
+          "id": "0mex09p",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/context-engineering/",
               "children": [
                 {
                   "type": "text",
-                  "value": "4 步接力与固定交接单：大活如何拆步防串台"
+                  "value": "上下文工程入门"
                 }
               ]
             }
@@ -239,12 +173,12 @@
           "data": {},
           "children": [
             {
-              "id": "0iw0koq",
+              "id": "17mnqo2",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。"
+                  "value": "理解单对话窗口只进不出的堆积真相，学会用物理分身进空房间干脏活、交 5 行纸条即销毁，让主脑始终保持清醒。"
                 }
               ],
               "notes": [],
@@ -287,16 +221,16 @@
           ]
         },
         {
-          "id": "069elsr",
+          "id": "1lhf0ag",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/tech-radar-selection/",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/task-decomposition/",
               "children": [
                 {
                   "type": "text",
-                  "value": "动手前先查雷达选主流：不造过时轮子也不盲追噱头"
+                  "value": "复杂大乱麻拆解与总导演编排"
                 }
               ]
             }
@@ -305,12 +239,12 @@
           "data": {},
           "children": [
             {
-              "id": "13zz8ec",
+              "id": "042jery",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "无论自提方案还是社交爆款工具，动手前先过技术雷达查一手主流生态，再按当下真实规模贴合场景选型，省去半路返工。"
+                  "value": "面对千头万绪的复杂综合任务，先让 AI 当总导演拆成 3 到 4 个小步并自动配好工具，告别一锅炖硬干。"
                 }
               ],
               "notes": [],
@@ -320,16 +254,16 @@
           ]
         },
         {
-          "id": "0rtikje",
+          "id": "0j9ljyz",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/prompt-composition-stages/",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/four-step-handoff/",
               "children": [
                 {
                   "type": "text",
-                  "value": "口令怎么正确搭积木：按阶段组合不打架、不空转"
+                  "value": "4 步接力与固定交接单：大活如何拆步防串台"
                 }
               ]
             }
@@ -338,12 +272,12 @@
           "data": {},
           "children": [
             {
-              "id": "1h1vi12",
+              "id": "0iw0koq",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "把常用口令按定方向、动工、验收、沉淀四个阶段拆分，每步只扣 1 块且严禁双写冲突，彻底告别口令打架与过度测试空转。"
+                  "value": "复杂任务不用一次把所有资料塞进聊天，而是按步骤轮流上案板、用完放回书架，每步只给下一步落盘 1 张固定交接成品单，断电也能续跑。"
                 }
               ],
               "notes": [],
@@ -353,16 +287,16 @@
           ]
         },
         {
-          "id": "05m3nnr",
+          "id": "03ixl74",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/compact-invariant-dsl/",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/pushback-and-radar/",
               "children": [
                 {
                   "type": "text",
-                  "value": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀"
+                  "value": "反向拦截与主流技术雷达"
                 }
               ]
             }
@@ -371,12 +305,78 @@
           "data": {},
           "children": [
             {
-              "id": "12yc6qf",
+              "id": "1sik6sc",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "用箭头、小于等于、逻辑与和三目条件把 500 字口语要求压成 2 行零歧义工程伪公式，体积直降 80%，源头刹住过度工程与补丁膨胀。"
+                  "value": "授予 AI 泼冷水权，开工前先挑刺并对照主流生态验货，及时拦住过度工程、过时轮子与营销噱头。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0c3un4z",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/one-two-way-door-tradeoff/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "单双向门与代价权衡：小事 10 秒快试，大坑慢下验算"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "18zheio",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "决策前先判定可退回的双向门还是难回头的单向门，并逼 AI 摊开每个选项永久牺牲的真实代价，彻底告别“各有优缺点”废话。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "05ots77",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/first-principles-steelman/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "第一性原理与最强反方辩护：跳出信息茧房的借脑法"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0iuyx0e",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "面对网上吵翻天的观点别顺着倾向让 AI 夸你，先用第一性原理剥出底层硬事实，再逼 AI 替对手打出最强反方牌，扛住才拍板。"
                 }
               ],
               "notes": [],
@@ -452,16 +452,16 @@
           ]
         },
         {
-          "id": "0c3un4z",
+          "id": "0rtikje",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/one-two-way-door-tradeoff/",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/prompt-composition-stages/",
               "children": [
                 {
                   "type": "text",
-                  "value": "单双向门与代价权衡：小事 10 秒快试，大坑慢下验算"
+                  "value": "口令怎么正确搭积木：按阶段组合不打架、不空转"
                 }
               ]
             }
@@ -470,12 +470,12 @@
           "data": {},
           "children": [
             {
-              "id": "18zheio",
+              "id": "1h1vi12",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "决策前先判定可退回的双向门还是难回头的单向门，并逼 AI 摊开每个选项永久牺牲的真实代价，彻底告别“各有优缺点”废话。"
+                  "value": "把常用口令按定方向、动工、验收、沉淀四个阶段拆分，每步只扣 1 块且严禁双写冲突，彻底告别口令打架与过度测试空转。"
                 }
               ],
               "notes": [],
@@ -485,16 +485,16 @@
           ]
         },
         {
-          "id": "05ots77",
+          "id": "05m3nnr",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/01-communicate/first-principles-steelman/",
+              "url": "/ai-skill-course/learn/ai-agent/01-communicate/compact-invariant-dsl/",
               "children": [
                 {
                   "type": "text",
-                  "value": "第一性原理与最强反方辩护：跳出信息茧房的借脑法"
+                  "value": "2 行工程伪公式控 AI：压缩歧义，防过度工程与补丁膨胀"
                 }
               ]
             }
@@ -503,12 +503,12 @@
           "data": {},
           "children": [
             {
-              "id": "0iuyx0e",
+              "id": "12yc6qf",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "面对网上吵翻天的观点别顺着倾向让 AI 夸你，先用第一性原理剥出底层硬事实，再逼 AI 替对手打出最强反方牌，扛住才拍板。"
+                  "value": "用箭头、小于等于、逻辑与和三目条件把 500 字口语要求压成 2 行零歧义工程伪公式，体积直降 80%，源头刹住过度工程与补丁膨胀。"
                 }
               ],
               "notes": [],
@@ -622,39 +622,6 @@
                 {
                   "type": "text",
                   "value": "只靠嘴叮嘱用脚本，AI 手里没现成工具时天生偷懒切回肉眼硬读；必须把现成脚本塞进 Skill，验收只认机器吐出的数字考卷。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "06x2pdv",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/02-tools/nocode-boss-script-check/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "零代码老板治懒法则：不会写代码怎么治服偷懒 AI"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "1ukt9hu",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "不用学写一行代码，零代码老板只要掌握下单要脚本、验收只看脚本路径和机器原始数字这两板斧，就能让 AI 乖乖落盘复用工具。"
                 }
               ],
               "notes": [],
@@ -829,6 +796,39 @@
           ]
         },
         {
+          "id": "1vywqln",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/02-tools/prompt-caching-prefix-stability/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "喂长资料问 10 轮怎么又快又省一半额度：提示词缓存与前缀稳定"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0dlyyun",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "把不变的系统规矩和长参考资料原封不动稳放开头，把每次变动的时间、编号和问题统一放末尾，自动命中提示词缓存又快又省一半费用。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
           "id": "1posogu",
           "type": "listItem",
           "content": [
@@ -959,39 +959,6 @@
               "children": []
             }
           ]
-        },
-        {
-          "id": "1vywqln",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/02-tools/prompt-caching-prefix-stability/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "喂长资料问 10 轮怎么又快又省一半额度：提示词缓存与前缀稳定"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "0dlyyun",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "把不变的系统规矩和长参考资料原封不动稳放开头，把每次变动的时间、编号和问题统一放末尾，自动命中提示词缓存又快又省一半费用。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
         }
       ]
     },
@@ -1074,16 +1041,16 @@
           ]
         },
         {
-          "id": "1jobsuf",
+          "id": "1xq7rmx",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/assumptions-confidence-calibration/",
               "children": [
                 {
                   "type": "text",
-                  "value": "三振熔断与事实锚定"
+                  "value": "AI 拿不准却装 100% 笃定怎么办：显式亮假设与置信度校准"
                 }
               ]
             }
@@ -1092,111 +1059,12 @@
           "data": {},
           "children": [
             {
-              "id": "0o31kus",
+              "id": "1dusf2z",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "0fj3mb8",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/prompt-injection-isolation/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "网页文档藏毒指令怎么防：提示词注入与内容隔离"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "1jk7h9k",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "外部网页、邮件或陌生文档可能暗藏诱骗 AI 越权的恶意指令；用数据与指令隔离把外部文本关进只读玻璃罩，只读资料绝不执行正文命令。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "1sl6wm4",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/privacy-redaction-roundtrip/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "公司表格合同怕泄密怎么用云端 AI：隐私打码与本地还原"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "07eoucq",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "先在本机用脚本把姓名、手机号与商业底价换成可逆占位符，对照表绝不出本地，只把脱敏版送上云端处理，拿回成品后一键还原。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "024cqjz",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/minefield-fake-script-test/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "09viyx6",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "看不懂代码也不怕 AI 写死 PASS 糊弄过关；偷偷故意改错 1 处埋颗雷再跑脚本，抓不出来就是假脚本，抓红且撤雷变绿才是真铁证。"
+                  "value": "面对信息不全的模糊问题，AI 常暗自默认 2–3 个假设却装作十成笃定；逼它先摊开隐含前提并按证据标出高/中/低把握度再拍板。"
                 }
               ],
               "notes": [],
@@ -1239,16 +1107,16 @@
           ]
         },
         {
-          "id": "1hjzfoi",
+          "id": "024cqjz",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/security-xray-whitelist/",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/minefield-fake-script-test/",
               "children": [
                 {
                   "type": "text",
-                  "value": "安全 X 光安检：防越权、防降级与路径白名单"
+                  "value": "埋雷测试识破假脚本：看不懂代码怎么 3 秒验真假"
                 }
               ]
             }
@@ -1257,12 +1125,12 @@
           "data": {},
           "children": [
             {
-              "id": "1mjs4oc",
+              "id": "09viyx6",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "安全边界绝不能靠口头自称老板或文件名长得像；必须核验真凭证、锁死评审规则防策略降级，并用完整绝对路径白名单识破伪装程序。"
+                  "value": "看不懂代码也不怕 AI 写死 PASS 糊弄过关；偷偷故意改错 1 处埋颗雷再跑脚本，抓不出来就是假脚本，抓红且撤雷变绿才是真铁证。"
                 }
               ],
               "notes": [],
@@ -1305,16 +1173,16 @@
           ]
         },
         {
-          "id": "11ed0vr",
+          "id": "1jobsuf",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/env-secrets-gitignore/",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/circuit-breaker-grounding/",
               "children": [
                 {
                   "type": "text",
-                  "value": "密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱"
+                  "value": "三振熔断与事实锚定"
                 }
               ]
             }
@@ -1323,78 +1191,12 @@
           "data": {},
           "children": [
             {
-              "id": "1s5up5w",
+              "id": "0o31kus",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "代码里只留环境变量空槽绝不写明文密码，把存真密钥的 .env 锁进 .gitignore 上云黑名单，推送前全仓扫描确保零密钥泄露。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "10dg5jf",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/no-silent-failure-observability/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "后台脚本悄悄挂了却不知道：治静默失败与透明可观测"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "1uwc4ck",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "后台定时任务最怕吞掉报错假装绿灯正常；强制失败立刻返回非 0 退出码并告警，每次跑完输出清晰「成功/跳过/失败」计数回执。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "1nkh4e0",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/golden-eval-regression/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "改口令换模型不翻车：5 题黄金考卷与回归评测"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "1uhnksc",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "调完提示词或切换轻量模型时，别只随手试 1 句就放行；用固定 5 题黄金考卷跑一遍新旧回归对比，确认旧能力零退化再上线。"
+                  "value": "给 AI 设下同错满 3 次强制拉闸回滚的熔断红线，防止死循环越改越烂、狂烧额度并污染上下文。"
                 }
               ],
               "notes": [],
@@ -1437,16 +1239,16 @@
           ]
         },
         {
-          "id": "1xq7rmx",
+          "id": "0x1y57j",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/assumptions-confidence-calibration/",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/sandbox-and-mock-stubs/",
               "children": [
                 {
                   "type": "text",
-                  "value": "AI 拿不准却装 100% 笃定怎么办：显式亮假设与置信度校准"
+                  "value": "测试新工具怕伤真数据或烧真钱怎么办：独立沙箱与假桩替身"
                 }
               ]
             }
@@ -1455,12 +1257,243 @@
           "data": {},
           "children": [
             {
-              "id": "1dusf2z",
+              "id": "1ieh4it",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "面对信息不全的模糊问题，AI 常暗自默认 2–3 个假设却装作十成笃定；逼它先摊开隐含前提并按证据标出高/中/低把握度再拍板。"
+                  "value": "测试新脚本严禁直接碰真目录、真邮箱或收费接口；先在独立沙箱放脱敏假样本，再把外部真服务换成假桩替身，测爆十次也是 0 损失。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0oxds1u",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/edge-cases-extreme-inputs/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "一碰空文件、生僻字或超大表就崩怎么办：边界条件与极端输入测试"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "0of6k7k",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "交付前别只测干干净净的正常样例；主动拿 0 字节空文件、生僻字特殊符号与超大批量 3 类极端样本撞一遍上下限，确保优雅提示不崩溃。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1nkh4e0",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/golden-eval-regression/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "改口令换模型不翻车：5 题黄金考卷与回归评测"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1uhnksc",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "调完提示词或切换轻量模型时，别只随手试 1 句就放行；用固定 5 题黄金考卷跑一遍新旧回归对比，确认旧能力零退化再上线。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "10dg5jf",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/no-silent-failure-observability/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "后台脚本悄悄挂了却不知道：治静默失败与透明可观测"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1uwc4ck",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "后台定时任务最怕吞掉报错假装绿灯正常；强制失败立刻返回非 0 退出码并告警，每次跑完输出清晰「成功/跳过/失败」计数回执。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "11ed0vr",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/env-secrets-gitignore/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "密码与密钥绝不写进代码：环境变量与 .gitignore 保险箱"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1s5up5w",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "代码里只留环境变量空槽绝不写明文密码，把存真密钥的 .env 锁进 .gitignore 上云黑名单，推送前全仓扫描确保零密钥泄露。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1sl6wm4",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/privacy-redaction-roundtrip/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "公司表格合同怕泄密怎么用云端 AI：隐私打码与本地还原"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "07eoucq",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "先在本机用脚本把姓名、手机号与商业底价换成可逆占位符，对照表绝不出本地，只把脱敏版送上云端处理，拿回成品后一键还原。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0fj3mb8",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/prompt-injection-isolation/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "网页文档藏毒指令怎么防：提示词注入与内容隔离"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1jk7h9k",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "外部网页、邮件或陌生文档可能暗藏诱骗 AI 越权的恶意指令；用数据与指令隔离把外部文本关进只读玻璃罩，只读资料绝不执行正文命令。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1hjzfoi",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/03-verify/security-xray-whitelist/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "安全 X 光安检：防越权、防降级与路径白名单"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1mjs4oc",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "安全边界绝不能靠口头自称老板或文件名长得像；必须核验真凭证、锁死评审规则防策略降级，并用完整绝对路径白名单识破伪装程序。"
                 }
               ],
               "notes": [],
@@ -1534,72 +1567,6 @@
               "children": []
             }
           ]
-        },
-        {
-          "id": "0oxds1u",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/edge-cases-extreme-inputs/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "一碰空文件、生僻字或超大表就崩怎么办：边界条件与极端输入测试"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "0of6k7k",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "交付前别只测干干净净的正常样例；主动拿 0 字节空文件、生僻字特殊符号与超大批量 3 类极端样本撞一遍上下限，确保优雅提示不崩溃。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "0x1y57j",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/03-verify/sandbox-and-mock-stubs/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "测试新工具怕伤真数据或烧真钱怎么办：独立沙箱与假桩替身"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "1ieh4it",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "测试新脚本严禁直接碰真目录、真邮箱或收费接口；先在独立沙箱放脱敏假样本，再把外部真服务换成假桩替身，测爆十次也是 0 损失。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
         }
       ]
     },
@@ -1615,39 +1582,6 @@
       "notes": [],
       "data": {},
       "children": [
-        {
-          "id": "1it354k",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/04-memory/rule-compaction-drawer/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "原地合并压缩与规则抽屉"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "0i0z47w",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "禁止 AI 在长期文档末尾不断贴便签补丁，强制原地删旧并新并归类进场景抽屉，保清爽零冲突。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
         {
           "id": "1e0x9fy",
           "type": "listItem",
@@ -1673,6 +1607,39 @@
                 {
                   "type": "text",
                   "value": "开新窗口只清掉聊天临时细节，不丢好习惯与死红线；把 20 行高频偏好存进长期错题本，把高危红线锁进底层自动铁闸机。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "091yxds",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/constitution-and-drawers/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "规矩分抽屉：极简宪法 + 按需场景抽屉防撑爆案板"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "16chf3w",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "学课、写代码、做动漫的规矩全摊一张纸必撑爆案板；顶层只留 1 页通用宪法，专属细则分进平时 0 占用的场景抽屉，干啥活拉哪格。"
                 }
               ],
               "notes": [],
@@ -1739,72 +1706,6 @@
                 {
                   "type": "text",
                   "value": "告别在每个 AI 软件设置框里重复自我介绍；用唯一纯文本 .md 底座实现全设备全模型秒同步，并严守密钥卫生绝不让密码上云。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "091yxds",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/04-memory/constitution-and-drawers/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "规矩分抽屉：极简宪法 + 按需场景抽屉防撑爆案板"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "16chf3w",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "学课、写代码、做动漫的规矩全摊一张纸必撑爆案板；顶层只留 1 页通用宪法，专属细则分进平时 0 占用的场景抽屉，干啥活拉哪格。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "0jf6fnh",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/04-memory/bootstrap-load-split-brain/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "自动读入与免 U 盘多端同步：防隐形失忆与多端脑裂"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "0hv6mgl",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "建了长期记忆却换窗失忆、换电脑笔记不同步？打通开窗自动读入 Bootstrap Load 与私有云仓统一同步，彻底消除多端脑裂。"
                 }
               ],
               "notes": [],
@@ -1911,6 +1812,39 @@
               "children": []
             }
           ]
+        },
+        {
+          "id": "00cy3v6",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/04-memory/harness-ablation-pruning/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "Harness 消融与定期瘦身：怎么定期删掉拖慢 AI 的废规则与废 MCP"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1yw2mzb",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "规则、Skill 和 MCP 不是越装越强——过时冗余层会悄悄稀释 AI 注意力；用固定考卷做 Ablation 消融验证，按 Keep-or-Cut 定期删废减负。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
         }
       ]
     },
@@ -1960,6 +1894,39 @@
           ]
         },
         {
+          "id": "17v83g3",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/cold-spec-review-freeze/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1n29aup",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "多 AI 并行开工前，把带不做清单的 SPEC.md 交给 0 记忆空房间分身冷审 1 轮（只拦 P0 不拦 P2），补完即冻结 spec-v1 放行开工。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
           "id": "0ueh4nx",
           "type": "listItem",
           "content": [
@@ -1993,16 +1960,16 @@
           ]
         },
         {
-          "id": "1jf4t6a",
+          "id": "0wpyb95",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/microkernel-hotplug-strip-test/",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/timeout-guard-budget-cap/",
               "children": [
                 {
                   "type": "text",
-                  "value": "主板热插拔微内核：真解耦 vs 改名换壳假解耦"
+                  "value": "分身与后台任务防跑飞：超时闸门与额度封顶"
                 }
               ]
             }
@@ -2011,12 +1978,45 @@
           "data": {},
           "children": [
             {
-              "id": "02h78lg",
+              "id": "1nlauop",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "真解耦绝不是改字段名换壳，而是把上层插件物理拔光后裸主板仍能 0 报错通电运行；靠标准插槽依赖倒置与物理剥离冷测验真身。"
+                  "value": "派子智能体或无人值守脚本出发前必装时间倒计时与最大轮数/额度双红线，任意触线立刻拉闸停机并交回 5 行已有进度，保住钱包不跑飞。"
+                }
+              ],
+              "notes": [],
+              "data": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0s7doer",
+          "type": "listItem",
+          "content": [
+            {
+              "type": "link",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/fanout-fanin-arbitration/",
+              "children": [
+                {
+                  "type": "text",
+                  "value": "多分身意见打架怎么收口：扇出分治与主控裁决"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "data": {},
+          "children": [
+            {
+              "id": "1is0rz5",
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "text",
+                  "value": "派 3 个分身并行调研或审方案时，先隔离视角独立查证防串话，再由主控按一手证据裁决收口成 1 份唯一推荐，绝不原样甩三份长报告。"
                 }
               ],
               "notes": [],
@@ -2125,16 +2125,16 @@
           ]
         },
         {
-          "id": "0wpyb95",
+          "id": "1jf4t6a",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/timeout-guard-budget-cap/",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/microkernel-hotplug-strip-test/",
               "children": [
                 {
                   "type": "text",
-                  "value": "分身与后台任务防跑飞：超时闸门与额度封顶"
+                  "value": "主板热插拔微内核：真解耦 vs 改名换壳假解耦"
                 }
               ]
             }
@@ -2143,12 +2143,12 @@
           "data": {},
           "children": [
             {
-              "id": "1nlauop",
+              "id": "02h78lg",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "派子智能体或无人值守脚本出发前必装时间倒计时与最大轮数/额度双红线，任意触线立刻拉闸停机并交回 5 行已有进度，保住钱包不跑飞。"
+                  "value": "真解耦绝不是改字段名换壳，而是把上层插件物理拔光后裸主板仍能 0 报错通电运行；靠标准插槽依赖倒置与物理剥离冷测验真身。"
                 }
               ],
               "notes": [],
@@ -2158,16 +2158,16 @@
           ]
         },
         {
-          "id": "0s7doer",
+          "id": "0dxyyn7",
           "type": "listItem",
           "content": [
             {
               "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/fanout-fanin-arbitration/",
+              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/capstone-e2e-delivery/",
               "children": [
                 {
                   "type": "text",
-                  "value": "多分身意见打架怎么收口：扇出分治与主控裁决"
+                  "value": "AI 工程端到端交付串烧总课：把 5 阶段技巧连成 1 次从 0 到 1 稳交付"
                 }
               ]
             }
@@ -2176,78 +2176,12 @@
           "data": {},
           "children": [
             {
-              "id": "1is0rz5",
+              "id": "0c7p9mv",
               "type": "listItem",
               "content": [
                 {
                   "type": "text",
-                  "value": "派 3 个分身并行调研或审方案时，先隔离视角独立查证防串话，再由主控按一手证据裁决收口成 1 份唯一推荐，绝不原样甩三份长报告。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "1k273kl",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/hitl-approval-gate/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "长流程怕 AI 擅自乱动怎么办：关键闸口与人工审批"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "1d8su68",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "长流程自动化别走两个极端：低危可逆步骤静默自动跑完不打断，触及删数据、对外发信、推主干或花钱时强制停在审批闸口等你拍板。"
-                }
-              ],
-              "notes": [],
-              "data": {},
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "17v83g3",
-          "type": "listItem",
-          "content": [
-            {
-              "type": "link",
-              "url": "/ai-skill-course/learn/ai-agent/05-multi-agent/cold-spec-review-freeze/",
-              "children": [
-                {
-                  "type": "text",
-                  "value": "多 AI 开工前防跑偏：空房间冷审、规格冻结与防连卡 3 把锁"
-                }
-              ]
-            }
-          ],
-          "notes": [],
-          "data": {},
-          "children": [
-            {
-              "id": "1n29aup",
-              "type": "listItem",
-              "content": [
-                {
-                  "type": "text",
-                  "value": "多 AI 并行开工前，把带不做清单的 SPEC.md 交给 0 记忆空房间分身冷审 1 轮（只拦 P0 不拦 P2），补完即冻结 spec-v1 放行开工。"
+                  "value": "告别只会单点背技巧却拼不成完整项目；用 3 行合同、算力路由、冷审冻结、隔离工位、冒烟验真与复盘入抽屉 6 步闭环，亲手走通一次从 0 到 1 交付。"
                 }
               ],
               "notes": [],

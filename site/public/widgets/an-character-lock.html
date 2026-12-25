@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 动漫跨镜锁脸与三视图锚定沙盘</title>
+<link rel="stylesheet" href="./_shell/shell.css">
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="一致性锁定模式">
+<button class="w-btn is-warn" type="button" data-mode="free" aria-pressed="false">纯字盲抽</button>
+<button class="w-btn" type="button" data-mode="lock" aria-pressed="true">🔒 三视图锚定</button>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">🎬 连抽 3 镜</button>
+<span class="w-stat is-ok" id="stat">3镜100%同人</span>
+</header>
+<section class="w-stage" aria-label="AI动漫跨镜锁脸画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>三视图 + 参考图锚定</strong>：先锁死角色正/侧/背三视图与固定锚点词，跨镜连抽 3 个机位发型发色衣领 0 漂移！
+</footer>
+</main>
+<script type="module">
+import { initWidgetShell, rr } from './_shell/shell.js';
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'lock', seed: 0, t: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function drawChar(c, cx, cy, hair, eye, scarf, angle) {
+  // Shoulders / outfit
+  rr(c, cx - 26, cy + 20, 52, 24, 10);
+  c.fillStyle = scarf; c.fill();
+  // Head
+  c.beginPath(); c.arc(cx, cy, 22, 0, Math.PI * 2);
+  c.fillStyle = '#fde6d2'; c.fill();
+  // Hair cap
+  c.beginPath(); c.arc(cx, cy - 4, 24, Math.PI * 0.92, Math.PI * 2.08);
+  c.fillStyle = hair; c.fill();
+  // Eyes shifted by camera angle
+  const dx = angle * 5;
+  c.fillStyle = eye;
+  c.beginPath(); c.arc(cx - 7 + dx, cy + 2, 3.2, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(cx + 7 + dx, cy + 2, 3.2, 0, Math.PI * 2); c.fill();
+}
+
+function go() { st.seed = (st.seed + 1) % 3; st.t = 0; sync(); }
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const ok = st.mode === 'lock';
+  statEl.className = 'w-stat ' + (ok ? 'is-ok' : 'is-warn');
+  statEl.textContent = ok ? '3镜100%同人' : '换镜变3个人!';
+  footEl.innerHTML = ok
+    ? '<strong>Character Sheet 三视图锚定</strong>：固定基准立绘 + 不变特征词 + Seed 锁定，推拉切镜绝不崩脸！'
+    : '<strong>纯文字盲抽</strong>：每切一个机位 AI 都重新随机捏脸，镜头 1 蓝发红围巾、镜头 3 变金发绿夹克！';
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; go(); });
+runBtn.addEventListener('click', go);
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    st.t = Math.min(1, st.t + dt * 1.4);
+    const ok = st.mode === 'lock';
+
+    // Left Anchor Reference Card
+    rr(c, 16, 20, 126, 164, 11);
+    c.fillStyle = ok ? 'rgba(14,48,40,0.92)' : 'rgba(30,41,59,0.55)'; c.fill();
+    c.strokeStyle = ok ? '#34d399' : '#475569'; c.lineWidth = 2; c.stroke();
+    txt(c, ok ? '🔒 三视图母版' : '❓ 无参考图', 79, 44, ok ? '#34d399' : '#94a3b8', 11.5);
+    if (ok) {
+      drawChar(c, 79, 98, '#38bdf8', '#1d4ed8', '#e11d48', 0);
+      txt(c, '蓝短发+红围巾', 79, 164, '#a7f3d0', 10);
+    } else {
+      txt(c, '“蓝发少女”', 79, 102, '#94a3b8', 11.5);
+      txt(c, '全靠 AI 临场猜', 79, 132, '#fda4af', 10);
+    }
+
+    // 3 Shots
+    const shots = [
+      { x: 162, lbl: 'S01 正面近景', ang: 0, dh: '#38bdf8', de: '#1d4ed8', ds: '#e11d48' },
+      { x: 314, lbl: 'S02 左侧特写', ang: -1, dh: '#f59e0b', de: '#15803d', ds: '#6366f1' },
+      { x: 466, lbl: 'S03 右侧中景', ang: 1, dh: '#ec4899', de: '#7e22ce', ds: '#10b981' },
+    ];
+    const pal = [['#f59e0b', '#15803d', '#6366f1'], ['#ec4899', '#7e22ce', '#10b981'], ['#a855f7', '#dc2626', '#0ea5e9']];
+    shots.forEach((s, i) => {
+      const show = st.t >= i * 0.25;
+      c.globalAlpha = show ? 1 : 0.2;
+      rr(c, s.x, 20, 136, 164, 11);
+      c.fillStyle = 'rgba(15,23,42,0.92)'; c.fill();
+      c.strokeStyle = ok ? '#34d399' : '#fb7185'; c.lineWidth = 2; c.stroke();
+      txt(c, s.lbl, s.x + 68, 44, '#f8fafc', 11);
+      const drift = pal[(i + st.seed) % 3];
+      const h = ok ? '#38bdf8' : (i === 0 ? s.dh : drift[0]);
+      const e = ok ? '#1d4ed8' : (i === 0 ? s.de : drift[1]);
+      const sc = ok ? '#e11d48' : (i === 0 ? s.ds : drift[2]);
+      drawChar(c, s.x + 68, 98, h, e, sc, s.ang);
+      txt(c, ok ? '✅ 脸衣零漂移' : (i === 0 ? '原设定' : '💥 换人崩脸!'), s.x + 68, 164, ok ? '#6ee7b7' : '#fda4af', 10.5);
+      c.globalAlpha = 1;
+    });
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') { st.mode = st.mode === 'lock' ? 'free' : 'lock'; go(); }
+  },
+});
+</script>
+</body>
+</html>
