@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6 轮磨合 vs 反向倒模 1 轮复刻演示台</title>
+<style>
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--w-bg: #0b1020;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: rgba(15, 23, 42, 0.94);
+	--w-foot-bg: rgba(11, 16, 32, 0.96);
+	--w-border: rgba(148, 163, 184, 0.22);
+	--w-text: #e2e8f0;
+	--w-muted: #94a3b8;
+	--w-accent: #38bdf8;
+	--w-accent-soft: rgba(56, 189, 248, 0.18);
+	--w-btn-bg: rgba(30, 41, 59, 0.85);
+	--w-btn-hover: rgba(51, 65, 85, 0.95);
+	--w-btn-active-bg: rgba(14, 165, 233, 0.28);
+	--w-btn-active-border: #38bdf8;
+	--w-btn-active-text: #f0f9ff;
+	--w-warn: #fb7185;
+	--w-warn-bg: rgba(244, 63, 94, 0.24);
+	--w-ok: #34d399;
+	--w-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="light"] {
+	--w-bg: #f1f5f9;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: #f8fafc;
+	--w-foot-bg: #f8fafc;
+	--w-border: rgba(15, 23, 42, 0.14);
+	--w-text: #0f172a;
+	--w-muted: #475569;
+	--w-accent: #0284c7;
+	--w-accent-soft: rgba(2, 132, 199, 0.12);
+	--w-btn-bg: #ffffff;
+	--w-btn-hover: #e2e8f0;
+	--w-btn-active-bg: #0284c7;
+	--w-btn-active-border: #0369a1;
+	--w-btn-active-text: #ffffff;
+	--w-warn: #e11d48;
+	--w-warn-bg: rgba(225, 29, 72, 0.14);
+	--w-ok: #059669;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--w-bg);
+	color: var(--w-text);
+	font-family: var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.w-root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--w-bg);
+}
+
+.w-bar {
+	display: flex;
+	align-items: center;
+	gap: clamp(3px, 0.9vw, 6px);
+	padding: 4px 76px 4px 10px;
+	min-height: 30px;
+	white-space: nowrap;
+	overflow: hidden;
+	background: var(--w-bar-bg);
+	border-bottom: 1px solid var(--w-border);
+}
+
+.w-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: clamp(20px, 4.2vw, 24px);
+	padding: 0 clamp(5px, 1.4vw, 9px);
+	border: 1px solid var(--w-border);
+	border-radius: 6px;
+	background: var(--w-btn-bg);
+	color: var(--w-text);
+	font-family: inherit;
+	font-size: clamp(10px, 2vw, 12px);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.w-btn:hover {
+	background: var(--w-btn-hover);
+}
+
+.w-btn:focus-visible {
+	outline: 2px solid var(--w-accent);
+	outline-offset: 1px;
+}
+
+.w-btn[aria-pressed="true"],
+.w-btn.is-active {
+	background: var(--w-btn-active-bg);
+	border-color: var(--w-btn-active-border);
+	color: var(--w-btn-active-text);
+}
+
+.w-btn.is-warn[aria-pressed="true"] {
+	background: var(--w-warn-bg);
+	border-color: var(--w-warn);
+	color: var(--w-warn);
+}
+
+.w-sep {
+	flex: 0 0 auto;
+	width: 1px;
+	height: 14px;
+	background: var(--w-border);
+}
+
+.w-stat {
+	margin-left: auto;
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: clamp(10px, 1.8vw, 11.5px);
+	font-weight: 600;
+	color: var(--w-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.w-stat.is-ok {
+	color: var(--w-ok);
+}
+
+.w-stat.is-warn {
+	color: var(--w-warn);
+}
+
+.w-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--w-stage-bg);
+}
+
+.w-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+.w-foot {
+	padding: 3px 10px;
+	font-size: clamp(10px, 1.8vw, 12px);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: var(--w-foot-bg);
+	color: var(--w-text);
+	border-top: 1px solid var(--w-border);
+}
+
+.w-foot strong {
+	color: var(--w-accent);
+	font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="提示词复刻模式">
+<button class="w-btn is-warn" type="button" data-mode="grind" aria-pressed="false">每次硬磨6轮</button>
+<button class="w-btn" type="button" data-mode="mold" aria-pressed="true">反向倒模1轮直出</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" id="runBtn" aria-pressed="false">重播倒模</button>
+<span class="w-stat is-ok" id="stat">下次 1 轮直出 · 省 83% 轮次</span>
+</header>
+<section class="w-stage" aria-label="反向倒模流程画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot"></footer>
+</main>
+<script type="module">
+/**
+ * Draw a rounded rectangle path with safely clamped radius.
+ */
+export function rr(ctx, x, y, w, h, r = 0) {
+	const rw = Math.max(0, w);
+	const rh = Math.max(0, h);
+	const rad = Math.max(0, Math.min(r, rw / 2, rh / 2));
+
+	ctx.beginPath();
+	ctx.moveTo(x + rad, y);
+	ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+	ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+	ctx.arcTo(x, y + rh, x, y, rad);
+	ctx.arcTo(x, y, x + rw, y, rad);
+	ctx.closePath();
+}
+
+function readParentTheme() {
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
+		}
+	}
+	const localTheme = document.documentElement.dataset.theme;
+	if (localTheme === 'light' || localTheme === 'dark') {
+		return localTheme;
+	}
+	return 'dark';
+}
+
+function syncTheme() {
+	const theme = readParentTheme();
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
+	return theme;
+}
+
+/**
+ * Initialize a responsive DPR-aware logical-coordinate canvas shell.
+ */
+export function initWidgetShell({
+	canvas,
+	logicalWidth = 620,
+	logicalHeight = 205,
+	draw,
+	onPointer,
+} = {}) {
+	if (!canvas) {
+		throw new Error('initWidgetShell: canvas element is required');
+	}
+	const ctx = canvas.getContext('2d');
+	if (!ctx) {
+		throw new Error('initWidgetShell: failed to obtain 2D context');
+	}
+
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
+	let theme = syncTheme();
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
+	let scale = 1;
+	let offsetX = 0;
+	let offsetY = 0;
+	let rafId = 0;
+	let destroyed = false;
+	let lastTs = 0;
+	let elapsed = 0;
+
+	const updateMetrics = () => {
+		const host = canvas.parentElement || canvas;
+		const rect = host.getBoundingClientRect();
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
+
+		const pixelW = Math.max(1, Math.round(cssW * dpr));
+		const pixelH = Math.max(1, Math.round(cssH * dpr));
+		if (canvas.width !== pixelW || canvas.height !== pixelH) {
+			canvas.width = pixelW;
+			canvas.height = pixelH;
+		}
+
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
+	};
+
+	const renderFrame = (ts) => {
+		if (destroyed) return;
+		const dt = lastTs ? Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) : 0.016;
+		lastTs = ts;
+		if (!document.hidden) {
+			elapsed += dt;
+		}
+
+		const stageBg =
+			getComputedStyle(document.documentElement).getPropertyValue('--w-stage-bg').trim() ||
+			'#0b1020';
+
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = stageBg;
+		ctx.fillRect(0, 0, cssW, cssH);
+
+		ctx.save();
+		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
+		if (typeof draw === 'function') {
+			draw(ctx, {
+				width: safeLogicalW,
+				height: safeLogicalH,
+				time: elapsed,
+				dt,
+				theme,
+			});
+		}
+		ctx.restore();
+
+		rafId = window.requestAnimationFrame(renderFrame);
+	};
+
+	const mapPointer = (event) => {
+		const rect = canvas.getBoundingClientRect();
+		const cx = event.clientX - rect.left;
+		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+		return {
+			type: event.type,
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
+			buttons: event.buttons,
+			pointerType: event.pointerType,
+			originalEvent: event,
+		};
+	};
+
+	const pointerHandler = (event) => {
+		if (typeof onPointer === 'function') {
+			onPointer(mapPointer(event));
+		}
+	};
+
+	const pointerEvents = ['pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel'];
+	if (typeof onPointer === 'function') {
+		for (const evt of pointerEvents) {
+			canvas.addEventListener(evt, pointerHandler);
+		}
+	}
+
+	const resizeHost = canvas.parentElement || canvas;
+	let ro = null;
+	if (typeof ResizeObserver === 'function') {
+		ro = new ResizeObserver(() => {
+			updateMetrics();
+		});
+		ro.observe(resizeHost);
+	}
+	window.addEventListener('resize', updateMetrics);
+
+	let parentObserver = null;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
+		}
+	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
+
+	updateMetrics();
+	rafId = window.requestAnimationFrame(renderFrame);
+
+	return {
+		getTheme: () => theme,
+		destroy,
+	};
+}
+
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'mold', pulse: 0 };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const runBtn = document.getElementById('runBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 10.5, al = 'left', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+function setFoot(lead, desc) {
+  const b = document.createElement('strong'); b.textContent = lead;
+  footEl.replaceChildren(b, document.createTextNode('：' + desc));
+}
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const m = st.mode === 'mold';
+  statEl.className = 'w-stat ' + (m ? 'is-ok' : 'is-warn');
+  statEl.textContent = m ? '反向倒模 · 下次 1 轮直出' : '失忆重磨 · 每次拉扯 6 轮';
+  if (m) {
+    setFoot('Reverse & Meta-Prompting', '把满意定稿丢回给 AI 抽出约束与【变量槽位】，铸成标准模具，下次填空 1 轮直出！');
+  } else {
+    setFoot('每次从头教 AI', '磨了 6 轮才出好结果却没留模具，下周遇到同类活只能把弯路重新踩一遍。');
+  }
+}
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; sync(); });
+runBtn.addEventListener('click', () => { st.mode = 'mold'; st.pulse = 1; sync(); });
+sync();
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    if (st.pulse > 0) st.pulse = Math.max(0, st.pulse - dt * 0.9);
+    const m = st.mode === 'mold';
+
+    // Left box: 6-round history
+    rr(c, 16, 16, 174, 126, 10); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = 'rgba(148,163,184,0.28)'; c.lineWidth = 1.2; c.stroke();
+    txt(c, '1. 历史 6 轮拉扯', 28, 36, '#cbd5e1', 10.5);
+    for (let i = 0; i < 6; i++) {
+      const y = 46 + i * 15, last = i === 5;
+      rr(c, 28, y, 150, 11, 4);
+      c.fillStyle = last ? 'rgba(52,211,153,0.32)' : 'rgba(251,113,133,0.18)'; c.fill();
+      txt(c, last ? '第6轮：终于满意定稿 ✓' : `第${i + 1}轮：偏题 / 返工 / 补约束`, 34, y + 8.5, last ? '#34d399' : '#94a3b8', 8, 'left', 600);
+    }
+
+    if (m) {
+      // Middle: Reverse extraction mold
+      rr(c, 218, 16, 178, 126, 10);
+      c.fillStyle = st.pulse > 0 ? 'rgba(56,189,248,0.22)' : '#0e172f'; c.fill();
+      c.strokeStyle = '#38bdf8'; c.lineWidth = 1.6; c.stroke();
+      txt(c, '2. 反向倒模提取模具', 230, 36, '#38bdf8', 10.5);
+      txt(c, '• 抽出有效语气与结构', 230, 62, '#e2e8f0', 9.5, 'left', 500);
+      txt(c, '• 沉淀 3 条踩坑硬约束', 230, 84, '#e2e8f0', 9.5, 'left', 500);
+      rr(c, 230, 98, 154, 30, 6); c.fillStyle = 'rgba(15,23,42,0.9)'; c.fill();
+      txt(c, '挖出【待填变量】槽位', 307, 117, '#fbbf24', 10, 'center');
+
+      // Right: 1-shot reuse
+      rr(c, 424, 16, 180, 126, 10); c.fillStyle = 'rgba(16,185,129,0.12)'; c.fill();
+      c.strokeStyle = '#34d399'; c.lineWidth = 1.8; c.stroke();
+      txt(c, '3. 下周同类任务', 436, 36, '#34d399', 10.5);
+      txt(c, '填变量 → 1 轮直出', 514, 78, '#f8fafc', 14, 'center');
+      txt(c, '同等 95 分水准 · 零弯路', 514, 104, '#34d399', 10, 'center', 600);
+
+      // Animated flow arrows
+      [190, 396].forEach((x, idx) => {
+        c.strokeStyle = '#38bdf8'; c.lineWidth = 1.8;
+        c.beginPath(); c.moveTo(x, 79); c.lineTo(x + 28, 79); c.stroke();
+        const px = x + ((time * 1.4 + idx * 0.4) % 1) * 28;
+        c.fillStyle = '#34d399'; c.beginPath(); c.arc(px, 79, 3, 0, Math.PI * 2); c.fill();
+      });
+    } else {
+      rr(c, 218, 16, 386, 126, 10); c.fillStyle = 'rgba(42,16,28,0.88)'; c.fill();
+      c.strokeStyle = '#fb7185'; c.lineWidth = 1.5; c.stroke();
+      txt(c, '下周同类任务：忘记上次怎么教的 → 再次从第 1 轮重踩 6 轮坑！', 411, 70, '#fecdd3', 11.5, 'center');
+      txt(c, '时间与算力损耗 ×6 倍 · 产出质量全凭当天运气', 411, 98, '#fb7185', 10.5, 'center');
+    }
+
+    rr(c, 16, 152, 588, 38, 8); c.fillStyle = '#0e172f'; c.fill();
+    c.strokeStyle = m ? 'rgba(52,211,153,0.4)' : 'rgba(251,113,133,0.4)'; c.stroke();
+    txt(c, m ? '✓ 好成品不是终点，而是铸造下次 1 轮直出模具的最佳原料' : '✗ 不做反向拆解，每次好结果都是一次性运气', 310, 175, m ? '#34d399' : '#fda4af', 10.5, 'center');
+  },
+  onPointer(pt) {
+    const inMid = pt.x >= 218 && pt.x <= 604 && pt.y >= 16 && pt.y <= 142;
+    cv.style.cursor = inMid ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && inMid) {
+      st.mode = st.mode === 'mold' ? 'grind' : 'mold';
+      st.pulse = 1;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>

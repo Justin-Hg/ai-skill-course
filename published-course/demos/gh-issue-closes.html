@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>3 行最小工单认领与 Closes #N 自动销单看板</title>
+	<style>
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--w-bg: #0b1020;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: rgba(15, 23, 42, 0.94);
+	--w-foot-bg: rgba(11, 16, 32, 0.96);
+	--w-border: rgba(148, 163, 184, 0.22);
+	--w-text: #e2e8f0;
+	--w-muted: #94a3b8;
+	--w-accent: #38bdf8;
+	--w-accent-soft: rgba(56, 189, 248, 0.18);
+	--w-btn-bg: rgba(30, 41, 59, 0.85);
+	--w-btn-hover: rgba(51, 65, 85, 0.95);
+	--w-btn-active-bg: rgba(14, 165, 233, 0.28);
+	--w-btn-active-border: #38bdf8;
+	--w-btn-active-text: #f0f9ff;
+	--w-warn: #fb7185;
+	--w-warn-bg: rgba(244, 63, 94, 0.24);
+	--w-ok: #34d399;
+	--w-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="light"] {
+	--w-bg: #f1f5f9;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: #f8fafc;
+	--w-foot-bg: #f8fafc;
+	--w-border: rgba(15, 23, 42, 0.14);
+	--w-text: #0f172a;
+	--w-muted: #475569;
+	--w-accent: #0284c7;
+	--w-accent-soft: rgba(2, 132, 199, 0.12);
+	--w-btn-bg: #ffffff;
+	--w-btn-hover: #e2e8f0;
+	--w-btn-active-bg: #0284c7;
+	--w-btn-active-border: #0369a1;
+	--w-btn-active-text: #ffffff;
+	--w-warn: #e11d48;
+	--w-warn-bg: rgba(225, 29, 72, 0.14);
+	--w-ok: #059669;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--w-bg);
+	color: var(--w-text);
+	font-family: var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.w-root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--w-bg);
+}
+
+.w-bar {
+	display: flex;
+	align-items: center;
+	gap: clamp(3px, 0.9vw, 6px);
+	padding: 4px 76px 4px 10px;
+	min-height: 30px;
+	white-space: nowrap;
+	overflow: hidden;
+	background: var(--w-bar-bg);
+	border-bottom: 1px solid var(--w-border);
+}
+
+.w-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: clamp(20px, 4.2vw, 24px);
+	padding: 0 clamp(5px, 1.4vw, 9px);
+	border: 1px solid var(--w-border);
+	border-radius: 6px;
+	background: var(--w-btn-bg);
+	color: var(--w-text);
+	font-family: inherit;
+	font-size: clamp(10px, 2vw, 12px);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.w-btn:hover {
+	background: var(--w-btn-hover);
+}
+
+.w-btn:focus-visible {
+	outline: 2px solid var(--w-accent);
+	outline-offset: 1px;
+}
+
+.w-btn[aria-pressed="true"],
+.w-btn.is-active {
+	background: var(--w-btn-active-bg);
+	border-color: var(--w-btn-active-border);
+	color: var(--w-btn-active-text);
+}
+
+.w-btn.is-warn[aria-pressed="true"] {
+	background: var(--w-warn-bg);
+	border-color: var(--w-warn);
+	color: var(--w-warn);
+}
+
+.w-sep {
+	flex: 0 0 auto;
+	width: 1px;
+	height: 14px;
+	background: var(--w-border);
+}
+
+.w-stat {
+	margin-left: auto;
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: clamp(10px, 1.8vw, 11.5px);
+	font-weight: 600;
+	color: var(--w-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.w-stat.is-ok {
+	color: var(--w-ok);
+}
+
+.w-stat.is-warn {
+	color: var(--w-warn);
+}
+
+.w-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--w-stage-bg);
+}
+
+.w-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+.w-foot {
+	padding: 3px 10px;
+	font-size: clamp(10px, 1.8vw, 12px);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: var(--w-foot-bg);
+	color: var(--w-text);
+	border-top: 1px solid var(--w-border);
+}
+
+.w-foot strong {
+	color: var(--w-accent);
+	font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+	<main class="w-root">
+		<header class="w-bar" role="toolbar" aria-label="工单驱动三步流转控制">
+			<button class="w-btn" type="button" data-step="0" aria-pressed="false">1.拆单挂牌</button>
+			<button class="w-btn" type="button" data-step="1" aria-pressed="true">2.AI领牌</button>
+			<button class="w-btn" type="button" data-step="2" aria-pressed="false">3.合并销单</button>
+			<span class="w-stat is-ok" id="stat">AI-1 已领 #12</span>
+		</header>
+		<section class="w-stage" aria-label="Issue 认领与自动销单流动画布">
+			<canvas class="w-canvas" id="cv"></canvas>
+		</section>
+		<footer class="w-foot">
+			<strong>Issue-Driven / Closes #N</strong>：先写 3 行最小工单再领牌开分支，PR 附 Closes #12 合并即自动销单。
+		</footer>
+	</main>
+	<script type="module">
+		/**
+ * Draw a rounded rectangle path with safely clamped radius.
+ */
+export function rr(ctx, x, y, w, h, r = 0) {
+	const rw = Math.max(0, w);
+	const rh = Math.max(0, h);
+	const rad = Math.max(0, Math.min(r, rw / 2, rh / 2));
+
+	ctx.beginPath();
+	ctx.moveTo(x + rad, y);
+	ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+	ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+	ctx.arcTo(x, y + rh, x, y, rad);
+	ctx.arcTo(x, y, x + rw, y, rad);
+	ctx.closePath();
+}
+
+function readParentTheme() {
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
+		}
+	}
+	const localTheme = document.documentElement.dataset.theme;
+	if (localTheme === 'light' || localTheme === 'dark') {
+		return localTheme;
+	}
+	return 'dark';
+}
+
+function syncTheme() {
+	const theme = readParentTheme();
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
+	return theme;
+}
+
+/**
+ * Initialize a responsive DPR-aware logical-coordinate canvas shell.
+ */
+export function initWidgetShell({
+	canvas,
+	logicalWidth = 620,
+	logicalHeight = 205,
+	draw,
+	onPointer,
+} = {}) {
+	if (!canvas) {
+		throw new Error('initWidgetShell: canvas element is required');
+	}
+	const ctx = canvas.getContext('2d');
+	if (!ctx) {
+		throw new Error('initWidgetShell: failed to obtain 2D context');
+	}
+
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
+	let theme = syncTheme();
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
+	let scale = 1;
+	let offsetX = 0;
+	let offsetY = 0;
+	let rafId = 0;
+	let destroyed = false;
+	let lastTs = 0;
+	let elapsed = 0;
+
+	const updateMetrics = () => {
+		const host = canvas.parentElement || canvas;
+		const rect = host.getBoundingClientRect();
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
+
+		const pixelW = Math.max(1, Math.round(cssW * dpr));
+		const pixelH = Math.max(1, Math.round(cssH * dpr));
+		if (canvas.width !== pixelW || canvas.height !== pixelH) {
+			canvas.width = pixelW;
+			canvas.height = pixelH;
+		}
+
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
+	};
+
+	const renderFrame = (ts) => {
+		if (destroyed) return;
+		const dt = lastTs ? Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) : 0.016;
+		lastTs = ts;
+		if (!document.hidden) {
+			elapsed += dt;
+		}
+
+		const stageBg =
+			getComputedStyle(document.documentElement).getPropertyValue('--w-stage-bg').trim() ||
+			'#0b1020';
+
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = stageBg;
+		ctx.fillRect(0, 0, cssW, cssH);
+
+		ctx.save();
+		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
+		if (typeof draw === 'function') {
+			draw(ctx, {
+				width: safeLogicalW,
+				height: safeLogicalH,
+				time: elapsed,
+				dt,
+				theme,
+			});
+		}
+		ctx.restore();
+
+		rafId = window.requestAnimationFrame(renderFrame);
+	};
+
+	const mapPointer = (event) => {
+		const rect = canvas.getBoundingClientRect();
+		const cx = event.clientX - rect.left;
+		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+		return {
+			type: event.type,
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
+			buttons: event.buttons,
+			pointerType: event.pointerType,
+			originalEvent: event,
+		};
+	};
+
+	const pointerHandler = (event) => {
+		if (typeof onPointer === 'function') {
+			onPointer(mapPointer(event));
+		}
+	};
+
+	const pointerEvents = ['pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel'];
+	if (typeof onPointer === 'function') {
+		for (const evt of pointerEvents) {
+			canvas.addEventListener(evt, pointerHandler);
+		}
+	}
+
+	const resizeHost = canvas.parentElement || canvas;
+	let ro = null;
+	if (typeof ResizeObserver === 'function') {
+		ro = new ResizeObserver(() => {
+			updateMetrics();
+		});
+		ro.observe(resizeHost);
+	}
+	window.addEventListener('resize', updateMetrics);
+
+	let parentObserver = null;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
+		}
+	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
+
+	updateMetrics();
+	rafId = window.requestAnimationFrame(renderFrame);
+
+	return {
+		getTheme: () => theme,
+		destroy,
+	};
+}
+
+
+		const state = { step: 1, strike: 0 };
+		const stepBtns = [...document.querySelectorAll('.w-btn[data-step]')];
+		const statEl = document.getElementById('stat');
+		const packets = Array.from({ length: 18 }, (_, i) => ({ phase: i / 18, speed: 0.4 + (i % 3) * 0.08 }));
+
+		function syncUI() {
+			for (const b of stepBtns) b.setAttribute('aria-pressed', Number(b.dataset.step) === state.step ? 'true' : 'false');
+			statEl.className = 'w-stat is-ok';
+			if (state.step === 0) statEl.textContent = '#12 挂牌 · 待认领';
+			else if (state.step === 1) statEl.textContent = 'AI-1 领牌 · 独立分支';
+			else statEl.textContent = 'PR 合并 · #12 自动销单';
+		}
+
+		for (const b of stepBtns) {
+			b.addEventListener('click', () => {
+				state.step = Number(b.dataset.step);
+				syncUI();
+			});
+		}
+		syncUI();
+
+		function drawBackdrop(ctx, w, h) {
+			const bg = ctx.createRadialGradient(310, 102, 26, 310, 102, 345);
+			bg.addColorStop(0, '#131d3a');
+			bg.addColorStop(0.65, '#0c1327');
+			bg.addColorStop(1, '#080d1a');
+			ctx.fillStyle = bg;
+			ctx.fillRect(0, 0, w, h);
+			ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+			ctx.lineWidth = 1;
+			for (let gx = 40; gx < w; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+			for (let gy = 34; gy < h; gy += 34) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+		}
+
+		function drawConnector(ctx, x1, x2, y, active, rgb, t) {
+			ctx.save();
+			ctx.beginPath();
+			ctx.moveTo(x1, y);
+			ctx.lineTo(x2, y);
+			ctx.strokeStyle = active ? `rgba(${rgb},0.75)` : 'rgba(100,116,139,0.32)';
+			ctx.lineWidth = active ? 2.8 : 2;
+			if (!active) ctx.setLineDash([4, 4]);
+			ctx.stroke();
+			ctx.restore();
+
+			if (active) {
+				for (let i = 0; i < 4; i += 1) {
+					const u = (t * 0.85 + i * 0.25) % 1;
+					ctx.fillStyle = `rgba(${rgb},0.95)`;
+					ctx.beginPath();
+					ctx.arc(x1 + u * (x2 - x1), y, 2.5, 0, Math.PI * 2);
+					ctx.fill();
+				}
+			}
+		}
+
+		function drawIssueCard(ctx) {
+			const x = 22, y = 34, w = 188, h = 140;
+			const closed = state.step === 2;
+			const stroke = closed ? '#34d399' : state.step === 0 ? '#fbbf24' : '#38bdf8';
+			ctx.save();
+			ctx.shadowColor = closed ? 'rgba(52,211,153,0.4)' : 'rgba(56,189,248,0.28)';
+			ctx.shadowBlur = 14;
+			rr(ctx, x, y, w, h, 11);
+			ctx.fillStyle = 'rgba(15,23,42,0.95)';
+			ctx.fill();
+			ctx.lineWidth = 2;
+			ctx.strokeStyle = stroke;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = closed ? '#86efac' : '#f8fafc';
+			ctx.font = '700 12px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'left';
+			ctx.fillText('Issue #12', x + 14, y + 25);
+
+			rr(ctx, x + 114, y + 11, 62, 19, 9.5);
+			ctx.fillStyle = closed ? 'rgba(52,211,153,0.24)' : state.step === 0 ? 'rgba(251,191,36,0.22)' : 'rgba(56,189,248,0.22)';
+			ctx.fill();
+			ctx.fillStyle = closed ? '#34d399' : state.step === 0 ? '#fbbf24' : '#38bdf8';
+			ctx.font = '700 9.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText(closed ? 'CLOSED ✓' : state.step === 0 ? 'OPEN' : '开发中', x + 145, y + 24);
+
+			const rows = ['目标：修登录超时', '边界：仅改 auth.ts', '验收：单测全绿'];
+			ctx.font = '600 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'left';
+			rows.forEach((txt, idx) => {
+				const ry = y + 54 + idx * 29;
+				rr(ctx, x + 12, ry - 15, w - 24, 22, 6);
+				ctx.fillStyle = closed ? 'rgba(30,41,59,0.45)' : 'rgba(30,41,59,0.85)';
+				ctx.fill();
+				ctx.fillStyle = closed ? '#64748b' : '#e2e8f0';
+				ctx.fillText(txt, x + 20, ry);
+				if (state.strike > 0.02) {
+					ctx.strokeStyle = '#34d399';
+					ctx.lineWidth = 1.6;
+					ctx.beginPath();
+					ctx.moveTo(x + 18, ry - 4);
+					ctx.lineTo(x + 18 + (w - 40) * state.strike, ry - 4);
+					ctx.stroke();
+				}
+			});
+			ctx.restore();
+		}
+
+		function drawAiCard(ctx, t) {
+			const x = 244, y = 46, w = 152, h = 116;
+			const active = state.step >= 1;
+			const done = state.step === 2;
+			ctx.save();
+			if (active) { ctx.shadowColor = done ? 'rgba(52,211,153,0.35)' : 'rgba(56,189,248,0.42)'; ctx.shadowBlur = 14; }
+			rr(ctx, x, y, w, h, 11);
+			ctx.fillStyle = active ? 'rgba(15,23,42,0.95)' : 'rgba(15,23,42,0.55)';
+			ctx.fill();
+			ctx.lineWidth = active ? 2 : 1.2;
+			ctx.strokeStyle = done ? '#34d399' : active ? '#38bdf8' : '#475569';
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = active ? '#f8fafc' : '#64748b';
+			ctx.font = '700 12px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('AI-1 认领工位', x + w / 2, y + 30);
+
+			rr(ctx, x + 22, y + 46, w - 44, 24, 12);
+			ctx.fillStyle = active ? 'rgba(56,189,248,0.18)' : 'rgba(51,65,85,0.45)';
+			ctx.fill();
+			ctx.fillStyle = active ? '#7dd3fc' : '#64748b';
+			ctx.font = '700 10.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.fillText('fix/iss-12', x + w / 2, y + 62);
+
+			const prog = done ? 1 : active ? 0.35 + 0.6 * (0.5 + 0.5 * Math.sin(t * 2.4)) : 0.1;
+			rr(ctx, x + 18, y + 86, w - 36, 10, 5);
+			ctx.fillStyle = 'rgba(51,65,85,0.75)';
+			ctx.fill();
+			rr(ctx, x + 18, y + 86, (w - 36) * prog, 10, 5);
+			ctx.fillStyle = done ? '#34d399' : active ? '#38bdf8' : '#475569';
+			ctx.fill();
+			ctx.restore();
+		}
+
+		function drawPrCard(ctx, t) {
+			const x = 430, y = 46, w = 168, h = 116;
+			const merged = state.step === 2;
+			ctx.save();
+			if (merged) { ctx.shadowColor = 'rgba(52,211,153,0.55)'; ctx.shadowBlur = 16 + Math.sin(t * 4) * 3; }
+			rr(ctx, x, y, w, h, 11);
+			ctx.fillStyle = merged ? 'rgba(15,23,42,0.96)' : 'rgba(15,23,42,0.58)';
+			ctx.fill();
+			ctx.lineWidth = merged ? 2.2 : 1.2;
+			ctx.strokeStyle = merged ? '#34d399' : '#475569';
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = merged ? '#f8fafc' : '#94a3b8';
+			ctx.font = '700 12px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('PR 合并进 main', x + w / 2, y + 30);
+
+			rr(ctx, x + 18, y + 48, w - 36, 26, 8);
+			ctx.fillStyle = merged ? 'rgba(52,211,153,0.22)' : 'rgba(51,65,85,0.55)';
+			ctx.fill();
+			ctx.lineWidth = 1.4;
+			ctx.strokeStyle = merged ? '#34d399' : '#64748b';
+			ctx.stroke();
+			ctx.fillStyle = merged ? '#6ee7b7' : '#94a3b8';
+			ctx.font = '700 11.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.fillText('Closes #12', x + w / 2, y + 65);
+
+			ctx.fillStyle = merged ? '#34d399' : '#64748b';
+			ctx.font = '700 10.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.fillText(merged ? '自动划掉工单!' : '待验收合并', x + w / 2, y + 98);
+			ctx.restore();
+		}
+
+		function drawAutoCloseArc(ctx, t) {
+			if (state.step !== 2) return;
+			ctx.save();
+			ctx.beginPath();
+			ctx.moveTo(514, 46);
+			ctx.bezierCurveTo(514, 8, 116, 8, 116, 34);
+			ctx.strokeStyle = 'rgba(52,211,153,0.78)';
+			ctx.lineWidth = 2.4;
+			ctx.stroke();
+			ctx.restore();
+
+			for (const p of packets) {
+				const u = (p.phase + t * p.speed) % 1;
+				const inv = 1 - u;
+				const px = inv * inv * inv * 514 + 3 * inv * inv * u * 514 + 3 * inv * u * u * 116 + u * u * u * 116;
+				const py = inv * inv * inv * 46 + 3 * inv * inv * u * 8 + 3 * inv * u * u * 8 + u * u * u * 34;
+				ctx.fillStyle = 'rgba(110,231,183,0.95)';
+				ctx.beginPath();
+				ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+				ctx.fill();
+			}
+		}
+
+		initWidgetShell({
+			canvas: document.getElementById('cv'),
+			logicalWidth: 620,
+			logicalHeight: 205,
+			draw(ctx, { width, height, time, dt }) {
+				const targetS = state.step === 2 ? 1 : 0;
+				state.strike += (targetS - state.strike) * Math.min(1, dt * 8);
+				drawBackdrop(ctx, width, height);
+				drawConnector(ctx, 210, 244, 104, state.step >= 1, '56,189,248', time);
+				drawConnector(ctx, 396, 430, 104, state.step >= 2, '52,211,153', time);
+				drawIssueCard(ctx);
+				drawAiCard(ctx, time);
+				drawPrCard(ctx, time);
+				drawAutoCloseArc(ctx, time);
+			},
+			onPointer(pt) {
+				const hit = pt.y >= 34 && pt.y <= 174
+					? (pt.x >= 22 && pt.x <= 210 ? 0 : pt.x >= 244 && pt.x <= 396 ? 1 : pt.x >= 430 && pt.x <= 598 ? 2 : -1)
+					: -1;
+				document.getElementById('cv').style.cursor = hit >= 0 ? 'pointer' : 'default';
+				if (pt.type === 'pointerdown' && hit >= 0) {
+					state.step = hit;
+					syncUI();
+				}
+			},
+		});
+	</script>
+</body>
+</html>

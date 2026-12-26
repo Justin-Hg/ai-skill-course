@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红黄绿三车道权限分级闸机</title>
+<style>
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--w-bg: #0b1020;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: rgba(15, 23, 42, 0.94);
+	--w-foot-bg: rgba(11, 16, 32, 0.96);
+	--w-border: rgba(148, 163, 184, 0.22);
+	--w-text: #e2e8f0;
+	--w-muted: #94a3b8;
+	--w-accent: #38bdf8;
+	--w-accent-soft: rgba(56, 189, 248, 0.18);
+	--w-btn-bg: rgba(30, 41, 59, 0.85);
+	--w-btn-hover: rgba(51, 65, 85, 0.95);
+	--w-btn-active-bg: rgba(14, 165, 233, 0.28);
+	--w-btn-active-border: #38bdf8;
+	--w-btn-active-text: #f0f9ff;
+	--w-warn: #fb7185;
+	--w-warn-bg: rgba(244, 63, 94, 0.24);
+	--w-ok: #34d399;
+	--w-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="light"] {
+	--w-bg: #f1f5f9;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: #f8fafc;
+	--w-foot-bg: #f8fafc;
+	--w-border: rgba(15, 23, 42, 0.14);
+	--w-text: #0f172a;
+	--w-muted: #475569;
+	--w-accent: #0284c7;
+	--w-accent-soft: rgba(2, 132, 199, 0.12);
+	--w-btn-bg: #ffffff;
+	--w-btn-hover: #e2e8f0;
+	--w-btn-active-bg: #0284c7;
+	--w-btn-active-border: #0369a1;
+	--w-btn-active-text: #ffffff;
+	--w-warn: #e11d48;
+	--w-warn-bg: rgba(225, 29, 72, 0.14);
+	--w-ok: #059669;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--w-bg);
+	color: var(--w-text);
+	font-family: var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.w-root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--w-bg);
+}
+
+.w-bar {
+	display: flex;
+	align-items: center;
+	gap: clamp(3px, 0.9vw, 6px);
+	padding: 4px 76px 4px 10px;
+	min-height: 30px;
+	white-space: nowrap;
+	overflow: hidden;
+	background: var(--w-bar-bg);
+	border-bottom: 1px solid var(--w-border);
+}
+
+.w-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: clamp(20px, 4.2vw, 24px);
+	padding: 0 clamp(5px, 1.4vw, 9px);
+	border: 1px solid var(--w-border);
+	border-radius: 6px;
+	background: var(--w-btn-bg);
+	color: var(--w-text);
+	font-family: inherit;
+	font-size: clamp(10px, 2vw, 12px);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.w-btn:hover {
+	background: var(--w-btn-hover);
+}
+
+.w-btn:focus-visible {
+	outline: 2px solid var(--w-accent);
+	outline-offset: 1px;
+}
+
+.w-btn[aria-pressed="true"],
+.w-btn.is-active {
+	background: var(--w-btn-active-bg);
+	border-color: var(--w-btn-active-border);
+	color: var(--w-btn-active-text);
+}
+
+.w-btn.is-warn[aria-pressed="true"] {
+	background: var(--w-warn-bg);
+	border-color: var(--w-warn);
+	color: var(--w-warn);
+}
+
+.w-sep {
+	flex: 0 0 auto;
+	width: 1px;
+	height: 14px;
+	background: var(--w-border);
+}
+
+.w-stat {
+	margin-left: auto;
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: clamp(10px, 1.8vw, 11.5px);
+	font-weight: 600;
+	color: var(--w-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.w-stat.is-ok {
+	color: var(--w-ok);
+}
+
+.w-stat.is-warn {
+	color: var(--w-warn);
+}
+
+.w-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--w-stage-bg);
+}
+
+.w-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+.w-foot {
+	padding: 3px 10px;
+	font-size: clamp(10px, 1.8vw, 12px);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: var(--w-foot-bg);
+	color: var(--w-text);
+	border-top: 1px solid var(--w-border);
+}
+
+.w-foot strong {
+	color: var(--w-accent);
+	font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+<main class="w-root">
+  <header class="w-bar" role="toolbar" aria-label="权限分级模式">
+    <button class="w-btn is-warn" type="button" data-mode="fatigue" aria-pressed="false">全弹窗</button>
+    <button class="w-btn" type="button" data-mode="tiered" aria-pressed="true">三车道</button>
+    <span class="w-sep" aria-hidden="true"></span>
+    <button class="w-btn" type="button" id="btnRisk" aria-pressed="false">发高危单</button>
+    <span class="w-stat is-ok" id="stat">高危拦截 100%</span>
+  </header>
+  <section class="w-stage" aria-label="红黄绿权限分级闸机画布">
+    <canvas class="w-canvas" id="cv"></canvas>
+  </section>
+  <footer class="w-foot" id="foot">
+    <strong>Permission Tiering</strong>：绿灯直通、黄灯合批、红灯必拦，把注意力留给高危拍板。
+  </footer>
+</main>
+<script type="module">
+/**
+ * Draw a rounded rectangle path with safely clamped radius.
+ */
+export function rr(ctx, x, y, w, h, r = 0) {
+	const rw = Math.max(0, w);
+	const rh = Math.max(0, h);
+	const rad = Math.max(0, Math.min(r, rw / 2, rh / 2));
+
+	ctx.beginPath();
+	ctx.moveTo(x + rad, y);
+	ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+	ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+	ctx.arcTo(x, y + rh, x, y, rad);
+	ctx.arcTo(x, y, x + rw, y, rad);
+	ctx.closePath();
+}
+
+function readParentTheme() {
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
+		}
+	}
+	const localTheme = document.documentElement.dataset.theme;
+	if (localTheme === 'light' || localTheme === 'dark') {
+		return localTheme;
+	}
+	return 'dark';
+}
+
+function syncTheme() {
+	const theme = readParentTheme();
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
+	return theme;
+}
+
+/**
+ * Initialize a responsive DPR-aware logical-coordinate canvas shell.
+ */
+export function initWidgetShell({
+	canvas,
+	logicalWidth = 620,
+	logicalHeight = 205,
+	draw,
+	onPointer,
+} = {}) {
+	if (!canvas) {
+		throw new Error('initWidgetShell: canvas element is required');
+	}
+	const ctx = canvas.getContext('2d');
+	if (!ctx) {
+		throw new Error('initWidgetShell: failed to obtain 2D context');
+	}
+
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
+	let theme = syncTheme();
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
+	let scale = 1;
+	let offsetX = 0;
+	let offsetY = 0;
+	let rafId = 0;
+	let destroyed = false;
+	let lastTs = 0;
+	let elapsed = 0;
+
+	const updateMetrics = () => {
+		const host = canvas.parentElement || canvas;
+		const rect = host.getBoundingClientRect();
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
+
+		const pixelW = Math.max(1, Math.round(cssW * dpr));
+		const pixelH = Math.max(1, Math.round(cssH * dpr));
+		if (canvas.width !== pixelW || canvas.height !== pixelH) {
+			canvas.width = pixelW;
+			canvas.height = pixelH;
+		}
+
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
+	};
+
+	const renderFrame = (ts) => {
+		if (destroyed) return;
+		const dt = lastTs ? Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) : 0.016;
+		lastTs = ts;
+		if (!document.hidden) {
+			elapsed += dt;
+		}
+
+		const stageBg =
+			getComputedStyle(document.documentElement).getPropertyValue('--w-stage-bg').trim() ||
+			'#0b1020';
+
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = stageBg;
+		ctx.fillRect(0, 0, cssW, cssH);
+
+		ctx.save();
+		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
+		if (typeof draw === 'function') {
+			draw(ctx, {
+				width: safeLogicalW,
+				height: safeLogicalH,
+				time: elapsed,
+				dt,
+				theme,
+			});
+		}
+		ctx.restore();
+
+		rafId = window.requestAnimationFrame(renderFrame);
+	};
+
+	const mapPointer = (event) => {
+		const rect = canvas.getBoundingClientRect();
+		const cx = event.clientX - rect.left;
+		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+		return {
+			type: event.type,
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
+			buttons: event.buttons,
+			pointerType: event.pointerType,
+			originalEvent: event,
+		};
+	};
+
+	const pointerHandler = (event) => {
+		if (typeof onPointer === 'function') {
+			onPointer(mapPointer(event));
+		}
+	};
+
+	const pointerEvents = ['pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel'];
+	if (typeof onPointer === 'function') {
+		for (const evt of pointerEvents) {
+			canvas.addEventListener(evt, pointerHandler);
+		}
+	}
+
+	const resizeHost = canvas.parentElement || canvas;
+	let ro = null;
+	if (typeof ResizeObserver === 'function') {
+		ro = new ResizeObserver(() => {
+			updateMetrics();
+		});
+		ro.observe(resizeHost);
+	}
+	window.addEventListener('resize', updateMetrics);
+
+	let parentObserver = null;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
+		}
+	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
+
+	updateMetrics();
+	rafId = window.requestAnimationFrame(renderFrame);
+
+	return {
+		getTheme: () => theme,
+		destroy,
+	};
+}
+
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const LANES = [
+  { l: '绿灯直通', y: 44, c: '#34d399', r: '52,211,153' },
+  { l: '黄灯合批', y: 102, c: '#fbbf24', r: '251,191,36' },
+  { l: '红灯必拦', y: 160, c: '#fb7185', r: '251,113,133' },
+];
+
+const st = { mode: 'tiered', held: true, hovRed: false, speed: 0.92, focus: 0.95, pops: 32 };
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const riskBtn = document.getElementById('btnRisk');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const cv = document.getElementById('cv');
+
+const cars = Array.from({ length: 18 }, (_, i) => ({
+  ln: i % 6 === 5 ? 2 : i % 3 === 1 ? 1 : 0,
+  p: i / 18,
+  sp: 0.24 + (i % 4) * 0.03,
+}));
+
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col;
+  c.font = `${wt} ${sz}px ${F}`;
+  c.textAlign = al;
+  c.fillText(s, x, y);
+};
+
+function sync() {
+  for (const b of mBtns) {
+    b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  }
+  riskBtn.setAttribute('aria-pressed', st.mode === 'tiered' && st.held ? 'true' : 'false');
+  if (st.mode === 'fatigue') {
+    statEl.className = 'w-stat is-warn';
+    statEl.textContent = '连点麻木 · 误放雷';
+    footEl.innerHTML = '<strong>审批疲劳</strong>：小事狂弹窗把人点麻木，第 31 次夹带的删库/外发被闭眼放行。';
+  } else if (st.held) {
+    statEl.className = 'w-stat is-ok';
+    statEl.textContent = '红灯已拦 · 待拍板';
+    footEl.innerHTML = '<strong>三车道分级</strong>：绿灯只读直通、黄灯合批签，红灯高危已稳拦（点红闸放行测试）。';
+  } else {
+    statEl.className = 'w-stat is-ok';
+    statEl.textContent = '高危核验放行';
+    footEl.innerHTML = '<strong>人工已核验</strong>：高危动作经审阅后精准放行，点「发高危单」可再测拦截。';
+  }
+}
+
+for (const b of mBtns) {
+  b.addEventListener('click', () => {
+    st.mode = b.dataset.mode;
+    if (st.mode === 'tiered') st.held = true;
+    sync();
+  });
+}
+riskBtn.addEventListener('click', () => {
+  st.mode = 'tiered';
+  st.held = true;
+  sync();
+});
+sync();
+
+function drawBg(c, w, h) {
+  const g = c.createRadialGradient(310, 102, 20, 310, 102, 340);
+  g.addColorStop(0, '#13203d');
+  g.addColorStop(0.66, '#0c1326');
+  g.addColorStop(1, '#080c18');
+  c.fillStyle = g;
+  c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)';
+  c.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  for (let y = 34; y < h; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+}
+
+function drawEntry(c) {
+  rr(c, 16, 46, 66, 112, 10);
+  c.fillStyle = 'rgba(15,23,42,0.92)';
+  c.fill();
+  c.lineWidth = 1.6;
+  c.strokeStyle = 'rgba(148,163,184,0.4)';
+  c.stroke();
+  txt(c, '操作流', 49, 106, '#e2e8f0', 11);
+}
+
+function drawPanel(c, t) {
+  const bad = st.mode === 'fatigue';
+  const col = bad ? '#fb7185' : '#34d399';
+  const x = 478, y = 30, w = 126, h = 144;
+
+  st.speed += ((bad ? 0.24 : 0.94) - st.speed) * 0.12;
+  st.focus += ((bad ? 0.14 : 0.96) - st.focus) * 0.12;
+
+  c.save();
+  if (bad) c.translate(Math.sin(t * 17) * 2, Math.cos(t * 13) * 1.4);
+  rr(c, x, y, w, h, 11);
+  c.fillStyle = 'rgba(15,23,42,0.95)';
+  c.fill();
+  c.lineWidth = 2;
+  c.strokeStyle = col;
+  c.stroke();
+
+  txt(c, bad ? '误放高危动作' : '快且零误放', x + w / 2, y + 24, col, 11);
+
+  txt(c, '推进速度', x + 14, y + 54, '#94a3b8', 9.5, 'left', 600);
+  rr(c, x + 14, y + 60, 98, 8, 4);
+  c.fillStyle = 'rgba(51,65,85,0.8)'; c.fill();
+  rr(c, x + 14, y + 60, 98 * st.speed, 8, 4);
+  c.fillStyle = bad ? '#fbbf24' : '#38bdf8'; c.fill();
+
+  txt(c, '人类警觉度', x + 14, y + 96, '#94a3b8', 9.5, 'left', 600);
+  rr(c, x + 14, y + 102, 98, 8, 4);
+  c.fillStyle = 'rgba(51,65,85,0.8)'; c.fill();
+  rr(c, x + 14, y + 102, 98 * st.focus, 8, 4);
+  c.fillStyle = col; c.fill();
+  c.restore();
+}
+
+function drawTiered(c, t) {
+  LANES.forEach((ln, i) => {
+    rr(c, 108, ln.y - 20, 344, 40, 9);
+    c.fillStyle = `rgba(${ln.r},0.10)`; c.fill();
+    c.lineWidth = 1.5; c.strokeStyle = `rgba(${ln.r},0.55)`; c.stroke();
+
+    c.beginPath(); c.moveTo(82, 102); c.bezierCurveTo(96, 102, 96, ln.y, 108, ln.y);
+    c.strokeStyle = `rgba(${ln.r},0.5)`; c.lineWidth = 1.8; c.stroke();
+
+    c.beginPath(); c.moveTo(452, ln.y); c.bezierCurveTo(466, ln.y, 466, 102, 478, 102);
+    c.stroke();
+
+    txt(c, ln.l, 150, ln.y + 4, ln.c, 10.5);
+
+    if (i === 1) {
+      rr(c, 326, ln.y - 12, 46, 24, 6);
+      c.fillStyle = 'rgba(251,191,36,0.22)'; c.fill();
+      c.strokeStyle = '#fbbf24'; c.lineWidth = 1.4; c.stroke();
+    } else if (i === 2) {
+      rr(c, 320, ln.y - 15, 118, 30, 7);
+      c.fillStyle = st.held ? 'rgba(244,63,94,0.28)' : 'rgba(52,211,153,0.20)'; c.fill();
+      c.lineWidth = st.hovRed ? 2.4 : 1.8;
+      c.strokeStyle = st.held ? '#fb7185' : '#34d399'; c.stroke();
+      txt(c, st.held ? '已拦!点此审阅' : '已审放行', 379, ln.y + 4, st.held ? '#fecdd3' : '#6ee7b7', 10);
+    }
+  });
+
+  for (const car of cars) {
+    const ln = LANES[car.ln];
+    let u = (car.p + t * (car.ln === 0 ? car.sp * 1.45 : car.sp * 0.85)) % 1;
+    let x = 196 + u * 252;
+    let y = ln.y;
+    if (car.ln === 2 && st.held && x > 306) {
+      x = 304 + Math.sin(t * 14) * 1.8;
+    }
+    c.fillStyle = ln.c;
+    c.beginPath(); c.arc(x, y, car.ln === 2 ? 4.4 : 3.2, 0, Math.PI * 2); c.fill();
+  }
+}
+
+function drawFatigue(c, t) {
+  c.beginPath(); c.moveTo(82, 102); c.lineTo(478, 102);
+  c.strokeStyle = 'rgba(251,113,133,0.48)'; c.lineWidth = 14; c.stroke();
+
+  const cx = 286, cy = 102;
+  for (let k = 2; k >= 0; k--) {
+    rr(c, cx - 78 + k * 7, cy - 42 - k * 6, 156, 84, 10);
+    c.fillStyle = k === 0 ? 'rgba(35,16,28,0.96)' : 'rgba(30,20,36,0.72)'; c.fill();
+    c.lineWidth = 1.8; c.strokeStyle = k === 0 ? '#fb7185' : 'rgba(251,113,133,0.45)'; c.stroke();
+  }
+  const cnt = 28 + Math.floor((t * 3) % 24);
+  txt(c, `狂弹窗 ×${cnt}`, cx, cy - 6, '#fecdd3', 13);
+  rr(c, cx - 44, cy + 8, 88, 22, 6);
+  c.fillStyle = Math.sin(t * 10) > 0 ? 'rgba(244,63,94,0.55)' : 'rgba(244,63,94,0.28)'; c.fill();
+  txt(c, '闭眼点允许', cx, cy + 23, '#fff1f2', 10.5);
+
+  for (const car of cars) {
+    const u = (car.p + t * 0.22) % 1;
+    const x = 90 + u * 384;
+    const y = 102 + Math.sin(t * 8 + car.p * 20) * 4;
+    c.fillStyle = car.ln === 2 ? '#fb7185' : car.ln === 1 ? '#fbbf24' : '#34d399';
+    c.beginPath(); c.arc(x, y, car.ln === 2 ? 4.6 : 2.8, 0, Math.PI * 2); c.fill();
+  }
+}
+
+initWidgetShell({
+  canvas: cv,
+  logicalWidth: 620,
+  logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    drawBg(c, width, height);
+    drawEntry(c);
+    if (st.mode === 'tiered') drawTiered(c, time);
+    else drawFatigue(c, time);
+    drawPanel(c, time);
+  },
+  onPointer(pt) {
+    const hit = st.mode === 'tiered' && pt.x >= 318 && pt.x <= 440 && Math.abs(pt.y - 160) <= 18;
+    st.hovRed = pt.type === 'pointerleave' ? false : hit;
+    cv.style.cursor = hit ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit) {
+      st.held = !st.held;
+      sync();
+    }
+  },
+});
+</script>
+</body>
+</html>
