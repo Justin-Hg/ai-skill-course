@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日漫摄影透过光与边缘融光调光台</title>
+<style>
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--w-bg: #0b1020;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: rgba(15, 23, 42, 0.94);
+	--w-foot-bg: rgba(11, 16, 32, 0.96);
+	--w-border: rgba(148, 163, 184, 0.22);
+	--w-text: #e2e8f0;
+	--w-muted: #94a3b8;
+	--w-accent: #38bdf8;
+	--w-accent-soft: rgba(56, 189, 248, 0.18);
+	--w-btn-bg: rgba(30, 41, 59, 0.85);
+	--w-btn-hover: rgba(51, 65, 85, 0.95);
+	--w-btn-active-bg: rgba(14, 165, 233, 0.28);
+	--w-btn-active-border: #38bdf8;
+	--w-btn-active-text: #f0f9ff;
+	--w-warn: #fb7185;
+	--w-warn-bg: rgba(244, 63, 94, 0.24);
+	--w-ok: #34d399;
+	--w-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="light"] {
+	--w-bg: #f1f5f9;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: #f8fafc;
+	--w-foot-bg: #f8fafc;
+	--w-border: rgba(15, 23, 42, 0.14);
+	--w-text: #0f172a;
+	--w-muted: #475569;
+	--w-accent: #0284c7;
+	--w-accent-soft: rgba(2, 132, 199, 0.12);
+	--w-btn-bg: #ffffff;
+	--w-btn-hover: #e2e8f0;
+	--w-btn-active-bg: #0284c7;
+	--w-btn-active-border: #0369a1;
+	--w-btn-active-text: #ffffff;
+	--w-warn: #e11d48;
+	--w-warn-bg: rgba(225, 29, 72, 0.14);
+	--w-ok: #059669;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--w-bg);
+	color: var(--w-text);
+	font-family: var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.w-root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--w-bg);
+}
+
+.w-bar {
+	display: flex;
+	align-items: center;
+	gap: clamp(3px, 0.9vw, 6px);
+	padding: 4px 76px 4px 10px;
+	min-height: 30px;
+	white-space: nowrap;
+	overflow: hidden;
+	background: var(--w-bar-bg);
+	border-bottom: 1px solid var(--w-border);
+}
+
+.w-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: clamp(20px, 4.2vw, 24px);
+	padding: 0 clamp(5px, 1.4vw, 9px);
+	border: 1px solid var(--w-border);
+	border-radius: 6px;
+	background: var(--w-btn-bg);
+	color: var(--w-text);
+	font-family: inherit;
+	font-size: clamp(10px, 2vw, 12px);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.w-btn:hover {
+	background: var(--w-btn-hover);
+}
+
+.w-btn:focus-visible {
+	outline: 2px solid var(--w-accent);
+	outline-offset: 1px;
+}
+
+.w-btn[aria-pressed="true"],
+.w-btn.is-active {
+	background: var(--w-btn-active-bg);
+	border-color: var(--w-btn-active-border);
+	color: var(--w-btn-active-text);
+}
+
+.w-btn.is-warn[aria-pressed="true"] {
+	background: var(--w-warn-bg);
+	border-color: var(--w-warn);
+	color: var(--w-warn);
+}
+
+.w-sep {
+	flex: 0 0 auto;
+	width: 1px;
+	height: 14px;
+	background: var(--w-border);
+}
+
+.w-stat {
+	margin-left: auto;
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: clamp(10px, 1.8vw, 11.5px);
+	font-weight: 600;
+	color: var(--w-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.w-stat.is-ok {
+	color: var(--w-ok);
+}
+
+.w-stat.is-warn {
+	color: var(--w-warn);
+}
+
+.w-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--w-stage-bg);
+}
+
+.w-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+.w-foot {
+	padding: 3px 10px;
+	font-size: clamp(10px, 1.8vw, 12px);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: var(--w-foot-bg);
+	color: var(--w-text);
+	border-top: 1px solid var(--w-border);
+}
+
+.w-foot strong {
+	color: var(--w-accent);
+	font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="日漫透过光融边控制">
+<button class="w-btn is-warn" type="button" data-wrap="off" aria-pressed="false">硬切贴纸</button>
+<button class="w-btn" type="button" data-wrap="on" aria-pressed="true">透过光融边</button>
+<span class="w-sep" aria-hidden="true"></span>
+<button class="w-btn" type="button" data-back="strong" aria-pressed="true">强背光</button>
+<button class="w-btn" type="button" data-back="weak" aria-pressed="false">弱背光</button>
+<span class="w-stat is-ok" id="stat">边缘内渗 14px</span>
+</header>
+<section class="w-stage" aria-label="逆光合成与边缘融光显微镜画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot">
+<strong>Satsuei · Light Wrap</strong>：强背光向发丝与肩袖轮廓自然渗透，消除抠像贴纸硬边。
+</footer>
+</main>
+<script type="module">
+/**
+ * Draw a rounded rectangle path with safely clamped radius.
+ */
+export function rr(ctx, x, y, w, h, r = 0) {
+	const rw = Math.max(0, w);
+	const rh = Math.max(0, h);
+	const rad = Math.max(0, Math.min(r, rw / 2, rh / 2));
+
+	ctx.beginPath();
+	ctx.moveTo(x + rad, y);
+	ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+	ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+	ctx.arcTo(x, y + rh, x, y, rad);
+	ctx.arcTo(x, y, x + rw, y, rad);
+	ctx.closePath();
+}
+
+function readParentTheme() {
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
+		}
+	}
+	const localTheme = document.documentElement.dataset.theme;
+	if (localTheme === 'light' || localTheme === 'dark') {
+		return localTheme;
+	}
+	return 'dark';
+}
+
+function syncTheme() {
+	const theme = readParentTheme();
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
+	return theme;
+}
+
+/**
+ * Initialize a responsive DPR-aware logical-coordinate canvas shell.
+ */
+export function initWidgetShell({
+	canvas,
+	logicalWidth = 620,
+	logicalHeight = 205,
+	draw,
+	onPointer,
+} = {}) {
+	if (!canvas) {
+		throw new Error('initWidgetShell: canvas element is required');
+	}
+	const ctx = canvas.getContext('2d');
+	if (!ctx) {
+		throw new Error('initWidgetShell: failed to obtain 2D context');
+	}
+
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
+	let theme = syncTheme();
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
+	let scale = 1;
+	let offsetX = 0;
+	let offsetY = 0;
+	let rafId = 0;
+	let destroyed = false;
+	let lastTs = 0;
+	let elapsed = 0;
+
+	const updateMetrics = () => {
+		const host = canvas.parentElement || canvas;
+		const rect = host.getBoundingClientRect();
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
+
+		const pixelW = Math.max(1, Math.round(cssW * dpr));
+		const pixelH = Math.max(1, Math.round(cssH * dpr));
+		if (canvas.width !== pixelW || canvas.height !== pixelH) {
+			canvas.width = pixelW;
+			canvas.height = pixelH;
+		}
+
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
+	};
+
+	const renderFrame = (ts) => {
+		if (destroyed) return;
+		const dt = lastTs ? Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) : 0.016;
+		lastTs = ts;
+		if (!document.hidden) {
+			elapsed += dt;
+		}
+
+		const stageBg =
+			getComputedStyle(document.documentElement).getPropertyValue('--w-stage-bg').trim() ||
+			'#0b1020';
+
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = stageBg;
+		ctx.fillRect(0, 0, cssW, cssH);
+
+		ctx.save();
+		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
+		if (typeof draw === 'function') {
+			draw(ctx, {
+				width: safeLogicalW,
+				height: safeLogicalH,
+				time: elapsed,
+				dt,
+				theme,
+			});
+		}
+		ctx.restore();
+
+		rafId = window.requestAnimationFrame(renderFrame);
+	};
+
+	const mapPointer = (event) => {
+		const rect = canvas.getBoundingClientRect();
+		const cx = event.clientX - rect.left;
+		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+		return {
+			type: event.type,
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
+			buttons: event.buttons,
+			pointerType: event.pointerType,
+			originalEvent: event,
+		};
+	};
+
+	const pointerHandler = (event) => {
+		if (typeof onPointer === 'function') {
+			onPointer(mapPointer(event));
+		}
+	};
+
+	const pointerEvents = ['pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel'];
+	if (typeof onPointer === 'function') {
+		for (const evt of pointerEvents) {
+			canvas.addEventListener(evt, pointerHandler);
+		}
+	}
+
+	const resizeHost = canvas.parentElement || canvas;
+	let ro = null;
+	if (typeof ResizeObserver === 'function') {
+		ro = new ResizeObserver(() => {
+			updateMetrics();
+		});
+		ro.observe(resizeHost);
+	}
+	window.addEventListener('resize', updateMetrics);
+
+	let parentObserver = null;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
+		}
+	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
+
+	updateMetrics();
+	rafId = window.requestAnimationFrame(renderFrame);
+
+	return {
+		getTheme: () => theme,
+		destroy,
+	};
+}
+
+
+const st = { wrap: true, strong: true, wA: 1, bA: 1 };
+const cv = document.getElementById('cv');
+const wrapBtns = [...document.querySelectorAll('.w-btn[data-wrap]')];
+const backBtns = [...document.querySelectorAll('.w-btn[data-back]')];
+const statEl = document.getElementById('stat');
+const F = 'ui-sans-serif,system-ui,sans-serif';
+
+function syncUI() {
+	for (const b of wrapBtns) b.setAttribute('aria-pressed', (b.dataset.wrap === 'on') === st.wrap ? 'true' : 'false');
+	for (const b of backBtns) b.setAttribute('aria-pressed', (b.dataset.back === 'strong') === st.strong ? 'true' : 'false');
+	const px = st.wrap ? (st.strong ? 14 : 6) : 0;
+	statEl.className = 'w-stat ' + (st.wrap ? 'is-ok' : 'is-warn');
+	statEl.textContent = st.wrap ? `边缘内渗 ${px}px · 空气感` : '0px 硬边 · 贴纸割裂';
+}
+
+for (const b of wrapBtns) b.addEventListener('click', () => { st.wrap = b.dataset.wrap === 'on'; syncUI(); });
+for (const b of backBtns) b.addEventListener('click', () => { st.strong = b.dataset.back === 'strong'; syncUI(); });
+syncUI();
+
+function traceChar(ctx, cx, by) {
+	ctx.beginPath();
+	ctx.moveTo(cx - 72, by + 26);
+	ctx.quadraticCurveTo(cx - 64, by - 22, cx - 22, by - 34);
+	ctx.lineTo(cx - 16, by - 50);
+	ctx.quadraticCurveTo(cx - 38, by - 64, cx - 34, by - 94);
+	ctx.quadraticCurveTo(cx - 46, by - 110, cx - 24, by - 124);
+	ctx.quadraticCurveTo(cx - 14, by - 146, cx + 2, by - 134);
+	ctx.quadraticCurveTo(cx + 22, by - 148, cx + 30, by - 122);
+	ctx.quadraticCurveTo(cx + 50, by - 110, cx + 38, by - 88);
+	ctx.quadraticCurveTo(cx + 46, by - 66, cx + 24, by - 54);
+	ctx.lineTo(cx + 18, by - 36);
+	ctx.quadraticCurveTo(cx + 66, by - 24, cx + 76, by + 26);
+	ctx.closePath();
+}
+
+function drawScene(ctx, t) {
+	const x = 14, y = 12, w = 362, h = 181, b = st.bA, wa = st.wA;
+	rr(ctx, x, y, w, h, 10);
+	ctx.fillStyle = '#0c1428'; ctx.fill();
+	ctx.strokeStyle = st.wrap ? 'rgba(251,191,36,0.48)' : 'rgba(251,113,133,0.55)';
+	ctx.lineWidth = 1.4; ctx.stroke();
+
+	ctx.save();
+	rr(ctx, x + 1, y + 1, w - 2, h - 2, 9);
+	ctx.clip();
+
+	const sky = ctx.createLinearGradient(x, y, x, y + h);
+	sky.addColorStop(0, b > 0.5 ? '#1e2952' : '#121a34');
+	sky.addColorStop(0.55, b > 0.5 ? '#9a3412' : '#432540');
+	sky.addColorStop(1, b > 0.5 ? '#f59e0b' : '#78350f');
+	ctx.fillStyle = sky; ctx.fillRect(x, y, w, h);
+
+	const sx = x + 196, sy = y + 84;
+	const sun = ctx.createRadialGradient(sx, sy, 6, sx, sy, 76 + b * 54 + Math.sin(t * 2) * 3);
+	sun.addColorStop(0, `rgba(255,251,235,${0.55 + b * 0.42})`);
+	sun.addColorStop(0.32, `rgba(251,191,36,${0.32 + b * 0.46})`);
+	sun.addColorStop(0.7, `rgba(249,115,22,${0.12 + b * 0.2})`);
+	sun.addColorStop(1, 'rgba(249,115,22,0)');
+	ctx.fillStyle = sun; ctx.fillRect(x, y, w, h);
+
+	ctx.save();
+	ctx.globalCompositeOperation = 'lighter';
+	for (let i = -2; i <= 2; i++) {
+		const a = -0.55 + i * 0.24 + Math.sin(t * 0.8 + i) * 0.03;
+		ctx.fillStyle = `rgba(253,224,71,${(0.03 + b * 0.05) * (0.4 + wa * 0.6)})`;
+		ctx.beginPath(); ctx.moveTo(sx, sy);
+		ctx.lineTo(sx + Math.cos(a - 0.06) * 230, sy + Math.sin(a - 0.06) * 230);
+		ctx.lineTo(sx + Math.cos(a + 0.06) * 230, sy + Math.sin(a + 0.06) * 230);
+		ctx.closePath(); ctx.fill();
+	}
+	ctx.restore();
+
+	const cx = x + 186, by = y + 178;
+	if (wa > 0.02) {
+		ctx.save();
+		ctx.shadowColor = `rgba(253,186,116,${wa * (0.35 + b * 0.55)})`;
+		ctx.shadowBlur = 12 + b * 14;
+		traceChar(ctx, cx, by);
+		ctx.strokeStyle = `rgba(254,240,138,${wa * (0.28 + b * 0.48)})`;
+		ctx.lineWidth = 3; ctx.stroke();
+		ctx.restore();
+	}
+
+	ctx.save();
+	traceChar(ctx, cx, by);
+	ctx.fillStyle = '#10182f'; ctx.fill();
+	ctx.clip();
+	const bgG = ctx.createLinearGradient(cx - 50, by - 140, cx + 60, by);
+	bgG.addColorStop(0, '#172242'); bgG.addColorStop(1, '#0b1022');
+	ctx.fillStyle = bgG; ctx.fillRect(x, y, w, h);
+
+	if (wa > 0.02) {
+		const amt = wa * (0.45 + b * 0.55);
+		ctx.save();
+		ctx.globalCompositeOperation = 'screen';
+		for (const [lw, al, hi] of [[22, 0.22, 0], [13, 0.36, 0], [6, 0.72, 1]]) {
+			traceChar(ctx, cx, by);
+			ctx.strokeStyle = hi ? `rgba(254,249,195,${amt * al})` : `rgba(251,146,60,${amt * al})`;
+			ctx.lineWidth = lw * (0.45 + b * 0.65); ctx.stroke();
+		}
+		const hg = ctx.createRadialGradient(sx, sy, 8, sx, sy, 88);
+		hg.addColorStop(0, `rgba(254,240,138,${amt * 0.34})`);
+		hg.addColorStop(1, 'rgba(251,146,60,0)');
+		ctx.fillStyle = hg; ctx.fillRect(x, y, w, h);
+		ctx.restore();
+	}
+	ctx.restore();
+
+	if (wa < 0.98) {
+		const hd = 1 - wa;
+		traceChar(ctx, cx, by);
+		ctx.strokeStyle = `rgba(2,6,23,${hd * 0.95})`; ctx.lineWidth = 2.4; ctx.stroke();
+		ctx.strokeStyle = `rgba(226,232,240,${hd * 0.55})`; ctx.lineWidth = 0.8; ctx.stroke();
+	}
+
+	ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
+	ctx.strokeRect(cx + 22, by - 96, 26, 26); ctx.setLineDash([]);
+
+	ctx.font = `700 11px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fff7ed';
+	ctx.fillText('逆光合成画面', x + 10, y + 20);
+	ctx.textAlign = 'right'; ctx.fillStyle = st.strong ? '#fde047' : '#cbd5e1';
+	ctx.fillText(st.strong ? '强背光' : '弱背光', x + w - 10, y + 20);
+	ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,247,237,0.78)'; ctx.font = `500 10px ${F}`;
+	ctx.fillText('点画布切换融边', x + 10, y + h - 8);
+	ctx.restore();
+}
+
+function drawLoupe(ctx, t) {
+	const x = 388, y = 12, w = 218, h = 181, b = st.bA, wa = st.wA;
+	rr(ctx, x, y, w, h, 10);
+	ctx.fillStyle = '#0c1428'; ctx.fill();
+	ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.3; ctx.stroke();
+
+	const bx = x + 12, by = y + 30, bw = w - 24, bh = 90, sp = bx + bw * 0.48;
+	ctx.save();
+	rr(ctx, bx, by, bw, bh, 8); ctx.clip();
+	const bgG = ctx.createLinearGradient(bx, by, sp + 20, by);
+	bgG.addColorStop(0, b > 0.5 ? '#fde047' : '#d97706');
+	bgG.addColorStop(1, b > 0.5 ? '#f97316' : '#92400e');
+	ctx.fillStyle = bgG; ctx.fillRect(bx, by, sp - bx, bh);
+	ctx.fillStyle = '#0f172a'; ctx.fillRect(sp, by, bx + bw - sp, bh);
+
+	const bp = wa * (22 + b * 36);
+	if (bp > 1) {
+		const wg = ctx.createLinearGradient(sp - 8, by, sp + bp, by);
+		wg.addColorStop(0, `rgba(254,240,138,${0.85 * wa})`);
+		wg.addColorStop(0.45, `rgba(251,146,60,${0.55 * wa})`);
+		wg.addColorStop(1, 'rgba(251,146,60,0)');
+		ctx.fillStyle = wg; ctx.fillRect(sp - 8, by, bp + 10, bh);
+		for (let i = 0; i < 4; i++) {
+			const pr = (t * 0.7 + i * 0.25) % 1;
+			ctx.fillStyle = `rgba(254,249,195,${(1 - pr) * wa * 0.9})`;
+			ctx.beginPath(); ctx.arc(sp - 12 + pr * (bp + 8), by + 16 + i * 20, 2.2, 0, Math.PI * 2); ctx.fill();
+		}
+	} else {
+		ctx.fillStyle = '#020617'; ctx.fillRect(sp - 1, by, 3, bh);
+		ctx.fillStyle = 'rgba(226,232,240,0.6)'; ctx.fillRect(sp - 2, by, 1.2, bh);
+	}
+	ctx.restore();
+
+	const cy = y + 166;
+	ctx.strokeStyle = 'rgba(148,163,184,0.22)'; ctx.lineWidth = 1;
+	ctx.beginPath(); ctx.moveTo(bx, cy); ctx.lineTo(bx + bw, cy); ctx.stroke();
+	ctx.strokeStyle = st.wrap ? '#fbbf24' : '#fb7185'; ctx.lineWidth = 2;
+	ctx.beginPath();
+	for (let i = 0; i <= 40; i++) {
+		const u = i / 40, k = st.wrap ? (0.14 + b * 0.14) : 0.015;
+		const px = bx + u * bw, py = cy - 28 / (1 + Math.exp((u - 0.48) / k));
+		i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+	}
+	ctx.stroke();
+
+	ctx.font = `700 11px ${F}`; ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc';
+	ctx.fillText('8× 边缘显微镜', x + 12, y + 21);
+	ctx.font = `600 10px ${F}`; ctx.fillStyle = '#451a03';
+	ctx.fillText('背景强光', bx + 8, by + 16);
+	ctx.textAlign = 'right'; ctx.fillStyle = '#cbd5e1';
+	ctx.fillText('发丝轮廓', bx + bw - 8, by + 16);
+	ctx.fillStyle = st.wrap ? '#34d399' : '#fb7185';
+	ctx.fillText(st.wrap ? `渗透 ${Math.round(wa * (6 + b * 8))}px` : '硬切 0px', x + w - 12, y + 21);
+}
+
+initWidgetShell({
+	canvas: cv,
+	logicalWidth: 620,
+	logicalHeight: 205,
+	draw(ctx, { width, height, time, dt }) {
+		const bg = ctx.createLinearGradient(0, 0, width, height);
+		bg.addColorStop(0, '#091022'); bg.addColorStop(1, '#101830');
+		ctx.fillStyle = bg; ctx.fillRect(0, 0, width, height);
+		const k = Math.min(1, dt * 8);
+		st.wA += ((st.wrap ? 1 : 0) - st.wA) * k;
+		st.bA += ((st.strong ? 1 : 0) - st.bA) * k;
+		drawScene(ctx, time);
+		drawLoupe(ctx, time);
+	},
+	onPointer(pt) {
+		const ok = pt.x >= 14 && pt.x <= 376 && pt.y >= 12 && pt.y <= 193;
+		cv.style.cursor = ok ? 'pointer' : 'default';
+		if (pt.type === 'pointerdown' && ok) { st.wrap = !st.wrap; syncUI(); }
+	},
+});
+</script>
+</body>
+</html>

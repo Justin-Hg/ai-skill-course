@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隐私打码上云与本地一键还原沙盘</title>
+<style>
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--w-bg: #0b1020;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: rgba(15, 23, 42, 0.94);
+	--w-foot-bg: rgba(11, 16, 32, 0.96);
+	--w-border: rgba(148, 163, 184, 0.22);
+	--w-text: #e2e8f0;
+	--w-muted: #94a3b8;
+	--w-accent: #38bdf8;
+	--w-accent-soft: rgba(56, 189, 248, 0.18);
+	--w-btn-bg: rgba(30, 41, 59, 0.85);
+	--w-btn-hover: rgba(51, 65, 85, 0.95);
+	--w-btn-active-bg: rgba(14, 165, 233, 0.28);
+	--w-btn-active-border: #38bdf8;
+	--w-btn-active-text: #f0f9ff;
+	--w-warn: #fb7185;
+	--w-warn-bg: rgba(244, 63, 94, 0.24);
+	--w-ok: #34d399;
+	--w-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="light"] {
+	--w-bg: #f1f5f9;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: #f8fafc;
+	--w-foot-bg: #f8fafc;
+	--w-border: rgba(15, 23, 42, 0.14);
+	--w-text: #0f172a;
+	--w-muted: #475569;
+	--w-accent: #0284c7;
+	--w-accent-soft: rgba(2, 132, 199, 0.12);
+	--w-btn-bg: #ffffff;
+	--w-btn-hover: #e2e8f0;
+	--w-btn-active-bg: #0284c7;
+	--w-btn-active-border: #0369a1;
+	--w-btn-active-text: #ffffff;
+	--w-warn: #e11d48;
+	--w-warn-bg: rgba(225, 29, 72, 0.14);
+	--w-ok: #059669;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--w-bg);
+	color: var(--w-text);
+	font-family: var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.w-root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--w-bg);
+}
+
+.w-bar {
+	display: flex;
+	align-items: center;
+	gap: clamp(3px, 0.9vw, 6px);
+	padding: 4px 76px 4px 10px;
+	min-height: 30px;
+	white-space: nowrap;
+	overflow: hidden;
+	background: var(--w-bar-bg);
+	border-bottom: 1px solid var(--w-border);
+}
+
+.w-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: clamp(20px, 4.2vw, 24px);
+	padding: 0 clamp(5px, 1.4vw, 9px);
+	border: 1px solid var(--w-border);
+	border-radius: 6px;
+	background: var(--w-btn-bg);
+	color: var(--w-text);
+	font-family: inherit;
+	font-size: clamp(10px, 2vw, 12px);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.w-btn:hover {
+	background: var(--w-btn-hover);
+}
+
+.w-btn:focus-visible {
+	outline: 2px solid var(--w-accent);
+	outline-offset: 1px;
+}
+
+.w-btn[aria-pressed="true"],
+.w-btn.is-active {
+	background: var(--w-btn-active-bg);
+	border-color: var(--w-btn-active-border);
+	color: var(--w-btn-active-text);
+}
+
+.w-btn.is-warn[aria-pressed="true"] {
+	background: var(--w-warn-bg);
+	border-color: var(--w-warn);
+	color: var(--w-warn);
+}
+
+.w-sep {
+	flex: 0 0 auto;
+	width: 1px;
+	height: 14px;
+	background: var(--w-border);
+}
+
+.w-stat {
+	margin-left: auto;
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: clamp(10px, 1.8vw, 11.5px);
+	font-weight: 600;
+	color: var(--w-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.w-stat.is-ok {
+	color: var(--w-ok);
+}
+
+.w-stat.is-warn {
+	color: var(--w-warn);
+}
+
+.w-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--w-stage-bg);
+}
+
+.w-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+.w-foot {
+	padding: 3px 10px;
+	font-size: clamp(10px, 1.8vw, 12px);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: var(--w-foot-bg);
+	color: var(--w-text);
+	border-top: 1px solid var(--w-border);
+}
+
+.w-foot strong {
+	color: var(--w-accent);
+	font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="隐私脱敏控制">
+<button class="w-btn is-warn" type="button" data-mode="raw" aria-pressed="false">直接上传</button>
+<button class="w-btn" type="button" data-mode="mask" aria-pressed="true">打码再传</button>
+<button class="w-btn" type="button" id="sendBtn" aria-pressed="false">📤 发合同</button>
+<span class="w-stat is-ok" id="stat">0 隐私上云</span>
+</header>
+<section class="w-stage" aria-label="隐私打码与本地还原沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>打码再传</strong>：本地换代号上云，对照本不出门，回传后本地一键还原。
+</footer>
+</main>
+<script type="module">
+/**
+ * Draw a rounded rectangle path with safely clamped radius.
+ */
+export function rr(ctx, x, y, w, h, r = 0) {
+	const rw = Math.max(0, w);
+	const rh = Math.max(0, h);
+	const rad = Math.max(0, Math.min(r, rw / 2, rh / 2));
+
+	ctx.beginPath();
+	ctx.moveTo(x + rad, y);
+	ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+	ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+	ctx.arcTo(x, y + rh, x, y, rad);
+	ctx.arcTo(x, y, x + rw, y, rad);
+	ctx.closePath();
+}
+
+function readParentTheme() {
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
+		}
+	}
+	const localTheme = document.documentElement.dataset.theme;
+	if (localTheme === 'light' || localTheme === 'dark') {
+		return localTheme;
+	}
+	return 'dark';
+}
+
+function syncTheme() {
+	const theme = readParentTheme();
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
+	return theme;
+}
+
+/**
+ * Initialize a responsive DPR-aware logical-coordinate canvas shell.
+ */
+export function initWidgetShell({
+	canvas,
+	logicalWidth = 620,
+	logicalHeight = 205,
+	draw,
+	onPointer,
+} = {}) {
+	if (!canvas) {
+		throw new Error('initWidgetShell: canvas element is required');
+	}
+	const ctx = canvas.getContext('2d');
+	if (!ctx) {
+		throw new Error('initWidgetShell: failed to obtain 2D context');
+	}
+
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
+	let theme = syncTheme();
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
+	let scale = 1;
+	let offsetX = 0;
+	let offsetY = 0;
+	let rafId = 0;
+	let destroyed = false;
+	let lastTs = 0;
+	let elapsed = 0;
+
+	const updateMetrics = () => {
+		const host = canvas.parentElement || canvas;
+		const rect = host.getBoundingClientRect();
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
+
+		const pixelW = Math.max(1, Math.round(cssW * dpr));
+		const pixelH = Math.max(1, Math.round(cssH * dpr));
+		if (canvas.width !== pixelW || canvas.height !== pixelH) {
+			canvas.width = pixelW;
+			canvas.height = pixelH;
+		}
+
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
+	};
+
+	const renderFrame = (ts) => {
+		if (destroyed) return;
+		const dt = lastTs ? Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) : 0.016;
+		lastTs = ts;
+		if (!document.hidden) {
+			elapsed += dt;
+		}
+
+		const stageBg =
+			getComputedStyle(document.documentElement).getPropertyValue('--w-stage-bg').trim() ||
+			'#0b1020';
+
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = stageBg;
+		ctx.fillRect(0, 0, cssW, cssH);
+
+		ctx.save();
+		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
+		if (typeof draw === 'function') {
+			draw(ctx, {
+				width: safeLogicalW,
+				height: safeLogicalH,
+				time: elapsed,
+				dt,
+				theme,
+			});
+		}
+		ctx.restore();
+
+		rafId = window.requestAnimationFrame(renderFrame);
+	};
+
+	const mapPointer = (event) => {
+		const rect = canvas.getBoundingClientRect();
+		const cx = event.clientX - rect.left;
+		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+		return {
+			type: event.type,
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
+			buttons: event.buttons,
+			pointerType: event.pointerType,
+			originalEvent: event,
+		};
+	};
+
+	const pointerHandler = (event) => {
+		if (typeof onPointer === 'function') {
+			onPointer(mapPointer(event));
+		}
+	};
+
+	const pointerEvents = ['pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel'];
+	if (typeof onPointer === 'function') {
+		for (const evt of pointerEvents) {
+			canvas.addEventListener(evt, pointerHandler);
+		}
+	}
+
+	const resizeHost = canvas.parentElement || canvas;
+	let ro = null;
+	if (typeof ResizeObserver === 'function') {
+		ro = new ResizeObserver(() => {
+			updateMetrics();
+		});
+		ro.observe(resizeHost);
+	}
+	window.addEventListener('resize', updateMetrics);
+
+	let parentObserver = null;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
+		}
+	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
+
+	updateMetrics();
+	rafId = window.requestAnimationFrame(renderFrame);
+
+	return {
+		getTheme: () => theme,
+		destroy,
+	};
+}
+
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'mask', t: 0, running: true };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const sendBtn = document.getElementById('sendBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 11.5, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function send() { st.t = 0; st.running = true; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const safe = st.mode === 'mask';
+  statEl.className = 'w-stat ' + (safe ? 'is-ok' : 'is-warn');
+  statEl.textContent = safe ? '0 隐私上云' : '真隐私外泄!';
+  footEl.innerHTML = safe
+    ? '<strong>打码再传</strong>：姓名/手机/底价在本地换代号上云，对照本锁死本地，回传秒还原。'
+    : '<strong>直接上传</strong>：合同里的真实姓名、手机号与商业底价直接暴露在云端服务器！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; send(); });
+sendBtn.addEventListener('click', send);
+sync();
+
+function drawPacket(c, x, y, masked, done) {
+  const w = 96, h = 44;
+  rr(c, x - w / 2, y - h / 2, w, h, 9);
+  c.fillStyle = done ? '#0d2e26' : masked ? '#10253f' : '#3a1120'; c.fill();
+  c.strokeStyle = done ? '#34d399' : masked ? '#38bdf8' : '#fb7185'; c.lineWidth = 2; c.stroke();
+  const chips = masked ? ['[A]', '[B]', '[C]'] : ['姓名', '手机', '底价'];
+  chips.forEach((lbl, i) => {
+    const cx = x - 31 + i * 31;
+    rr(c, cx - 13, y - 10, 26, 20, 4);
+    c.fillStyle = done ? 'rgba(52,211,153,0.28)' : masked ? 'rgba(56,189,248,0.24)' : 'rgba(244,63,94,0.34)';
+    c.fill();
+    txt(c, lbl, cx, y + 4, done ? '#a7f3d0' : masked ? '#e0f2fe' : '#fecdd3', 9.5);
+  });
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    c.fillStyle = '#091022'; c.fillRect(0, 0, width, height);
+    const safe = st.mode === 'mask';
+    if (st.running) {
+      st.t += dt * 0.46;
+      if (st.t >= 1.55) { st.t = 1.55; st.running = false; }
+    }
+    const p = Math.min(1.55, st.t);
+    const leaked = !safe && p > 0.55;
+    const restored = safe && p > 1.28;
+
+    // Left Zone: Local Computer
+    rr(c, 14, 14, 246, 177, 12);
+    c.fillStyle = 'rgba(15,28,54,0.88)'; c.fill();
+    c.strokeStyle = 'rgba(56,189,248,0.42)'; c.lineWidth = 1.6; c.stroke();
+    txt(c, '💻 本地电脑', 72, 34, '#7dd3fc', 12);
+
+    // Local Vault (Mapping Table - never leaves!)
+    const vaultGlow = safe && ((p > 0.3 && p < 0.55) || (p > 1.05 && p < 1.38));
+    rr(c, 144, 126, 102, 52, 9);
+    c.fillStyle = vaultGlow ? 'rgba(251,191,36,0.22)' : 'rgba(15,23,42,0.92)'; c.fill();
+    c.strokeStyle = safe ? '#fbbf24' : 'rgba(148,163,184,0.25)'; c.lineWidth = vaultGlow ? 2.4 : 1.4; c.stroke();
+    txt(c, '🔒 对照本', 195, 148, safe ? '#fde68a' : '#64748b', 11.5);
+    txt(c, safe ? '绝不出本地' : '未启用', 195, 166, safe ? '#fbbf24' : '#475569', 9.5);
+
+    // Local Original / Final Card
+    rr(c, 26, 48, 102, 130, 10);
+    c.fillStyle = restored ? 'rgba(16,52,44,0.92)' : '#13203d'; c.fill();
+    c.strokeStyle = restored ? '#34d399' : '#38bdf8'; c.lineWidth = restored ? 2.2 : 1.5; c.stroke();
+    txt(c, restored ? '✅ 真成品' : '📄 原合同', 77, 72, restored ? '#34d399' : '#e0f2fe', 11.5);
+    ['姓名', '手机', '底价'].forEach((k, i) => {
+      rr(c, 38, 84 + i * 28, 78, 22, 5);
+      c.fillStyle = restored ? 'rgba(52,211,153,0.22)' : 'rgba(244,63,94,0.22)'; c.fill();
+      txt(c, k, 77, 99 + i * 28, restored ? '#a7f3d0' : '#fecdd3', 10.5);
+    });
+
+    // Center Boundary Gate
+    const gx = 310;
+    if (safe) {
+      rr(c, gx - 24, 18, 48, 169, 12);
+      c.fillStyle = 'rgba(52,211,153,0.14)'; c.fill();
+      c.strokeStyle = '#34d399'; c.lineWidth = 2.2; c.stroke();
+      txt(c, '本地', gx, 94, '#34d399', 12);
+      txt(c, '打码', gx, 112, '#34d399', 12);
+      txt(c, '还原', gx, 130, '#7dd3fc', 11);
+    } else {
+      c.strokeStyle = 'rgba(251,113,133,0.5)'; c.lineWidth = 2; c.setLineDash([6, 5]);
+      c.beginPath(); c.moveTo(gx, 18); c.lineTo(gx, 186); c.stroke(); c.setLineDash([]);
+      txt(c, '无遮挡', gx, 105, '#fb7185', 11);
+    }
+
+    // Right Zone: Cloud AI
+    const jx = leaked ? Math.sin(time * 32) * 3 : 0;
+    c.save(); c.translate(jx, 0);
+    rr(c, 360, 14, 246, 177, 12);
+    c.fillStyle = leaked ? 'rgba(66,16,32,0.9)' : 'rgba(15,28,54,0.88)'; c.fill();
+    c.strokeStyle = leaked ? '#fb7185' : 'rgba(52,211,153,0.45)'; c.lineWidth = leaked ? 2.4 : 1.6; c.stroke();
+    txt(c, '☁️ 云端 AI', 483, 38, leaked ? '#fda4af' : '#e2e8f0', 12.5);
+    rr(c, 412, 128, 142, 46, 9);
+    c.fillStyle = leaked ? 'rgba(244,63,94,0.28)' : 'rgba(52,211,153,0.16)'; c.fill();
+    c.strokeStyle = leaked ? '#fb7185' : '#34d399'; c.lineWidth = 1.6; c.stroke();
+    txt(c, leaked ? '🚨 隐私滞留!' : '🛡️ 0 隐私接触', 483, 155, leaked ? '#fecdd3' : '#34d399', 12);
+    c.restore();
+
+    // Animated Packet Path
+    if (!safe) {
+      const u = Math.min(1, p / 0.6);
+      drawPacket(c, 130 + u * 353, 82, false, false);
+    } else {
+      if (p < 0.72) {
+        // Outbound: Local -> Gate (morphs at gx) -> Cloud
+        const u = p / 0.72;
+        const px = 130 + u * 353;
+        drawPacket(c, px, 68, px >= gx, false);
+        if (Math.abs(px - gx) < 28) {
+          c.strokeStyle = '#fbbf24'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(gx, 90); c.lineTo(195, 126); c.stroke();
+        }
+      } else if (p < 0.92) {
+        // Processing inside Cloud
+        drawPacket(c, 483, 78 + Math.sin(time * 16) * 3, true, false);
+      } else if (p < 1.32) {
+        // Return: Cloud -> Gate -> Local (restores!)
+        const u = (p - 0.92) / 0.4;
+        const px = 483 - u * 353;
+        const isRestored = px <= 220;
+        drawPacket(c, px, 104, !isRestored, isRestored);
+        if (px <= 260 && px >= 160) {
+          c.strokeStyle = '#fbbf24'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(195, 126); c.lineTo(px, 104); c.stroke();
+        }
+      }
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 275 && pt.x <= 345) st.mode = st.mode === 'mask' ? 'raw' : 'mask';
+      send();
+    }
+  },
+});
+</script>
+</body>
+</html>

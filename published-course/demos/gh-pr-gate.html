@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>.gitignore 门禁与 PR 云端安检闸机</title>
+	<style>
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--w-bg: #0b1020;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: rgba(15, 23, 42, 0.94);
+	--w-foot-bg: rgba(11, 16, 32, 0.96);
+	--w-border: rgba(148, 163, 184, 0.22);
+	--w-text: #e2e8f0;
+	--w-muted: #94a3b8;
+	--w-accent: #38bdf8;
+	--w-accent-soft: rgba(56, 189, 248, 0.18);
+	--w-btn-bg: rgba(30, 41, 59, 0.85);
+	--w-btn-hover: rgba(51, 65, 85, 0.95);
+	--w-btn-active-bg: rgba(14, 165, 233, 0.28);
+	--w-btn-active-border: #38bdf8;
+	--w-btn-active-text: #f0f9ff;
+	--w-warn: #fb7185;
+	--w-warn-bg: rgba(244, 63, 94, 0.24);
+	--w-ok: #34d399;
+	--w-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="light"] {
+	--w-bg: #f1f5f9;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: #f8fafc;
+	--w-foot-bg: #f8fafc;
+	--w-border: rgba(15, 23, 42, 0.14);
+	--w-text: #0f172a;
+	--w-muted: #475569;
+	--w-accent: #0284c7;
+	--w-accent-soft: rgba(2, 132, 199, 0.12);
+	--w-btn-bg: #ffffff;
+	--w-btn-hover: #e2e8f0;
+	--w-btn-active-bg: #0284c7;
+	--w-btn-active-border: #0369a1;
+	--w-btn-active-text: #ffffff;
+	--w-warn: #e11d48;
+	--w-warn-bg: rgba(225, 29, 72, 0.14);
+	--w-ok: #059669;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--w-bg);
+	color: var(--w-text);
+	font-family: var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.w-root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--w-bg);
+}
+
+.w-bar {
+	display: flex;
+	align-items: center;
+	gap: clamp(3px, 0.9vw, 6px);
+	padding: 4px 76px 4px 10px;
+	min-height: 30px;
+	white-space: nowrap;
+	overflow: hidden;
+	background: var(--w-bar-bg);
+	border-bottom: 1px solid var(--w-border);
+}
+
+.w-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: clamp(20px, 4.2vw, 24px);
+	padding: 0 clamp(5px, 1.4vw, 9px);
+	border: 1px solid var(--w-border);
+	border-radius: 6px;
+	background: var(--w-btn-bg);
+	color: var(--w-text);
+	font-family: inherit;
+	font-size: clamp(10px, 2vw, 12px);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.w-btn:hover {
+	background: var(--w-btn-hover);
+}
+
+.w-btn:focus-visible {
+	outline: 2px solid var(--w-accent);
+	outline-offset: 1px;
+}
+
+.w-btn[aria-pressed="true"],
+.w-btn.is-active {
+	background: var(--w-btn-active-bg);
+	border-color: var(--w-btn-active-border);
+	color: var(--w-btn-active-text);
+}
+
+.w-btn.is-warn[aria-pressed="true"] {
+	background: var(--w-warn-bg);
+	border-color: var(--w-warn);
+	color: var(--w-warn);
+}
+
+.w-sep {
+	flex: 0 0 auto;
+	width: 1px;
+	height: 14px;
+	background: var(--w-border);
+}
+
+.w-stat {
+	margin-left: auto;
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: clamp(10px, 1.8vw, 11.5px);
+	font-weight: 600;
+	color: var(--w-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.w-stat.is-ok {
+	color: var(--w-ok);
+}
+
+.w-stat.is-warn {
+	color: var(--w-warn);
+}
+
+.w-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--w-stage-bg);
+}
+
+.w-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+.w-foot {
+	padding: 3px 10px;
+	font-size: clamp(10px, 1.8vw, 12px);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: var(--w-foot-bg);
+	color: var(--w-text);
+	border-top: 1px solid var(--w-border);
+}
+
+.w-foot strong {
+	color: var(--w-accent);
+	font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+	<main class="w-root">
+		<header class="w-bar" role="toolbar" aria-label="投递包裹类型选择">
+			<button class="w-btn" type="button" data-pkg="code" aria-pressed="true">代码</button>
+			<button class="w-btn is-warn" type="button" data-pkg="env" aria-pressed="false">.env</button>
+			<button class="w-btn is-warn" type="button" data-pkg="video" aria-pressed="false">2G视频</button>
+			<button class="w-btn" type="button" data-pkg="auto" aria-pressed="false">连发</button>
+			<span class="w-stat is-ok" id="stat">绿灯放行 · 已入 main</span>
+		</header>
+		<section class="w-stage" aria-label=".gitignore 与 PR 安检传送带画布">
+			<canvas class="w-canvas" id="cv"></canvas>
+		</section>
+		<footer class="w-foot">
+			<strong>.gitignore / PR</strong>：门禁先拦密钥与大文件，干净代码 Push 经 PR 安检绿灯再合入主线。
+		</footer>
+	</main>
+	<script type="module">
+		/**
+ * Draw a rounded rectangle path with safely clamped radius.
+ */
+export function rr(ctx, x, y, w, h, r = 0) {
+	const rw = Math.max(0, w);
+	const rh = Math.max(0, h);
+	const rad = Math.max(0, Math.min(r, rw / 2, rh / 2));
+
+	ctx.beginPath();
+	ctx.moveTo(x + rad, y);
+	ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+	ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+	ctx.arcTo(x, y + rh, x, y, rad);
+	ctx.arcTo(x, y, x + rw, y, rad);
+	ctx.closePath();
+}
+
+function readParentTheme() {
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
+		}
+	}
+	const localTheme = document.documentElement.dataset.theme;
+	if (localTheme === 'light' || localTheme === 'dark') {
+		return localTheme;
+	}
+	return 'dark';
+}
+
+function syncTheme() {
+	const theme = readParentTheme();
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
+	return theme;
+}
+
+/**
+ * Initialize a responsive DPR-aware logical-coordinate canvas shell.
+ */
+export function initWidgetShell({
+	canvas,
+	logicalWidth = 620,
+	logicalHeight = 205,
+	draw,
+	onPointer,
+} = {}) {
+	if (!canvas) {
+		throw new Error('initWidgetShell: canvas element is required');
+	}
+	const ctx = canvas.getContext('2d');
+	if (!ctx) {
+		throw new Error('initWidgetShell: failed to obtain 2D context');
+	}
+
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
+	let theme = syncTheme();
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
+	let scale = 1;
+	let offsetX = 0;
+	let offsetY = 0;
+	let rafId = 0;
+	let destroyed = false;
+	let lastTs = 0;
+	let elapsed = 0;
+
+	const updateMetrics = () => {
+		const host = canvas.parentElement || canvas;
+		const rect = host.getBoundingClientRect();
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
+
+		const pixelW = Math.max(1, Math.round(cssW * dpr));
+		const pixelH = Math.max(1, Math.round(cssH * dpr));
+		if (canvas.width !== pixelW || canvas.height !== pixelH) {
+			canvas.width = pixelW;
+			canvas.height = pixelH;
+		}
+
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
+	};
+
+	const renderFrame = (ts) => {
+		if (destroyed) return;
+		const dt = lastTs ? Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) : 0.016;
+		lastTs = ts;
+		if (!document.hidden) {
+			elapsed += dt;
+		}
+
+		const stageBg =
+			getComputedStyle(document.documentElement).getPropertyValue('--w-stage-bg').trim() ||
+			'#0b1020';
+
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = stageBg;
+		ctx.fillRect(0, 0, cssW, cssH);
+
+		ctx.save();
+		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
+		if (typeof draw === 'function') {
+			draw(ctx, {
+				width: safeLogicalW,
+				height: safeLogicalH,
+				time: elapsed,
+				dt,
+				theme,
+			});
+		}
+		ctx.restore();
+
+		rafId = window.requestAnimationFrame(renderFrame);
+	};
+
+	const mapPointer = (event) => {
+		const rect = canvas.getBoundingClientRect();
+		const cx = event.clientX - rect.left;
+		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+		return {
+			type: event.type,
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
+			buttons: event.buttons,
+			pointerType: event.pointerType,
+			originalEvent: event,
+		};
+	};
+
+	const pointerHandler = (event) => {
+		if (typeof onPointer === 'function') {
+			onPointer(mapPointer(event));
+		}
+	};
+
+	const pointerEvents = ['pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel'];
+	if (typeof onPointer === 'function') {
+		for (const evt of pointerEvents) {
+			canvas.addEventListener(evt, pointerHandler);
+		}
+	}
+
+	const resizeHost = canvas.parentElement || canvas;
+	let ro = null;
+	if (typeof ResizeObserver === 'function') {
+		ro = new ResizeObserver(() => {
+			updateMetrics();
+		});
+		ro.observe(resizeHost);
+	}
+	window.addEventListener('resize', updateMetrics);
+
+	let parentObserver = null;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
+		}
+	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
+
+	updateMetrics();
+	rafId = window.requestAnimationFrame(renderFrame);
+
+	return {
+		getTheme: () => theme,
+		destroy,
+	};
+}
+
+
+		const PKGS = {
+			code: { label: 'src/app.ts', safe: true, color: '#34d399', rgb: '52,211,153', stat: 'PR 绿灯 · 安全合入 main' },
+			env: { label: '.env 密钥', safe: false, color: '#fb7185', rgb: '251,113,133', stat: '.gitignore 拦截 · 严防泄密' },
+			video: { label: '2G 大视频', safe: false, color: '#fbbf24', rgb: '251,191,36', stat: '.gitignore 拦截 · 防止撑爆' },
+		};
+		const ORDER = ['code', 'env', 'video'];
+
+		const state = {
+			mode: 'code',
+			activeKey: 'code',
+			cycleIdx: 0,
+			prog: 0,
+		};
+
+		const buttons = [...document.querySelectorAll('.w-btn[data-pkg]')];
+		const statEl = document.getElementById('stat');
+
+		function syncUI() {
+			const pkg = PKGS[state.activeKey];
+			for (const btn of buttons) {
+				btn.setAttribute('aria-pressed', btn.dataset.pkg === state.mode ? 'true' : 'false');
+			}
+			statEl.className = 'w-stat ' + (pkg.safe ? 'is-ok' : 'is-warn');
+			statEl.textContent = pkg.stat;
+		}
+
+		for (const btn of buttons) {
+			btn.addEventListener('click', () => {
+				state.mode = btn.dataset.pkg;
+				state.activeKey = state.mode === 'auto' ? ORDER[state.cycleIdx] : state.mode;
+				state.prog = 0;
+				syncUI();
+			});
+		}
+		syncUI();
+
+		function drawBackdrop(ctx, w, h) {
+			const bg = ctx.createRadialGradient(310, 102, 24, 310, 102, 340);
+			bg.addColorStop(0, '#131d3a');
+			bg.addColorStop(0.65, '#0c1327');
+			bg.addColorStop(1, '#080d1a');
+			ctx.fillStyle = bg;
+			ctx.fillRect(0, 0, w, h);
+
+			ctx.strokeStyle = 'rgba(148,163,184,0.07)';
+			ctx.lineWidth = 1;
+			for (let gx = 40; gx < w; gx += 40) {
+				ctx.beginPath();
+				ctx.moveTo(gx, 0);
+				ctx.lineTo(gx, h);
+				ctx.stroke();
+			}
+			for (let gy = 34; gy < h; gy += 34) {
+				ctx.beginPath();
+				ctx.moveTo(0, gy);
+				ctx.lineTo(w, gy);
+				ctx.stroke();
+			}
+		}
+
+		function drawTrack(ctx, t) {
+			// Main conveyor track
+			rr(ctx, 48, 96, 512, 16, 8);
+			ctx.fillStyle = 'rgba(30,41,59,0.85)';
+			ctx.fill();
+			ctx.strokeStyle = 'rgba(148,163,184,0.26)';
+			ctx.lineWidth = 1.2;
+			ctx.stroke();
+
+			// Moving conveyor chevrons
+			const shift = (t * 48) % 24;
+			ctx.strokeStyle = 'rgba(56,189,248,0.24)';
+			ctx.lineWidth = 1.6;
+			for (let x = 60 + shift; x < 548; x += 24) {
+				ctx.beginPath();
+				ctx.moveTo(x - 4, 100);
+				ctx.lineTo(x + 2, 104);
+				ctx.lineTo(x - 4, 108);
+				ctx.stroke();
+			}
+
+			// Quarantine chute under .gitignore gate
+			ctx.beginPath();
+			ctx.moveTo(234, 112);
+			ctx.lineTo(234, 152);
+			ctx.strokeStyle = 'rgba(251,113,133,0.45)';
+			ctx.setLineDash([4, 4]);
+			ctx.lineWidth = 2;
+			ctx.stroke();
+			ctx.setLineDash([]);
+		}
+
+		function drawStations(ctx, t, pkg, p) {
+			const hitGate1 = p >= 0.3 && p <= 0.56;
+			const blocked = !pkg.safe && p >= 0.38;
+			const hitGate2 = pkg.safe && p >= 0.6 && p <= 0.84;
+			const merged = pkg.safe && p >= 0.84;
+
+			// Left: Local branch box
+			rr(ctx, 18, 66, 86, 74, 10);
+			ctx.fillStyle = 'rgba(15,23,42,0.92)';
+			ctx.fill();
+			ctx.strokeStyle = '#38bdf8';
+			ctx.lineWidth = 1.5;
+			ctx.stroke();
+			ctx.fillStyle = '#e0f2fe';
+			ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('本地分支', 61, 107);
+
+			// Gate 1: .gitignore scanner arch
+			const g1Col = blocked ? '#fb7185' : hitGate1 ? '#34d399' : '#38bdf8';
+			ctx.save();
+			if (hitGate1 || blocked) {
+				ctx.shadowColor = blocked ? 'rgba(251,113,133,0.65)' : 'rgba(52,211,153,0.5)';
+				ctx.shadowBlur = 14;
+			}
+			rr(ctx, 194, 34, 80, 92, 10);
+			ctx.fillStyle = blocked ? 'rgba(225,29,72,0.16)' : 'rgba(15,23,42,0.88)';
+			ctx.fill();
+			ctx.lineWidth = 2;
+			ctx.strokeStyle = g1Col;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			// Vertical laser beam inside Gate 1
+			ctx.strokeStyle = blocked ? 'rgba(251,113,133,0.88)' : 'rgba(52,211,153,0.5)';
+			ctx.lineWidth = blocked ? 2.8 : 1.4;
+			ctx.beginPath();
+			ctx.moveTo(234, 58);
+			ctx.lineTo(234, 120);
+			ctx.stroke();
+
+			ctx.fillStyle = g1Col;
+			ctx.font = '700 11px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'center';
+			ctx.fillText('.gitignore', 234, 51);
+			ctx.restore();
+
+			// Quarantine bin below Gate 1
+			rr(ctx, 182, 152, 104, 34, 8);
+			ctx.fillStyle = blocked ? 'rgba(225,29,72,0.22)' : 'rgba(30,41,59,0.75)';
+			ctx.fill();
+			ctx.lineWidth = blocked ? 1.8 : 1;
+			ctx.strokeStyle = blocked ? '#fb7185' : 'rgba(148,163,184,0.28)';
+			ctx.stroke();
+			ctx.fillStyle = blocked ? '#fecdd3' : '#94a3b8';
+			ctx.font = '700 10.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.fillText(blocked ? '已就地拦截!' : '本地拦截区', 234, 173);
+
+			// Gate 2: PR Cloud Check arch
+			const g2Col = hitGate2 || merged ? '#34d399' : '#a78bfa';
+			ctx.save();
+			if (hitGate2) {
+				ctx.shadowColor = 'rgba(52,211,153,0.6)';
+				ctx.shadowBlur = 16;
+			}
+			rr(ctx, 366, 34, 84, 92, 10);
+			ctx.fillStyle = hitGate2 ? 'rgba(16,185,129,0.16)' : 'rgba(15,23,42,0.88)';
+			ctx.fill();
+			ctx.lineWidth = hitGate2 ? 2.2 : 1.6;
+			ctx.strokeStyle = g2Col;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = g2Col;
+			ctx.font = '700 11px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText('PR 安检口', 408, 52);
+
+			// Rotating holo ring inside PR gate
+			const ang = t * 2.8;
+			ctx.strokeStyle = hitGate2 ? '#34d399' : 'rgba(167,139,250,0.45)';
+			ctx.lineWidth = 2;
+			ctx.beginPath();
+			ctx.arc(408, 92, 18, ang, ang + Math.PI * 1.35);
+			ctx.stroke();
+			ctx.restore();
+
+			// Right: main production vault
+			ctx.save();
+			if (merged) {
+				ctx.shadowColor = 'rgba(52,211,153,0.65)';
+				ctx.shadowBlur = 18;
+			}
+			rr(ctx, 514, 58, 88, 90, 10);
+			ctx.fillStyle = merged ? 'rgba(16,185,129,0.22)' : 'rgba(15,23,42,0.92)';
+			ctx.fill();
+			ctx.lineWidth = merged ? 2.2 : 1.4;
+			ctx.strokeStyle = merged ? '#34d399' : 'rgba(148,163,184,0.38)';
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = merged ? '#ecfdf5' : '#cbd5e1';
+			ctx.font = '700 11.5px ui-monospace,SFMono-Regular,Consolas,monospace';
+			ctx.textAlign = 'center';
+			ctx.fillText('main 主线', 558, 98);
+			ctx.fillStyle = merged ? '#34d399' : '#64748b';
+			ctx.font = '700 10px ui-sans-serif,system-ui,sans-serif';
+			ctx.fillText(merged ? 'Diff ✓ 合入' : '受保护', 558, 120);
+			ctx.restore();
+		}
+
+		function drawPackage(ctx, pkg, p) {
+			let cx;
+			let cy;
+			let alpha = 1;
+			if (pkg.safe) {
+				cx = 98 + p * 448;
+				cy = 104;
+				if (p > 0.88) alpha = Math.max(0, (1 - p) / 0.12);
+			} else if (p < 0.38) {
+				cx = 98 + (p / 0.38) * 136;
+				cy = 104;
+			} else {
+				const k = Math.min(1, (p - 0.38) / 0.36);
+				cx = 234;
+				cy = 104 + k * 64;
+				if (p > 0.82) alpha = Math.max(0, (1 - p) / 0.18);
+			}
+
+			ctx.save();
+			ctx.globalAlpha = alpha;
+			ctx.shadowColor = `rgba(${pkg.rgb},0.65)`;
+			ctx.shadowBlur = 12;
+			rr(ctx, cx - 38, cy - 14, 76, 28, 7);
+			ctx.fillStyle = 'rgba(15,23,42,0.96)';
+			ctx.fill();
+			ctx.lineWidth = 2;
+			ctx.strokeStyle = pkg.color;
+			ctx.stroke();
+			ctx.shadowBlur = 0;
+
+			ctx.fillStyle = '#f8fafc';
+			ctx.font = '700 10.5px ui-sans-serif,system-ui,sans-serif';
+			ctx.textAlign = 'center';
+			ctx.fillText(pkg.label, cx, cy + 4);
+			ctx.restore();
+		}
+
+		initWidgetShell({
+			canvas: document.getElementById('cv'),
+			logicalWidth: 620,
+			logicalHeight: 205,
+			draw(ctx, { width, height, time, dt }) {
+				state.prog += dt * 0.34;
+				if (state.prog >= 1) {
+					state.prog = 0;
+					if (state.mode === 'auto') {
+						state.cycleIdx = (state.cycleIdx + 1) % ORDER.length;
+						state.activeKey = ORDER[state.cycleIdx];
+						syncUI();
+					}
+				}
+				const pkg = PKGS[state.activeKey];
+				drawBackdrop(ctx, width, height);
+				drawTrack(ctx, time);
+				drawStations(ctx, time, pkg, state.prog);
+				drawPackage(ctx, pkg, state.prog);
+			},
+			onPointer(pt) {
+				document.getElementById('cv').style.cursor = 'pointer';
+				if (pt.type === 'pointerdown') {
+					const idx = (ORDER.indexOf(state.activeKey) + 1) % ORDER.length;
+					state.mode = ORDER[idx];
+					state.activeKey = ORDER[idx];
+					state.prog = 0;
+					syncUI();
+				}
+			},
+		});
+	</script>
+</body>
+</html>

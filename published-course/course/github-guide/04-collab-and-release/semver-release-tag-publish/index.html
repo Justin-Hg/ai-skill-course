@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>用 Release Tag 给作品打正式版本号：SemVer 与一键上架安装包</title>
+  <link rel="icon" href="../../../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../../records.css">
+  <script type="module" src="../../../../records.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <button id="catalog-toggle" class="icon-button" type="button" aria-label="收起目录" title="收起目录（[）" aria-controls="course-sidebar" aria-expanded="true" aria-keyshortcuts="[">
+        <span class="sidebar-icon" aria-hidden="true"></span>
+      </button>
+      <div class="school-picker">
+        <h1><button id="school-toggle" type="button" aria-label="切换学堂" aria-controls="schools" aria-expanded="false">AI 技能学堂</button></h1>
+        <div id="schools" class="school-options" role="group" aria-label="学堂" hidden></div>
+      </div>
+      <label class="top-search"><span class="sr-only">搜索课程</span><input id="search" type="search" placeholder="搜索课程"></label>
+      <details id="catalog-filters">
+        <summary>筛选</summary>
+        <div class="filter-panel">
+          <label>沟通阶段<select id="phase-filter"></select></label>
+          <label>课程线<select id="subject"></select></label>
+          <label>掌握状态<select id="status-filter"></select></label>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="notice" role="status" hidden></p>
+    <noscript><p>请启用 JavaScript 以查看课程和保存学习成果。</p></noscript>
+    <div id="reading-layout" class="layout">
+      <aside id="course-sidebar" class="catalog" aria-label="课程目录">
+        <p id="count" role="status">正在读取课程…</p>
+        <div id="catalog"></div>
+      </aside>
+      <div id="catalog-resize" role="separator" tabindex="0" aria-label="课程目录宽度" aria-orientation="vertical" aria-controls="course-sidebar" aria-valuemin="16" aria-valuemax="60" aria-valuenow="28"></div>
+      <section id="detail" class="detail" aria-label="课程记录">
+        <p id="empty">正在打开课程…</p>
+        <article id="record" hidden>
+          <h2 id="lesson-title" tabindex="-1"></h2>
+          <section id="lecture" class="lecture" aria-label="讲义正文"></section>
+          <div class="lesson-extras">
+            <details id="notes-panel">
+              <summary>学习笔记</summary>
+              <form id="notes">
+                <label class="sr-only" for="note">学习笔记</label>
+                <textarea id="note" rows="5" placeholder="记下你能复用的做法"></textarea>
+                <div class="actions">
+                  <label>掌握状态<select id="status"></select></label>
+                  <button type="submit">保存记录</button>
+                </div>
+                <p id="save-message" role="status"></p>
+              </form>
+            </details>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,4 +1,4 @@
-name: CI Build & Composite Artifact
+name: CI Build & Pages Preview
 
 on:
   pull_request:
@@ -20,8 +20,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -44,48 +42,19 @@ jobs:
           npm run build
           npm run smoke
 
-      - name: Assemble composite site artifact (_out/)
+      - name: Verify and upload the Pages preview
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf _out
-          mkdir -p _out/learn
+          test -f published-course/index.html
+          test -f published-course/lessons.json
+          test ! -e published-course/learn/index.html
+          test ! -e published-course/bridge.html
+          test ! -e published-course/practice-map.json
 
-          git fetch origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
-          LEGACY_SHA=$(git rev-parse --short origin/gh-pages)
-          V2_SHA=$(git rev-parse --short HEAD)
-          BUILT_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-
-          # 1. Extract latest legacy site snapshot from origin/gh-pages
-          git archive origin/gh-pages | tar -x -C _out/
-
-          # 2. Defensive cleanup of non-site/control paths
-          rm -rf _out/.github _out/site _out/scripts/hooks _out/SPEC.md _out/AGENTS.md
-
-          # 3. Copy v2 Astro build output into _out/learn/
-          mkdir -p _out/learn
-          cp -R site/dist/. _out/learn/
-
-          # 4. Write build metadata
-          printf '{"legacy_sha":"%s","v2_sha":"%s","built_at":"%s"}\n' \
-            "$LEGACY_SHA" "$V2_SHA" "$BUILT_AT" > _out/learn/build-info.json
-
-          # 5. Hard assertions on composite output
-          test -f _out/index.html
-          test -f _out/learn/index.html
-          test -f _out/learn/build-info.json
-          test ! -e _out/.github
-          test ! -e _out/site
-          test ! -e _out/scripts/hooks
-          test ! -e _out/SPEC.md
-          test ! -e _out/AGENTS.md
-
-          cat _out/learn/build-info.json
-
-      - name: Upload composite site preview artifact
+      - name: Upload Pages preview artifact
         uses: actions/upload-artifact@v4
         with:
-          name: composite-site-preview
-          path: _out/
-          include-hidden-files: true
+          name: pages-site-preview
+          path: published-course/
           retention-days: 5

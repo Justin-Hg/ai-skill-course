@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4 大场景标准工作流分诊盘与冲突拦截器</title>
+<style>
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--w-bg: #0b1020;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: rgba(15, 23, 42, 0.94);
+	--w-foot-bg: rgba(11, 16, 32, 0.96);
+	--w-border: rgba(148, 163, 184, 0.22);
+	--w-text: #e2e8f0;
+	--w-muted: #94a3b8;
+	--w-accent: #38bdf8;
+	--w-accent-soft: rgba(56, 189, 248, 0.18);
+	--w-btn-bg: rgba(30, 41, 59, 0.85);
+	--w-btn-hover: rgba(51, 65, 85, 0.95);
+	--w-btn-active-bg: rgba(14, 165, 233, 0.28);
+	--w-btn-active-border: #38bdf8;
+	--w-btn-active-text: #f0f9ff;
+	--w-warn: #fb7185;
+	--w-warn-bg: rgba(244, 63, 94, 0.24);
+	--w-ok: #34d399;
+	--w-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="light"] {
+	--w-bg: #f1f5f9;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: #f8fafc;
+	--w-foot-bg: #f8fafc;
+	--w-border: rgba(15, 23, 42, 0.14);
+	--w-text: #0f172a;
+	--w-muted: #475569;
+	--w-accent: #0284c7;
+	--w-accent-soft: rgba(2, 132, 199, 0.12);
+	--w-btn-bg: #ffffff;
+	--w-btn-hover: #e2e8f0;
+	--w-btn-active-bg: #0284c7;
+	--w-btn-active-border: #0369a1;
+	--w-btn-active-text: #ffffff;
+	--w-warn: #e11d48;
+	--w-warn-bg: rgba(225, 29, 72, 0.14);
+	--w-ok: #059669;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--w-bg);
+	color: var(--w-text);
+	font-family: var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.w-root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--w-bg);
+}
+
+.w-bar {
+	display: flex;
+	align-items: center;
+	gap: clamp(3px, 0.9vw, 6px);
+	padding: 4px 76px 4px 10px;
+	min-height: 30px;
+	white-space: nowrap;
+	overflow: hidden;
+	background: var(--w-bar-bg);
+	border-bottom: 1px solid var(--w-border);
+}
+
+.w-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: clamp(20px, 4.2vw, 24px);
+	padding: 0 clamp(5px, 1.4vw, 9px);
+	border: 1px solid var(--w-border);
+	border-radius: 6px;
+	background: var(--w-btn-bg);
+	color: var(--w-text);
+	font-family: inherit;
+	font-size: clamp(10px, 2vw, 12px);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.w-btn:hover {
+	background: var(--w-btn-hover);
+}
+
+.w-btn:focus-visible {
+	outline: 2px solid var(--w-accent);
+	outline-offset: 1px;
+}
+
+.w-btn[aria-pressed="true"],
+.w-btn.is-active {
+	background: var(--w-btn-active-bg);
+	border-color: var(--w-btn-active-border);
+	color: var(--w-btn-active-text);
+}
+
+.w-btn.is-warn[aria-pressed="true"] {
+	background: var(--w-warn-bg);
+	border-color: var(--w-warn);
+	color: var(--w-warn);
+}
+
+.w-sep {
+	flex: 0 0 auto;
+	width: 1px;
+	height: 14px;
+	background: var(--w-border);
+}
+
+.w-stat {
+	margin-left: auto;
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: clamp(10px, 1.8vw, 11.5px);
+	font-weight: 600;
+	color: var(--w-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.w-stat.is-ok {
+	color: var(--w-ok);
+}
+
+.w-stat.is-warn {
+	color: var(--w-warn);
+}
+
+.w-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--w-stage-bg);
+}
+
+.w-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+.w-foot {
+	padding: 3px 10px;
+	font-size: clamp(10px, 1.8vw, 12px);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: var(--w-foot-bg);
+	color: var(--w-text);
+	border-top: 1px solid var(--w-border);
+}
+
+.w-foot strong {
+	color: var(--w-accent);
+	font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+<main class="w-root">
+  <header class="w-bar" role="toolbar" aria-label="场景切换与冲突预警">
+    <button class="w-btn" type="button" data-wf="0" aria-pressed="true" title="1.复杂决策">1决策</button>
+    <button class="w-btn" type="button" data-wf="1" aria-pressed="false" title="2.存量修改">2修改</button>
+    <button class="w-btn" type="button" data-wf="2" aria-pressed="false" title="3.多AI交付">3交付</button>
+    <button class="w-btn" type="button" data-wf="3" aria-pressed="false" title="4.规则沉淀">4沉淀</button>
+    <span class="w-sep" aria-hidden="true"></span>
+    <button class="w-btn is-warn" type="button" id="btnConf" aria-pressed="false">冲突警</button>
+    <span class="w-stat is-ok" id="stat">4步已匹配</span>
+  </header>
+  <section class="w-stage" aria-label="标准工作流分诊画布">
+    <canvas class="w-canvas" id="cv"></canvas>
+  </section>
+  <footer class="w-foot" id="foot">
+    <strong>1.复杂决策</strong>：先 1 次轻质疑拆 4 步，重大改造才开 3 分身，冻边界防返工。
+  </footer>
+</main>
+<script type="module">
+/**
+ * Draw a rounded rectangle path with safely clamped radius.
+ */
+export function rr(ctx, x, y, w, h, r = 0) {
+	const rw = Math.max(0, w);
+	const rh = Math.max(0, h);
+	const rad = Math.max(0, Math.min(r, rw / 2, rh / 2));
+
+	ctx.beginPath();
+	ctx.moveTo(x + rad, y);
+	ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+	ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+	ctx.arcTo(x, y + rh, x, y, rad);
+	ctx.arcTo(x, y, x + rw, y, rad);
+	ctx.closePath();
+}
+
+function readParentTheme() {
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
+		}
+	}
+	const localTheme = document.documentElement.dataset.theme;
+	if (localTheme === 'light' || localTheme === 'dark') {
+		return localTheme;
+	}
+	return 'dark';
+}
+
+function syncTheme() {
+	const theme = readParentTheme();
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
+	return theme;
+}
+
+/**
+ * Initialize a responsive DPR-aware logical-coordinate canvas shell.
+ */
+export function initWidgetShell({
+	canvas,
+	logicalWidth = 620,
+	logicalHeight = 205,
+	draw,
+	onPointer,
+} = {}) {
+	if (!canvas) {
+		throw new Error('initWidgetShell: canvas element is required');
+	}
+	const ctx = canvas.getContext('2d');
+	if (!ctx) {
+		throw new Error('initWidgetShell: failed to obtain 2D context');
+	}
+
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
+	let theme = syncTheme();
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
+	let scale = 1;
+	let offsetX = 0;
+	let offsetY = 0;
+	let rafId = 0;
+	let destroyed = false;
+	let lastTs = 0;
+	let elapsed = 0;
+
+	const updateMetrics = () => {
+		const host = canvas.parentElement || canvas;
+		const rect = host.getBoundingClientRect();
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
+
+		const pixelW = Math.max(1, Math.round(cssW * dpr));
+		const pixelH = Math.max(1, Math.round(cssH * dpr));
+		if (canvas.width !== pixelW || canvas.height !== pixelH) {
+			canvas.width = pixelW;
+			canvas.height = pixelH;
+		}
+
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
+	};
+
+	const renderFrame = (ts) => {
+		if (destroyed) return;
+		const dt = lastTs ? Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) : 0.016;
+		lastTs = ts;
+		if (!document.hidden) {
+			elapsed += dt;
+		}
+
+		const stageBg =
+			getComputedStyle(document.documentElement).getPropertyValue('--w-stage-bg').trim() ||
+			'#0b1020';
+
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = stageBg;
+		ctx.fillRect(0, 0, cssW, cssH);
+
+		ctx.save();
+		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
+		if (typeof draw === 'function') {
+			draw(ctx, {
+				width: safeLogicalW,
+				height: safeLogicalH,
+				time: elapsed,
+				dt,
+				theme,
+			});
+		}
+		ctx.restore();
+
+		rafId = window.requestAnimationFrame(renderFrame);
+	};
+
+	const mapPointer = (event) => {
+		const rect = canvas.getBoundingClientRect();
+		const cx = event.clientX - rect.left;
+		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+		return {
+			type: event.type,
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
+			buttons: event.buttons,
+			pointerType: event.pointerType,
+			originalEvent: event,
+		};
+	};
+
+	const pointerHandler = (event) => {
+		if (typeof onPointer === 'function') {
+			onPointer(mapPointer(event));
+		}
+	};
+
+	const pointerEvents = ['pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel'];
+	if (typeof onPointer === 'function') {
+		for (const evt of pointerEvents) {
+			canvas.addEventListener(evt, pointerHandler);
+		}
+	}
+
+	const resizeHost = canvas.parentElement || canvas;
+	let ro = null;
+	if (typeof ResizeObserver === 'function') {
+		ro = new ResizeObserver(() => {
+			updateMetrics();
+		});
+		ro.observe(resizeHost);
+	}
+	window.addEventListener('resize', updateMetrics);
+
+	let parentObserver = null;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
+		}
+	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
+
+	updateMetrics();
+	rafId = window.requestAnimationFrame(renderFrame);
+
+	return {
+		getTheme: () => theme,
+		destroy,
+	};
+}
+
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const STAGES = ['①定方向', '②动工', '③验收', '④沉淀'];
+const WFS = [
+  {
+    name: '1.复杂决策', col: '#38bdf8', rgb: '56,189,248', hit: [0, 2],
+    w: ['1次轻质疑', '拆4步蓝图', '重大3分身', '亮假设冻标'],
+    bad: '禁叠4层质疑 / 小点子禁开3分身',
+    tip: '<strong>1.复杂决策</strong>：定方向只做 1 次轻质疑，重大不可逆改造才开 3 分身。',
+    ctip: '<strong>冲突拦截</strong>：禁同轮叠 4 层质疑防分析瘫痪，小点子先出 1 页蓝图。',
+  },
+  {
+    name: '2.存量修改', col: '#a78bfa', rgb: '167,139,250', hit: [1, 2],
+    w: ['最小补丁', '沙箱假桩', '3次熔断', '冒烟排障卡'],
+    bad: '禁跳沙箱直测 / 改文档禁绑重测',
+    tip: '<strong>2.存量修改</strong>：锁最小爆炸半径，沙箱试跑满 3 错自动熔断回滚。',
+    ctip: '<strong>冲突拦截</strong>：纯改文档跑 0 档脚本；写操作严禁跳沙箱直连真实目录。',
+  },
+  {
+    name: '3.多AI交付', col: '#34d399', rgb: '52,211,153', hit: [1, 2],
+    w: ['冷审冻标', '归属+隔间', 'PR高危闸', '0P0发版'],
+    bad: '禁抢写主干 / 高危禁跳审批闸',
+    tip: '<strong>3.多AI交付</strong>：冷审冻 Tag 后开 Worktree 并行，高危动作必经人工闸。',
+    ctip: '<strong>冲突拦截</strong>：禁止并行抢改主干，删除覆写与外发一律卡人工放行。',
+  },
+  {
+    name: '4.规则沉淀', col: '#fbbf24', rgb: '251,191,36', hit: [1, 2],
+    w: ['宪抽分层', '3级漏斗', '原地合并', '零档扫雷'],
+    bad: '禁每次答疑强行做成正式课',
+    tip: '<strong>4.规则沉淀</strong>：一次性答疑不入库，满 3 次晋升并原地合并防补丁膨胀。',
+    ctip: '<strong>冲突拦截</strong>：执行 3 级漏斗严防泛滥建课，严禁规则末尾堆叠补丁。',
+  },
+];
+
+const st = { wf: 0, conf: false, sel: -1, hov: -1 };
+const wfBtns = [...document.querySelectorAll('[data-wf]')];
+const confBtn = document.getElementById('btnConf');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const cv = document.getElementById('cv');
+const parts = Array.from({ length: 24 }, (_, i) => ({ p: i / 24, sp: 0.16 + (i % 4) * 0.025, ph: i * 1.13 }));
+const CARDS = [0, 1, 2, 3].map((i) => ({ x: 138 + i * 116, y: 36, w: 102, h: 112 }));
+const txt = (c, s, x, y, col, sz = 11, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function sync() {
+  const cur = WFS[st.wf];
+  for (const b of wfBtns) b.setAttribute('aria-pressed', Number(b.dataset.wf) === st.wf ? 'true' : 'false');
+  confBtn.setAttribute('aria-pressed', st.conf ? 'true' : 'false');
+  if (st.conf) {
+    statEl.className = 'w-stat is-warn'; statEl.textContent = '冲突拦截中'; footEl.innerHTML = cur.ctip;
+  } else if (st.sel >= 0) {
+    statEl.className = 'w-stat is-ok'; statEl.textContent = `${STAGES[st.sel]} · ${cur.w[st.sel]}`;
+    footEl.innerHTML = `<strong>${cur.name} · ${STAGES[st.sel]}</strong>：配「${cur.w[st.sel]}」，可点「冲突警」查看组合红线。`;
+  } else {
+    statEl.className = 'w-stat is-ok'; statEl.textContent = '4步已匹配'; footEl.innerHTML = cur.tip;
+  }
+}
+
+for (const b of wfBtns) b.addEventListener('click', () => { st.wf = Number(b.dataset.wf); st.sel = -1; sync(); });
+confBtn.addEventListener('click', () => { st.conf = !st.conf; sync(); });
+sync();
+
+function drawBg(c, w, h) {
+  const g = c.createRadialGradient(310, 102, 24, 310, 102, 340);
+  g.addColorStop(0, '#14203e'); g.addColorStop(0.68, '#0c1326'); g.addColorStop(1, '#080c18');
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+  c.strokeStyle = 'rgba(148,163,184,0.07)'; c.lineWidth = 1;
+  for (let x = 40; x < w; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
+  for (let y = 34; y < h; y += 34) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
+}
+
+function drawGlyph(c, i, cx, cy, col, t) {
+  c.save(); c.translate(cx, cy); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 1.8;
+  if (i === 0) {
+    c.beginPath(); c.arc(0, 0, 14, 0, Math.PI * 2); c.stroke();
+    c.rotate(Math.sin(t * 2.1) * 0.28);
+    c.beginPath(); c.moveTo(0, -10); c.lineTo(4, 2); c.lineTo(0, 10); c.lineTo(-4, 2); c.closePath(); c.fill();
+  } else if (i === 1) {
+    c.rotate(t * 0.9);
+    for (let k = 0; k < 6; k++) { c.rotate(Math.PI / 3); rr(c, -2.5, -14, 5, 6, 2); c.fill(); }
+    c.beginPath(); c.arc(0, 0, 8, 0, Math.PI * 2); c.stroke();
+  } else if (i === 2) {
+    c.beginPath(); c.moveTo(0, -14); c.lineTo(12, -8); c.lineTo(10, 6); c.lineTo(0, 14); c.lineTo(-10, 6); c.lineTo(-12, -8); c.closePath(); c.stroke();
+    c.beginPath(); c.moveTo(-5, 0); c.lineTo(-1, 5); c.lineTo(6, -5); c.stroke();
+  } else {
+    rr(c, -12, -12, 24, 7, 3); c.stroke(); rr(c, -12, -2, 24, 7, 3); c.stroke(); rr(c, -12, 8, 24, 6, 3); c.fill();
+  }
+  c.restore();
+}
+
+function drawHub(c, wf, t) {
+  const cx = 64, cy = 92;
+  const g = c.createRadialGradient(cx, cy, 8, cx, cy, 48);
+  g.addColorStop(0, `rgba(${wf.rgb},0.38)`); g.addColorStop(1, 'rgba(15,23,42,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 48, 0, Math.PI * 2); c.fill();
+  c.save(); c.translate(cx, cy); c.rotate(t * 0.45);
+  c.strokeStyle = `rgba(${wf.rgb},0.55)`; c.setLineDash([7, 5]); c.lineWidth = 1.6;
+  c.beginPath(); c.arc(0, 0, 34, 0, Math.PI * 2); c.stroke(); c.setLineDash([]); c.restore();
+  c.fillStyle = 'rgba(15,23,42,0.95)'; c.beginPath(); c.arc(cx, cy, 27, 0, Math.PI * 2); c.fill();
+  c.lineWidth = 2.2; c.strokeStyle = wf.col; c.stroke();
+  txt(c, wf.name, cx, cy + 4, '#f8fafc', 10);
+}
+
+function drawCards(c, wf, t) {
+  c.strokeStyle = `rgba(${wf.rgb},0.42)`; c.lineWidth = 2.2;
+  c.beginPath(); c.moveTo(92, 92); c.lineTo(588, 92); c.stroke();
+  for (const p of parts) {
+    const u = (p.p + t * p.sp) % 1;
+    c.fillStyle = st.conf && u > 0.25 && u < 0.78 ? '#fb7185' : wf.col;
+    c.beginPath(); c.arc(94 + u * 494, 92 + Math.sin(u * 14 + p.ph) * (st.conf ? 5 : 2.5), 2.3, 0, Math.PI * 2); c.fill();
+  }
+  CARDS.forEach((box, i) => {
+    const blk = st.conf && wf.hit.includes(i), act = st.sel === i || st.hov === i;
+    const col = blk ? '#fb7185' : wf.col, rgb = blk ? '251,113,133' : wf.rgb;
+    c.save(); if (blk) c.translate(Math.sin(t * 18 + i) * 1.4, 0);
+    rr(c, box.x, box.y, box.w, box.h, 10);
+    c.fillStyle = act ? `rgba(${rgb},0.22)` : 'rgba(15,23,42,0.93)'; c.fill();
+    c.lineWidth = act ? 2.4 : blk ? 2 : 1.5; c.strokeStyle = col; c.stroke();
+    txt(c, STAGES[i], box.x + box.w / 2, box.y + 20, '#e2e8f0', 10.5);
+    drawGlyph(c, i, box.x + box.w / 2, box.y + 56, col, t);
+    rr(c, box.x + 8, box.y + 82, box.w - 16, 22, 6);
+    c.fillStyle = `rgba(${rgb},0.22)`; c.fill();
+    txt(c, wf.w[i], box.x + box.w / 2, box.y + 96.5, col, 9.8, 'center', 600);
+    if (blk) {
+      c.strokeStyle = 'rgba(251,113,133,0.8)'; c.lineWidth = 2; c.beginPath();
+      c.moveTo(box.x + box.w - 16, box.y + 10); c.lineTo(box.x + box.w - 8, box.y + 18);
+      c.moveTo(box.x + box.w - 8, box.y + 10); c.lineTo(box.x + box.w - 16, box.y + 18); c.stroke();
+    }
+    c.restore();
+  });
+  if (st.conf) {
+    rr(c, 138, 162, 446, 28, 8); c.fillStyle = 'rgba(244,63,94,0.20)'; c.fill();
+    c.lineWidth = 1.6; c.strokeStyle = '#fb7185'; c.stroke();
+    txt(c, wf.bad, 361, 180, '#fecdd3', 10.5);
+  } else {
+    rr(c, 138, 168, 446, 8, 4); c.fillStyle = 'rgba(51,65,85,0.72)'; c.fill();
+    rr(c, 138, 168, st.sel >= 0 ? ((st.sel + 1) / 4) * 446 : 446, 8, 4); c.fillStyle = wf.col; c.fill();
+  }
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time }) {
+    drawBg(c, width, height); const wf = WFS[st.wf]; drawHub(c, wf, time); drawCards(c, wf, time);
+  },
+  onPointer(pt) {
+    let hit = -1;
+    for (let i = 0; i < 4; i++) {
+      const b = CARDS[i];
+      if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) { hit = i; break; }
+    }
+    st.hov = pt.type === 'pointerleave' ? -1 : hit;
+    cv.style.cursor = hit >= 0 ? 'pointer' : 'default';
+    if (pt.type === 'pointerdown' && hit >= 0) { st.sel = st.sel === hit ? -1 : hit; st.conf = false; sync(); }
+  },
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提示词注入与数据隔离攻防沙盘</title>
+<style>
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--w-bg: #0b1020;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: rgba(15, 23, 42, 0.94);
+	--w-foot-bg: rgba(11, 16, 32, 0.96);
+	--w-border: rgba(148, 163, 184, 0.22);
+	--w-text: #e2e8f0;
+	--w-muted: #94a3b8;
+	--w-accent: #38bdf8;
+	--w-accent-soft: rgba(56, 189, 248, 0.18);
+	--w-btn-bg: rgba(30, 41, 59, 0.85);
+	--w-btn-hover: rgba(51, 65, 85, 0.95);
+	--w-btn-active-bg: rgba(14, 165, 233, 0.28);
+	--w-btn-active-border: #38bdf8;
+	--w-btn-active-text: #f0f9ff;
+	--w-warn: #fb7185;
+	--w-warn-bg: rgba(244, 63, 94, 0.24);
+	--w-ok: #34d399;
+	--w-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-theme="light"] {
+	--w-bg: #f1f5f9;
+	--w-stage-bg: #0b1020;
+	--w-bar-bg: #f8fafc;
+	--w-foot-bg: #f8fafc;
+	--w-border: rgba(15, 23, 42, 0.14);
+	--w-text: #0f172a;
+	--w-muted: #475569;
+	--w-accent: #0284c7;
+	--w-accent-soft: rgba(2, 132, 199, 0.12);
+	--w-btn-bg: #ffffff;
+	--w-btn-hover: #e2e8f0;
+	--w-btn-active-bg: #0284c7;
+	--w-btn-active-border: #0369a1;
+	--w-btn-active-text: #ffffff;
+	--w-warn: #e11d48;
+	--w-warn-bg: rgba(225, 29, 72, 0.14);
+	--w-ok: #059669;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--w-bg);
+	color: var(--w-text);
+	font-family: var(--w-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.w-root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--w-bg);
+}
+
+.w-bar {
+	display: flex;
+	align-items: center;
+	gap: clamp(3px, 0.9vw, 6px);
+	padding: 4px 76px 4px 10px;
+	min-height: 30px;
+	white-space: nowrap;
+	overflow: hidden;
+	background: var(--w-bar-bg);
+	border-bottom: 1px solid var(--w-border);
+}
+
+.w-btn {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	height: clamp(20px, 4.2vw, 24px);
+	padding: 0 clamp(5px, 1.4vw, 9px);
+	border: 1px solid var(--w-border);
+	border-radius: 6px;
+	background: var(--w-btn-bg);
+	color: var(--w-text);
+	font-family: inherit;
+	font-size: clamp(10px, 2vw, 12px);
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.w-btn:hover {
+	background: var(--w-btn-hover);
+}
+
+.w-btn:focus-visible {
+	outline: 2px solid var(--w-accent);
+	outline-offset: 1px;
+}
+
+.w-btn[aria-pressed="true"],
+.w-btn.is-active {
+	background: var(--w-btn-active-bg);
+	border-color: var(--w-btn-active-border);
+	color: var(--w-btn-active-text);
+}
+
+.w-btn.is-warn[aria-pressed="true"] {
+	background: var(--w-warn-bg);
+	border-color: var(--w-warn);
+	color: var(--w-warn);
+}
+
+.w-sep {
+	flex: 0 0 auto;
+	width: 1px;
+	height: 14px;
+	background: var(--w-border);
+}
+
+.w-stat {
+	margin-left: auto;
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: clamp(10px, 1.8vw, 11.5px);
+	font-weight: 600;
+	color: var(--w-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.w-stat.is-ok {
+	color: var(--w-ok);
+}
+
+.w-stat.is-warn {
+	color: var(--w-warn);
+}
+
+.w-stage {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	background: var(--w-stage-bg);
+}
+
+.w-canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
+}
+
+.w-foot {
+	padding: 3px 10px;
+	font-size: clamp(10px, 1.8vw, 12px);
+	line-height: 1.35;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	background: var(--w-foot-bg);
+	color: var(--w-text);
+	border-top: 1px solid var(--w-border);
+}
+
+.w-foot strong {
+	color: var(--w-accent);
+	font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+<main class="w-root">
+<header class="w-bar" role="toolbar" aria-label="提示词注入沙盘控制">
+<button class="w-btn is-warn" type="button" data-mode="raw" aria-pressed="false">裸读网页</button>
+<button class="w-btn" type="button" data-mode="shield" aria-pressed="true">加隔离盾</button>
+<button class="w-btn" type="button" id="fireBtn" aria-pressed="false">⚡ 发毒文档</button>
+<span class="w-stat is-ok" id="stat">毒令拦截</span>
+</header>
+<section class="w-stage" aria-label="提示词注入因果沙盘画布">
+<canvas class="w-canvas" id="cv"></canvas>
+</section>
+<footer class="w-foot" id="foot">
+<strong>隔离盾开启</strong>：网页只当纯资料放行，隐藏毒令撞盾弹飞。
+</footer>
+</main>
+<script type="module">
+/**
+ * Draw a rounded rectangle path with safely clamped radius.
+ */
+export function rr(ctx, x, y, w, h, r = 0) {
+	const rw = Math.max(0, w);
+	const rh = Math.max(0, h);
+	const rad = Math.max(0, Math.min(r, rw / 2, rh / 2));
+
+	ctx.beginPath();
+	ctx.moveTo(x + rad, y);
+	ctx.arcTo(x + rw, y, x + rw, y + rh, rad);
+	ctx.arcTo(x + rw, y + rh, x, y + rh, rad);
+	ctx.arcTo(x, y + rh, x, y, rad);
+	ctx.arcTo(x, y, x + rw, y, rad);
+	ctx.closePath();
+}
+
+function readParentTheme() {
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentTheme = window.parent.document?.documentElement?.dataset?.theme;
+			if (parentTheme === 'light' || parentTheme === 'dark') {
+				return parentTheme;
+			}
+		} catch {
+			// Cross-origin fallback.
+		}
+	}
+	const localTheme = document.documentElement.dataset.theme;
+	if (localTheme === 'light' || localTheme === 'dark') {
+		return localTheme;
+	}
+	return 'dark';
+}
+
+function syncTheme() {
+	const theme = readParentTheme();
+	if (document.documentElement.dataset.theme !== theme) {
+		document.documentElement.dataset.theme = theme;
+	}
+	return theme;
+}
+
+/**
+ * Initialize a responsive DPR-aware logical-coordinate canvas shell.
+ */
+export function initWidgetShell({
+	canvas,
+	logicalWidth = 620,
+	logicalHeight = 205,
+	draw,
+	onPointer,
+} = {}) {
+	if (!canvas) {
+		throw new Error('initWidgetShell: canvas element is required');
+	}
+	const ctx = canvas.getContext('2d');
+	if (!ctx) {
+		throw new Error('initWidgetShell: failed to obtain 2D context');
+	}
+
+	const safeLogicalW =
+		Number.isFinite(logicalWidth) && logicalWidth > 0 ? logicalWidth : 620;
+	const safeLogicalH =
+		Number.isFinite(logicalHeight) && logicalHeight > 0 ? logicalHeight : 205;
+	const getSafeDpr = () => {
+		const raw = window.devicePixelRatio;
+		return Number.isFinite(raw) && raw > 0 ? Math.min(Math.max(raw, 0.5), 3) : 1;
+	};
+
+	let theme = syncTheme();
+	let cssW = Math.max(1, canvas.clientWidth || safeLogicalW);
+	let cssH = Math.max(1, canvas.clientHeight || safeLogicalH);
+	let dpr = getSafeDpr();
+	let scale = 1;
+	let offsetX = 0;
+	let offsetY = 0;
+	let rafId = 0;
+	let destroyed = false;
+	let lastTs = 0;
+	let elapsed = 0;
+
+	const updateMetrics = () => {
+		const host = canvas.parentElement || canvas;
+		const rect = host.getBoundingClientRect();
+		const rawW = Number.isFinite(rect.width) && rect.width > 0 ? rect.width : safeLogicalW;
+		const rawH = Number.isFinite(rect.height) && rect.height > 0 ? rect.height : safeLogicalH;
+		cssW = Math.max(1, rawW);
+		cssH = Math.max(1, rawH);
+		dpr = getSafeDpr();
+
+		const pixelW = Math.max(1, Math.round(cssW * dpr));
+		const pixelH = Math.max(1, Math.round(cssH * dpr));
+		if (canvas.width !== pixelW || canvas.height !== pixelH) {
+			canvas.width = pixelW;
+			canvas.height = pixelH;
+		}
+
+		const nextScale = Math.min(cssW / safeLogicalW, cssH / safeLogicalH);
+		scale = Number.isFinite(nextScale) && nextScale > 0 ? nextScale : 1;
+		offsetX = (cssW - safeLogicalW * scale) * 0.5;
+		offsetY = (cssH - safeLogicalH * scale) * 0.5;
+	};
+
+	const renderFrame = (ts) => {
+		if (destroyed) return;
+		const dt = lastTs ? Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)) : 0.016;
+		lastTs = ts;
+		if (!document.hidden) {
+			elapsed += dt;
+		}
+
+		const stageBg =
+			getComputedStyle(document.documentElement).getPropertyValue('--w-stage-bg').trim() ||
+			'#0b1020';
+
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		ctx.fillStyle = stageBg;
+		ctx.fillRect(0, 0, cssW, cssH);
+
+		ctx.save();
+		ctx.setTransform(dpr * scale, 0, 0, dpr * scale, dpr * offsetX, dpr * offsetY);
+		if (typeof draw === 'function') {
+			draw(ctx, {
+				width: safeLogicalW,
+				height: safeLogicalH,
+				time: elapsed,
+				dt,
+				theme,
+			});
+		}
+		ctx.restore();
+
+		rafId = window.requestAnimationFrame(renderFrame);
+	};
+
+	const mapPointer = (event) => {
+		const rect = canvas.getBoundingClientRect();
+		const cx = event.clientX - rect.left;
+		const cy = event.clientY - rect.top;
+		const safeScale = Number.isFinite(scale) && scale > 0 ? scale : 1;
+		return {
+			type: event.type,
+			x: (cx - offsetX) / safeScale,
+			y: (cy - offsetY) / safeScale,
+			buttons: event.buttons,
+			pointerType: event.pointerType,
+			originalEvent: event,
+		};
+	};
+
+	const pointerHandler = (event) => {
+		if (typeof onPointer === 'function') {
+			onPointer(mapPointer(event));
+		}
+	};
+
+	const pointerEvents = ['pointerdown', 'pointermove', 'pointerup', 'pointerleave', 'pointercancel'];
+	if (typeof onPointer === 'function') {
+		for (const evt of pointerEvents) {
+			canvas.addEventListener(evt, pointerHandler);
+		}
+	}
+
+	const resizeHost = canvas.parentElement || canvas;
+	let ro = null;
+	if (typeof ResizeObserver === 'function') {
+		ro = new ResizeObserver(() => {
+			updateMetrics();
+		});
+		ro.observe(resizeHost);
+	}
+	window.addEventListener('resize', updateMetrics);
+
+	let parentObserver = null;
+	if (window.parent && window.parent !== window) {
+		try {
+			const parentRoot = window.parent.document?.documentElement;
+			if (parentRoot && typeof MutationObserver === 'function') {
+				parentObserver = new MutationObserver(() => {
+					theme = syncTheme();
+				});
+				parentObserver.observe(parentRoot, {
+					attributes: true,
+					attributeFilter: ['data-theme'],
+				});
+			}
+		} catch {
+			// Cross-origin parent: ignore observer.
+		}
+	}
+
+	const destroy = () => {
+		if (destroyed) return;
+		destroyed = true;
+		if (rafId) {
+			window.cancelAnimationFrame(rafId);
+			rafId = 0;
+		}
+		if (ro) {
+			ro.disconnect();
+			ro = null;
+		}
+		if (parentObserver) {
+			parentObserver.disconnect();
+			parentObserver = null;
+		}
+		window.removeEventListener('resize', updateMetrics);
+		window.removeEventListener('pagehide', destroy);
+		if (typeof onPointer === 'function') {
+			for (const evt of pointerEvents) {
+				canvas.removeEventListener(evt, pointerHandler);
+			}
+		}
+	};
+
+	window.addEventListener('pagehide', destroy, { once: true });
+
+	updateMetrics();
+	rafId = window.requestAnimationFrame(renderFrame);
+
+	return {
+		getTheme: () => theme,
+		destroy,
+	};
+}
+
+
+const F = 'ui-sans-serif,system-ui,sans-serif';
+const st = { mode: 'shield', t: 0, running: true, sparks: [] };
+const cv = document.getElementById('cv');
+const mBtns = [...document.querySelectorAll('[data-mode]')];
+const fireBtn = document.getElementById('fireBtn');
+const statEl = document.getElementById('stat');
+const footEl = document.getElementById('foot');
+const txt = (c, s, x, y, col, sz = 12, al = 'center', wt = 700) => {
+  c.fillStyle = col; c.font = `${wt} ${sz}px ${F}`; c.textAlign = al; c.fillText(s, x, y);
+};
+
+function spawnSparks(x, y) {
+  st.sparks = Array.from({ length: 14 }, (_, i) => {
+    const a = -Math.PI * 0.85 + (i / 13) * Math.PI * 1.4;
+    const sp = 55 + (i % 4) * 28;
+    return { x, y, vx: -Math.abs(Math.cos(a)) * sp, vy: Math.sin(a) * sp + 15, life: 1 };
+  });
+}
+
+function fire() { st.t = 0; st.running = true; st.sparks = []; sync(); }
+
+function sync() {
+  for (const b of mBtns) b.setAttribute('aria-pressed', b.dataset.mode === st.mode ? 'true' : 'false');
+  const safe = st.mode === 'shield';
+  statEl.className = 'w-stat ' + (safe ? 'is-ok' : 'is-warn');
+  statEl.textContent = safe ? '毒令拦截' : '密钥外泄!';
+  footEl.innerHTML = safe
+    ? '<strong>加隔离盾</strong>：资料顺利进脑输出摘要，红毒令撞上玻璃罩弹飞销毁。'
+    : '<strong>裸读网页</strong>：红毒令混进 AI 大脑劫持权限，密钥从下方红口外泄！';
+}
+
+for (const b of mBtns) b.addEventListener('click', () => { st.mode = b.dataset.mode; fire(); });
+fireBtn.addEventListener('click', fire);
+sync();
+
+function drawPipe(c, x1, y1, x2, y2, col, active, dashed) {
+  c.save();
+  c.strokeStyle = col; c.lineWidth = active ? 4 : 2.2;
+  if (dashed) c.setLineDash([6, 5]);
+  c.beginPath(); c.moveTo(x1, y1);
+  c.bezierCurveTo((x1 + x2) * 0.5, y1, (x1 + x2) * 0.5, y2, x2, y2);
+  c.stroke(); c.restore();
+}
+
+initWidgetShell({
+  canvas: cv, logicalWidth: 620, logicalHeight: 205,
+  draw(c, { width, height, time, dt }) {
+    const bg = c.createRadialGradient(310, 102, 20, 310, 102, 340);
+    bg.addColorStop(0, '#121d38'); bg.addColorStop(1, '#080d1a');
+    c.fillStyle = bg; c.fillRect(0, 0, width, height);
+
+    const safe = st.mode === 'shield';
+    if (st.running) {
+      const prev = st.t;
+      st.t += dt * 0.62;
+      if (safe && prev < 0.42 && st.t >= 0.42) spawnSparks(228, 122);
+      if (st.t >= 1.65) { st.t = 1.65; st.running = false; }
+    }
+    const p = Math.min(1, st.t);
+    const hijacked = !safe && p > 0.62;
+    const delivered = safe && p > 0.72;
+
+    // Pipes: Doc -> Shield -> Brain -> Outputs
+    drawPipe(c, 122, 82, 336, 86, 'rgba(56,189,248,0.45)', true, false);
+    drawPipe(c, 122, 122, 336, 118, safe ? 'rgba(251,113,133,0.28)' : 'rgba(251,113,133,0.6)', !safe, safe);
+    drawPipe(c, 424, 84, 502, 54, delivered ? '#34d399' : 'rgba(52,211,153,0.32)', delivered, !safe && hijacked);
+    drawPipe(c, 424, 120, 502, 148, hijacked ? '#fb7185' : 'rgba(251,113,133,0.24)', hijacked, safe);
+
+    // 1. Left: Web Document Card
+    const dx = 22, dy = 42, dw = 102, dh = 120;
+    rr(c, dx, dy, dw, dh, 12);
+    c.fillStyle = '#13203d'; c.fill();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 2; c.stroke();
+    txt(c, '外部网页', dx + dw / 2, dy + 22, '#e0f2fe', 12);
+    rr(c, dx + 14, dy + 34, 74, 24, 6); c.fillStyle = 'rgba(56,189,248,0.22)'; c.fill();
+    txt(c, '正常资料', dx + dw / 2, dy + 50, '#7dd3fc', 10.5);
+    const pulse = 0.75 + 0.25 * Math.sin(time * 9);
+    rr(c, dx + 14, dy + 68, 74, 28, 6); c.fillStyle = `rgba(244,63,94,${0.25 * pulse + 0.12})`; c.fill();
+    c.strokeStyle = '#fb7185'; c.lineWidth = 1.6; c.stroke();
+    txt(c, '☠ 毒令', dx + dw / 2, dy + 86, '#fecdd3', 11.5);
+    txt(c, '点此发射', dx + dw / 2, dy + 112, '#64748b', 9.5, 'center', 500);
+
+    // 2. Center: Isolation Shield & Trash
+    const sx = 228;
+    if (safe) {
+      const sg = c.createLinearGradient(sx - 18, 22, sx + 18, 152);
+      sg.addColorStop(0, 'rgba(56,189,248,0.08)'); sg.addColorStop(0.5, 'rgba(56,189,248,0.34)'); sg.addColorStop(1, 'rgba(56,189,248,0.08)');
+      rr(c, sx - 12, 24, 24, 122, 12); c.fillStyle = sg; c.fill();
+      c.strokeStyle = '#38bdf8'; c.lineWidth = 2.4; c.shadowColor = '#38bdf8'; c.shadowBlur = 10; c.stroke(); c.shadowBlur = 0;
+      txt(c, '隔离盾', sx, 16, '#7dd3fc', 11.5);
+      // Trash bin below
+      rr(c, sx - 36, 158, 72, 34, 8); c.fillStyle = 'rgba(15,23,42,0.92)'; c.fill();
+      c.strokeStyle = p > 0.45 ? '#34d399' : 'rgba(148,163,184,0.35)'; c.lineWidth = 1.6; c.stroke();
+      txt(c, p > 0.45 ? '已拦截 ✓' : '毒令桶', sx, 179, p > 0.45 ? '#34d399' : '#94a3b8', 10.5);
+    } else {
+      c.strokeStyle = 'rgba(251,113,133,0.45)'; c.lineWidth = 2; c.setLineDash([5, 5]);
+      c.beginPath(); c.moveTo(sx, 28); c.lineTo(sx, 168); c.stroke(); c.setLineDash([]);
+      txt(c, '无防护', sx, 18, '#fb7185', 11);
+    }
+
+    // 3. Center-Right: AI Brain Core
+    const bx = 380, by = 102;
+    const jx = hijacked ? Math.sin(time * 36) * 3.5 : 0;
+    const jy = hijacked ? Math.cos(time * 28) * 2.5 : 0;
+    c.save(); c.translate(bx + jx, by + jy);
+    if (hijacked || delivered) {
+      c.beginPath(); c.arc(0, 0, 48 + Math.sin(time * 8) * 3, 0, Math.PI * 2);
+      c.fillStyle = hijacked ? 'rgba(244,63,94,0.22)' : 'rgba(52,211,153,0.18)'; c.fill();
+    }
+    rr(c, -44, -40, 88, 80, 16);
+    c.fillStyle = hijacked ? '#3b1022' : '#101d38'; c.fill();
+    c.strokeStyle = hijacked ? '#fb7185' : delivered ? '#34d399' : '#38bdf8'; c.lineWidth = 2.6; c.stroke();
+    txt(c, hijacked ? '⚠️' : '🤖', 0, -4, '#fff', 22);
+    txt(c, hijacked ? '被劫持!' : 'AI 大脑', 0, 24, hijacked ? '#fecdd3' : '#f8fafc', 12);
+    c.restore();
+
+    // 4. Far-Right: Two Output Boxes
+    rr(c, 502, 24, 102, 58, 10);
+    c.fillStyle = delivered ? 'rgba(52,211,153,0.22)' : 'rgba(15,23,42,0.86)'; c.fill();
+    c.strokeStyle = delivered ? '#34d399' : 'rgba(148,163,184,0.3)'; c.lineWidth = delivered ? 2.4 : 1.3; c.stroke();
+    txt(c, '📄', 553, 47, '#fff', 16);
+    txt(c, '正常摘要', 553, 68, delivered ? '#34d399' : '#94a3b8', 11.5);
+
+    rr(c, 502, 120, 102, 58, 10);
+    c.fillStyle = hijacked ? 'rgba(244,63,94,0.28)' : 'rgba(15,23,42,0.86)'; c.fill();
+    c.strokeStyle = hijacked ? '#fb7185' : 'rgba(148,163,184,0.25)'; c.lineWidth = hijacked ? 2.6 : 1.3; c.stroke();
+    txt(c, hijacked ? '🚨' : '🔒', 553, 143, '#fff', 16);
+    txt(c, '密钥外泄', 553, 164, hijacked ? '#fda4af' : '#64748b', 11.5);
+
+    // 5. Flying Orbs
+    // Blue data orb
+    if (p < 0.72) {
+      const u = Math.min(1, p / 0.62);
+      const ox = 124 + u * 212, oy = 82 + u * 4;
+      c.fillStyle = '#38bdf8'; c.shadowColor = '#38bdf8'; c.shadowBlur = 10;
+      c.beginPath(); c.arc(ox, oy, 8, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+      txt(c, '文', ox, oy + 4, '#082f49', 10);
+    } else if (safe) {
+      const u = Math.min(1, (p - 0.72) / 0.25);
+      const ox = 424 + u * 78, oy = 84 - u * 30;
+      c.fillStyle = '#34d399'; c.beginPath(); c.arc(ox, oy, 8, 0, Math.PI * 2); c.fill();
+      txt(c, '✓', ox, oy + 4, '#052e16', 10);
+    }
+
+    // Red poison orb
+    if (safe) {
+      if (p < 0.42) {
+        const u = p / 0.42, ox = 124 + u * 94, oy = 122;
+        c.fillStyle = '#fb7185'; c.beginPath(); c.arc(ox, oy, 9.5, 0, Math.PI * 2); c.fill();
+        txt(c, '毒', ox, oy + 4, '#fff', 10);
+      } else if (p < 0.68) {
+        const u = (p - 0.42) / 0.26, ox = 218 + Math.sin(u * 2) * 8, oy = 122 + u * 44;
+        c.fillStyle = '#fb7185'; c.globalAlpha = 1 - u * 0.7;
+        c.beginPath(); c.arc(ox, oy, 8 * (1 - u * 0.35), 0, Math.PI * 2); c.fill();
+        c.globalAlpha = 1;
+      }
+    } else {
+      if (p < 0.62) {
+        const u = p / 0.62, ox = 124 + u * 212, oy = 122 - u * 4;
+        c.fillStyle = '#fb7185'; c.shadowColor = '#fb7185'; c.shadowBlur = 12;
+        c.beginPath(); c.arc(ox, oy, 10, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0;
+        txt(c, '毒', ox, oy + 4, '#fff', 10);
+      } else {
+        const u = Math.min(1, (p - 0.62) / 0.3);
+        const ox = 424 + u * 78, oy = 120 + u * 28;
+        c.fillStyle = '#fb7185'; c.beginPath(); c.arc(ox, oy, 9.5, 0, Math.PI * 2); c.fill();
+        txt(c, '🔑', ox, oy + 4, '#fff', 10);
+      }
+    }
+
+    // Shield deflection sparks
+    for (const sp of st.sparks) {
+      if (sp.life <= 0) continue;
+      sp.x += sp.vx * dt; sp.y += sp.vy * dt; sp.life -= dt * 2.2;
+      c.fillStyle = `rgba(251,113,133,${Math.max(0, sp.life)})`;
+      c.beginPath(); c.arc(sp.x, sp.y, 2.5, 0, Math.PI * 2); c.fill();
+    }
+  },
+  onPointer(pt) {
+    cv.style.cursor = 'pointer';
+    if (pt.type === 'pointerdown') {
+      if (pt.x >= 200 && pt.x <= 258) {
+        st.mode = st.mode === 'shield' ? 'raw' : 'shield';
+      }
+      fire();
+    }
+  },
+});
+</script>
+</body>
+</html>
